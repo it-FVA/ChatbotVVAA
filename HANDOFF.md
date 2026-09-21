@@ -6,7 +6,27 @@
 
 ---
 
-## Estado al cierre (10/9, noche)
+## Estado al cierre (21/9, mediodía) — leer esto primero
+
+**Dónde está todo ahora (cambió el 21/9):**
+
+- Este proyecto es un repo git: **`github.com/it-FVA/fva-transcripcion`** (privado, rama `main`). Commits `c16b795` (inicial, 730 archivos) y `616d180`. Fuera de git: `clave.env`, `corpus/*.npy`, `youtube/crudos/` (660 MB, respaldado en el Drive personal de Franco). La app sigue en `it-FVA/ChatbotVVAA` (último push `78906d0`).
+- **Carpeta maestra del equipo en Drive**, dueño Franco, compartida con Pato y Beto: https://drive.google.com/drive/folders/1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh — adentro: `Taxonomía v0.2 — MAESTRO`, `Set dorado — 50 consultas`, `Validación de facetas`, `Inventario de material` (los cuatro son Google Sheets nativos) y la carpeta `Material para el corpus/`. **Regla: Drive = versión viva; los xlsx de `analisis/` = fotos con fecha.** Links individuales en `ESTADO.md` §4.
+- **Hallazgo del 21/9:** la taxonomía v0.2 nunca había sido un Google Sheet compartido; circulaba como xlsx por mail y Amalia y Pato editaron copias distintas. Se fusionaron en `analisis/Taxonomia_v02_normalizada.xlsx` y de ahí nació el Sheet maestro. Ya tiene las 7 distinciones de Pato (#16-21, #23; #22 vacía).
+- **Medido el 21/9:** set dorado 0/200 validados; validación de facetas 0/242. Nadie validó nada todavía. T1 (línea de base) sigue sin poder cerrarse.
+- 45/45 conversaciones de Supabase revisadas (última 19/9). 34 consultas reales extraídas a `analisis/consultas-reales-2026-09-21.csv` para que Pato decida cuáles entran al set dorado. Dato: Pato probó sus distinciones #17-23 en el chatbot (17-19/9).
+- Conector de Drive: hoy es la cuenta de Franco (`franco@viviragradecidos.org`). Antes estaba con una cuenta ajena; por eso nunca se veían los archivos del equipo. Lee y mueve archivos, **no edita celdas** de un Sheet.
+- Trello al día (21/9): card "📂 Dónde vive cada cosa" en Referencia; cards de set dorado y taxonomía apuntan al Sheet; card nueva para el libro de Pato; card en Hecho con el orden del día.
+
+**Pendiente de otros (no se puede adelantar sin inventar criterio):** Pato valida set dorado, llena "De dónde sale" y #22, sube "La música del silencio" a `Material para el corpus/`. Beto: autor por defecto, Go → Responder. Reunión de sync propuesta para la tarde del 21/9.
+
+**Pendiente nuestro, sin bloqueo:** (a) agenda de una carilla para la reunión; (b) script para sumar los libros en inglés al corpus sin regenerarlo — espera que Franco confirme las 6 versiones de `analisis/libros-ingles-inventario.md`; (c) propuesta "la app lee la taxonomía directo del Sheet maestro" (card en Propuestas de Trello); (d) borrar `SYSTEM_MSG` viejo cuando Franco diga "va"; (e) `analisis/mensaje-beto-borrador.md` está obsoleto (11/9): reescribir o reemplazar por la reunión.
+
+**Limpieza opcional en la máquina de Franco** (nada de esto está en git): `corpus/fragmentos_vectores.npy` (71 MB, motor e5 viejo), `corpus/fragmentos.backup-2026-09-10.jsonl` (git es el backup ahora), `libros/ingles/txt/_lo/`, los `.~lock` y `.tmp` de `analisis/`, `Downloads/distinciones-16-23-para-pegar.txt` (ya cumplió).
+
+---
+
+## Estado al cierre anterior (10/9, noche) — histórico
 
 **Documentos del proyecto** (todos en la raíz de `fva-transcripcion`):
 
@@ -58,7 +78,7 @@
 
 ## 0. Antes de nada
 
-1. **Probar el shell** con un `echo ok`. En esta sesión estuvo caído de punta a punta (7 fallas seguidas, error de montaje del workspace). Sin shell no se puede: extraer texto de PDFs, abrir .docx/.xlsx, correr el pipeline, contar el corpus. **Casi nada de lo pendiente se puede hacer sin shell.**
+1. **Probar el shell** con un `echo ok`. En la sesión del 10-11/9 estuvo caído de punta a punta (error de montaje del workspace); el 21/9 volvió y se corrió todo lo que había quedado pendiente. Sin shell no se puede: extraer texto de PDFs, abrir .docx/.xlsx, correr el pipeline, contar el corpus. Si está caído, Franco corre los scripts en su máquina y pega la salida — funcionó.
 2. **Leer `ESTADO.md`** (misma carpeta). Es el estado del proyecto: objetivo, actores, decisiones, plan de las 6 tareas, taxonomías, blockers.
 3. **Leer este documento entero** antes de tocar nada.
 
