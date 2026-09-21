@@ -138,6 +138,9 @@ La "**Julia**" que aparece en las notas de reunión a cargo de los formatos y la
 | 9/9 | Los 24k fragmentos están taggeados. Falta 35% de autor | Franco → Beto |
 | 10/9 | De los libros nuevos entra **solo inglés, una versión por obra**. Alemán e italiano se archivan sin vectorizar | Franco |
 | 10/9 | **Criterio de trabajo: no inventar nada. Todo con datos.** La versión que entra se elige por evidencia del inventario, no por el nombre del archivo | Franco |
+| 21/9 | Un solo maestro por artefacto: Sheets en la carpeta de Drive del equipo; el repo guarda fotos. Nadie manda archivos | Franco |
+| 21/9 | *La música del silencio* (Steindl-Rast con Sharon Lebell, 1995) **se etiqueta como Br. David**, igual que los demás libros | Pato, Slack 16:13 |
+| 21/9 | Distinción #22 (pobreza voluntaria ≠ miseria): "pobreza voluntaria" tiene 0 apariciones en el corpus y en los libros en inglés. Pato duda que sea de Br. David; nació sin fuente en la reestructuración del 8/9. **Pendiente: sacar o dejar como "sin fuente"** | Pato / Beto |
 
 ---
 
@@ -548,6 +551,17 @@ Legacy (motor e5 local): `vectorizar.py`, `buscar.py`, `corpus/fragmentos_vector
 Columnas: Objetivos y método · Ahora · Después · Bloqueado (necesita decisión) · Hecho. 27 tarjetas, cada una con dueño entre corchetes y un "está cuando…". Refleja el plan de búsqueda (C1-C5, T1-T6) más lo que apareció después. El ritual es el del plan: 45 minutos cada 15 días, tres preguntas — qué se entregó, qué se midió, qué está bloqueado. Slack para el resto.
 
 **A partir de acá, el tablero es la fuente de "qué sigue"; este documento es la fuente de "por qué".**
+
+## 12 pre-b. Reunión Franco–Pato del 21/9 (16:30, 21 min, Fathom)
+
+Primer sync con Pato como curador. Se le mostró la carpeta maestra, el set dorado, la taxonomía y la validación de facetas. Lo que salió:
+
+- **Acordado:** Pato valida set dorado (OK / cambiar / sacar; con varias fuentes, comentar cuál refleja mejor a Br. David) y facetas (OK / dudoso); completa la taxonomía en línea. Próxima reunión **lunes 28/9, 10:30**, Franco + Pato. **Beto viaja a Europa el 28/9** (5 días con Br. David).
+- **Pedido concreto de Pato, resuelto el mismo día:** "no está el link de dónde salió" en el set dorado → `analisis/set-dorado-links.csv`, 200 filas, una columna para pegar (artículos: URL; clips: URL con minuto; libros: sin link, título + página).
+- **Compromiso de Franco:** actualizar el Inventario con los libros que faltan → `analisis/inventario-libros-para-pegar.csv` (La música del silencio + 8 obras en inglés, con estado y archivo).
+- **Ideas de Pato que van a Decisiones (Beto):** sumar autores que inspiraron a Br. David (Rilke, libros de "la compu de David"); cubrir etapas de su vida (los 40, Vietnam), que se resuelve con los libros en inglés; y la pregunta de Franco sobre traducir o no el inglés. Card creada en Trello.
+- **Precisión que conviene aclarar el 28/9:** en la reunión se habló del set dorado como algo que "entrena" al chatbot y de "probarlo con el set dorado aplicado". El set dorado no cambia el chatbot: es la regla para medir si un cambio lo mejora. Lo que cambia el chatbot son las capas con interruptor (`ARQUITECTURA-BUSCADOR.md`), y el set dorado dice si valen.
+- **Dato dicho en la reunión que ya está medido:** "24.000 fragmentos" = 2,6 M palabras; solo 3.699 (15%) atribuidos a Br. David. Ver tabla en el chat del 21/9 y §5.
 
 ## 12 pre. Mensaje de Beto del 18/9 — lo que pide
 
