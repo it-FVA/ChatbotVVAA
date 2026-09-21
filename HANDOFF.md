@@ -10,8 +10,11 @@
 
 **Dónde está todo ahora (cambió el 21/9):**
 
-- Este proyecto es un repo git: **`github.com/it-FVA/fva-transcripcion`** (privado, rama `main`). Commits `c16b795` (inicial, 730 archivos) y `616d180`. Fuera de git: `clave.env`, `corpus/*.npy`, `youtube/crudos/` (660 MB, respaldado en el Drive personal de Franco). La app sigue en `it-FVA/ChatbotVVAA` (último push `78906d0`).
-- **Carpeta maestra del equipo en Drive**, dueño Franco, compartida con Pato y Beto: https://drive.google.com/drive/folders/1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh — adentro: `Taxonomía v0.2 — MAESTRO`, `Set dorado — 50 consultas`, `Validación de facetas`, `Inventario de material` (los cuatro son Google Sheets nativos) y la carpeta `Material para el corpus/`. **Regla: Drive = versión viva; los xlsx de `analisis/` = fotos con fecha.** Links individuales en `ESTADO.md` §4.
+- Este proyecto es un repo git: **`github.com/it-FVA/fva-transcripcion`** (privado, rama `main`), copia de trabajo en **`Documents\GitHub\fva-transcripcion`** (movido desde Downloads el 21/9 a la tarde). Fuera de git: `clave.env`, `corpus/*.npy`, `youtube/crudos/` (660 MB). Drive para escritorio sincroniza `Documents` solo, así que el repo entero (crudos incluidos) tiene espejo automático en Drive; GitHub es la historia. La app sigue en `it-FVA/ChatbotVVAA` (último push `78906d0`).
+- **Carpeta maestra del equipo en Drive**, dueño Franco, compartida con Pato y Beto: https://drive.google.com/drive/folders/1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh — reordenada el 21/9 a la tarde en cuatro subcarpetas con una regla cada una: **Planillas/** (se edita: los 4 Sheets) · **Biblioteca/** (se lee: Español/ 8 PDFs originales, Inglés/ 8 obras una versión por obra) · **Material nuevo (bandeja de entrada)/** (se llena: lo que llega; al incorporarlo, Franco lo mueve a Biblioteca) · **Documentos/** (Plan, Metodología, Diccionario, Transmitir, Resumen 8/9). Los IDs de los Sheets y de la bandeja no cambiaron. **Regla: Drive = versión viva; los xlsx de `analisis/` = fotos con fecha.** Links en `ESTADO.md` §4 y en la card "📂 Dónde vive cada cosa" de Trello.
+- **Reunión Franco–Pato 21/9 16:30** (resumen en `ESTADO.md` §12 pre-b): Pato arranca set dorado, facetas y taxonomía; próxima reunión **lunes 28/9 10:30**. Pedido de Pato resuelto: `analisis/set-dorado-links.csv` (200 filas con link; clips con minuto; libros al PDF de Biblioteca). Compromiso de Franco resuelto: `analisis/inventario-libros-para-pegar.csv`. Las dos columnas se pegan a mano en los Sheets (el conector no escribe celdas). Decisiones nuevas para Beto en Trello (alcance del corpus: Rilke, etapas de vida, traducción).
+- **"La música del silencio"** (Steindl-Rast con Sharon Lebell, 1995): Pato lo subió a la bandeja, extraído a `libros/La musica del silencio.txt` (22.302 palabras, verificado carácter a carácter), en `_autores.json` como Br. David (decisión de Pato 21/9 16:13). **Falta sumarlo al corpus** junto con los libros en inglés, en una sola pasada.
+- **Distinción #22** (pobreza voluntaria ≠ miseria): 0 apariciones en corpus y libros en inglés; nació sin fuente en la reestructuración del 8/9. Pato duda; queda para que él la saque o Beto la conserve como "sin fuente".
 - **Hallazgo del 21/9:** la taxonomía v0.2 nunca había sido un Google Sheet compartido; circulaba como xlsx por mail y Amalia y Pato editaron copias distintas. Se fusionaron en `analisis/Taxonomia_v02_normalizada.xlsx` y de ahí nació el Sheet maestro. Ya tiene las 7 distinciones de Pato (#16-21, #23; #22 vacía).
 - **Medido el 21/9:** set dorado 0/200 validados; validación de facetas 0/242. Nadie validó nada todavía. T1 (línea de base) sigue sin poder cerrarse.
 - 45/45 conversaciones de Supabase revisadas (última 19/9). 34 consultas reales extraídas a `analisis/consultas-reales-2026-09-21.csv` para que Pato decida cuáles entran al set dorado. Dato: Pato probó sus distinciones #17-23 en el chatbot (17-19/9).
@@ -30,9 +33,9 @@
 | Set dorado — 50 consultas | `1HeUiuNwTyTswcCUQFa1cTdYr-8o36mtmWh0n20PxRIU` | 2026-09-21 13:46 UTC — 0/200 validados |
 | Validación de facetas | `1XKRa_ymiawEJ0dRqDI6N9V0W8eK1thYc0PqWygaL5ng` | 2026-09-21 13:46 UTC — 0/242 |
 | Inventario de material | `1NEAWoTQJGG_wvgs8OwQwv4ormglo7IgrGyV8eI_SKf4` | 2026-09-21 13:46 UTC |
-| Material para el corpus/ | `1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw` | 2026-09-21 13:15 UTC — vacía |
+| Material nuevo (bandeja de entrada)/ | `1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw` | 2026-09-21 15:39 UTC — 1 archivo: `La música del silencio COMPLETO (1).docx` (Pato), ya extraído |
 
-Consulta: `search_files` con `parentId = '1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh'` y para la carpeta de material `parentId = '1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw'`. Conversaciones: `select usuario, creado from conversaciones where revisado=false`. Después de cada revisión, actualizar esta tabla.
+Consulta: los Sheets están en `Planillas/` → `parentId = '1M9ZuFYdM9X70LG8-ua8OYo7rRwAm-9IW'`; la bandeja → `parentId = '1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw'`. **Buscar siempre dentro de la carpeta del equipo, nunca en todo el Drive:** Drive para escritorio sincroniza Documents y Downloads, así que cada xlsx del repo aparece también en Drive y confunde. Conversaciones: `select usuario, creado from conversaciones where revisado=false`. Después de cada revisión, actualizar esta tabla.
 
 **Limpieza opcional en la máquina de Franco** (nada de esto está en git): `corpus/fragmentos_vectores.npy` (71 MB, motor e5 viejo), `corpus/fragmentos.backup-2026-09-10.jsonl` (git es el backup ahora), `libros/ingles/txt/_lo/`, los `.~lock` y `.tmp` de `analisis/`, `Downloads/distinciones-16-23-para-pegar.txt` (ya cumplió).
 
@@ -94,7 +97,7 @@ Consulta: `search_files` con `parentId = '1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh'` y 
 2. **Leer `ESTADO.md`** (misma carpeta). Es el estado del proyecto: objetivo, actores, decisiones, plan de las 6 tareas, taxonomías, blockers.
 3. **Leer este documento entero** antes de tocar nada.
 
-**Carpeta del proyecto:** `Downloads\fva-transcripcion`
+**Carpeta del proyecto:** `Documents\GitHub\fva-transcripcion` (desde el 21/9; antes vivía en `Downloads`). Al lado, `Documents\GitHub\ChatbotVVAA`. Si en la app no aparece conectada, pedirla con ese path.
 (ojo: se llama `fva-transcripcion`, no `fva-transcript`)
 
 ---
