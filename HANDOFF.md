@@ -22,6 +22,18 @@
 
 **Pendiente nuestro, sin bloqueo:** (a) agenda de una carilla para la reunión; (b) script para sumar los libros en inglés al corpus sin regenerarlo — espera que Franco confirme las 6 versiones de `analisis/libros-ingles-inventario.md`; (c) propuesta "la app lee la taxonomía directo del Sheet maestro" (card en Propuestas de Trello); (d) borrar `SYSTEM_MSG` viejo cuando Franco diga "va"; (e) `analisis/mensaje-beto-borrador.md` está obsoleto (11/9): reescribir o reemplazar por la reunión.
 
+**Rutina de vigilancia (pedido de Franco, 21/9), igual que las conversaciones.** Cuando Franco pida "revisá si actualizaron los archivos", comparar `modifiedTime` de estos cinco contra la última línea de base y leer lo que cambió:
+
+| Archivo | id de Drive | Última modificación conocida |
+|---|---|---|
+| Taxonomía v0.2 — MAESTRO | `1_bJHpAHMIGyQ582SVRQgV3oCqlF0o5Y5HB3jReGkzhw` | 2026-09-21 13:28 UTC (el renombre; sin ediciones de contenido) |
+| Set dorado — 50 consultas | `1HeUiuNwTyTswcCUQFa1cTdYr-8o36mtmWh0n20PxRIU` | 2026-09-21 13:46 UTC — 0/200 validados |
+| Validación de facetas | `1XKRa_ymiawEJ0dRqDI6N9V0W8eK1thYc0PqWygaL5ng` | 2026-09-21 13:46 UTC — 0/242 |
+| Inventario de material | `1NEAWoTQJGG_wvgs8OwQwv4ormglo7IgrGyV8eI_SKf4` | 2026-09-21 13:46 UTC |
+| Material para el corpus/ | `1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw` | 2026-09-21 13:15 UTC — vacía |
+
+Consulta: `search_files` con `parentId = '1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh'` y para la carpeta de material `parentId = '1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw'`. Conversaciones: `select usuario, creado from conversaciones where revisado=false`. Después de cada revisión, actualizar esta tabla.
+
 **Limpieza opcional en la máquina de Franco** (nada de esto está en git): `corpus/fragmentos_vectores.npy` (71 MB, motor e5 viejo), `corpus/fragmentos.backup-2026-09-10.jsonl` (git es el backup ahora), `libros/ingles/txt/_lo/`, los `.~lock` y `.tmp` de `analisis/`, `Downloads/distinciones-16-23-para-pegar.txt` (ya cumplió).
 
 ---
