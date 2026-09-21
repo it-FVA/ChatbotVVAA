@@ -1,0 +1,116 @@
+{
+  "id": "F2hIdhfivsU",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=F2hIdhfivsU",
+  "titulo": "Laura Pausini - Víveme",
+  "fecha": "2020-08-14",
+  "duracion_seg": 232,
+  "canal": "Vivir Agradecidos",
+  "vistas": 502,
+  "descripcion": "Una bella canción y un texto que te invitan a descubrir los rasgos de la Presencia divina, “esa emoción o esa realidad que te sobrecoge, te llena e inunda y que, en lo más profundo de ti, te sostiene y define”.\n\nhttps://www.viviragradecidos.org/los-rasgos-de-tu-presencia/",
+  "miniatura": "https://i.ytimg.com/vi/F2hIdhfivsU/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:52:20",
+  "idioma": "es",
+  "texto": "No necesito más de nada ahora que me iluminó tu amor inmenso fuera y dentro. Créeme esta vez, créeme porque créeme y verás, no acabará más. gran espacio y tú y yo, cielo abierto que ya no se cierra a los dos, pues sabemos lo que es necesidad. Víveme sin miedo ahora, que sea una vida o sea una hora, no me dejes libre, aquí me sudo, mi nuevo espacio que ahora es tuyo, te ruego, víveme sin más vergüenza, aunque esté todo el mundo en contra. Deja la apariencia y toma el sentido y siente lo que llevo adentro. Y te transformas en un cuadro dentro de mí que cubre mis paredes blancas y cansadas. Créeme, esta vez Cree en mí porque me había dañado una y otra vez. Sí, entre mi realidad hoy yo tengo algo más que jamás tuve ayer. Necesitas vivirme un poco más. ¡Mi vida, o sea, mi hora! No me dejes libre aquí desnudo. Mi nuevo espacio, que ahora es tuyo, te ruego, víveme sin más vergüenza. Aunque esté todo el mundo en contra, deja la apariencia y toma el sentido, y siente lo que llevo dentro. Has abierto en mí la fantasía. Me espera Andy. Y siente lo que llevo dentro.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 5479,
+      "fin_ms": 17686,
+      "texto": "No necesito más de nada ahora que me iluminó tu amor inmenso fuera y dentro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17959,
+      "fin_ms": 29802,
+      "texto": "Créeme esta vez, créeme porque créeme y verás, no acabará más."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 63530,
+      "fin_ms": 77440,
+      "texto": "Gran espacio y tú y yo, cielo abierto que ya no se cierra a los dos, pues sabemos lo que es necesidad."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 79750,
+      "fin_ms": 99171,
+      "texto": "Víveme sin miedo ahora, que sea una vida o sea una hora, no me dejes libre, aquí me sudo, mi nuevo espacio que ahora es tuyo, te ruego, víveme sin más vergüenza, aunque esté todo el mundo en contra."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 99765,
+      "fin_ms": 106455,
+      "texto": "Deja la apariencia y toma el sentido y siente lo que llevo adentro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 109525,
+      "fin_ms": 120358,
+      "texto": "Y te transformas en un cuadro dentro de mí que cubre mis paredes blancas y cansadas."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 124178,
+      "fin_ms": 135940,
+      "texto": "Créeme, esta vez Cree en mí porque me había dañado una y otra vez."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 137310,
+      "fin_ms": 148128,
+      "texto": "Sí, entre mi realidad hoy yo tengo algo más que jamás tuve ayer."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 148403,
+      "fin_ms": 153910,
+      "texto": "Necesitas vivirme un poco más."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 158906,
+      "fin_ms": 161767,
+      "texto": "¡Mi vida, o sea, mi hora!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 161895,
+      "fin_ms": 163937,
+      "texto": "No me dejes libre aquí desnudo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 164210,
+      "fin_ms": 171998,
+      "texto": "Mi nuevo espacio, que ahora es tuyo, te ruego, víveme sin más vergüenza."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 172451,
+      "fin_ms": 181578,
+      "texto": "Aunque esté todo el mundo en contra, deja la apariencia y toma el sentido, y siente lo que llevo dentro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 182526,
+      "fin_ms": 187690,
+      "texto": "Has abierto en mí la fantasía."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 187806,
+      "fin_ms": 188521,
+      "texto": "Me espera Andy."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 221016,
+      "fin_ms": 225140,
+      "texto": "Y siente lo que llevo dentro."
+    }
+  ],
+  "transcript_id": "bbafe510-b20e-4898-8146-7232241e1c4d"
+}

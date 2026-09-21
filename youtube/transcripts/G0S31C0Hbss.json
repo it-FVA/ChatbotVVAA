@@ -1,0 +1,80 @@
+{
+  "id": "G0S31C0Hbss",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=G0S31C0Hbss",
+  "titulo": "Cumpleaños 97 de Br. David",
+  "fecha": "2023-07-12",
+  "duracion_seg": 189,
+  "canal": "Vivir Agradecidos",
+  "vistas": 779,
+  "descripcion": "Con alegría les compartimos este tributo a nuestro querido Brother David: un repaso de las hermosas experiencias que vivimos juntos, acompañados por la versión bellísima de \"Solo Dios sabe\", de Pedro Aznar y Charly García. Agradecemos a Fernanda Durán la edición fotográfica, y a todos quienes colaboraron con esta labor de amor. Que la disfruten!",
+  "miniatura": "https://i.ytimg.com/vi/G0S31C0Hbss/maxresdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T02:06:04",
+  "idioma": "es",
+  "texto": "¿Qué sería de mí sin ellas? Solo Dios sabe nuestros destinos. Si alguna vez te fueras, aún habría primavera, la vida continuaría, pero ya sin vos Tú, Dios es quien cruza nuestros caminos. Si alguna vez te fueras, aún habría primavera. El mundo no muestra nada a unos ojos sin mirada, solo Dios sabe saben nuestros destinos? Solo Dios sabe nuestro destino... solo Dios saber nuestros destinos! Sólo Él saben estos destinos— sólo que él sabel los dos despidas son las suaves de sus vestidos y el color azul del cielo es un reflejo en la piel blanca de María José Pineda y también nos recuerda al amor hermoso por nuestra patria Colombia: ¡Soy muy nacionalista pero no soy racista! Gracias Jesús mi Señor amado! Amén.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 34020,
+      "fin_ms": 38001,
+      "texto": "¿Qué sería de mí sin ellas?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 38875,
+      "fin_ms": 43573,
+      "texto": "Solo Dios sabe nuestros destinos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 46390,
+      "fin_ms": 105090,
+      "texto": "Si alguna vez te fueras, aún habría primavera, la vida continuaría, pero ya sin vos Tú, Dios es quien cruza nuestros caminos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 105680,
+      "fin_ms": 116020,
+      "texto": "Si alguna vez te fueras, aún habría primavera."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 116360,
+      "fin_ms": 130820,
+      "texto": "El mundo no muestra nada a unos ojos sin mirada, solo Dios sabe saben nuestros destinos?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 132980,
+      "fin_ms": 140080,
+      "texto": "Solo Dios sabe nuestro destino..."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 144340,
+      "fin_ms": 148580,
+      "texto": "Solo Dios saber nuestros destinos!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 148580,
+      "fin_ms": 158360,
+      "texto": "Sólo Él saben estos destinos— sólo que él sabel los dos despidas son las suaves de sus vestidos y el color azul del cielo es un reflejo en la piel blanca de María José Pineda y también nos recuerda al amor hermoso por nuestra patria Colombia: ¡Soy muy nacionalista pero no soy racista!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 158360,
+      "fin_ms": 158460,
+      "texto": "Gracias Jesús mi Señor amado!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 158460,
+      "fin_ms": 158480,
+      "texto": "Amén."
+    }
+  ],
+  "transcript_id": "821c38b9-c1ae-4006-b9ea-82e2bca6b44d"
+}

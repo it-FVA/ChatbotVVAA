@@ -1,0 +1,86 @@
+{
+  "id": "jFB2B1fJgsI",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=jFB2B1fJgsI",
+  "idioma": "en",
+  "titulo": "La  clave para una vida agradecida - Br. David Steindl-Rast",
+  "fecha": "2026-07-07",
+  "duracion_seg": 58,
+  "canal": "Vivir Agradecidos",
+  "vistas": 254,
+  "descripcion": "",
+  "miniatura": "https://i.ytimg.com/vi/jFB2B1fJgsI/maxresdefault.jpg",
+  "texto": "What we all long for as human beings, what we really want, is to learn to be happy all the time, to live happily. For this, there is a method: Stop, Look, Go. If we don't stop, we miss the present moment. We are already with our mind way ahead of ourselves, or we are still hanging on to the past with our thoughts. If we stop, we also look. Look at this present moment. Look at all the gifts that are given to us. Go, do something with it. It's given to you so that you may enjoy it, that you may do something. So these three things have to come together: stop, look, go. That is the method for grateful living.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1107,
+      "fin_ms": 9303,
+      "texto": "What we all long for as human beings, what we really want, is to learn to be happy all the time, to live happily."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 10447,
+      "fin_ms": 19984,
+      "texto": "For this, there is a method: Stop, Look, Go."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 21256,
+      "fin_ms": 24942,
+      "texto": "If we don't stop, we miss the present moment."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 25023,
+      "fin_ms": 29914,
+      "texto": "We are already with our mind way ahead of ourselves, or we are still hanging on to the past with our thoughts."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32725,
+      "fin_ms": 35214,
+      "texto": "If we stop, we also look."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 35599,
+      "fin_ms": 37253,
+      "texto": "Look at this present moment."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 37365,
+      "fin_ms": 39678,
+      "texto": "Look at all the gifts that are given to us."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 40738,
+      "fin_ms": 42617,
+      "texto": "Go, do something with it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 42922,
+      "fin_ms": 46583,
+      "texto": "It's given to you so that you may enjoy it, that you may do something."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 47193,
+      "fin_ms": 52477,
+      "texto": "So these three things have to come together: stop, look, go."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 53745,
+      "fin_ms": 56138,
+      "texto": "That is the method for grateful living."
+    }
+  ],
+  "transcript_id": "d2ff0b5a-1faf-465c-922b-e526e4daac55",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-11T17:08:13"
+}

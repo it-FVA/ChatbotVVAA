@@ -1,0 +1,116 @@
+{
+  "id": "VKnLp61Vv_I",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=VKnLp61Vv_I",
+  "titulo": "Blowin' in the Wind (Flotando en el viento) - Bob Dylan",
+  "fecha": "2020-08-14",
+  "duracion_seg": 176,
+  "canal": "Vivir Agradecidos",
+  "vistas": 3481,
+  "descripcion": "“La respuesta” (al por qué de la guerra, la esclavitud, la violencia…) “está flotando en el viento”, escribía Bob Dylan en 1962. El 13 de octubre de 2016, su poesía hecha canción fue galardonada con el Premio Nobel de Literatura.\n\nhttps://www.viviragradecidos.org/flotando-en-el-viento/",
+  "miniatura": "https://i.ytimg.com/vi/VKnLp61Vv_I/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:51:52",
+  "idioma": "en",
+  "texto": "How many roads must a man walk down before they call him a man? How many seas must a white dove sail before he sleeps in the sand? How many times must the cannonballs fly before they're forever banned? The answer, my friend, is blowing in the wind. The answer is blowing in the wind. How many How many years must a mountain exist before it is washed to the sea? How many years can some people exist before they're allowed to be free? How many times can a man turn his head and pretend that he just doesn't see? The answer, my friend, is blowing in the wind. The answer is blowing in the wind. How many times must a man look up before he can see the sky? How many ears must one man have before he can hear people cry? How many deaths will it take till he knows that too many people have died? The answer, my friend, is blowing in the wind. The answer is blowing in the wind. The answer is blowing in the wind.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 12356,
+      "fin_ms": 22907,
+      "texto": "How many roads must a man walk down before they call him a man?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 24737,
+      "fin_ms": 35376,
+      "texto": "How many seas must a white dove sail before he sleeps in the sand?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 36703,
+      "fin_ms": 48163,
+      "texto": "How many times must the cannonballs fly before they're forever banned?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 48469,
+      "fin_ms": 55606,
+      "texto": "The answer, my friend, is blowing in the wind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 56427,
+      "fin_ms": 59708,
+      "texto": "The answer is blowing in the wind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 60126,
+      "fin_ms": 71522,
+      "texto": "How many How many years must a mountain exist before it is washed to the sea?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 74220,
+      "fin_ms": 83813,
+      "texto": "How many years can some people exist before they're allowed to be free?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 84667,
+      "fin_ms": 93698,
+      "texto": "How many times can a man turn his head and pretend that he just doesn't see?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 97010,
+      "fin_ms": 103752,
+      "texto": "The answer, my friend, is blowing in the wind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 103961,
+      "fin_ms": 108325,
+      "texto": "The answer is blowing in the wind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 111240,
+      "fin_ms": 120365,
+      "texto": "How many times must a man look up before he can see the sky?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 123240,
+      "fin_ms": 132600,
+      "texto": "How many ears must one man have before he can hear people cry?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 135517,
+      "fin_ms": 147052,
+      "texto": "How many deaths will it take till he knows that too many people have died?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 147552,
+      "fin_ms": 152713,
+      "texto": "The answer, my friend, is blowing in the wind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 153654,
+      "fin_ms": 158377,
+      "texto": "The answer is blowing in the wind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 165708,
+      "fin_ms": 170374,
+      "texto": "The answer is blowing in the wind."
+    }
+  ],
+  "transcript_id": "fc54ecaa-0152-4675-9c09-f863e8dbc07c"
+}

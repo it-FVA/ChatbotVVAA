@@ -1,0 +1,44 @@
+{
+  "id": "3HW1xOmMubc",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=3HW1xOmMubc",
+  "titulo": "Reviviendo “Celebration”con Diego Ortiz Mugica",
+  "fecha": "2020-05-13",
+  "duracion_seg": 91,
+  "canal": "Vivir Agradecidos",
+  "vistas": 173,
+  "descripcion": "Revivimos la experiencia de un grupo de personas que acompañaron a Br. David en la Patagonia argentina durante dos semanas para producir las imágenes para el libro “Celebration”. Tomamos un momento para meditar sobre algunas de las frases que Br. David escribió, y que acompañan estas imágenes.",
+  "miniatura": "https://i.ytimg.com/vi_webp/3HW1xOmMubc/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:02:52",
+  "idioma": "en",
+  "texto": "When I look at the book Celebración, it brings back one of the happiest times in my life. The time in Patagonia with Diego and Gabi and so many other good friends was a real time of celebration. Patagonia itself is a wonderful place that invites celebration, and as I look at Diego's pictures, I— the pictures themselves are a celebration of life, of light, of shapes, of landscape, of faces. Diego knows how to celebrate life in and through his pictures, and I hope that the book will be an invitation to those who use it to celebrate life even in in the darker aspects, life invites us to be a celebration.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1236,
+      "fin_ms": 9118,
+      "texto": "When I look at the book Celebración, it brings back one of the happiest times in my life."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 9748,
+      "fin_ms": 20483,
+      "texto": "The time in Patagonia with Diego and Gabi and so many other good friends was a real time of celebration."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20676,
+      "fin_ms": 43324,
+      "texto": "Patagonia itself is a wonderful place that invites celebration, and as I look at Diego's pictures, I— the pictures themselves are a celebration of life, of light, of shapes, of landscape, of faces."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 44000,
+      "fin_ms": 70952,
+      "texto": "Diego knows how to celebrate life in and through his pictures, and I hope that the book will be an invitation to those who use it to celebrate life even in in the darker aspects, life invites us to be a celebration."
+    }
+  ],
+  "transcript_id": "43e2e21e-2717-4991-ab18-fb3437162804"
+}

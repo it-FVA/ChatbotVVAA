@@ -1,0 +1,21 @@
+FUNDACIÓN VIVIR AGRADECIDOS
+Qué estamos haciendo con el corpus
+Resumen para la reunión · Amalia, Franco, Julián y Beto
+Qué estamos haciendo
+En una frase: estamos construyendo la memoria de la Fundación, para que dos personas puedan seguir transmitiendo el mensaje de Br David por las redes.No estamos armando un chatbot. Un chatbot es apenas una de las salidas. Lo que estamos armando es un lugar donde diez años de mensaje —libros, artículos, charlas, videos, Ecos— dejen de estar dispersos y pasen a estar buscables por sentido, no por título ni por fecha.
+Si eso funciona, publicar deja de ser producir. Amalia pide "material sobre gratitud en el duelo" y el sistema le trae el pasaje del libro, el minuto exacto de la charla y el artículo, con la fuente al lado. Lo que hoy son horas de buscar a mano pasan a ser minutos.
+Dónde estamos
+Lo más difícil ya está hecho. Bajamos los 1.400 artículos de la web, los 8 libros y el archivo de video. Transcribimos, separamos por temas, pusimos marcas de tiempo.
+Quedaron unas 24.000 piezas de contenido, cada una convertida en un número que representa su significado —eso es lo que permite buscar por sentido y no por palabra exacta— y hay un chatbot funcionando encima.
+Esa una muy buena base.
+Cuál es el problema
+El sistema busca por parecido, y el parecido no alcanza.
+Para la máquina, un texto de autoayuda sobre gratitud y un párrafo de Br. David son casi idénticos: mismas palabras, mismos temas. No tiene forma de saber que dicen cosas opuestas. Lo mismo pasa con "esperanza" y "expectativa", o con "fe" y "creencias": Br. David dedicó buena parte de su obra a separarlas, y para el sistema son casi la misma cosa.
+Dicho de otro modo: el sistema encuentra contenido relacionado, pero no distingue lo fiel de lo parecido.Eso no se arregla con más tecnología. Se arregla enseñándole a leer con las categorías propias del mensaje. Y esas categorías solo las pueden escribir quienes conocen la obra.
+Qué falta, y quién hace qué
+Hay dos trabajos distintos y en paralelo. La regla es simple: contenidos define qué es correcto, técnica construye cómo se encuentra.
+QuiénQuéAmalia y el panelCompletar la taxonomía —ya están los temas 1 y 2, faltan 3 a 6— y sobre todo dejar escritas las distinciones: qué se confunde con qué y por qué no son lo mismo. Además, armar una lista de unas 100 consultas reales y marcar en el corpus cuál sería la respuesta correcta de cada una. Eso último es lo que nos permite medir si el sistema mejora, en vez de opinar.FrancoTres cosas, por orden de impacto: poder medir; agregar búsqueda por palabra exacta junto a la búsqueda por sentido; y sumar un segundo modelo que reordene los resultados leyendo la pregunta y el pasaje juntos. Después, aplicar las categorías del panel a las 24.000 piezas y construir el modo composición.JuliánCuando el sistema devuelva material armado, alguien tiene que convertirlo en pieza. El cambio de método es que se diseña el molde una vez, y del molde salen los doscientos posteos siguientes.El criterio para saber si funcionó
+Uno solo:
+Que Amalia/Julian produzca una pieza en menos tiempo del que le lleva hoy, y que el panel la reconozca como fiel al mensaje.Todo lo demás —los números, los modelos, las métricas— son medios para llegar ahí.
+Lo que no vamos a hacer
+No vamos a construir una voz sintética de Br. David. Nada que hable en primera persona por él. El sistema es un bibliotecario, no un oráculo: señala dónde está el material y quién lo dijo, y la palabra sigue siendo suya.

@@ -1,0 +1,284 @@
+{
+  "id": "SJ11HTMMo3E",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=SJ11HTMMo3E",
+  "titulo": "¿Por qué el color rosa es de niñas y el color azul de niños?",
+  "fecha": "2020-10-19",
+  "duracion_seg": 232,
+  "canal": "Vivir Agradecidos",
+  "vistas": 148,
+  "descripcion": "",
+  "miniatura": "https://i.ytimg.com/vi_webp/SJ11HTMMo3E/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:45:49",
+  "idioma": "es",
+  "texto": "Esta de aquí es una fiesta para saber si un bebé es niña o niño. Y esta otra. Y esta de acá. Las hay hasta con cocodrilos. Si no las conoces o nunca has asistido a una, básicamente es una fiesta sorpresa donde se anuncia el sexo del bebé mediante globos, pasteles o algo por el estilo. Si es rosa, es niña. Si es azul, es niño. Bastante simple, ¿no? Lo que no resulta tan simple es por qué el rosa representa a la niña y el azul al niño. Es algo que está en todos lados: champús, cremas, desodorantes, bicicletas, autos, el cuarto del bebé de la fiesta sorpresa y sus juguetes y su ropa. ¿Te has preguntado por qué es así? Vamos, que no es como que uno piense en amarillo por él solo o en verde por naturaleza. Lo del azul y el rosa es mucho más arbitrario. Pero, ¿por qué esta obsesión? De hecho, no tiene tanto tiempo y en sus inicios fue al revés. Los niños rosa y y las niñas azul. Durante siglos, todos los bebés usaban vestidos blancos y pañales, fuesen niños o niñas. Pero toda esa practicidad del algodón blanco fácil de limpiar se acabó poco antes de la Primera Guerra Mundial. En realidad, cuando comenzó esta distinción, la cosa funcionaba al revés. Un artículo de 1918 publicado en una revista comercial, Earnshaw's Infant Department, señalaba que: \"La regla generalmente aceptada es rosa para los niños y azul para las niñas. La razón es que el rosa, que es un color más decidido y más fuerte, es más adecuado para el niño, mientras que el azul, que es más delicado, es más bonito para la niña. ¿Por qué? Bueno, el rojo siempre se ha asociado con la sangre, es decir, fuerza y poder, y el azul con la suavidad del cielo. Eso tampoco suena nada estereotípico. En el esfuerzo por determinar colores para uno y otro, la cosa fue cambiando en las siguientes décadas de acuerdo a lo que dictaban las principales tiendas de Estados Unidos. Para los años 40 ya era al revés, y se volvió definitivo con el anuncio de un bebé, uno muy famoso. En 1948, The Chicago Reader publicó que la Princesa Isabel obviamente esperaba un niño porque el Palacio de Buckingham estaba adornado alegremente con lazos azules. A partir de los años 80, las pruebas prenatales fueron una gran razón para el cambio. Al saber los padres el sexo del bebé por nacer, se vio una gran oportunidad comercial para individualizar aún más los productos: la pintura para el cuarto del bebé, los trajecitos, los juguetes, hasta el color de los pañales. Pero es que seguro es por preferencias. Pues no. De hecho, de acuerdo con una encuesta publicada en el libro Psicología del color de Eva Heller, la preferencia de colores entre hombres y mujeres es muy similar. Preferimos el azul, el verde y el rojo, mientras que rechazamos el café, el rosa y el gris. Soy rosa. Así que si te dicen que es algo natural, pues en realidad no lo es. No tiene ninguna razón biológica ni genética ni de preferencia. Tan es así que fácilmente pudo haber sido al revés. Lo que sí ha prevalecido es una forma mucho más limitante de ser niña o niño, volviéndolo todo mucho más blanco y negro. La señora dijo que era para nenas el fucsia. Dijo: \"Allá, acá está la de nenas y allá está la de nenes, no podés elegir el pantalón que está acá\". ¿Y qué le dijimos nosotros? ¿Qué importa? Los colores son colores. Sí, este color puede ser de nena o de nene.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 16,
+      "fin_ms": 4883,
+      "texto": "Esta de aquí es una fiesta para saber si un bebé es niña o niño."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 5654,
+      "fin_ms": 6328,
+      "texto": "Y esta otra."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 7244,
+      "fin_ms": 7918,
+      "texto": "Y esta de acá."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 8866,
+      "fin_ms": 10392,
+      "texto": "Las hay hasta con cocodrilos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 11741,
+      "fin_ms": 19323,
+      "texto": "Si no las conoces o nunca has asistido a una, básicamente es una fiesta sorpresa donde se anuncia el sexo del bebé mediante globos, pasteles o algo por el estilo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 19933,
+      "fin_ms": 21026,
+      "texto": "Si es rosa, es niña."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 21379,
+      "fin_ms": 22503,
+      "texto": "Si es azul, es niño."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 23146,
+      "fin_ms": 23949,
+      "texto": "Bastante simple, ¿no?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 25972,
+      "fin_ms": 30332,
+      "texto": "Lo que no resulta tan simple es por qué el rosa representa a la niña y el azul al niño."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 30781,
+      "fin_ms": 39662,
+      "texto": "Es algo que está en todos lados: champús, cremas, desodorantes, bicicletas, autos, el cuarto del bebé de la fiesta sorpresa y sus juguetes y su ropa."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 40303,
+      "fin_ms": 42147,
+      "texto": "¿Te has preguntado por qué es así?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 43349,
+      "fin_ms": 47485,
+      "texto": "Vamos, que no es como que uno piense en amarillo por él solo o en verde por naturaleza."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 48078,
+      "fin_ms": 50274,
+      "texto": "Lo del azul y el rosa es mucho más arbitrario."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 50723,
+      "fin_ms": 52181,
+      "texto": "Pero, ¿por qué esta obsesión?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 53127,
+      "fin_ms": 56109,
+      "texto": "De hecho, no tiene tanto tiempo y en sus inicios fue al revés."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 56510,
+      "fin_ms": 58393,
+      "texto": "Los niños rosa y y las niñas azul."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 59558,
+      "fin_ms": 64590,
+      "texto": "Durante siglos, todos los bebés usaban vestidos blancos y pañales, fuesen niños o niñas."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 64979,
+      "fin_ms": 70396,
+      "texto": "Pero toda esa practicidad del algodón blanco fácil de limpiar se acabó poco antes de la Primera Guerra Mundial."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 71996,
+      "fin_ms": 75155,
+      "texto": "En realidad, cuando comenzó esta distinción, la cosa funcionaba al revés."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 75639,
+      "fin_ms": 85779,
+      "texto": "Un artículo de 1918 publicado en una revista comercial, Earnshaw's Infant Department, señalaba que: \"La regla generalmente aceptada es rosa para los niños y azul para las niñas."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 85893,
+      "fin_ms": 94066,
+      "texto": "La razón es que el rosa, que es un color más decidido y más fuerte, es más adecuado para el niño, mientras que el azul, que es más delicado, es más bonito para la niña."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 98956,
+      "fin_ms": 109907,
+      "texto": "¿Por qué?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 110472,
+      "fin_ms": 119301,
+      "texto": "Bueno, el rojo siempre se ha asociado con la sangre, es decir, fuerza y poder, y el azul con la suavidad del cielo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 121320,
+      "fin_ms": 123419,
+      "texto": "Eso tampoco suena nada estereotípico."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 124637,
+      "fin_ms": 132187,
+      "texto": "En el esfuerzo por determinar colores para uno y otro, la cosa fue cambiando en las siguientes décadas de acuerdo a lo que dictaban las principales tiendas de Estados Unidos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 132796,
+      "fin_ms": 138214,
+      "texto": "Para los años 40 ya era al revés, y se volvió definitivo con el anuncio de un bebé, uno muy famoso."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 139624,
+      "fin_ms": 149273,
+      "texto": "En 1948, The Chicago Reader publicó que la Princesa Isabel obviamente esperaba un niño porque el Palacio de Buckingham estaba adornado alegremente con lazos azules."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 151257,
+      "fin_ms": 155500,
+      "texto": "A partir de los años 80, las pruebas prenatales fueron una gran razón para el cambio."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 156034,
+      "fin_ms": 167932,
+      "texto": "Al saber los padres el sexo del bebé por nacer, se vio una gran oportunidad comercial para individualizar aún más los productos: la pintura para el cuarto del bebé, los trajecitos, los juguetes, hasta el color de los pañales."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 169946,
+      "fin_ms": 172055,
+      "texto": "Pero es que seguro es por preferencias."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 172844,
+      "fin_ms": 173375,
+      "texto": "Pues no."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 173891,
+      "fin_ms": 179253,
+      "texto": "De hecho, de acuerdo con una encuesta publicada en el libro Psicología del color de Eva Heller, la preferencia de colores entre hombres y mujeres es muy similar."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 181896,
+      "fin_ms": 186856,
+      "texto": "Preferimos el azul, el verde y el rojo, mientras que rechazamos el café, el rosa y el gris."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 188766,
+      "fin_ms": 189922,
+      "texto": "Soy rosa."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 190549,
+      "fin_ms": 194116,
+      "texto": "Así que si te dicen que es algo natural, pues en realidad no lo es."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 194710,
+      "fin_ms": 197811,
+      "texto": "No tiene ninguna razón biológica ni genética ni de preferencia."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 198670,
+      "fin_ms": 200678,
+      "texto": "Tan es así que fácilmente pudo haber sido al revés."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 201358,
+      "fin_ms": 207560,
+      "texto": "Lo que sí ha prevalecido es una forma mucho más limitante de ser niña o niño, volviéndolo todo mucho más blanco y negro."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 210101,
+      "fin_ms": 211848,
+      "texto": "La señora dijo que era para nenas el fucsia."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 212284,
+      "fin_ms": 219217,
+      "texto": "Dijo: \"Allá, acá está la de nenas y allá está la de nenes, no podés elegir el pantalón que está acá\"."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 220270,
+      "fin_ms": 221139,
+      "texto": "¿Y qué le dijimos nosotros?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 222416,
+      "fin_ms": 223029,
+      "texto": "¿Qué importa?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 223142,
+      "fin_ms": 224077,
+      "texto": "Los colores son colores."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 224190,
+      "fin_ms": 227301,
+      "texto": "Sí, este color puede ser de nena o de nene."
+    }
+  ],
+  "transcript_id": "b147c9d4-091b-4dd8-a92c-624fc6584d4e"
+}

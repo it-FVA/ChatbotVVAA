@@ -1,0 +1,74 @@
+{
+  "id": "gTlGQN5T9OM",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=gTlGQN5T9OM",
+  "titulo": "Mensaje de Brother David para el Retiro Conectados con la vida, la gratitud como brújula",
+  "fecha": "2024-09-23",
+  "duracion_seg": 135,
+  "canal": "Vivir Agradecidos",
+  "vistas": 415,
+  "descripcion": "Brother David quiso estar presente en nuestro retiro de una manera muy especial. Se vistió con sus mejores galas y eligió el rincón más hermoso de su monasterio para dejarnos un mensaje profundo y lleno de sabiduría: nos invita a reflexionar sobre la importancia de no perder nuestra conexión con la vida.",
+  "miniatura": "https://i.ytimg.com/vi_webp/gTlGQN5T9OM/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T01:03:34",
+  "idioma": "en",
+  "texto": "Dear friends, let me first of all thank Zizi and all the team and all of you for all you are doing for Grateful Living. It's a great joy for me and I'm very grateful to all of you. I think you have chosen a wonderful theme and It's a little difficult to see how Grateful Living interweaves us and connects us with all of life, but it's good every so often to work in the garden or to go into a park or to be out in nature and to realize that we are not over against nature, we are part of it all. Our body is part of nature, our every movement is a movement of a particular animal, a very special animal, an animal that is open for the great mystery of life. But we are connected and related to all the animals and everything else. And when we keep this in mind, we will feel much closer to all of nature, and we will feel much more grateful to all of nature. And that will enrich our lives enormously. That is what I especially wish for all of you, this richness of life, that when you go home now, you will have a fuller life and be more alive. Inkei Tsu Libi.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 910,
+      "fin_ms": 11936,
+      "texto": "Dear friends, let me first of all thank Zizi and all the team and all of you for all you are doing for Grateful Living."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 13017,
+      "fin_ms": 17775,
+      "texto": "It's a great joy for me and I'm very grateful to all of you."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20532,
+      "fin_ms": 58532,
+      "texto": "I think you have chosen a wonderful theme and It's a little difficult to see how Grateful Living interweaves us and connects us with all of life, but it's good every so often to work in the garden or to go into a park or to be out in nature and to realize that we are not over against nature, we are part of it all."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 59063,
+      "fin_ms": 77152,
+      "texto": "Our body is part of nature, our every movement is a movement of a particular animal, a very special animal, an animal that is open for the great mystery of life."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 78166,
+      "fin_ms": 84545,
+      "texto": "But we are connected and related to all the animals and everything else."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 85191,
+      "fin_ms": 99010,
+      "texto": "And when we keep this in mind, we will feel much closer to all of nature, and we will feel much more grateful to all of nature."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 99576,
+      "fin_ms": 103106,
+      "texto": "And that will enrich our lives enormously."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 103860,
+      "fin_ms": 119283,
+      "texto": "That is what I especially wish for all of you, this richness of life, that when you go home now, you will have a fuller life and be more alive."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 122838,
+      "fin_ms": 124752,
+      "texto": "Inkei Tsu Libi."
+    }
+  ],
+  "transcript_id": "86fca2a6-b96e-4a87-802d-0c7c2765ff03"
+}

@@ -1,0 +1,322 @@
+# HANDOFF — sesión del 10/9/2026
+
+*De un Claude al siguiente. Este documento dice **qué se hizo, qué está verificado y qué no**.*
+
+> **Actualizado al cierre de la sesión.** Las secciones marcadas ~~así~~ quedaron resueltas durante el día; se dejan por trazabilidad. **Leer primero el bloque "Estado al cierre" de abajo, después `ESTADO.md`, `FOCO.md` y `ARQUITECTURA-BUSCADOR.md`.**
+
+---
+
+## Estado al cierre (10/9, noche)
+
+**Documentos del proyecto** (todos en la raíz de `fva-transcripcion`):
+
+| Archivo | Para qué |
+|---|---|
+| `ESTADO.md` | El proyecto completo: objetivo, actores, decisiones, plan, taxonomía, blockers |
+| `FOCO.md` | Qué nos pidieron, estado de cada cosa, y qué hacer en orden |
+| `ARQUITECTURA-BUSCADOR.md` | El pipeline de búsqueda como capas con interruptor, y cómo entra el input del panel |
+| `SUGERENCIAS.md` | Observaciones mías, separadas de lo que pidió el equipo. **Esperan feedback de Franco** |
+| `HANDOFF.md` | Este |
+
+**Scripts escritos hoy, y si se corrieron:**
+
+| Script | Dónde | Corrido | Resultado |
+|---|---|---|---|
+| `banco_de_pruebas.py` | fva-transcripcion | ✅ 3 veces | Funciona. Última versión (con bilingüe) **sin correr** |
+| `comparar_busqueda.py` | ChatbotVVAA | ✅ | Prueba de humo OK; informe leído |
+| `medir_basura_y_duplicados.py` | fva-transcripcion | ✅ | Leído; conclusiones en chat y SUGERENCIAS §13-14 |
+| `inventario_libros_ingles.py` | fva-transcripcion | ❌ nunca | Puede tener errores |
+| `cobertura_catalogacion.py` | fva-transcripcion | ❌ nunca | Parcialmente superado: el conteo por documento se hizo a mano desde el inventario |
+
+**Cambios en el repo de la app (`ChatbotVVAA`), sin commitear al cierre:**
+
+- `nucleo.py` — búsqueda híbrida detrás de `BUSQUEDA_HIBRIDA=1` (apagada por defecto) + perillas `RERANK_CANDIDATOS` / `RERANK_CHARS` con defaults iguales a hoy. **Verificado corriendo en los dos modos.**
+- `app.py` — pasa los tres interruptores de secrets al entorno. **Sin verificar: solo corre en Streamlit Cloud.**
+- `requirements.txt` — `rank_bm25`.
+- `comparar_busqueda.py` + `comparacion-busqueda.md`.
+
+**Resultado principal del día:** la híbrida nunca es peor que la búsqueda actual y es claramente mejor en "Día del Voluntariado" y "gratitud vs autoayuda" (comparado por contenido, 6 consultas). Recomendación: pushear (no cambia nada para los usuarios) y prenderla desde secrets cuando Lizzie o Beto vean el informe.
+
+**Pendientes al cierre:**
+
+1. ~~Correr el banco con bilingüe~~ **Hecho.** Resultado: el bilingüe **no cambia** el orden de las configuraciones (híbrida > BM25 > vectorial por documento, en tres corridas). `vectorial` sigue en 0,733 por documento, no cerca de 1,0. **Explicación:** el script que generó el set dorado **no existe en disco** — se hizo en la sesión perdida y no se guardó. No se puede reproducir su pipeline exacto, así que ese hueco es inexplicable con lo que hay, y no vale la pena seguir persiguiéndolo. Es el segundo script perdido (el primero: el de paginación).
+2. ~~Dedup por texto + patrones de basura~~ **Hecho** (11/9): `LIMPIEZA_EXTRA=1` en `nucleo.py`. Verificado por contenido: la solapa de *Responder* pág. 5 desaparece. **Lo que NO atrapa:** documentos completos duplicados con distinto corte (ej. "Detenernos, mirar, actuar" ×2). Eso se arregla en el corpus sacando el documento repetido — y hay que sacar las mismas filas de `fragmentos_openai.npy` para que no se desalineen. Pendiente, con cuidado.
+3. ~~Copia de seguridad~~ **Hecha** (10/9): `corpus/fragmentos.backup-2026-09-10.jsonl`.
+4. **System message V2 — UNIFICADO** (11/9, tarde): ya no es un bloque agregado sino **un mensaje completo** (`SYSTEM_MSG_V2` en `nucleo.py`) que reemplaza al viejo cuando `SYSTEM_MSG_V2=1`. Integra sin duplicar: fidelidad (sin cambios), quién habla (+ procedencia "—", palabra directa, aviso de inglés), 7 distinciones, copiloto y herramientas (+ título literal sin filtro de autor, + texto largo → consulta corta), línea editorial de Beto. **Hay dos mensajes en el código a propósito y de forma temporal**: el viejo queda como red de seguridad. Cuando Franco lo pruebe y le cierre, **borrar `SYSTEM_MSG` viejo y el interruptor**, dejando uno solo. Sin verificar por contenido todavía; prueba sugerida: "un fragmento sobre cultivar la esperanza" → el segundo fragmento debe salir como *sin autor atribuido*.
+4b. **Circuito de revisión de conversaciones** (11/9): las 35 conversaciones de Supabase están revisadas con nota (`revisado=true`, columna `nota`, formato "Rev Claude dd/mm: …"). Las de Franco son pruebas, marcadas "fuera del feedback". **De acá en adelante: revisar las nuevas a medida que entran.** Consulta útil: `select usuario, titulo, actualizado from conversaciones where revisado=false`. Hallazgos de esta semana en las notas y en el chat: atribución es el dolor nº1 de los usuarios; known-item miss ("Decir sí a la vida" existe en el corpus); "—" enmascarado; consulta larga diluye. Pregunta abierta para Contenidos: ¿Br. David como autor por defecto cuando no se aclara?
+4c. **Borrador de mensaje a Beto**: `analisis/mensaje-beto-borrador.md`. Ajustar con feedback y mandar. Antes de mandarlo, prender los interruptores que el mensaje dice que están prendidos.
+5. **Interruptores vigentes** (cinco, todos en `app.py` y `secrets.toml` con comentarios): `BUSQUEDA_HIBRIDA`, `LIMPIEZA_EXTRA`, `SYSTEM_MSG_V2`, `RERANK_CANDIDATOS`, `RERANK_CHARS`. Independientes entre sí. **Regla TOML que ya mordió una vez:** las claves sueltas van antes de `[usuarios]`, si no quedan adentro de esa sección y la app no las ve.
+4. El sandbox de Linux estuvo caído toda la sesión. Todo se verificó con Franco corriendo los scripts en su máquina y pegando la salida.
+
+---
+
+> **Regla que ordena todo:** no inventar nada. Todo con datos.
+> Es criterio explícito de Franco (10/9). Si algo de acá no dice "verificado", **no se asume**: se mide o se pregunta.
+> Un dato que aparece en un documento de trabajo **no es un dato verificado**: es lo que alguien escribió en su momento.
+
+---
+
+## 0. Antes de nada
+
+1. **Probar el shell** con un `echo ok`. En esta sesión estuvo caído de punta a punta (7 fallas seguidas, error de montaje del workspace). Sin shell no se puede: extraer texto de PDFs, abrir .docx/.xlsx, correr el pipeline, contar el corpus. **Casi nada de lo pendiente se puede hacer sin shell.**
+2. **Leer `ESTADO.md`** (misma carpeta). Es el estado del proyecto: objetivo, actores, decisiones, plan de las 6 tareas, taxonomías, blockers.
+3. **Leer este documento entero** antes de tocar nada.
+
+**Carpeta del proyecto:** `Downloads\fva-transcripcion`
+(ojo: se llama `fva-transcripcion`, no `fva-transcript`)
+
+---
+
+## 1. Contexto de por qué existe este handoff
+
+Franco perdió el historial de una conversación larga sobre este proyecto en una reinstalación de la app en Windows. Esta sesión fue **ingeniería inversa** para reconstruir el contexto desde la carpeta y desde el canal de Slack #automatización-de-contenidos, que Franco pegó en el chat.
+
+Ahora cambia de computadora. De ahí este documento.
+
+---
+
+## 2. Lo que se hizo en esta sesión
+
+Tres archivos nuevos, todos en la raíz del proyecto:
+
+| Archivo | Qué es | Estado |
+|---|---|---|
+| `ESTADO.md` | Estado del proyecto reconstruido | Escrito. **Ninguna cifra fue verificada contra los datos** (ver §5) |
+| `inventario_libros_ingles.py` | Mide los 18 archivos de `libros/ingles/`: páginas, palabras, idioma detectado, capa de texto, duplicados exactos por hash, similitud Jaccard entre pares. **Solo mide, no decide** | Escrito, **nunca ejecutado** |
+| `cobertura_catalogacion.py` | Mide cuántos de los 15 campos de la metodología de catalogación se llenan hoy con datos del corpus, por fuente. Contrasta idioma declarado vs. detectado. Detecta duplicados | Escrito, **nunca ejecutado** |
+
+Ninguno de los dos scripts fue ejecutado ni probado. **Pueden tener errores.**
+
+---
+
+## 3. ~~Archivos que Franco subió y que NUNCA se pudieron leer~~ — RESUELTO
+
+**Al cierre, todos leídos** salvo que se indique. Franco los convirtió a CSV/TXT y los dejó en `analisis/`:
+
+- `Plan-Busqueda-Corpus-FVA.txt` ✅ · `Resumen-Reunion-Corpus-FVA.txt` (en carpeta, **no leído**) · `Transmitir-el-mensaje-era-del-algoritmo` ✅ (pegado en chat) · `Diccionario de terminos tecnicos` ✅ (pegado en chat)
+- Taxonomía v0.2: hojas Temas, Distinciones, Conceptos propuestos, Panel ✅ · **`Taxonomia_v02_normalizada (FACETAS).csv` ✅** — las 83 filas
+- `Set-dorado-BORRADOR` (Borrador + Instrucciones) ✅ · `Validacion-etiquetado-facetas` ✅ · `Inventario-material-FVA` (Resumen, Web, Videos, Libros) ✅
+- **Sigue faltando:** el libro de las 100 preguntas (nunca se lo mandaron a Franco).
+
+*Lo que sigue en esta sección es el estado de la mañana, por trazabilidad.*
+
+Nueve, en dos tandas. El shell estaba caído, así que **ninguno fue abierto**. Un .docx o .xlsx no se puede leer sin shell.
+
+**Tanda 1:**
+
+1. `Plan-Busqueda-Corpus-FVA.docx` — el plan de Beto. **El más importante de todos.**
+2. `Resumen-Reunion-Corpus-FVA.docx` — nota de Beto situando el proyecto
+3. `Transmitir-el-mensaje-era-del-algoritmo.docx` — criterio editorial de Beto
+4. `Diccionario de terminos tecnicos.docx`
+5. `Taxonomia_v02_normalizada.xlsx` — la taxonomía vigente
+6. `Taxonomia v.01 .xlsx` — la de Amalia
+
+**Tanda 2:**
+
+7. `Inventario-material-FVA.xlsx`
+8. `Set-dorado-BORRADOR.xlsx`
+9. `Validacion-etiquetado-facetas.xlsx`
+
+> **AVISO PARA LA MÁQUINA NUEVA:** los archivos subidos a una sesión **no viajan** con ella. Franco tiene que volver a subirlos. Y la carpeta `fva-transcripcion` entera tiene que estar en la computadora nueva, o nada de esto funciona.
+>
+> **Si el shell no arranca en la máquina nueva:** los PDF sí se pueden leer sin shell, con la herramienta de lectura de archivos. Pedirle a Franco que exporte esos nueve a PDF es el plan B.
+
+Los puntos 5, 6, 8 y 9 **ya existen dentro de la carpeta** (`analisis/`), así que esos se pueden abrir de ahí en cuanto haya shell, sin re-subir nada.
+
+---
+
+## 4. Lo que SÍ está verificado
+
+Leído directamente, con mis propios ojos, en esta sesión:
+
+- **Estructura de la carpeta**: `corpus/`, `libros/` (+ `libros/originales/`, `libros/ingles/`), `web/`, `youtube/` (+ `crudos/`, `transcripts/`), `analisis/`, `distribucion/`, `marca/`, `Trash Can/`.
+- **Scripts que existen**: `armar_corpus.py`, `transcribir_youtube.py`, `reembed_openai.py`, `etiquetar_temas.py`, `etiquetar_taxonomia_v2.py`, `buscar.py`, `vectorizar.py`, `distribucion/enviar_frase_del_dia.py`.
+- **Archivos en `corpus/`**: `fragmentos.jsonl`, `fragmentos_openai.npy`, `fragmentos_vectores.npy` (legacy), `fragmentos_con_temas.jsonl`, `fragmentos_con_taxonomia.jsonl`.
+- **Esquema real de un fragmento** (leí la primera línea de `fragmentos_con_taxonomia.jsonl`):
+  `fragmento_id · documento_id · fuente · tipo · titulo · url · fecha · autor · idioma · speaker · inicio_ms · fin_ms · texto · tema · tema_score · temas_sec · faceta_id · faceta · faceta_score`
+- **`libros/ingles/` tiene 18 archivos**, con estos nombres exactos (17 PDF + 1 .doc):
+  `ENGLISH TRANSLATION by Dd..pdf` · `99 Names ENGLISH.pdf` · `2022 Mit Worten beten.pdf` · `1 to 99 blessing in German merged by Beto October 2020.pdf` · `ORIENTATION Final First part.pdf` · `May Cause Happiness EDITED.pdf` · `WORDS OF COMMON SENSE.pdf` · `Steindl-Rast May Cause Happiness 032817.pdf` · `The Apostles Creed.pdf` · `CREDO_ITA_reviewedFT.pdf` · `AWAKENING THE CREED -Word 2003.pdf` · `01 Steindl-Rast-99 Names of God Text rev..pdf` · `Common Sense - Manuscript as of 11 12 07.doc` · `You Are Here_SteindlRast.pdf` · `FINAL -Brother David - Formatted text with edits 2017-04-23-1845.pdf` · `99 NAMEN TEXT FÜR K. GASPERI.pdf` · `CREDO -- clean version of text.pdf` · `I Am Because OHNE BILDER.pdf`
+- **`libros/_autores.json`** mapea 8 libros en español. Siete a "Br. David", uno a "Gary Fiedel y Karie Jacobson".
+- **`armar_corpus.py`**: lee `libros/*.txt` con glob **no recursivo** (no ve subcarpetas), fija `"idioma": "es"` para todo libro, y usa `autores_libros.get(titulo, "Br. David")` — o sea, **cualquier libro sin entrada en `_autores.json` queda atribuido a Br. David por defecto**. Con material multilingüe eso es inventar procedencia. Hay que sacarlo.
+- **`etiquetar_taxonomia_v2.py`**: usa `text-embedding-3-small` con `DIM = 512`; umbrales `0.28` (tema), `0.30` (tema secundario), `0.30` (faceta); lee `analisis/Taxonomia_v02_normalizada.xlsx` con hojas `Temas` y `Facetas`; escribe `corpus/fragmentos_con_taxonomia.jsonl`. Tiene modo `--dry`.
+- **El libro de las 100 preguntas NO está en Downloads.** Busqué en toda la carpeta. Venía adjunto al mail de Guada del 9/9 pero nunca se guardó.
+- **`Metodología para la catalogación de obra de Brother David.pdf`** está suelto en `Downloads`, fuera del proyecto. **Su contenido completo sí lo tengo**: Franco lo pegó en el chat.
+- **El shell estuvo caído toda la sesión.** Error: falla el montaje del share de Windows.
+
+---
+
+## 5. Lo que NO está verificado — no asumir ninguna de estas
+
+Esto es lo importante de este documento.
+
+### 5.1 Cifras del corpus — RESUELTO (medido el 10/9)
+
+Contado sobre `corpus/fragmentos.jsonl` con búsqueda de texto (sin shell):
+
+| Fuente | Fragmentos |
+|---|---|
+| YouTube | **15.367** |
+| Web | **6.999** |
+| Libros | **1.708** |
+| **Total** | **24.074** |
+
+Las tres partes suman exacto el total, así que el conteo cierra.
+
+El "12.456" de `analisis/ordenamiento-de-ideas.md` quedó viejo: web y libros no cambiaron (6.999 y 1.708), lo que creció fue YouTube, de 3.749 a 15.367. **La cifra de 24k que Franco le pasó a Beto es correcta.**
+
+### 5.2 Videos transcriptos — RESUELTO EN PARTE (medido el 10/9)
+
+- `youtube/videos.json` lista **614 videos**.
+- Hay **587 archivos** en `youtube/transcripts/`.
+- De esos, **3 tienen campo `nota`** y `armar_corpus.py` los saltea: `6U-G6wWmLdo`, `wEme_sWD6qo`, `mVF1lqTt6rw`.
+- Quedan **584 transcripciones utilizables** de 614 videos → **faltan ~30, no ~500.**
+
+**Lo de "~500 videos restantes" de las notas de reunión ya no aplica.**
+
+*Sin verificar:* si los 584 están efectivamente dentro del corpus actual, o si algunas transcripciones llegaron después de generarlo. La proporción lo sugiere (15.367 ÷ 584 ≈ 26 fragmentos por video, razonable para trozos de 45 s; si solo hubiera 96 videos serían 160 por video, implausible) — **pero es inferencia, no conteo.** Para confirmarlo hay que contar `documento_id` únicos, y eso necesita shell.
+
+### 5.3 ~~Taxonomía v0.2 — nunca la vi~~ — RESUELTO, ver ESTADO.md §6
+
+Leída completa. 6 temas confirmados, 83 facetas confirmadas. **49 con texto (temas 1-2), 34 vacías (temas 3-6): solo tienen el nombre del subtema.** Procedencia, Se distingue de y Conceptos relacionados vacías en las 83. Detalle y consecuencias en `ESTADO.md`.
+
+*Estado de la mañana, por trazabilidad:*
+
+- **"83 facetas"** sale del mensaje de Franco a Beto ("81 de 83 facetas tienen material"). No lo verifiqué.
+- **"6 temas"** es **inferencia mía leyendo el código**, no el archivo. `etiquetar_taxonomia_v2.py` comenta: *"solo filas de tema real: las que tienen número (1..6) en la columna #"*. De ahí deduje 6. **Puede estar mal.**
+- **No sé cómo se llaman los 6 temas ni qué dicen las 83 facetas.** Todo el trabajo de etiquetado, las distinciones y el caso "voluntariado" se apoyan en ese contenido y yo no lo leí.
+- El único nombre de tema que vi es el de la primera línea del corpus: *"Gratitud como práctica espiritual y camino hacia una vida plena/hacia la felicidad"*, y una faceta: *F005 — "Detenerse · Como entrada al silencio"*.
+
+### 5.4 Los porcentajes del etiquetado
+
+"97,5% con tema", "81 de 83 facetas", "~50% en Gratitud", "93% toca varios temas" salen **todos del mensaje de Franco a Beto**. Son creíbles pero no los recalculé.
+
+### 5.5 El 35% sin autor — RESUELTO (medido el 10/9)
+
+Contando `"autor": null` en `corpus/fragmentos.jsonl`:
+
+| Fuente | Sin autor | Total | % |
+|---|---|---|---|
+| Web | 3.268 | 6.999 | **46,7%** |
+| YouTube | 5.129 | 15.367 | **33,4%** |
+| Libros | 0 | 1.708 | 0% |
+| **Total** | **8.397** | **24.074** | **34,9%** |
+
+**El 35% que Franco le pasó a Beto es exacto.** Lo nuevo es el desglose: **la web está peor que los videos** en proporción, aunque en volumen absoluto los videos aportan más fragmentos sin atribuir.
+
+Libros da 0% pero **eso no significa que la procedencia esté bien**: `armar_corpus.py` le pone `"Br. David"` por defecto a todo libro sin entrada en `_autores.json`. Es un valor puesto por default, no verificado.
+
+Esta medición es **por fragmento**. `cobertura_catalogacion.py` la calcula **por documento**, que es la unidad de la catalogación y la que hace falta para repartir el trabajo. Sigue sin correr.
+
+### 5.6 Página en libros — RESUELTO, y aparece un riesgo (medido el 10/9)
+
+**El campo `pagina` SÍ está en el corpus.** Leí un fragmento de libro real (línea 22367):
+
+```
+{"fragmento_id": "libro:Confiar plenamente en la vida:0000", ..., "pagina": 6}
+```
+
+**Pero `armar_corpus.py` no puede generarlo.** Su `frag_base()` no incluye `pagina` y el bucle de libros solo hace `b.update({"texto": chunk})`.
+
+**Cobertura:** 1.696 de los 1.708 fragmentos de libro tienen `pagina`. Faltan 12.
+
+**El generador del campo no está en disco.** Rastreo hecho el 10/9:
+
+- Ningún `.py` de `fva-transcripcion` escribe `pagina` (fuera del que escribí yo esta sesión).
+- En `ChatbotVVAA`, `nucleo.py` **consume** `pagina` para mostrar "pág. N", pero no la genera. *(Verificado solo sobre archivos `.py` del repo; un notebook u otro formato no habría aparecido.)*
+- `Trash Can/`: la búsqueda no devolvió nada. *(No distingue entre carpeta vacía y carpeta inexistente.)*
+
+Franco dice que no recuerda haber editado `armar_corpus.py`. **Hipótesis, no confirmada:** se generó con un script suelto durante la conversación que se perdió.
+
+**PERO el dato de origen sí está, y eso baja mucho el riesgo.** Los `.txt` de `libros/` **conservan los números de página como líneas sueltas**, restos de la extracción del PDF. Verificado en los 8 libros; ejemplo en `La gratitud, corazon de la plegaria.txt`:
+
+```
+39  Amor: un sí a la pertenencia
+40  2
+41
+```
+
+Cantidad de líneas de ese tipo por libro: Confiar 14 · Detenernos 20 · El Arte 6 · El Padrenuestro 8 · **La gratitud 155** · Mirar 16 · Orientación 4 · Responder 22.
+
+*(La dispersión es grande. Sin verificar: si todos los libros están igual de bien paginados, o si algunos perdieron los marcadores en la extracción. Explicaría por qué 12 fragmentos quedaron sin `pagina`.)*
+
+> ### ⚠ RIESGO — real pero acotado
+> **El `armar_corpus.py` de la carpeta no reproduce el corpus actual.** Correrlo tal como está borraría `pagina` de 1.696 fragmentos, en silencio.
+>
+> **Pero es reconstruible**: los marcadores están en los `.txt`, así que se puede reescribir la lógica sin volver a los PDF.
+>
+> **Antes de tocar el pipeline: copia de seguridad de `corpus/fragmentos.jsonl`.**
+> Para los libros en inglés, el camino de menor riesgo sigue siendo **agregarlos al corpus existente sin regenerarlo**.
+
+### 5.7 ~~Los 3 adjuntos del mensaje del 9/9~~ — CONFIRMADO por Franco
+
+Son `Inventario-material-FVA.xlsx`, `Set-dorado-BORRADOR.xlsx` y `Validacion-etiquetado-facetas.xlsx`. Franco no reconoce `Set-dorado-plantilla.xlsx`; puede ser de la sesión perdida.
+
+### 5.8 Archivos que nunca abrí, existiendo en la carpeta
+
+- `distribucion/README.md`
+- `web/articulos.jsonl`
+- ~~`reembed_openai.py`~~ — **RESUELTO (leído el 10/9).** Usa `text-embedding-3-small` a `DIM = 512` y normaliza los vectores para búsqueda por coseno. **Coincide exactamente con `etiquetar_taxonomia_v2.py`**, así que el etiquetado por taxonomía está corriendo sobre el mismo espacio vectorial. Costo declarado del re-embed completo: ~US$0,10.
+- `etiquetar_temas.py` y su salida `fragmentos_con_temas.jsonl` — **probablemente** el paso anterior, superado por la v2. No confirmado.
+- `transcribir_youtube.py`, `buscar.py`, `vectorizar.py`, `enviar_frase_del_dia.py`
+- `analisis/Set-dorado-plantilla.xlsx` vs `Set-dorado-BORRADOR.xlsx` — **supongo** que plantilla es la que se armó para Amalia y BORRADOR los ~50 casos. No confirmado.
+- `Mapa-buscador-actual-vs-plan.docx` y su `-v2`. Del primero conozco el contenido porque leí `analisis/_mapa.js`, que es el script que lo generó. **De la v2 no sé qué cambió.**
+- `marca/`, `Trash Can/`
+
+### 5.9 Sincronización con la app — RESUELTO EN PARTE (medido el 10/9)
+
+`ChatbotVVAA\fragmentos.jsonl` tiene **24.074 fragmentos**: el mismo número que el corpus local. **Coinciden en cantidad, que no es lo mismo que estar sincronizados.**
+
+*Sin verificar:* si el contenido es idéntico línea por línea, y la fecha del último push. Eso necesita shell.
+
+**Hallazgo aparte:** el repo de la app tiene dos prototipos que no estaban documentados en ningún lado. **Leí sus docstrings, no el código, y no los corrí: están escritos, no verificados.**
+
+- `prototipo_hibrida.py` — compara tres formas de recuperar sobre el corpus real: vectorial solo (lo de hoy), BM25 solo, e híbrida por **fusión RRF**. Su docstring aclara que **no modifica nada del sistema**: es para ver diferencias y decidir con ejemplos. Necesita `rank_bm25` y la `OPENAI_API_KEY`; sin la key corre igual mostrando solo BM25. Usa `text-embedding-3-small` a 512 dim, igual que el resto.
+- `prototipo_distinciones.py` — la penalización por distinciones (tarea 5°). Su docstring aclara que es **la mitad (a) del paso 3**: baja los pasajes que hablan del concepto opuesto. **La mitad (b) —traducir la consulta al vocabulario de Br. David— está pendiente hasta que el panel cargue la columna "Conceptos relacionados".** Corre offline con BM25, sin API; la versión de producción haría lo mismo sobre el espacio vectorial.
+
+De paso, esto confirma que **la taxonomía v0.2 tiene una tabla de Distinciones**, además de Temas y Facetas.
+
+### 5.10 Las cuatro preguntas que Franco dio por cerradas
+
+Franco confirmó (10/9) que están resueltas: los dos archivos que pidió Beto · qué se aprendió del chatbot de Br. David que ya existía · la pregunta disparadora por frase (Lizzie) · la web vista desde UK.
+
+**Sé que están cerradas. No sé con qué respuesta.** La del chatbot anterior podría tener contenido útil.
+
+### 5.11 Archivos bloqueados por LibreOffice
+
+En `analisis/` hay archivos `.~lock.*#`: `Inventario-material-FVA.xlsx`, `Mapa-buscador-actual-vs-plan.pdf`, `Mapa-buscador-actual-vs-plan-v2.pdf`. Puede que estén abiertos en otra máquina con cambios sin guardar. Chequear antes de sobrescribir.
+
+### 5.12 Roles después de la licencia de Amalia
+
+Las notas de reunión dicen que si Amalia no está, Beto continúa la coordinación con los asesores. **No sé si eso está pasando efectivamente.** Amalia entró en licencia el 11/9.
+
+### 5.13 Lo que ningún archivo va a resolver
+
+Lo hablado en las reuniones, el audio de Beto de 3:32, y el razonamiento de Franco sobre qué probó y descartó. Eso se reconstruye preguntándole a él.
+
+---
+
+## 6. Orden de trabajo sugerido
+
+**Con shell:**
+
+1. `wc -l corpus/fragmentos.jsonl` y contar `youtube/transcripts/*.json` → cerrar §5.1 y §5.2.
+2. Leer `analisis/Taxonomia_v02_normalizada.xlsx` → cerrar §5.3. Se puede con `python etiquetar_taxonomia_v2.py --dry`, que imprime temas y facetas **sin usar la API**.
+3. Leer los .docx de Beto, empezando por `Plan-Busqueda-Corpus-FVA.docx`.
+4. Verificar §5.6 (página en libros): `grep -m1 '"fuente": "libro"' corpus/fragmentos.jsonl`.
+5. Leer `reembed_openai.py` → confirmar modelo y dimensión (§5.8).
+6. Correr `inventario_libros_ingles.py` (necesita `pip install pdfplumber`). **Está sin probar: puede fallar.**
+7. Con ese inventario, elegir con evidencia qué versión entra por obra. Decisión ya tomada por Franco: **solo inglés, una versión por obra**; alemán e italiano se archivan sin vectorizar.
+8. Correr `cobertura_catalogacion.py`. **Está sin probar: puede fallar.**
+9. Extender `armar_corpus.py` para libros multilingües, **sacando el default `autor = "Br. David"`**.
+10. Actualizar `ESTADO.md` con las cifras reales y borrar de este handoff cada agujero que se cierre.
+
+**Sin shell:** pedirle a Franco los documentos en PDF y avanzar solo en lectura y redacción. No prometer nada que requiera correr código.
+
+---
+
+## 7. Cómo trabajar con Franco
+
+- Es PM del proyecto, no ingeniero. Explicaciones claras, sin jerga innecesaria.
+- Escribe en español rioplatense y prefiere respuestas concisas y directas.
+- **Su criterio explícito es no inventar.** Si algo no se puede medir, se dice que no se puede medir. No rellenar con estimaciones.
+- Lo que escribe le llega a Beto, a Amalia y a los asesores de contenido. Un número mal citado se propaga.

@@ -1,0 +1,128 @@
+{
+  "id": "UkQF1O0mz7Y",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=UkQF1O0mz7Y",
+  "titulo": "Alexander Laszlo - ¿Qué nos hace humanos?",
+  "fecha": "2020-03-26",
+  "duracion_seg": 194,
+  "canal": "Vivir Agradecidos",
+  "vistas": 317,
+  "descripcion": "Alexander Laszlo comparte una anécdota de la antropóloga Margaret Mead acerca de lo que marca el comienzo de la civilización humana: la empatía.",
+  "miniatura": "https://i.ytimg.com/vi_webp/UkQF1O0mz7Y/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:29:37",
+  "idioma": "es",
+  "texto": "Hola, me da mucho gusto poder compartir con ustedes algunas ideas sobre estos tiempos difíciles que estamos viviendo juntos en este momento. Les comparto como parte de esta serie que se propone Vivir Agradecidos, de reflexiones en tiempos difíciles. Quiero compartir un pequeño relato que viene de un libro del autor Ira Byock. Su libro se llama La mejor atención posible, la búsqueda de un médico para transformar la atención hasta el final de la vida. Dice lo siguiente: hace años un estudiante le preguntó a la antropóloga Margaret Mead cuál consideraba ella que era el primer signo de civilización en una cultura. El estudiante esperaba que Mead hablara de anzuelos, ollas de barro o piedras de moler. Pero no, Mead dijo que el primer signo de civilización en una cultura antigua era un fémur que se había roto y luego sanado, un hueso de la pierna. Meade explicó que en el reino animal, si te rompes una pierna, mueres. No puedes huir del peligro, ir al río a tomar algo o buscar comida. Eres carne de bestias que merodean. Ningún animal sobrevive a una pierna rota el tiempo suficiente para que el hueso sane. Un fémur roto que se ha curado es evidencia que alguien Se ha tomado el tiempo para quedarse con el que se cayó, se ha vendado la herida, le ha llevado a un lugar seguro y le ha ayudado a recuperarse. Me dijo que ayudar a alguien más en las dificultades es el punto donde comienza la civilización. Destaco este punto, ¿no? A ayudar a alguien más en las dificultades es el punto donde comienza la civilización. Bueno, para mí eso es el momento en el cual tenemos que reflexionar sobre nuestro nivel de civilización, porque si nos encerramos y nos cuidamos solo a nosotros mismos y nos quedamos con nuestro miedo y no ayudamos a los otros dando confort, conectándonos, a lo menos así a través de pantallas, tratando de crear comunidad aún virtualmente, estamos perdiendo nuestra civilización. Entonces les invito a reflexionar sobre qué civilización queremos co-crear y evolucionar en estos momentos retadores. Gracias.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1926,
+      "fin_ms": 12924,
+      "texto": "Hola, me da mucho gusto poder compartir con ustedes algunas ideas sobre estos tiempos difíciles que estamos viviendo juntos en este momento."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 13682,
+      "fin_ms": 22949,
+      "texto": "Les comparto como parte de esta serie que se propone Vivir Agradecidos, de reflexiones en tiempos difíciles."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 24658,
+      "fin_ms": 32525,
+      "texto": "Quiero compartir un pequeño relato que viene de un libro del autor Ira Byock."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 33123,
+      "fin_ms": 45940,
+      "texto": "Su libro se llama La mejor atención posible, la búsqueda de un médico para transformar la atención hasta el final de la vida."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 47264,
+      "fin_ms": 61849,
+      "texto": "Dice lo siguiente: hace años un estudiante le preguntó a la antropóloga Margaret Mead cuál consideraba ella que era el primer signo de civilización en una cultura."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 61978,
+      "fin_ms": 69351,
+      "texto": "El estudiante esperaba que Mead hablara de anzuelos, ollas de barro o piedras de moler."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 70498,
+      "fin_ms": 84030,
+      "texto": "Pero no, Mead dijo que el primer signo de civilización en una cultura antigua era un fémur que se había roto y luego sanado, un hueso de la pierna."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 86066,
+      "fin_ms": 91415,
+      "texto": "Meade explicó que en el reino animal, si te rompes una pierna, mueres."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 92491,
+      "fin_ms": 97358,
+      "texto": "No puedes huir del peligro, ir al río a tomar algo o buscar comida."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 98531,
+      "fin_ms": 100972,
+      "texto": "Eres carne de bestias que merodean."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 102129,
+      "fin_ms": 108200,
+      "texto": "Ningún animal sobrevive a una pierna rota el tiempo suficiente para que el hueso sane."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 109292,
+      "fin_ms": 126667,
+      "texto": "Un fémur roto que se ha curado es evidencia que alguien Se ha tomado el tiempo para quedarse con el que se cayó, se ha vendado la herida, le ha llevado a un lugar seguro y le ha ayudado a recuperarse."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 127984,
+      "fin_ms": 135258,
+      "texto": "Me dijo que ayudar a alguien más en las dificultades es el punto donde comienza la civilización."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 136253,
+      "fin_ms": 137618,
+      "texto": "Destaco este punto, ¿no?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 139882,
+      "fin_ms": 147621,
+      "texto": "A ayudar a alguien más en las dificultades es el punto donde comienza la civilización."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 148296,
+      "fin_ms": 181225,
+      "texto": "Bueno, para mí eso es el momento en el cual tenemos que reflexionar sobre nuestro nivel de civilización, porque si nos encerramos y nos cuidamos solo a nosotros mismos y nos quedamos con nuestro miedo y no ayudamos a los otros dando confort, conectándonos, a lo menos así a través de pantallas, tratando de crear comunidad aún virtualmente, estamos perdiendo nuestra civilización."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 181947,
+      "fin_ms": 192094,
+      "texto": "Entonces les invito a reflexionar sobre qué civilización queremos co-crear y evolucionar en estos momentos retadores."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 192768,
+      "fin_ms": 193362,
+      "texto": "Gracias."
+    }
+  ],
+  "transcript_id": "6fed9723-add8-440a-a6d4-95480c0f2347"
+}

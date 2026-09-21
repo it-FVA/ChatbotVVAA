@@ -1,0 +1,98 @@
+{
+  "id": "36j8-P2_RQg",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=36j8-P2_RQg",
+  "titulo": "Tener fe es confiar",
+  "fecha": "2018-05-06",
+  "duracion_seg": 149,
+  "canal": "Vivir Agradecidos",
+  "vistas": 456,
+  "descripcion": "Diálogo de David Steindl-Rast con Inés Ordóñez de Lanús. La fe no es creer en algo, sino confiar: confiar en Dios, confiar en el misterio de la vida. Confiar o no confiar en la vida es una elección. Aún en momentos difíciles podemos confiar, aunque no podamos comprender.",
+  "miniatura": "https://i.ytimg.com/vi/36j8-P2_RQg/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:42:26",
+  "idioma": "es",
+  "texto": "Who does not know God, if you use the word correctly? O sea que no ha sentido ninguna persona en el mundo que pueda no conocer a Dios si usamos la palabra correctamente. If somebody says to me, \"Oh, I don't believe in that God with the long beard that sits in heaven and judges us and all that,\" I say, \"No problem, I don't believe either in that God.\" Si alguien me dice: \"No, yo no creo en eso del Dios con la barba blanca que está sentado en el cielo y nos juzga\", yo le digo: \"Ningún problema, yo tampoco\". Entonces yo les digo: \"¿Pero no te estás confrontando con el misterio de la vida?\" Bueno, a eso llamamos Dios, si usamos el término correctamente. But there's no one who doesn't know God, but there are people— and each one of us has the choice of either trusting life or not trusting life. Y todos nosotros tenemos la opción de o confiar en la vida o desconfiar en la vida. And often in one day I go back and forth between trusting and not trusting and trusting and not trusting. Y muchas veces en el mismo día uno va y viene entre confiar y no confiar, confiar y no confiar. La fe no es creer en algo. La fe es confiar, confiar en Dios, confiar en la vida. That's wonderful. But in times, as you said, when it seems cold and far away, all the beauty and all the warmth is far away. And I can also say, \"But I trust that's also part of life.\"",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 437,
+      "fin_ms": 5572,
+      "texto": "Who does not know God, if you use the word correctly?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 6056,
+      "fin_ms": 11880,
+      "texto": "O sea que no ha sentido ninguna persona en el mundo que pueda no conocer a Dios si usamos la palabra correctamente."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 12460,
+      "fin_ms": 38118,
+      "texto": "If somebody says to me, \"Oh, I don't believe in that God with the long beard that sits in heaven and judges us and all that,\" I say, \"No problem, I don't believe either in that God.\" Si alguien me dice: \"No, yo no creo en eso del Dios con la barba blanca que está sentado en el cielo y nos juzga\", yo le digo: \"Ningún problema, yo tampoco\"."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 38537,
+      "fin_ms": 53564,
+      "texto": "Entonces yo les digo: \"¿Pero no te estás confrontando con el misterio de la vida?\" Bueno, a eso llamamos Dios, si usamos el término correctamente."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 54426,
+      "fin_ms": 67540,
+      "texto": "But there's no one who doesn't know God, but there are people— and each one of us has the choice of either trusting life or not trusting life."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 68635,
+      "fin_ms": 73163,
+      "texto": "Y todos nosotros tenemos la opción de o confiar en la vida o desconfiar en la vida."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 73389,
+      "fin_ms": 81732,
+      "texto": "And often in one day I go back and forth between trusting and not trusting and trusting and not trusting."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 81962,
+      "fin_ms": 87472,
+      "texto": "Y muchas veces en el mismo día uno va y viene entre confiar y no confiar, confiar y no confiar."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 88068,
+      "fin_ms": 91201,
+      "texto": "La fe no es creer en algo."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 94130,
+      "fin_ms": 97296,
+      "texto": "La fe es confiar, confiar en Dios, confiar en la vida."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 112398,
+      "fin_ms": 114125,
+      "texto": "That's wonderful."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 114899,
+      "fin_ms": 128601,
+      "texto": "But in times, as you said, when it seems cold and far away, all the beauty and all the warmth is far away."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 135374,
+      "fin_ms": 142493,
+      "texto": "And I can also say, \"But I trust that's also part of life.\"."
+    }
+  ],
+  "transcript_id": "f1deac00-f0f8-4a3f-9128-ff580f9c8eec"
+}

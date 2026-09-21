@@ -1,0 +1,26 @@
+{
+  "id": "J7WynYA3ak4",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=J7WynYA3ak4",
+  "titulo": "\"Celebration\"-  Presentación (Extracto)",
+  "fecha": "2020-05-15",
+  "duracion_seg": 349,
+  "canal": "Vivir Agradecidos",
+  "vistas": 288,
+  "descripcion": "Extractos del video de presentación del libro \"Celebration - Br. David in Patagonia\"",
+  "miniatura": "https://i.ytimg.com/vi_webp/J7WynYA3ak4/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:01:20",
+  "idioma": "es",
+  "texto": "Como perros en la playa, en el fin del mundo con vino y pan, para refugiar misterios, para hacernos verdad, para cobijar silencios.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 124680,
+      "fin_ms": 153681,
+      "texto": "Como perros en la playa, en el fin del mundo con vino y pan, para refugiar misterios, para hacernos verdad, para cobijar silencios."
+    }
+  ],
+  "transcript_id": "530e83f9-6e22-409a-879d-e725eca88607"
+}

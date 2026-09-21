@@ -1,0 +1,332 @@
+{
+  "id": "PXyt45lhueM",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=PXyt45lhueM",
+  "titulo": "Más fácil que comer chocolate",
+  "fecha": "2019-11-05",
+  "duracion_seg": 182,
+  "canal": "Vivir Agradecidos",
+  "vistas": 393,
+  "descripcion": "En 2018 en Reino Unido, la Campaña para Terminar con la Soledad (Campaign to End Loneliness) impulsó el movimiento Ser Más Nosotros (Be More Us), que promueve pequeños gestos de conexión. Este es el video de lanzamiento del movimiento, en el que los niños sostienen que hacer nuevos amigos es \"más fácil que comer chocolate\".",
+  "miniatura": "https://i.ytimg.com/vi/PXyt45lhueM/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHmAoAC6AKKAgwIABABGGUgQyhCMA8=&rs=AOn4CLClF1cp4Cdhif5DY8YTVTap_JRmaw",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:31:44",
+  "idioma": "en",
+  "texto": "Hi. Hello. Hello. My name is Leila. Cool. Are you here with your parents or? Yeah, with my mom. Are you shy or something? No. It's kind of boring having a tea or coffee by yourself. You need somebody to talk to. Why are you wearing a hat? How much money do you have? Why is your hair white? It's a bit like the trees in autumn, you know, you can ask a tree, \"Why are your leaves brown?\" Do you mean in the bank or—? Like the Pokémon and stuff. £560 a month pension. Wow. If you had that, what would you do with it? I would get a dog and get a house with a swimming pool and go on X Factor. Do you have Netflix? Nothing like that. I've just got a radio. We normally play Bulldog. You still play Bulldog? I remember playing that. Peter Piper picked a peck of pickled peppers. Peter Piper picked a— Where are your friends and where they are? Um— Some of my friends are abroad. I was born in Jamaica, so a lot of my friends are there. You know. I mean, I'm new in London. Well, I've had hundreds and thousands of friends. At the moment I've got a lot of Facebook friends. Maybe I can sit with you and have some coffee. You like coffee? Yeah. Do you? What's your favourite? Hot chocolate. Hot chocolate. Why can't everybody be friends? That's a good question. It's not as easy as that, really. I couldn't walk up to somebody in here and say, \"Would you like to play with me?\" That would be a bit strange. I think everyone should talk to everybody. That's the nicest thing I've heard all day. You've really made my day. Making friends is easier than eating chocolate. Chocolate. I think everyone in the world should have one big party and become friends.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 3077,
+      "fin_ms": 3190,
+      "texto": "Hi."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 3336,
+      "fin_ms": 3708,
+      "texto": "Hello."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 4129,
+      "fin_ms": 4307,
+      "texto": "Hello."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 5068,
+      "fin_ms": 6412,
+      "texto": "My name is Leila."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 6736,
+      "fin_ms": 7044,
+      "texto": "Cool."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 7853,
+      "fin_ms": 9488,
+      "texto": "Are you here with your parents or?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 9650,
+      "fin_ms": 10476,
+      "texto": "Yeah, with my mom."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 10784,
+      "fin_ms": 12176,
+      "texto": "Are you shy or something?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 13442,
+      "fin_ms": 13766,
+      "texto": "No."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 13944,
+      "fin_ms": 17407,
+      "texto": "It's kind of boring having a tea or coffee by yourself."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17714,
+      "fin_ms": 19155,
+      "texto": "You need somebody to talk to."
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 19575,
+      "fin_ms": 21275,
+      "texto": "Why are you wearing a hat?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 21776,
+      "fin_ms": 23606,
+      "texto": "How much money do you have?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 24045,
+      "fin_ms": 25700,
+      "texto": "Why is your hair white?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 26040,
+      "fin_ms": 32320,
+      "texto": "It's a bit like the trees in autumn, you know, you can ask a tree, \"Why are your leaves brown?\" Do you mean in the bank or—?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32640,
+      "fin_ms": 34260,
+      "texto": "Like the Pokémon and stuff."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 34260,
+      "fin_ms": 37520,
+      "texto": "£560 A month pension."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 37860,
+      "fin_ms": 38260,
+      "texto": "Wow."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 38260,
+      "fin_ms": 39660,
+      "texto": "If you had that, what would you do with it?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 39660,
+      "fin_ms": 44060,
+      "texto": "I would get a dog and get a house with a swimming pool and go on X Factor."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 44080,
+      "fin_ms": 44730,
+      "texto": "Do you have Netflix?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 45180,
+      "fin_ms": 46080,
+      "texto": "Nothing like that."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 46080,
+      "fin_ms": 47080,
+      "texto": "I've just got a radio."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 47820,
+      "fin_ms": 49380,
+      "texto": "We normally play Bulldog."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 49380,
+      "fin_ms": 50820,
+      "texto": "You still play Bulldog?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 50820,
+      "fin_ms": 52160,
+      "texto": "I remember playing that."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 52160,
+      "fin_ms": 54550,
+      "texto": "Peter Piper picked a peck of pickled peppers."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 55124,
+      "fin_ms": 63415,
+      "texto": "Peter Piper picked a— Where are your friends and where they are?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 63657,
+      "fin_ms": 63834,
+      "texto": "Um—."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 64963,
+      "fin_ms": 68093,
+      "texto": "Some of my friends are abroad."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 68723,
+      "fin_ms": 74456,
+      "texto": "I was born in Jamaica, so a lot of my friends are there."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 76107,
+      "fin_ms": 76382,
+      "texto": "You know."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 77256,
+      "fin_ms": 79004,
+      "texto": "I mean, I'm new in London."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 79522,
+      "fin_ms": 82565,
+      "texto": "Well, I've had hundreds and thousands of friends."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 83083,
+      "fin_ms": 84427,
+      "texto": "At the moment I've got a lot of Facebook friends."
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 86590,
+      "fin_ms": 88980,
+      "texto": "Maybe I can sit with you and have some coffee."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 89170,
+      "fin_ms": 89980,
+      "texto": "You like coffee?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 90270,
+      "fin_ms": 90649,
+      "texto": "Yeah."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 90649,
+      "fin_ms": 91450,
+      "texto": "Do you?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 91450,
+      "fin_ms": 92390,
+      "texto": "What's your favourite?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 92510,
+      "fin_ms": 93470,
+      "texto": "Hot chocolate."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 93470,
+      "fin_ms": 94250,
+      "texto": "Hot chocolate."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 94250,
+      "fin_ms": 96410,
+      "texto": "Why can't everybody be friends?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 96410,
+      "fin_ms": 98290,
+      "texto": "That's a good question."
+    },
+    {
+      "speaker": "D",
+      "inicio_ms": 98290,
+      "fin_ms": 99990,
+      "texto": "It's not as easy as that, really."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 99990,
+      "fin_ms": 103670,
+      "texto": "I couldn't walk up to somebody in here and say, \"Would you like to play with me?\" That would be a bit strange."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 104170,
+      "fin_ms": 107150,
+      "texto": "I think everyone should talk to everybody."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 111190,
+      "fin_ms": 113090,
+      "texto": "That's the nicest thing I've heard all day."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 113090,
+      "fin_ms": 114630,
+      "texto": "You've really made my day."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 115120,
+      "fin_ms": 116630,
+      "texto": "Making friends is easier than eating chocolate."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 118490,
+      "fin_ms": 119328,
+      "texto": "Chocolate."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 119473,
+      "fin_ms": 124373,
+      "texto": "I think everyone in the world should have one big party and become friends."
+    }
+  ],
+  "transcript_id": "226150f7-64d5-4890-adc9-e8e252e2825a"
+}

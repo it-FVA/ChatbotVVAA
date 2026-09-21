@@ -1,0 +1,110 @@
+{
+  "id": "WVRGuFmxHeI",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=WVRGuFmxHeI",
+  "titulo": "Lavado de manos con atención plena",
+  "fecha": "2020-04-07",
+  "duracion_seg": 246,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1690,
+  "descripcion": "Marina Lisenberg presenta una práctica de mindfulness en la vida cotidiana.",
+  "miniatura": "https://i.ytimg.com/vi_webp/WVRGuFmxHeI/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:27:38",
+  "idioma": "es",
+  "texto": "Es un placer desde Vivir Agradecidos que podamos cultivar un tiempo de pausa. Me llamo Marina Lisenberg y quiero invitarte a que, dado que actualmente son Numerosas las ocasiones en las que nos lavamos las manos durante el día, durante este tiempo. Aquí es el lavado de manos sea una invitación para descansar unos minutos con toda nuestra atención. En el momento presente. Y cuando nos lavamos las manos, quizás podemos prestar atención a las sensaciones físicas del contacto con el agua, la temperatura del agua, el sonido del agua saliendo del grifo. La textura del jabón, las sensaciones de la propia piel, apoyando nuestra mente en el preciso momento en el que estoy sintiendo mis propias manos tan conectadas con los pensamientos que tenemos, con todo aquello que estamos sintiendo y con todo lo que venimos haciendo. Y mientras dura este lavado, quizás simplemente Registrar nuestras propias manos mientras respiramos, brindándonos unos minutos, nada más y nada menos que para sentirnos. Para recuperar presencia aquí y ahora. En cada uno de estos momentos, pauso, me calmo y me cuido. Y simplemente respiro. Inhalo y exhalo. Inhalo y exhalo. Me calmo y me cuido. Respiro. Estoy conmigo.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 7947,
+      "fin_ms": 14772,
+      "texto": "Es un placer desde Vivir Agradecidos que podamos cultivar un tiempo de pausa."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 16696,
+      "fin_ms": 37771,
+      "texto": "Me llamo Marina Lisenberg y quiero invitarte a que, dado que actualmente son Numerosas las ocasiones en las que nos lavamos las manos durante el día, durante este tiempo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 39598,
+      "fin_ms": 49805,
+      "texto": "Aquí es el lavado de manos sea una invitación para descansar unos minutos con toda nuestra atención."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 52017,
+      "fin_ms": 54161,
+      "texto": "En el momento presente."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 60692,
+      "fin_ms": 81034,
+      "texto": "Y cuando nos lavamos las manos, quizás podemos prestar atención a las sensaciones físicas del contacto con el agua, la temperatura del agua, el sonido del agua saliendo del grifo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 83132,
+      "fin_ms": 125724,
+      "texto": "La textura del jabón, las sensaciones de la propia piel, apoyando nuestra mente en el preciso momento en el que estoy sintiendo mis propias manos tan conectadas con los pensamientos que tenemos, con todo aquello que estamos sintiendo y con todo lo que venimos haciendo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 132911,
+      "fin_ms": 161607,
+      "texto": "Y mientras dura este lavado, quizás simplemente Registrar nuestras propias manos mientras respiramos, brindándonos unos minutos, nada más y nada menos que para sentirnos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 165860,
+      "fin_ms": 170581,
+      "texto": "Para recuperar presencia aquí y ahora."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 177016,
+      "fin_ms": 186375,
+      "texto": "En cada uno de estos momentos, pauso, me calmo y me cuido."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 190857,
+      "fin_ms": 193495,
+      "texto": "Y simplemente respiro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 195602,
+      "fin_ms": 199280,
+      "texto": "Inhalo y exhalo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 207720,
+      "fin_ms": 209918,
+      "texto": "Inhalo y exhalo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 211776,
+      "fin_ms": 215462,
+      "texto": "Me calmo y me cuido."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 217785,
+      "fin_ms": 218512,
+      "texto": "Respiro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 222050,
+      "fin_ms": 235903,
+      "texto": "Estoy conmigo."
+    }
+  ],
+  "transcript_id": "4ac21e08-e334-4a5e-9147-adb6e4dcd09c"
+}

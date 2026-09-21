@@ -1,0 +1,122 @@
+{
+  "id": "ZVhEO9bU3cM",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=ZVhEO9bU3cM",
+  "titulo": "Anthem (fragmento) - Leonard Cohen",
+  "fecha": "2020-08-14",
+  "duracion_seg": 121,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1089,
+  "descripcion": "El 7 de noviembre de 2016 falleció Leonard Cohen, músico, escritor y pintor canadiense, autor de bellas canciones (entre ellas, quizás “Hallelujah” la más conocida) y galardonado con varias distinciones. Compartimos un fragmento de su canción “Anthem” (Himno), para reflexionar y compartir.\n\nhttps://www.viviragradecidos.org/por-ellas-entra-la-luz/",
+  "miniatura": "https://i.ytimg.com/vi/ZVhEO9bU3cM/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:51:40",
+  "idioma": "en",
+  "texto": "So ring the bells that still can ring. Forget your perfect offering. There is a crack in everything. That's how the light gets in. The birds, they sang. At the break of day. Start again, I seem to hear them say. Do not dwell on what has passed away or what is yet to be. Yeah, the wars, they will be fought. Again. The holy dove, she will be caught again. Bought and sold and bought again. The dove is never free. Ring the bell that still can ring. Forget your perfect offering. There is a crack, a crack in everything. That's how the light gets in.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1309,
+      "fin_ms": 5550,
+      "texto": "So ring the bells that still can ring."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 7792,
+      "fin_ms": 10823,
+      "texto": "Forget your perfect offering."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 12129,
+      "fin_ms": 15015,
+      "texto": "There is a crack in everything."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 15950,
+      "fin_ms": 17853,
+      "texto": "That's how the light gets in."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 21914,
+      "fin_ms": 27027,
+      "texto": "The birds, they sang."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 33517,
+      "fin_ms": 35204,
+      "texto": "At the break of day."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 37679,
+      "fin_ms": 42037,
+      "texto": "Start again, I seem to hear them say."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 44460,
+      "fin_ms": 52675,
+      "texto": "Do not dwell on what has passed away or what is yet to be."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 58979,
+      "fin_ms": 61717,
+      "texto": "Yeah, the wars, they will be fought."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 63848,
+      "fin_ms": 64604,
+      "texto": "Again."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 65842,
+      "fin_ms": 72936,
+      "texto": "The holy dove, she will be caught again."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 75194,
+      "fin_ms": 79840,
+      "texto": "Bought and sold and bought again."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 80501,
+      "fin_ms": 81985,
+      "texto": "The dove is never free."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 86958,
+      "fin_ms": 92291,
+      "texto": "Ring the bell that still can ring."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 95700,
+      "fin_ms": 100079,
+      "texto": "Forget your perfect offering."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 101798,
+      "fin_ms": 108354,
+      "texto": "There is a crack, a crack in everything."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 109198,
+      "fin_ms": 111372,
+      "texto": "That's how the light gets in."
+    }
+  ],
+  "transcript_id": "5e78bb87-f232-4278-9ab5-5e55ab348da6"
+}

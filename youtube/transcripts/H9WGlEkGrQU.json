@@ -1,0 +1,104 @@
+{
+  "id": "H9WGlEkGrQU",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=H9WGlEkGrQU",
+  "titulo": "Momentos de meditación - Hermano David Steindl-Rast",
+  "fecha": "2024-11-19",
+  "duracion_seg": 245,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1219,
+  "descripcion": "El Hermano David Steindl-Rast habla de la importancia del silencio en la oración, y nos recuerda que la contemplación y la acción van íntimamente unidas.",
+  "miniatura": "https://i.ytimg.com/vi/H9WGlEkGrQU/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AH-BIAC6AKKAgwIABABGEkgUihlMA8=&rs=AOn4CLAQTvvx_PP71ugUDzQAZ6WH84TdDg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T01:01:23",
+  "idioma": "en",
+  "texto": "I think I discovered it already when I was a little boy. I think children have a natural inclination to be meditative and contemplative, and I discovered how pleasant and joyful it was and peaceful to just sit and be quiet. It's good to have an external environment that is quiet that makes it easier to go into the inner stillness. It doesn't depend on it, but nature has its own stillness that helps very much to foster the inner stillness. When you really go deep inside, you come in contact with something that goes beyond words and you cannot really describe it. I would speak of a vast wideness, openness, something like like the desert, the sand dunes, or the starry sky by night. This openness and spaciousness and stillness, that great stillness. I think I feel energized and focused and clear. I don't feel too much of a tension between the two states. The going inside is more like taking a firm stand on the rock on which you stand, and then you stand up and you act. The two are very closely connected with one another. But I'm calmer and more ready to act when— after I have gone inside. When I go within myself, I feel that I have discovered something over which death has no power. Life and death are constant change, but I have found something that is one and unchanging inside.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 39800,
+      "fin_ms": 42834,
+      "texto": "I think I discovered it already when I was a little boy."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 43786,
+      "fin_ms": 60683,
+      "texto": "I think children have a natural inclination to be meditative and contemplative, and I discovered how pleasant and joyful it was and peaceful to just sit and be quiet."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 82680,
+      "fin_ms": 90854,
+      "texto": "It's good to have an external environment that is quiet that makes it easier to go into the inner stillness."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 90983,
+      "fin_ms": 99006,
+      "texto": "It doesn't depend on it, but nature has its own stillness that helps very much to foster the inner stillness."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 101450,
+      "fin_ms": 111017,
+      "texto": "When you really go deep inside, you come in contact with something that goes beyond words and you cannot really describe it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 111378,
+      "fin_ms": 124845,
+      "texto": "I would speak of a vast wideness, openness, something like like the desert, the sand dunes, or the starry sky by night."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 125556,
+      "fin_ms": 134091,
+      "texto": "This openness and spaciousness and stillness, that great stillness."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 158524,
+      "fin_ms": 164616,
+      "texto": "I think I feel energized and focused and clear."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 167414,
+      "fin_ms": 170916,
+      "texto": "I don't feel too much of a tension between the two states."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 171661,
+      "fin_ms": 183415,
+      "texto": "The going inside is more like taking a firm stand on the rock on which you stand, and then you stand up and you act."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 183593,
+      "fin_ms": 186338,
+      "texto": "The two are very closely connected with one another."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 187064,
+      "fin_ms": 194996,
+      "texto": "But I'm calmer and more ready to act when— after I have gone inside."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 203634,
+      "fin_ms": 212180,
+      "texto": "When I go within myself, I feel that I have discovered something over which death has no power."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 213700,
+      "fin_ms": 219523,
+      "texto": "Life and death are constant change, but I have found something that is one and unchanging inside."
+    }
+  ],
+  "transcript_id": "ceefe4bd-e641-46bb-922e-8244142ac32d"
+}

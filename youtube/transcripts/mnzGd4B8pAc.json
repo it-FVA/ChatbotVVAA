@@ -1,0 +1,104 @@
+{
+  "id": "mnzGd4B8pAc",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=mnzGd4B8pAc",
+  "titulo": "Fuimos peces - Día mundial de los océanos",
+  "fecha": "2020-06-08",
+  "duracion_seg": 91,
+  "canal": "Vivir Agradecidos",
+  "vistas": 347,
+  "descripcion": "En el día mundial de los océanos recordemos que fuimos peces, y que cuidar nuestros océanos es cuidar nuestra casa.",
+  "miniatura": "https://i.ytimg.com/vi/mnzGd4B8pAc/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:57:44",
+  "idioma": "en",
+  "texto": "We were fish. On World Ocean Day, remember that life began at sea. Millions of years later, we took a step forward and yes, we breathed air for the first time. Then we conquered the Earth. Some of us were left along the road. But life found other ways to evolve, and so we carried on. Millions of years later, we took the ultimate step ahead, and the pace of our progress never stopped. However, today we see our world paused for the pandemic. The water of Venice has turned crystal clear again. In Acapulco, Bioluminescence has returned after 60 years. We can see skies as blue as the sea. The Arctic ozone hole has regenerated. All this just for staying at home for a while. On World Ocean Day, let's remember that we were once fish, and that means that caring for our seas is caring for— our home.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1617,
+      "fin_ms": 2558,
+      "texto": "We were fish."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 4535,
+      "fin_ms": 9932,
+      "texto": "On World Ocean Day, remember that life began at sea."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 11759,
+      "fin_ms": 19404,
+      "texto": "Millions of years later, we took a step forward and yes, we breathed air for the first time."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20000,
+      "fin_ms": 22028,
+      "texto": "Then we conquered the Earth."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 23041,
+      "fin_ms": 25359,
+      "texto": "Some of us were left along the road."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 25560,
+      "fin_ms": 30439,
+      "texto": "But life found other ways to evolve, and so we carried on."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32380,
+      "fin_ms": 38888,
+      "texto": "Millions of years later, we took the ultimate step ahead, and the pace of our progress never stopped."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 39840,
+      "fin_ms": 44702,
+      "texto": "However, today we see our world paused for the pandemic."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 45814,
+      "fin_ms": 49098,
+      "texto": "The water of Venice has turned crystal clear again."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 50677,
+      "fin_ms": 55271,
+      "texto": "In Acapulco, Bioluminescence has returned after 60 years."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 56908,
+      "fin_ms": 60835,
+      "texto": "We can see skies as blue as the sea."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 62189,
+      "fin_ms": 65111,
+      "texto": "The Arctic ozone hole has regenerated."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 66751,
+      "fin_ms": 69641,
+      "texto": "All this just for staying at home for a while."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 71347,
+      "fin_ms": 84678,
+      "texto": "On World Ocean Day, let's remember that we were once fish, and that means that caring for our seas is caring for— our home."
+    }
+  ],
+  "transcript_id": "582571cf-7344-4c35-acda-103fa4dbed05"
+}

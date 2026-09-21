@@ -1,0 +1,30 @@
+<!-- Plantilla "Frase del día" para MyPerfit (Automation con Custom Trigger).
+     Variables de contexto: ${frase} ${autor} ${fuente} ${url} ${fecha}
+     Pegar este HTML en el editor de código del email del Automation. -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2efe9;padding:24px 0;">
+ <tr><td align="center">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;border:1px solid #e5e0d6;">
+   <tr><td style="height:6px;background:#2E6B4F;border-radius:12px 12px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+   <tr><td style="padding:22px 40px 0;font-family:Arial,Helvetica,sans-serif;">
+     <div style="font-size:12px;letter-spacing:2px;color:#2E6B4F;font-weight:bold;text-transform:uppercase;">Vivir Agradecidos</div>
+     <div style="font-size:12px;color:#6b6b6b;margin-top:3px;">Frase del día &middot; ${fecha}</div>
+   </td></tr>
+   <tr><td style="padding:26px 44px 6px;">
+     <div style="font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.42;color:#2b2b2b;font-style:italic;">
+       <span style="color:#8a6d3b;font-size:40px;line-height:0;vertical-align:-6px;">&ldquo;</span>${frase}<span style="color:#8a6d3b;font-size:40px;line-height:0;vertical-align:-14px;">&rdquo;</span>
+     </div>
+     <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2E6B4F;font-weight:bold;margin-top:16px;">&mdash; ${autor}</div>
+   </td></tr>
+   <tr><td style="padding:14px 44px 6px;" align="center">
+     <a href="${url}" style="display:inline-block;background:#2E6B4F;color:#ffffff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;padding:11px 22px;border-radius:6px;">Leer más</a>
+     <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#6b6b6b;margin-top:8px;">Fuente: ${fuente}</div>
+   </td></tr>
+   <tr><td style="padding:20px 40px 24px;border-top:1px solid #eee7db;">
+     <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9a9a9a;line-height:1.6;">
+       Fundación Vivir Agradecidos &middot; Difundiendo la gratitud como camino de vida.<br>
+       Recibís este correo porque te suscribiste a la Frase del día.
+     </div>
+   </td></tr>
+  </table>
+ </td></tr>
+</table>

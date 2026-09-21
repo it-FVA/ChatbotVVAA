@@ -1,0 +1,110 @@
+{
+  "id": "XAQdgDQl_tQ",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=XAQdgDQl_tQ",
+  "titulo": "Matthieu Ricard – El Simple Secreto de la Felicidad",
+  "fecha": "2018-09-15",
+  "duracion_seg": 80,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1542,
+  "descripcion": "Matthieu Ricard, monje budista, nos ofrece en pocas palabras el simple secreto de la felicidad.",
+  "miniatura": "https://i.ytimg.com/vi_webp/XAQdgDQl_tQ/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:41:37",
+  "idioma": "en",
+  "texto": "What is the best way for people who don't have much time to meditate to find happiness? There's one again big secret. Selfish happiness does not work. It's bound to fail miserably. Me, me, me all day long makes you miserable, and obviously you'll make everyone miserable around you. It feels bad, and also it's at odds with reality. We are not separate entities who could build up their happiness in their little bubble or little corner, and then others, you know, they can do what they want. I'm not against them, but that's not my job. Doesn't work. Reality is interdependent, and the supreme mental state, the most satisfactory emotion of all, is altruistic love, kindness, compassion, benevolence. 'Look at His Holiness, compassion, compassion, compassion.' That's what he says all the time. So, the only way, whether you have 5 minutes to meditate or 10 years to meditate, is to practice altruistic love. You cannot fail. That's the best you can do in any circumstance. So, go for it.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 179,
+      "fin_ms": 4630,
+      "texto": "What is the best way for people who don't have much time to meditate to find happiness?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 5840,
+      "fin_ms": 7593,
+      "texto": "There's one again big secret."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 11818,
+      "fin_ms": 14325,
+      "texto": "Selfish happiness does not work."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 14791,
+      "fin_ms": 17555,
+      "texto": "It's bound to fail miserably."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 18102,
+      "fin_ms": 24792,
+      "texto": "Me, me, me all day long makes you miserable, and obviously you'll make everyone miserable around you."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 25838,
+      "fin_ms": 29579,
+      "texto": "It feels bad, and also it's at odds with reality."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 29723,
+      "fin_ms": 37064,
+      "texto": "We are not separate entities who could build up their happiness in their little bubble or little corner, and then others, you know, they can do what they want."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 37128,
+      "fin_ms": 38975,
+      "texto": "I'm not against them, but that's not my job."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 39618,
+      "fin_ms": 40244,
+      "texto": "Doesn't work."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 41304,
+      "fin_ms": 53175,
+      "texto": "Reality is interdependent, and the supreme mental state, the most satisfactory emotion of all, is altruistic love, kindness, compassion, benevolence."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 53737,
+      "fin_ms": 58911,
+      "texto": "'Look at His Holiness, compassion, compassion, compassion.' That's what he says all the time."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 59843,
+      "fin_ms": 68424,
+      "texto": "So, the only way, whether you have 5 minutes to meditate or 10 years to meditate, is to practice altruistic love."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 69083,
+      "fin_ms": 70047,
+      "texto": "You cannot fail."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 70304,
+      "fin_ms": 73004,
+      "texto": "That's the best you can do in any circumstance."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 73374,
+      "fin_ms": 74241,
+      "texto": "So, go for it."
+    }
+  ],
+  "transcript_id": "cf600d16-d767-470f-ac77-7b62ca69d05d"
+}

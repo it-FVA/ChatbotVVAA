@@ -1,0 +1,218 @@
+{
+  "id": "b9KBMlA3FHs",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=b9KBMlA3FHs",
+  "titulo": "Un Buen Día",
+  "fecha": "2014-10-25",
+  "duracion_seg": 332,
+  "canal": "Vivir Agradecidos",
+  "vistas": 2527,
+  "descripcion": "Un hermoso video que nos invita a abrir nuestros ojos y nuestro corazón a las innumerables bendiciones que se nos regalan, y dejarlas fluir a través nuestro hacia los demás. Son las claves para hacer del día de hoy un Buen Día.",
+  "miniatura": "https://i.ytimg.com/vi/b9KBMlA3FHs/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHeA4AC6AKKAgwIABABGE4gUihlMA8=&rs=AOn4CLAvXXheQAjoeixKwRi2Mv-3prOFvA",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:54:14",
+  "idioma": "en",
+  "texto": "You think this is just another day in your life? It's not just another day. It's the one day that is given to you today. It's given to you. It's a gift. It's the only gift that you have right now. And the only appropriate response is gratefulness. If you do nothing else but to cultivate that response to the great gift that this unique day is, If you learn to respond as if it were the first day in your life and the very last day, then you will have spent this day very well. Begin by opening your eyes and be surprised that you have eyes you can open. That incredible array of colors that is constantly offered to us for pure enjoyment. Look at the sky. We so rarely look at the sky. We so rarely note how different it is from moment to moment with clouds coming and going. We just think of the weather, and even of the weather we don't think of all the many nuances of weather. We just think of good weather and bad weather. This day, right now, has unique weather. Maybe a kind that will never exactly in that form come again. The formation of clouds in the sky will never be the same that is right now. Open your eyes, look at that. Look at the faces of people whom you meet. Each one has an incredible story behind their face, a story that you could never fully fathom. Not only their own story, but the story of their ancestors. We all go back so far. And in this present moment, on this day, all the people you meet, all that life from generations and from so many places all over the world, flows together and meets you here like a life-giving water if you only open your heart and drink. Open your heart to the incredible gifts that civilization gives to us. You flip a switch and there is electric light. You turn a faucet and there is warm water and cold water and drinkable water. It's a gift that millions and millions in the world will never experience. So these are just a few of an enormous number of gifts to which we can open your heart. And so I wish you that you will open your heart to all these blessings and let them flow through you, that everyone whom you will meet on this day will be blessed by you. Just by your eyes, by your smile, by your touch, just by your presence. Let the gratefulness overflow into blessing all around you. Then it will really be a good day.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 26111,
+      "fin_ms": 29340,
+      "texto": "You think this is just another day in your life?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32667,
+      "fin_ms": 34203,
+      "texto": "It's not just another day."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 35173,
+      "fin_ms": 39690,
+      "texto": "It's the one day that is given to you today."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 42905,
+      "fin_ms": 44272,
+      "texto": "It's given to you."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 45960,
+      "fin_ms": 46926,
+      "texto": "It's a gift."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 48699,
+      "fin_ms": 51584,
+      "texto": "It's the only gift that you have right now."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 53059,
+      "fin_ms": 56932,
+      "texto": "And the only appropriate response is gratefulness."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 67081,
+      "fin_ms": 92079,
+      "texto": "If you do nothing else but to cultivate that response to the great gift that this unique day is, If you learn to respond as if it were the first day in your life and the very last day, then you will have spent this day very well."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 96324,
+      "fin_ms": 101495,
+      "texto": "Begin by opening your eyes and be surprised that you have eyes you can open."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 103115,
+      "fin_ms": 110377,
+      "texto": "That incredible array of colors that is constantly offered to us for pure enjoyment."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 112951,
+      "fin_ms": 113793,
+      "texto": "Look at the sky."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 116440,
+      "fin_ms": 118181,
+      "texto": "We so rarely look at the sky."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 120074,
+      "fin_ms": 127801,
+      "texto": "We so rarely note how different it is from moment to moment with clouds coming and going."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 129853,
+      "fin_ms": 136279,
+      "texto": "We just think of the weather, and even of the weather we don't think of all the many nuances of weather."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 137515,
+      "fin_ms": 140385,
+      "texto": "We just think of good weather and bad weather."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 141747,
+      "fin_ms": 144907,
+      "texto": "This day, right now, has unique weather."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 146507,
+      "fin_ms": 151355,
+      "texto": "Maybe a kind that will never exactly in that form come again."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 152170,
+      "fin_ms": 157404,
+      "texto": "The formation of clouds in the sky will never be the same that is right now."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 159230,
+      "fin_ms": 161209,
+      "texto": "Open your eyes, look at that."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 165089,
+      "fin_ms": 167898,
+      "texto": "Look at the faces of people whom you meet."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 169976,
+      "fin_ms": 181578,
+      "texto": "Each one has an incredible story behind their face, a story that you could never fully fathom."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 183474,
+      "fin_ms": 187368,
+      "texto": "Not only their own story, but the story of their ancestors."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 190694,
+      "fin_ms": 192450,
+      "texto": "We all go back so far."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 194772,
+      "fin_ms": 215509,
+      "texto": "And in this present moment, on this day, all the people you meet, all that life from generations and from so many places all over the world, flows together and meets you here like a life-giving water if you only open your heart and drink."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 224698,
+      "fin_ms": 230287,
+      "texto": "Open your heart to the incredible gifts that civilization gives to us."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 231524,
+      "fin_ms": 235170,
+      "texto": "You flip a switch and there is electric light."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 235378,
+      "fin_ms": 242477,
+      "texto": "You turn a faucet and there is warm water and cold water and drinkable water."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 243757,
+      "fin_ms": 249294,
+      "texto": "It's a gift that millions and millions in the world will never experience."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 250970,
+      "fin_ms": 257922,
+      "texto": "So these are just a few of an enormous number of gifts to which we can open your heart."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 259630,
+      "fin_ms": 272535,
+      "texto": "And so I wish you that you will open your heart to all these blessings and let them flow through you, that everyone whom you will meet on this day will be blessed by you."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 276743,
+      "fin_ms": 288766,
+      "texto": "Just by your eyes, by your smile, by your touch, just by your presence."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 291731,
+      "fin_ms": 297083,
+      "texto": "Let the gratefulness overflow into blessing all around you."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 301639,
+      "fin_ms": 305667,
+      "texto": "Then it will really be a good day."
+    }
+  ],
+  "transcript_id": "8a69cd10-98e1-4076-b004-8bf8fc414e37"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "DcBrRX5alFQ",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=DcBrRX5alFQ",
+  "idioma": "en",
+  "titulo": "Una misteriosa Fuerza evolutiva",
+  "fecha": "2026-03-04",
+  "duracion_seg": 147,
+  "canal": "Vivir Agradecidos",
+  "vistas": 166,
+  "descripcion": "¿Qué hace que los seres humanos continuemos existiendo en este mundo... a pesar de nosotros mismos? Br. David sostiene que existe una misteriosa Fuerza evolutiva que empuja a nuestra especie hacia el bien.",
+  "miniatura": "https://i.ytimg.com/vi/DcBrRX5alFQ/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHeA4AC6AKKAgwIABABGGUgUihGMA8=&rs=AOn4CLA51ktaEDSrOV14Mujlq3Vhy38q5g",
+  "texto": "Shortly before I came here, friends took me to visit a dinosaur museum, and I saw more dinosaurs than I had ever thought were around, in all sizes and reconstructions and pictures and films and so forth. And one effect it had on me that it made me feel very young in comparison to the dinosaurs. But besides that, it showed how late in the course of evolution we came about and how much it took to bring us humans about to begin with. And then how short in comparison to the time of the universe our little human existence is. As a human race and how much— there was so much to bring us that far that there must be some point in getting us further. There is a power, there is a force that gets us further and particularly when I think of the atomic disasters that we have bypassed just by the skin of our teeth within the last few decades. There is tangibly almost a force at work that keeps us going in spite of ourselves. And I trust that. I think that is a force, that evolutionary force that we can entrust ourselves. We have to be very careful that we don't become presumptuous and think we can do just anything we want. I think we have to be extremely careful. We are at the brink of disaster continuously. But we can take— I personally take deep consolation from a trust in a force that is vastly more intelligent than all of us humans together. And that will— that is a force for the good and is a force that has power to bring us through.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 496,
+      "fin_ms": 18996,
+      "texto": "Shortly before I came here, friends took me to visit a dinosaur museum, and I saw more dinosaurs than I had ever thought were around, in all sizes and reconstructions and pictures and films and so forth."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 19653,
+      "fin_ms": 25568,
+      "texto": "And one effect it had on me that it made me feel very young in comparison to the dinosaurs."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 26130,
+      "fin_ms": 41931,
+      "texto": "But besides that, it showed how late in the course of evolution we came about and how much it took to bring us humans about to begin with."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 42496,
+      "fin_ms": 51468,
+      "texto": "And then how short in comparison to the time of the universe our little human existence is."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 52466,
+      "fin_ms": 66725,
+      "texto": "As a human race and how much— there was so much to bring us that far that there must be some point in getting us further."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 67062,
+      "fin_ms": 81289,
+      "texto": "There is a power, there is a force that gets us further and particularly when I think of the atomic disasters that we have bypassed just by the skin of our teeth within the last few decades."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 82752,
+      "fin_ms": 92422,
+      "texto": "There is tangibly almost a force at work that keeps us going in spite of ourselves."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 93736,
+      "fin_ms": 96573,
+      "texto": "And I trust that."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 96752,
+      "fin_ms": 102399,
+      "texto": "I think that is a force, that evolutionary force that we can entrust ourselves."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 102464,
+      "fin_ms": 111589,
+      "texto": "We have to be very careful that we don't become presumptuous and think we can do just anything we want."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 112720,
+      "fin_ms": 115096,
+      "texto": "I think we have to be extremely careful."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 115514,
+      "fin_ms": 119576,
+      "texto": "We are at the brink of disaster continuously."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 120250,
+      "fin_ms": 137174,
+      "texto": "But we can take— I personally take deep consolation from a trust in a force that is vastly more intelligent than all of us humans together."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 137672,
+      "fin_ms": 145692,
+      "texto": "And that will— that is a force for the good and is a force that has power to bring us through."
+    }
+  ],
+  "transcript_id": "04260c5a-4e0e-4aa0-a0c0-f11158521bdc",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-11T18:58:00"
+}

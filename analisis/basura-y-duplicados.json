@@ -1,0 +1,3035 @@
+{
+  "fragmentos": 24074,
+  "basura": {
+    "filtro_actual_junk": 1394,
+    "filtro_actual_indices": 34,
+    "candidatos": {
+      "solapa_bio": {
+        "fragmentos": 13,
+        "documentos": 13,
+        "ya_filtrados": 0,
+        "por_fuente": {
+          "youtube": 2,
+          "web": 6,
+          "libro": 5
+        },
+        "ejemplos": [
+          {
+            "id": "youtube:Ei1QBnm0yyo:0004",
+            "titulo": "¿Cómo transformar la autocrítica en autocompasión y sanar la",
+            "texto": "Entonces el tema es el autorrechazo. Y su resolución. Y me gustaría ir a parar a Jung. Estoy ahora dando unas clases sobre Jung y estoy muy motivada. Siempre Ju"
+          },
+          {
+            "id": "youtube:MKxk3lIry1o:0014",
+            "titulo": "Virginia Gawel - Amar las Preguntas",
+            "texto": "Así que bueno, qué interesante, ¿no? Que estén llenos de vida los que están en esa década, y que a veces en mayor juventud sea tan pesado vivir. Démonos el homb"
+          },
+          {
+            "id": "web:43980:0001",
+            "titulo": "Flor de loto en un mar de fuego",
+            "texto": "Exiliado de Vietnam durante casi cuarenta años, Thich Nhat Hanh fue uno de los primeros maestros en traer a Occidente las enseñanzas del budismo y de la plena c"
+          },
+          {
+            "id": "web:39763:0000",
+            "titulo": "“Todos deberíamos ser feministas”",
+            "texto": "En el Día Internacional de la Mujer, compartimos extractos de un ensayo de la escritora nigeriana Chimamanda Adichie. “Hay un problema con la situación de géner"
+          },
+          {
+            "id": "web:34745:0000",
+            "titulo": "Creer para ver: David Steindl-Rast",
+            "texto": "David Steindl-Rast “Creer para ver”, serie de National Geographic que entrevista a grandes líderes espirituales del mundo, presenta al hermano David Steindl-Ras"
+          },
+          {
+            "id": "web:26804:0000",
+            "titulo": "Morir para ser yo",
+            "texto": "Una experiencia cercana a la muerte le enseñó una profunda lección de vida: no tratar de cumplir expectativas ajenas, sino ser ella misma. Compartimos el testim"
+          }
+        ]
+      },
+      "pie_web": {
+        "fragmentos": 406,
+        "documentos": 389,
+        "ya_filtrados": 38,
+        "por_fuente": {
+          "youtube": 26,
+          "web": 374,
+          "libro": 6
+        },
+        "ejemplos": [
+          {
+            "id": "youtube:-E1QcsKJo2s:0008",
+            "titulo": "Reflexión de la meditación guiada \"La libertad del SER\" - Dr",
+            "texto": "Cuando el dolor toca la puerta te hace dar cuenta en qué estuviste invirtiendo tu tiempo, tu atención, tu energía. Y la realidad es que si somos conscientes, ta"
+          },
+          {
+            "id": "youtube:0NG6lPJEObk:0013",
+            "titulo": "Reflexión de la meditación: \"Liberarte de la culpa\", por el ",
+            "texto": "Lo casto es lo puro. Entonces, un castigo es una acción que te devuelve la pureza. Yo no sé por qué y en qué momento pensamos que el sufrimiento nos iba a devol"
+          },
+          {
+            "id": "youtube:1FrDQzNnPs4:0024",
+            "titulo": "La crisis de sentido hoy: cómo reconciliar mente, cuerpo y c",
+            "texto": "Entonces la vida deja de ser personal. Entonces eso extiende mi tiempo de paz neurofisiológico, no me saca de una, no me pone en una frecuencia ni mental ni de "
+          },
+          {
+            "id": "youtube:1tnJqxlS7nA:0041",
+            "titulo": "¿Cómo vivir mejor? Lo que dice la ciencia del bienestar sobr",
+            "texto": "Esa es, esa es la lógica y esa es la forma en que decimos bueno, aquí estamos capturando el propósito de las personas, porque yo siento que lo que estoy haciend"
+          },
+          {
+            "id": "youtube:4OidovbHsjk:0009",
+            "titulo": "Reflexión de la meditación \"El obstáculo del ego\" - Practica",
+            "texto": "Pero nos ayuda también a poder trascender esta alimentación y este obstáculo que es nuestro ego y poder ver más allá. Y poder ver más allá es encontrarnos con n"
+          },
+          {
+            "id": "youtube:5UfaRGe4Wu0:0028",
+            "titulo": "Paradigmas emergentes, activismo delicado y aprendizaje inte",
+            "texto": "Bueno, lo mismo es una problemática. Lo que pasa que con la problemática hay desafíos emocionales que se te presentan porque te ponen incómoda. Los problemas po"
+          }
+        ]
+      },
+      "catalogo": {
+        "fragmentos": 11,
+        "documentos": 8,
+        "ya_filtrados": 6,
+        "por_fuente": {
+          "youtube": 1,
+          "web": 1,
+          "libro": 9
+        },
+        "ejemplos": [
+          {
+            "id": "youtube:Ieeq6Yl0bak:0083",
+            "titulo": "Evento presentación el fin del autoodio.",
+            "texto": "Deja que amablemente la fuerza de gravedad sea recibida por tu cuerpo. Los pies en postura de meditación o a plomo en el suelo. Todo el cuerpo queda impreso en "
+          },
+          {
+            "id": "web:31895:0006",
+            "titulo": "Juventud: construir relaciones",
+            "texto": "• Genera oportunidades para que los jóvenes evalúen el modo en que las autoridades a nivel local, estatal y nacional están respondiendo a la crisis y sugieran q"
+          },
+          {
+            "id": "libro:Confiar plenamente en la vida:0000",
+            "titulo": "Confiar plenamente en la vida",
+            "texto": "Steindl-Rast, David, Hno. Confiar plenamente en la vida / Hno. David Steindl-Rast ; compilado por Alberto Rizzo ; diri-gido por Diego Ortiz Mugica ; Alberto Riz"
+          },
+          {
+            "id": "libro:Confiar plenamente en la vida:0001",
+            "titulo": "Confiar plenamente en la vida",
+            "texto": "CDD 158.12 Archivo Digital: descarga © 2020, Fundación Vivir Agradecidos www.viviragradecidos.org Autor: Hermano David Steindl-Rast Coautor y producción: Albert"
+          },
+          {
+            "id": "libro:Detenernos - El primer paso a la gratitud:0000",
+            "titulo": "Detenernos - El primer paso a la gratitud",
+            "texto": "DETENERNOS . EL PRIMER PASO A LA GRATITUD Detenerse.[Stop], del Hermano David Steindl-Rast. Buenos Aires, 2016. 64p; 13,5 x 19 cm Traducido por: Luis Maximilian"
+          },
+          {
+            "id": "libro:El Arte y la Ciencia de Vivir Agradecidos:0000",
+            "titulo": "El Arte y la Ciencia de Vivir Agradecidos",
+            "texto": "Fiedel, Gary El arte y la ciencia de vivir agradecidos / Gary Fiedel; Karie Jacobson; adaptado por Joaquin Grehan; contribuciones de Maximiliano Atencio; editad"
+          }
+        ]
+      },
+      "url_suelta": {
+        "fragmentos": 245,
+        "documentos": 206,
+        "ya_filtrados": 82,
+        "por_fuente": {
+          "youtube": 3,
+          "web": 223,
+          "libro": 19
+        },
+        "ejemplos": [
+          {
+            "id": "youtube:FLCwSI3K1rM:0048",
+            "titulo": "Celebración de La Noche de la Gratitud con Brother David Ste",
+            "texto": "Hermoso, hermosísimo, muy emocionante. Gracias, gracias, gracias. No se muevan, por favor, de donde están porque todavía necesitamos de ustedes. Pero yo quiero "
+          },
+          {
+            "id": "youtube:NNzTB9slX2c:0006",
+            "titulo": "Creatividad en tiempos de crisis - Fabiana Fondevila",
+            "texto": "Estamos abriendo una nueva sección que se llama \"La gratitud en tiempos de coronavirus\", donde hay 4 subsecciones. Una donde nos van a... Todo esto con el objet"
+          },
+          {
+            "id": "youtube:bLIblDToH8Q:0084",
+            "titulo": "Seres humanos plenos  - Christian Plebst",
+            "texto": "Actividades. Bueno, ahí en el Facebook de Cristian hay muchos que están preguntando cómo pueden seguir profundizando esto. Ahí pueden encontrar muchísimo materi"
+          },
+          {
+            "id": "web:62219:0001",
+            "titulo": "¿Cómo encontrar paz y claridad mental con el Ayurveda? con M",
+            "texto": "La intuición como herramienta para decidir. El poder transformador del amor y el autocuidado. Info de la escuela: http://www.viviendoayurvedahoy.com"
+          },
+          {
+            "id": "web:62082:0000",
+            "titulo": "Cómo entrenar tu atención para volver a enamorarte de la vid",
+            "texto": "En un mundo diseñado para robar nuestra atención, ¿cómo podemos volver a conectar con lo que de verdad importa? En este episodio de Ecos, Amalia Insua conversa "
+          },
+          {
+            "id": "web:54993:0002",
+            "titulo": "¡Basta, por favor!",
+            "texto": "¡Basta!” Y añadió: “Pido que continúen las negociaciones para un cese del fuego inmediato en la Franja de Gaza y en toda la región, de modo que los rehenes pued"
+          }
+        ]
+      },
+      "creditos": {
+        "fragmentos": 7,
+        "documentos": 7,
+        "ya_filtrados": 3,
+        "por_fuente": {
+          "web": 2,
+          "libro": 5
+        },
+        "ejemplos": [
+          {
+            "id": "web:25384:0001",
+            "titulo": "Elegir la alegría",
+            "texto": "En fin, es lo más habitual. En fin, sea lo que sea, no temas a su abundancia. La alegría no está hecha para ser una migaja. Mary Oliver (Traducción: Fabiana Fon"
+          },
+          {
+            "id": "web:19870:0003",
+            "titulo": "Por un nuevo comienzo",
+            "texto": "John O’Donohue Traducción: Fabiana Fondevila También te puede interesar: Transfiguración John O’Donohue propone abrirnos a lo que la Vida tiene para ofrecernos."
+          },
+          {
+            "id": "libro:Confiar plenamente en la vida:0001",
+            "titulo": "Confiar plenamente en la vida",
+            "texto": "CDD 158.12 Archivo Digital: descarga © 2020, Fundación Vivir Agradecidos www.viviragradecidos.org Autor: Hermano David Steindl-Rast Coautor y producción: Albert"
+          },
+          {
+            "id": "libro:Detenernos - El primer paso a la gratitud:0000",
+            "titulo": "Detenernos - El primer paso a la gratitud",
+            "texto": "DETENERNOS . EL PRIMER PASO A LA GRATITUD Detenerse.[Stop], del Hermano David Steindl-Rast. Buenos Aires, 2016. 64p; 13,5 x 19 cm Traducido por: Luis Maximilian"
+          },
+          {
+            "id": "libro:El Padrenuestro:0000",
+            "titulo": "El Padrenuestro",
+            "texto": "El Padrenuestro · · · Una oración para todos David Steindl-Rast con Brigitte Kwizda-Gredler El Padrenuestro — Una oración para todos David Steindl-Rast con Brig"
+          },
+          {
+            "id": "libro:Mirar - El segundo paso a la gratitud:0000",
+            "titulo": "Mirar - El segundo paso a la gratitud",
+            "texto": "MIRAR . EL SEGUNDO PASO A LA GRATITUD Fundación Vivir Agradecidos para Difusión de la Gratitud como una forma que nos permita vivir mas plenamente Mirar : el se"
+          }
+        ]
+      }
+    }
+  },
+  "duplicados": {
+    "mismo_titulo": [
+      {
+        "fuente": "youtube",
+        "titulo": "descubre la gratitud claves para nuestra transformacion",
+        "documentos": [
+          "3wyugFb_ews",
+          "5dnsKjk8ykU"
+        ]
+      },
+      {
+        "fuente": "youtube",
+        "titulo": "meditacion guiada confiar y fluir con la vida por el dr joaquin grehan",
+        "documentos": [
+          "AEYWDhcEI9w",
+          "zALyVRiKJLk"
+        ]
+      },
+      {
+        "fuente": "youtube",
+        "titulo": "programa presencia",
+        "documentos": [
+          "YmiIoVZFgtM",
+          "mX3jUTamXSg"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "dia de accion de gracias",
+        "documentos": [
+          "14815",
+          "46111",
+          "54022"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "mis ancestros en mi yo en mis ancestros",
+        "documentos": [
+          "45790",
+          "53678"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "ver al otro tal como es",
+        "documentos": [
+          "45551",
+          "53672"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "dialogo sagrado del cuerpo y las emociones",
+        "documentos": [
+          "45942",
+          "53644"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "cuando no encajamos en el mundo",
+        "documentos": [
+          "35029",
+          "35256",
+          "53252"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la ciencia y el arte de la gratitud",
+        "documentos": [
+          "47988",
+          "53248"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "volver a ser bosque",
+        "documentos": [
+          "47033",
+          "53242"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "estres y bienestar",
+        "documentos": [
+          "48022",
+          "53239"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "ser hermanos",
+        "documentos": [
+          "46757",
+          "53223"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "programa presencia en educacion",
+        "documentos": [
+          "45450",
+          "46533",
+          "53080"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la fe y el camino",
+        "documentos": [
+          "10311",
+          "47935"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "taller de constelaciones familiares",
+        "documentos": [
+          "46342",
+          "46709"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "para regalar en estas fiestas",
+        "documentos": [
+          "43410",
+          "46079"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "una vela por la paz",
+        "documentos": [
+          "30746",
+          "44201"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el perdon",
+        "documentos": [
+          "37823",
+          "9151"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "nuevos libros",
+        "documentos": [
+          "33716",
+          "35166",
+          "39317",
+          "40309"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "gracias",
+        "documentos": [
+          "14238",
+          "37968",
+          "38910",
+          "7311",
+          "8644"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "transitando los duelos",
+        "documentos": [
+          "32794",
+          "37810"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "dia internacional de la no violencia",
+        "documentos": [
+          "29754",
+          "37620"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "dialogos para la convergencia espiritual",
+        "documentos": [
+          "36598",
+          "37109"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "superar las creencias limitantes",
+        "documentos": [
+          "36526",
+          "37107"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "los animales nos ensenan",
+        "documentos": [
+          "36499",
+          "36922"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "conversaciones sobre educacion",
+        "documentos": [
+          "35940",
+          "36116",
+          "36316",
+          "36582"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la vulnerabilidad reconocida",
+        "documentos": [
+          "36437",
+          "36493"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "intimar con las emociones",
+        "documentos": [
+          "36258",
+          "36488"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "ciencia y espiritualidad",
+        "documentos": [
+          "36157",
+          "36217"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "del duelo a la alabanza",
+        "documentos": [
+          "36074",
+          "36145"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "autorizarnos la felicidad",
+        "documentos": [
+          "36058",
+          "36146"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "juntos pero no enredados",
+        "documentos": [
+          "36023",
+          "36143"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "un encuentro con br david",
+        "documentos": [
+          "35482",
+          "35929"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la mirada poetica",
+        "documentos": [
+          "35873",
+          "35962"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "autonomia emocional",
+        "documentos": [
+          "35807",
+          "35965"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "nuevos acuerdos",
+        "documentos": [
+          "35327",
+          "35719"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la pasion como motor",
+        "documentos": [
+          "35458",
+          "35717"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "viaje de emociones",
+        "documentos": [
+          "35302",
+          "35635"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "atencion plena en la vida cotidiana",
+        "documentos": [
+          "35271",
+          "35631"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "magia mayor",
+        "documentos": [
+          "35221",
+          "35263"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "mirar mejor",
+        "documentos": [
+          "35040",
+          "35258"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "constelaciones familiares",
+        "documentos": [
+          "34965",
+          "35011"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "plantas para la calma",
+        "documentos": [
+          "34460",
+          "34735"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la biologia de la abundancia",
+        "documentos": [
+          "34401",
+          "34737"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la vida como practica",
+        "documentos": [
+          "18792",
+          "34695",
+          "34739"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "soltar para recibir",
+        "documentos": [
+          "34249",
+          "34454"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "una familia fuera de serie",
+        "documentos": [
+          "34176",
+          "34441"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "apego y desapego",
+        "documentos": [
+          "34213",
+          "34447"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "creer para ver",
+        "documentos": [
+          "33899",
+          "34438"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el ermitano del tarot",
+        "documentos": [
+          "34148",
+          "34436"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la segunda mitad de la vida",
+        "documentos": [
+          "34092",
+          "34434"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "invitacion al asombro",
+        "documentos": [
+          "33692",
+          "34426"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la trama invisible del conversar",
+        "documentos": [
+          "33662",
+          "34432"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "las multiples dimensiones de la salud",
+        "documentos": [
+          "33215",
+          "34443"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el viaje del heroe",
+        "documentos": [
+          "15999",
+          "33194",
+          "34445"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "vivir en la abundancia",
+        "documentos": [
+          "34014",
+          "34424"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la espiritualidad como vivencia",
+        "documentos": [
+          "33872",
+          "34422"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la cuarentena con ojos adolescentes",
+        "documentos": [
+          "33762",
+          "34420"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el sentido amoroso de las emociones aflictivas",
+        "documentos": [
+          "33817",
+          "34418"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la esperanza como faro",
+        "documentos": [
+          "33760",
+          "34416"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "reflexiones sobre educacion",
+        "documentos": [
+          "33679",
+          "34414"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la alegria como practica",
+        "documentos": [
+          "34117",
+          "34165"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "profundizando sobre el cansancio emocional",
+        "documentos": [
+          "33671",
+          "33801"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "aprender a ser humanos",
+        "documentos": [
+          "33651",
+          "33799"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "reencontrar el sentido",
+        "documentos": [
+          "33637",
+          "33795"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "encender la vida",
+        "documentos": [
+          "33568",
+          "33793"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "espacio de calma para la comunidad",
+        "documentos": [
+          "33419",
+          "33791"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "resiliencia en tiempos de crisis",
+        "documentos": [
+          "33435",
+          "33789"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "reviviendo celebration",
+        "documentos": [
+          "33331",
+          "33787"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "abrazar los miedos",
+        "documentos": [
+          "33216",
+          "33784"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el cansancio emocional",
+        "documentos": [
+          "33193",
+          "33595"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "reencantar el mundo",
+        "documentos": [
+          "32974",
+          "33257"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "tras las huellas de san francisco de asis",
+        "documentos": [
+          "32945",
+          "33261"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el impacto social de la pandemia",
+        "documentos": [
+          "32690",
+          "33012"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la neurobiologia del miedo",
+        "documentos": [
+          "32963",
+          "33010"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "seres humanos plenos",
+        "documentos": [
+          "32786",
+          "33007"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "acompanar a los chicos",
+        "documentos": [
+          "32452",
+          "33001"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "ritos cotidianos que transforman",
+        "documentos": [
+          "32442",
+          "32998"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "psicologia y espiritualidad",
+        "documentos": [
+          "32433",
+          "32988"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "inmunidad natural en tiempos de coronavirus",
+        "documentos": [
+          "32425",
+          "32987"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "creatividad en tiempos de crisis",
+        "documentos": [
+          "32134",
+          "32986"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "las fortalezas de nuestros ancestros",
+        "documentos": [
+          "32133",
+          "33030"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "ser testigos",
+        "documentos": [
+          "20371",
+          "30550"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "felices fiestas",
+        "documentos": [
+          "30598",
+          "7800"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "el lugar de la espera",
+        "documentos": [
+          "19991",
+          "30605"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "un ser de esperanzas",
+        "documentos": [
+          "20901",
+          "30650"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "busqueda mutua y liberacion",
+        "documentos": [
+          "19535",
+          "30760"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "desnudos ante dios",
+        "documentos": [
+          "19440",
+          "30773"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "perseverancia y oracion",
+        "documentos": [
+          "19349",
+          "30777"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "la vida",
+        "documentos": [
+          "24999",
+          "29634"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "a imagen de la trinidad",
+        "documentos": [
+          "10282",
+          "20915"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "vinculos y emociones",
+        "documentos": [
+          "19266",
+          "28986"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "autocuidado consciente",
+        "documentos": [
+          "16109",
+          "24981"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "un regalo para estas fiestas",
+        "documentos": [
+          "19927",
+          "20911"
+        ]
+      },
+      {
+        "fuente": "web",
+        "titulo": "detenernos mirar actuar",
+        "documentos": [
+          "26070",
+          "7380"
+        ]
+      }
+    ],
+    "documentos_identicos": [
+      [
+        "youtube:3wyugFb_ews",
+        "youtube:5dnsKjk8ykU"
+      ],
+      [
+        "web:37939",
+        "web:35631"
+      ]
+    ],
+    "fragmentos_cruzados": [
+      [
+        {
+          "id": "youtube:1B4VN4oCiTQ:0010",
+          "fuente": "youtube",
+          "titulo": "Momentos destacados de la charla \"Acompañar a los chicos\" - "
+        },
+        {
+          "id": "youtube:sxO4-d5AZ18:0032",
+          "fuente": "youtube",
+          "titulo": "Acompañar a los chicos - Maritchu Seitún"
+        }
+      ],
+      [
+        {
+          "id": "youtube:1tnJqxlS7nA:0068",
+          "fuente": "youtube",
+          "titulo": "¿Cómo vivir mejor? Lo que dice la ciencia del bienestar sobr"
+        },
+        {
+          "id": "youtube:BiumJpxL3Sg:0052",
+          "fuente": "youtube",
+          "titulo": "Claves para fortalecer tu vínculo de pareja y construir un a"
+        },
+        {
+          "id": "youtube:JFZyctfBbFg:0060",
+          "fuente": "youtube",
+          "titulo": "Cómo entrenar tu atención para volver a enamorarte de la vid"
+        },
+        {
+          "id": "youtube:PEu6N7i-5tA:0069",
+          "fuente": "youtube",
+          "titulo": "Autoconocimiento, Práctica y Crianza: Claves para Potenciar "
+        },
+        {
+          "id": "youtube:cinFSvj-OiU:0051",
+          "fuente": "youtube",
+          "titulo": "Habitar el Ser: una conversación sobre el cuidado, el silenc"
+        },
+        {
+          "id": "youtube:hP6Mg4bTYYQ:0073",
+          "fuente": "youtube",
+          "titulo": "Cómo la escritura puede transformarte: presencia, compasión "
+        }
+      ],
+      [
+        {
+          "id": "youtube:3wyugFb_ews:0000",
+          "fuente": "youtube",
+          "titulo": "Descubre la gratitud: Claves para nuestra transformación"
+        },
+        {
+          "id": "youtube:5dnsKjk8ykU:0000",
+          "fuente": "youtube",
+          "titulo": "Descubre la gratitud - Claves para nuestra transformación"
+        }
+      ],
+      [
+        {
+          "id": "youtube:4zcqo3qyG2w:0002",
+          "fuente": "youtube",
+          "titulo": "Celebration    Presentación"
+        },
+        {
+          "id": "youtube:6ZuxjR-2G60:0002",
+          "fuente": "youtube",
+          "titulo": "Brother David Steindl-Rast en Patagonia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:4zcqo3qyG2w:0003",
+          "fuente": "youtube",
+          "titulo": "Celebration    Presentación"
+        },
+        {
+          "id": "youtube:6ZuxjR-2G60:0003",
+          "fuente": "youtube",
+          "titulo": "Brother David Steindl-Rast en Patagonia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:4zcqo3qyG2w:0004",
+          "fuente": "youtube",
+          "titulo": "Celebration    Presentación"
+        },
+        {
+          "id": "youtube:6ZuxjR-2G60:0004",
+          "fuente": "youtube",
+          "titulo": "Brother David Steindl-Rast en Patagonia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:5UfaRGe4Wu0:0063",
+          "fuente": "youtube",
+          "titulo": "Paradigmas emergentes, activismo delicado y aprendizaje inte"
+        },
+        {
+          "id": "youtube:9ttU3VReZ9k:0060",
+          "fuente": "youtube",
+          "titulo": "El poder sanador del arte: por qué necesitamos más creativid"
+        },
+        {
+          "id": "youtube:TPzErxe0t3w:0063",
+          "fuente": "youtube",
+          "titulo": "Rituales, fraternidad y un nuevo contrato social, con Patric"
+        },
+        {
+          "id": "youtube:V9H4BfoCpRc:0066",
+          "fuente": "youtube",
+          "titulo": "¿Cómo pasar del auto odio al autoamor?  con Virginia Gawel"
+        },
+        {
+          "id": "youtube:kKE0tCPCw1A:0066",
+          "fuente": "youtube",
+          "titulo": "Cómo aliviar el dolor según la ciencia: claves y estrategias"
+        },
+        {
+          "id": "youtube:lCQYI6jgKzQ:0057",
+          "fuente": "youtube",
+          "titulo": "Felicidad, dinero y relaciones: lo que la ciencia dice sobre"
+        }
+      ],
+      [
+        {
+          "id": "youtube:9XTSAbanF68:0000",
+          "fuente": "youtube",
+          "titulo": "Bendiciones - Hermano David Steindl-Rast"
+        },
+        {
+          "id": "youtube:FLCwSI3K1rM:0000",
+          "fuente": "youtube",
+          "titulo": "Celebración de La Noche de la Gratitud con Brother David Ste"
+        }
+      ],
+      [
+        {
+          "id": "youtube:AEYWDhcEI9w:0000",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: \"Confiar y fluir con la vida\", por el Dr."
+        },
+        {
+          "id": "youtube:zALyVRiKJLk:0000",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada \"Confiar y fluir con la vida\", por el Dr. "
+        }
+      ],
+      [
+        {
+          "id": "youtube:AEYWDhcEI9w:0001",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: \"Confiar y fluir con la vida\", por el Dr."
+        },
+        {
+          "id": "youtube:zALyVRiKJLk:0001",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada \"Confiar y fluir con la vida\", por el Dr. "
+        }
+      ],
+      [
+        {
+          "id": "youtube:AhdQGgGW_KA:0000",
+          "fuente": "youtube",
+          "titulo": "Practicando la gratitud: tercera práctica \"Abrazando el mist"
+        },
+        {
+          "id": "youtube:SICP1lXr6os:0000",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: tercera práctica \"Abrazando el misterio\" "
+        }
+      ],
+      [
+        {
+          "id": "youtube:AhdQGgGW_KA:0001",
+          "fuente": "youtube",
+          "titulo": "Practicando la gratitud: tercera práctica \"Abrazando el mist"
+        },
+        {
+          "id": "youtube:SICP1lXr6os:0001",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: tercera práctica \"Abrazando el misterio\" "
+        }
+      ],
+      [
+        {
+          "id": "youtube:AhdQGgGW_KA:0007",
+          "fuente": "youtube",
+          "titulo": "Practicando la gratitud: tercera práctica \"Abrazando el mist"
+        },
+        {
+          "id": "youtube:SICP1lXr6os:0007",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: tercera práctica \"Abrazando el misterio\" "
+        }
+      ],
+      [
+        {
+          "id": "youtube:AhdQGgGW_KA:0008",
+          "fuente": "youtube",
+          "titulo": "Practicando la gratitud: tercera práctica \"Abrazando el mist"
+        },
+        {
+          "id": "youtube:SICP1lXr6os:0008",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: tercera práctica \"Abrazando el misterio\" "
+        }
+      ],
+      [
+        {
+          "id": "youtube:BShSuEBNNX0:0007",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: \"La mejor versión de ti mismo\",  por el D"
+        },
+        {
+          "id": "youtube:lIRAD5hBjuk:0002",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada \"Aceptar, fluir y transformar\" - Practican"
+        }
+      ],
+      [
+        {
+          "id": "youtube:BShSuEBNNX0:0008",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: \"La mejor versión de ti mismo\",  por el D"
+        },
+        {
+          "id": "youtube:lIRAD5hBjuk:0003",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada \"Aceptar, fluir y transformar\" - Practican"
+        }
+      ],
+      [
+        {
+          "id": "youtube:BShSuEBNNX0:0009",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada: \"La mejor versión de ti mismo\",  por el D"
+        },
+        {
+          "id": "youtube:lIRAD5hBjuk:0004",
+          "fuente": "youtube",
+          "titulo": "Meditación guiada \"Aceptar, fluir y transformar\" - Practican"
+        }
+      ],
+      [
+        {
+          "id": "youtube:H4de_WkcUK4:0075",
+          "fuente": "youtube",
+          "titulo": "Potenciar los vínculos familiares: el arte de aceptar, perte"
+        },
+        {
+          "id": "youtube:_Qu6w4tPet4:0069",
+          "fuente": "youtube",
+          "titulo": "¿Cómo vivir con el corazón abierto? Reflexiones sobre gratit"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0000",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0000",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0001",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0001",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0002",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0002",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0003",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0003",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0005",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0005",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0006",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0006",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0007",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0007",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0009",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0009",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0010",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0010",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0011",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0011",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0012",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0012",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0013",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0013",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0014",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0014",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0015",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0015",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0019",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0019",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0021",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0021",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0022",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0022",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0023",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0023",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0024",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0024",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:HswRqmdB-BQ:0025",
+          "fuente": "youtube",
+          "titulo": "¿Cómo encontrar la felicidad en lo cotidiano? - Virginia Gaw"
+        },
+        {
+          "id": "youtube:ob9dz7jQTFo:0025",
+          "fuente": "youtube",
+          "titulo": "La Pausa de los Viernes - Virginia Gawel 22-9"
+        }
+      ],
+      [
+        {
+          "id": "youtube:Tuw021GreZ4:0003",
+          "fuente": "youtube",
+          "titulo": "Inmunidad natural- Dr Jorge Alonso"
+        },
+        {
+          "id": "youtube:s42H51XbkLA:0002",
+          "fuente": "youtube",
+          "titulo": "Momentos destacados de la charla \"Inmunidad natural\" - Dr. J"
+        }
+      ],
+      [
+        {
+          "id": "youtube:Tuw021GreZ4:0028",
+          "fuente": "youtube",
+          "titulo": "Inmunidad natural- Dr Jorge Alonso"
+        },
+        {
+          "id": "youtube:s42H51XbkLA:0010",
+          "fuente": "youtube",
+          "titulo": "Momentos destacados de la charla \"Inmunidad natural\" - Dr. J"
+        }
+      ],
+      [
+        {
+          "id": "youtube:YmiIoVZFgtM:0000",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        },
+        {
+          "id": "youtube:mX3jUTamXSg:0000",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:YmiIoVZFgtM:0001",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        },
+        {
+          "id": "youtube:mX3jUTamXSg:0001",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:YmiIoVZFgtM:0002",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        },
+        {
+          "id": "youtube:mX3jUTamXSg:0002",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:YmiIoVZFgtM:0003",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        },
+        {
+          "id": "youtube:mX3jUTamXSg:0003",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:YmiIoVZFgtM:0005",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        },
+        {
+          "id": "youtube:mX3jUTamXSg:0005",
+          "fuente": "youtube",
+          "titulo": "Programa Presencia"
+        }
+      ],
+      [
+        {
+          "id": "youtube:eGk_GG_6FoE:0079",
+          "fuente": "youtube",
+          "titulo": "Sabiduría del Ermitaño: Espiritualidad y Símbolos con Ana Ma"
+        },
+        {
+          "id": "youtube:vE0W9uquKNM:0081",
+          "fuente": "youtube",
+          "titulo": "Creatividad, incertidumbre y presencia, con Diego Arrascaeta"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0001",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0001",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0002",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0002",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0003",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0003",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0004",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0004",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0005",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0005",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0006",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0006",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:62750:0007",
+          "fuente": "web",
+          "titulo": "Aprender a fluir con la Vida"
+        },
+        {
+          "id": "web:58765:0007",
+          "fuente": "web",
+          "titulo": "Fe: superar el miedo"
+        }
+      ],
+      [
+        {
+          "id": "web:53958:0001",
+          "fuente": "web",
+          "titulo": "Del autoodio a la autoamistad: un camino para recorrer"
+        },
+        {
+          "id": "web:40427:0009",
+          "fuente": "web",
+          "titulo": "Occidente: amor propio y… ¿odio propio?"
+        }
+      ],
+      [
+        {
+          "id": "web:53958:0002",
+          "fuente": "web",
+          "titulo": "Del autoodio a la autoamistad: un camino para recorrer"
+        },
+        {
+          "id": "web:40427:0010",
+          "fuente": "web",
+          "titulo": "Occidente: amor propio y… ¿odio propio?"
+        }
+      ],
+      [
+        {
+          "id": "web:53958:0003",
+          "fuente": "web",
+          "titulo": "Del autoodio a la autoamistad: un camino para recorrer"
+        },
+        {
+          "id": "web:40427:0011",
+          "fuente": "web",
+          "titulo": "Occidente: amor propio y… ¿odio propio?"
+        }
+      ],
+      [
+        {
+          "id": "web:53958:0005",
+          "fuente": "web",
+          "titulo": "Del autoodio a la autoamistad: un camino para recorrer"
+        },
+        {
+          "id": "web:40427:0013",
+          "fuente": "web",
+          "titulo": "Occidente: amor propio y… ¿odio propio?"
+        }
+      ],
+      [
+        {
+          "id": "web:53661:0003",
+          "fuente": "web",
+          "titulo": "Intensamente"
+        },
+        {
+          "id": "web:53628:0003",
+          "fuente": "web",
+          "titulo": "El tesoro de la pertenencia"
+        },
+        {
+          "id": "web:53652:0002",
+          "fuente": "web",
+          "titulo": "Mi trabajo y yo"
+        }
+      ],
+      [
+        {
+          "id": "web:53285:0001",
+          "fuente": "web",
+          "titulo": "Presencia en la vida cotidiana – ¡Nueva edición!"
+        },
+        {
+          "id": "web:46321:0001",
+          "fuente": "web",
+          "titulo": "Presencia en la vida cotidiana 2023"
+        },
+        {
+          "id": "web:45248:0001",
+          "fuente": "web",
+          "titulo": "Programa Presencia en la vida cotidiana"
+        }
+      ],
+      [
+        {
+          "id": "web:53080:0001",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        },
+        {
+          "id": "web:46533:0001",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        },
+        {
+          "id": "web:45450:0001",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        }
+      ],
+      [
+        {
+          "id": "web:53080:0002",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        },
+        {
+          "id": "web:46533:0002",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        },
+        {
+          "id": "web:45450:0002",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        }
+      ],
+      [
+        {
+          "id": "web:47889:0006",
+          "fuente": "web",
+          "titulo": "La fuerza del Nosotros"
+        },
+        {
+          "id": "web:45596:0004",
+          "fuente": "web",
+          "titulo": "Retiro presencial 2022: Abrirnos al encuentro"
+        }
+      ],
+      [
+        {
+          "id": "web:46709:0001",
+          "fuente": "web",
+          "titulo": "Taller de constelaciones familiares"
+        },
+        {
+          "id": "web:46342:0001",
+          "fuente": "web",
+          "titulo": "Taller de constelaciones familiares"
+        }
+      ],
+      [
+        {
+          "id": "web:46533:0003",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        },
+        {
+          "id": "web:45450:0003",
+          "fuente": "web",
+          "titulo": "Programa Presencia en Educación"
+        }
+      ],
+      [
+        {
+          "id": "web:27572:0006",
+          "fuente": "web",
+          "titulo": "La perennidad del amor"
+        },
+        {
+          "id": "web:26291:0008",
+          "fuente": "web",
+          "titulo": "La pulsión del amor"
+        },
+        {
+          "id": "web:14073:0008",
+          "fuente": "web",
+          "titulo": "Poder y servicio"
+        },
+        {
+          "id": "web:13258:0008",
+          "fuente": "web",
+          "titulo": "Ser donación"
+        },
+        {
+          "id": "web:12189:0006",
+          "fuente": "web",
+          "titulo": "Gratuidad hecha pan"
+        }
+      ],
+      [
+        {
+          "id": "web:14147:0008",
+          "fuente": "web",
+          "titulo": "Al borde del camino"
+        },
+        {
+          "id": "web:13978:0008",
+          "fuente": "web",
+          "titulo": "Una mirada, un llamado"
+        },
+        {
+          "id": "web:16484:0009",
+          "fuente": "web",
+          "titulo": "Los dos hijos"
+        },
+        {
+          "id": "web:12843:0008",
+          "fuente": "web",
+          "titulo": "Un Dios tangible"
+        },
+        {
+          "id": "web:26062:0006",
+          "fuente": "web",
+          "titulo": "El poder del amor, la fuerza del perdón"
+        },
+        {
+          "id": "web:20371:0007",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:16946:0011",
+          "fuente": "web",
+          "titulo": "Inconmensurable entrega"
+        },
+        {
+          "id": "web:14319:0009",
+          "fuente": "web",
+          "titulo": "Santidad añorada y temida"
+        },
+        {
+          "id": "web:12735:0007",
+          "fuente": "web",
+          "titulo": "Obediencia, libertad y gratitud"
+        },
+        {
+          "id": "web:12442:0007",
+          "fuente": "web",
+          "titulo": "El pan que nos reúne"
+        }
+      ],
+      [
+        {
+          "id": "web:42708:0001",
+          "fuente": "web",
+          "titulo": "Ahora en formato digital"
+        },
+        {
+          "id": "web:42641:0001",
+          "fuente": "web",
+          "titulo": "Plena gratitud"
+        }
+      ],
+      [
+        {
+          "id": "web:41719:0001",
+          "fuente": "web",
+          "titulo": "Curso de Formación en Arteterapia y Counseling"
+        },
+        {
+          "id": "web:41748:0001",
+          "fuente": "web",
+          "titulo": "¡Hoy! Charla abierta y gratuita"
+        }
+      ],
+      [
+        {
+          "id": "web:41347:0008",
+          "fuente": "web",
+          "titulo": "Acoger la debilidad"
+        },
+        {
+          "id": "web:24330:0008",
+          "fuente": "web",
+          "titulo": "Pascua, eterno renacer"
+        },
+        {
+          "id": "web:9072:0007",
+          "fuente": "web",
+          "titulo": "Luces y sombras"
+        },
+        {
+          "id": "web:18589:0009",
+          "fuente": "web",
+          "titulo": "Tu tesoro, tu corazón"
+        },
+        {
+          "id": "web:18327:0006",
+          "fuente": "web",
+          "titulo": "Reunir"
+        },
+        {
+          "id": "web:10366:0007",
+          "fuente": "web",
+          "titulo": "Alimento y celebración"
+        },
+        {
+          "id": "web:20915:0007",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        },
+        {
+          "id": "web:9542:0010",
+          "fuente": "web",
+          "titulo": "El destino de nuestras heridas"
+        },
+        {
+          "id": "web:26752:0009",
+          "fuente": "web",
+          "titulo": "La medida de la fe"
+        },
+        {
+          "id": "web:25809:0010",
+          "fuente": "web",
+          "titulo": "El verdadero Juicio"
+        },
+        {
+          "id": "web:25702:0007",
+          "fuente": "web",
+          "titulo": "Fidelidad: amor extendiéndose tiempo"
+        },
+        {
+          "id": "web:25644:0006",
+          "fuente": "web",
+          "titulo": "Caminar en la verdad"
+        },
+        {
+          "id": "web:25297:0007",
+          "fuente": "web",
+          "titulo": "Entrega divina, entrega humana"
+        },
+        {
+          "id": "web:24434:0008",
+          "fuente": "web",
+          "titulo": "El perdón, nueva creación"
+        },
+        {
+          "id": "web:20916:0007",
+          "fuente": "web",
+          "titulo": "Pan que se entrega"
+        },
+        {
+          "id": "web:11491:0007",
+          "fuente": "web",
+          "titulo": "Denles ustedes de comer"
+        },
+        {
+          "id": "web:10282:0008",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        },
+        {
+          "id": "web:9792:0007",
+          "fuente": "web",
+          "titulo": "Frutos que se entregan"
+        },
+        {
+          "id": "web:9329:0005",
+          "fuente": "web",
+          "titulo": "El camino hacia la Pascua"
+        },
+        {
+          "id": "web:6932:0009",
+          "fuente": "web",
+          "titulo": "A cada instante es el juicio"
+        },
+        {
+          "id": "web:6760:0007",
+          "fuente": "web",
+          "titulo": "Dar al César y a Dios"
+        },
+        {
+          "id": "web:6602:0009",
+          "fuente": "web",
+          "titulo": "Poseer fecundando, fecundar entregando"
+        },
+        {
+          "id": "web:5874:0007",
+          "fuente": "web",
+          "titulo": "Depender de quien me necesita"
+        },
+        {
+          "id": "web:5480:0006",
+          "fuente": "web",
+          "titulo": "El dolor derriba todas las barreras"
+        },
+        {
+          "id": "web:5334:0007",
+          "fuente": "web",
+          "titulo": "La barca divina"
+        }
+      ],
+      [
+        {
+          "id": "web:39787:0001",
+          "fuente": "web",
+          "titulo": "Entrega desinteresada"
+        },
+        {
+          "id": "web:26291:0001",
+          "fuente": "web",
+          "titulo": "La pulsión del amor"
+        }
+      ],
+      [
+        {
+          "id": "web:38811:0003",
+          "fuente": "web",
+          "titulo": "Ecos del Programa Presencia"
+        },
+        {
+          "id": "web:38003:0002",
+          "fuente": "web",
+          "titulo": "¡Lanzamos el programa!"
+        }
+      ],
+      [
+        {
+          "id": "web:36637:0010",
+          "fuente": "web",
+          "titulo": "Religión y religiones"
+        },
+        {
+          "id": "web:28774:0017",
+          "fuente": "web",
+          "titulo": "¿Qué es más importante, la ética o la religión?"
+        }
+      ],
+      [
+        {
+          "id": "web:36582:0001",
+          "fuente": "web",
+          "titulo": "Conversaciones sobre educación"
+        },
+        {
+          "id": "web:36316:0001",
+          "fuente": "web",
+          "titulo": "Conversaciones sobre educación"
+        }
+      ],
+      [
+        {
+          "id": "web:34420:0001",
+          "fuente": "web",
+          "titulo": "La cuarentena con ojos adolescentes"
+        },
+        {
+          "id": "web:34418:0001",
+          "fuente": "web",
+          "titulo": "El sentido amoroso de las emociones aflictivas"
+        }
+      ],
+      [
+        {
+          "id": "web:33937:0004",
+          "fuente": "web",
+          "titulo": "Por un mundo libre de racismo"
+        },
+        {
+          "id": "web:20893:0005",
+          "fuente": "web",
+          "titulo": "Conversaciones poco comunes – Quinta parte: Recuerdos de Mar"
+        }
+      ],
+      [
+        {
+          "id": "web:33937:0005",
+          "fuente": "web",
+          "titulo": "Por un mundo libre de racismo"
+        },
+        {
+          "id": "web:20893:0006",
+          "fuente": "web",
+          "titulo": "Conversaciones poco comunes – Quinta parte: Recuerdos de Mar"
+        }
+      ],
+      [
+        {
+          "id": "web:30550:0000",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:20371:0000",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        }
+      ],
+      [
+        {
+          "id": "web:30550:0001",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:20371:0001",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        }
+      ],
+      [
+        {
+          "id": "web:30550:0002",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:20371:0002",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        }
+      ],
+      [
+        {
+          "id": "web:30550:0003",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:20371:0003",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        }
+      ],
+      [
+        {
+          "id": "web:30550:0004",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:20371:0004",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        }
+      ],
+      [
+        {
+          "id": "web:30550:0005",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        },
+        {
+          "id": "web:20371:0005",
+          "fuente": "web",
+          "titulo": "Ser testigos"
+        }
+      ],
+      [
+        {
+          "id": "web:30605:0001",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        },
+        {
+          "id": "web:19991:0001",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        }
+      ],
+      [
+        {
+          "id": "web:30605:0002",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        },
+        {
+          "id": "web:19991:0002",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        }
+      ],
+      [
+        {
+          "id": "web:30605:0003",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        },
+        {
+          "id": "web:19991:0003",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        }
+      ],
+      [
+        {
+          "id": "web:30605:0004",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        },
+        {
+          "id": "web:19991:0004",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        }
+      ],
+      [
+        {
+          "id": "web:30605:0005",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        },
+        {
+          "id": "web:19991:0005",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        }
+      ],
+      [
+        {
+          "id": "web:30605:0006",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        },
+        {
+          "id": "web:19991:0006",
+          "fuente": "web",
+          "titulo": "El lugar de la espera"
+        }
+      ],
+      [
+        {
+          "id": "web:30760:0002",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        },
+        {
+          "id": "web:19535:0002",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        }
+      ],
+      [
+        {
+          "id": "web:30760:0003",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        },
+        {
+          "id": "web:19535:0003",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        }
+      ],
+      [
+        {
+          "id": "web:30760:0004",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        },
+        {
+          "id": "web:19535:0004",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        }
+      ],
+      [
+        {
+          "id": "web:30760:0005",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        },
+        {
+          "id": "web:19535:0005",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        }
+      ],
+      [
+        {
+          "id": "web:30777:0004",
+          "fuente": "web",
+          "titulo": "Perseverancia y oración"
+        },
+        {
+          "id": "web:19349:0004",
+          "fuente": "web",
+          "titulo": "Perseverancia y oración"
+        }
+      ],
+      [
+        {
+          "id": "web:30777:0005",
+          "fuente": "web",
+          "titulo": "Perseverancia y oración"
+        },
+        {
+          "id": "web:19349:0005",
+          "fuente": "web",
+          "titulo": "Perseverancia y oración"
+        }
+      ],
+      [
+        {
+          "id": "web:18671:0007",
+          "fuente": "web",
+          "titulo": "División"
+        },
+        {
+          "id": "web:18188:0008",
+          "fuente": "web",
+          "titulo": "Misión: despojo y entrega"
+        },
+        {
+          "id": "web:19535:0006",
+          "fuente": "web",
+          "titulo": "Búsqueda mutua y liberación"
+        },
+        {
+          "id": "web:16971:0008",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:10195:0007",
+          "fuente": "web",
+          "titulo": "Espíritu vivificante"
+        },
+        {
+          "id": "web:9460:0008",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        },
+        {
+          "id": "web:6243:0008",
+          "fuente": "web",
+          "titulo": "Generosidad en abundancia"
+        }
+      ],
+      [
+        {
+          "id": "web:29351:0002",
+          "fuente": "web",
+          "titulo": "Anima Film Fest 2019"
+        },
+        {
+          "id": "web:6432:0002",
+          "fuente": "web",
+          "titulo": "Cine para el alma"
+        }
+      ],
+      [
+        {
+          "id": "web:29351:0020",
+          "fuente": "web",
+          "titulo": "Anima Film Fest 2019"
+        },
+        {
+          "id": "web:25467:0010",
+          "fuente": "web",
+          "titulo": "Anima Film Fest – 5ta edición"
+        },
+        {
+          "id": "web:13269:0019",
+          "fuente": "web",
+          "titulo": "Anima Film Fest"
+        }
+      ],
+      [
+        {
+          "id": "web:29351:0021",
+          "fuente": "web",
+          "titulo": "Anima Film Fest 2019"
+        },
+        {
+          "id": "web:25467:0011",
+          "fuente": "web",
+          "titulo": "Anima Film Fest – 5ta edición"
+        },
+        {
+          "id": "web:13269:0020",
+          "fuente": "web",
+          "titulo": "Anima Film Fest"
+        }
+      ],
+      [
+        {
+          "id": "web:20915:0003",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        },
+        {
+          "id": "web:10282:0004",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        }
+      ],
+      [
+        {
+          "id": "web:20915:0004",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        },
+        {
+          "id": "web:10282:0005",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        }
+      ],
+      [
+        {
+          "id": "web:20915:0005",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        },
+        {
+          "id": "web:10282:0006",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        }
+      ],
+      [
+        {
+          "id": "web:20915:0006",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        },
+        {
+          "id": "web:10282:0007",
+          "fuente": "web",
+          "titulo": "A imagen de la Trinidad"
+        }
+      ],
+      [
+        {
+          "id": "web:17578:0006",
+          "fuente": "web",
+          "titulo": "La esperanza más humana"
+        },
+        {
+          "id": "web:10115:0006",
+          "fuente": "web",
+          "titulo": "La Ascensión"
+        }
+      ],
+      [
+        {
+          "id": "web:28603:0005",
+          "fuente": "web",
+          "titulo": "Nostalgia y temor"
+        },
+        {
+          "id": "web:14319:0005",
+          "fuente": "web",
+          "titulo": "Santidad añorada y temida"
+        }
+      ],
+      [
+        {
+          "id": "web:28000:0001",
+          "fuente": "web",
+          "titulo": "Nacimiento de la esperanza"
+        },
+        {
+          "id": "web:20141:0001",
+          "fuente": "web",
+          "titulo": "Dios en carne viva"
+        }
+      ],
+      [
+        {
+          "id": "web:27122:0001",
+          "fuente": "web",
+          "titulo": "El simple secreto de la felicidad"
+        },
+        {
+          "id": "web:10064:0004",
+          "fuente": "web",
+          "titulo": "Primer Encuentro de Felicidad"
+        }
+      ],
+      [
+        {
+          "id": "web:27122:0002",
+          "fuente": "web",
+          "titulo": "El simple secreto de la felicidad"
+        },
+        {
+          "id": "web:24220:0005",
+          "fuente": "web",
+          "titulo": "¿Es posible cambiar?"
+        },
+        {
+          "id": "web:10064:0005",
+          "fuente": "web",
+          "titulo": "Primer Encuentro de Felicidad"
+        }
+      ],
+      [
+        {
+          "id": "web:26489:0001",
+          "fuente": "web",
+          "titulo": "¿Quién es Dios? ¿Cómo reconocerlo en nuestra vida?"
+        },
+        {
+          "id": "web:26375:0001",
+          "fuente": "web",
+          "titulo": "La vida cotidiana, ¿puede ser contemplativa?"
+        },
+        {
+          "id": "web:24922:0001",
+          "fuente": "web",
+          "titulo": "Encuentro para personas separadas"
+        }
+      ],
+      [
+        {
+          "id": "web:25809:0001",
+          "fuente": "web",
+          "titulo": "El verdadero Juicio"
+        },
+        {
+          "id": "web:6932:0001",
+          "fuente": "web",
+          "titulo": "A cada instante es el juicio"
+        }
+      ],
+      [
+        {
+          "id": "web:25809:0002",
+          "fuente": "web",
+          "titulo": "El verdadero Juicio"
+        },
+        {
+          "id": "web:6932:0002",
+          "fuente": "web",
+          "titulo": "A cada instante es el juicio"
+        }
+      ],
+      [
+        {
+          "id": "web:25467:0012",
+          "fuente": "web",
+          "titulo": "Anima Film Fest – 5ta edición"
+        },
+        {
+          "id": "web:13269:0021",
+          "fuente": "web",
+          "titulo": "Anima Film Fest"
+        }
+      ],
+      [
+        {
+          "id": "web:24839:0003",
+          "fuente": "web",
+          "titulo": "Ama a tus enemigos"
+        },
+        {
+          "id": "libro:Responder - El tercer paso a la gratitud:0055",
+          "fuente": "libro",
+          "titulo": "Responder - El tercer paso a la gratitud"
+        }
+      ],
+      [
+        {
+          "id": "web:20141:0004",
+          "fuente": "web",
+          "titulo": "Dios en carne viva"
+        },
+        {
+          "id": "web:15390:0004",
+          "fuente": "web",
+          "titulo": "Un pesebre, una noche y una estrella"
+        }
+      ],
+      [
+        {
+          "id": "web:20141:0005",
+          "fuente": "web",
+          "titulo": "Dios en carne viva"
+        },
+        {
+          "id": "web:15390:0005",
+          "fuente": "web",
+          "titulo": "Un pesebre, una noche y una estrella"
+        }
+      ],
+      [
+        {
+          "id": "web:20141:0006",
+          "fuente": "web",
+          "titulo": "Dios en carne viva"
+        },
+        {
+          "id": "web:15390:0006",
+          "fuente": "web",
+          "titulo": "Un pesebre, una noche y una estrella"
+        }
+      ],
+      [
+        {
+          "id": "web:20141:0007",
+          "fuente": "web",
+          "titulo": "Dios en carne viva"
+        },
+        {
+          "id": "web:15390:0007",
+          "fuente": "web",
+          "titulo": "Un pesebre, una noche y una estrella"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0001",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0001",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0002",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0002",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0003",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0003",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0004",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0004",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0005",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0005",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0006",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0006",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:16971:0007",
+          "fuente": "web",
+          "titulo": "Celebrar la eternidad de la vida"
+        },
+        {
+          "id": "web:9460:0007",
+          "fuente": "web",
+          "titulo": "Nueva y eterna creación"
+        }
+      ],
+      [
+        {
+          "id": "web:12817:0004",
+          "fuente": "web",
+          "titulo": "Celebrar la pertenencia"
+        },
+        {
+          "id": "web:12565:0008",
+          "fuente": "web",
+          "titulo": "“Modo Dios”"
+        }
+      ],
+      [
+        {
+          "id": "web:9764:0001",
+          "fuente": "web",
+          "titulo": "Centinelas del mañana"
+        },
+        {
+          "id": "web:9670:0001",
+          "fuente": "web",
+          "titulo": "Disfrutar las alegrías del presente (2)"
+        },
+        {
+          "id": "web:9601:0001",
+          "fuente": "web",
+          "titulo": "Disfrutar las alegrías del presente"
+        },
+        {
+          "id": "web:9511:0001",
+          "fuente": "web",
+          "titulo": "Satisfacción con el pasado (3)"
+        },
+        {
+          "id": "web:9425:0001",
+          "fuente": "web",
+          "titulo": "Satisfacción con el pasado (2)"
+        },
+        {
+          "id": "web:9244:0001",
+          "fuente": "web",
+          "titulo": "Satisfacción con el pasado (1)"
+        },
+        {
+          "id": "web:9243:0001",
+          "fuente": "web",
+          "titulo": "Una plenitud examinada: Material del retiro"
+        }
+      ],
+      [
+        {
+          "id": "web:7385:0001",
+          "fuente": "web",
+          "titulo": "La pregunta ¿Por qué?"
+        },
+        {
+          "id": "web:21722:0001",
+          "fuente": "web",
+          "titulo": "Qué, por qué, cómo"
+        }
+      ],
+      [
+        {
+          "id": "web:7385:0002",
+          "fuente": "web",
+          "titulo": "La pregunta ¿Por qué?"
+        },
+        {
+          "id": "web:21722:0002",
+          "fuente": "web",
+          "titulo": "Qué, por qué, cómo"
+        }
+      ],
+      [
+        {
+          "id": "web:7385:0003",
+          "fuente": "web",
+          "titulo": "La pregunta ¿Por qué?"
+        },
+        {
+          "id": "web:21722:0003",
+          "fuente": "web",
+          "titulo": "Qué, por qué, cómo"
+        }
+      ],
+      [
+        {
+          "id": "web:7385:0004",
+          "fuente": "web",
+          "titulo": "La pregunta ¿Por qué?"
+        },
+        {
+          "id": "web:21722:0004",
+          "fuente": "web",
+          "titulo": "Qué, por qué, cómo"
+        }
+      ],
+      [
+        {
+          "id": "web:7385:0005",
+          "fuente": "web",
+          "titulo": "La pregunta ¿Por qué?"
+        },
+        {
+          "id": "web:21722:0005",
+          "fuente": "web",
+          "titulo": "Qué, por qué, cómo"
+        }
+      ],
+      [
+        {
+          "id": "web:7392:0001",
+          "fuente": "web",
+          "titulo": "La fe y la esperanza"
+        },
+        {
+          "id": "web:21723:0001",
+          "fuente": "web",
+          "titulo": "Fe, esperanza y amor"
+        }
+      ],
+      [
+        {
+          "id": "web:7392:0002",
+          "fuente": "web",
+          "titulo": "La fe y la esperanza"
+        },
+        {
+          "id": "web:21723:0002",
+          "fuente": "web",
+          "titulo": "Fe, esperanza y amor"
+        }
+      ],
+      [
+        {
+          "id": "web:7394:0001",
+          "fuente": "web",
+          "titulo": "El amor"
+        },
+        {
+          "id": "web:21723:0007",
+          "fuente": "web",
+          "titulo": "Fe, esperanza y amor"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0001",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0001",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0002",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0002",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0003",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0003",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0004",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0004",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0005",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0005",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0006",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0006",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0007",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0007",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "web:7396:0008",
+          "fuente": "web",
+          "titulo": "El ego y el verdadero Ser"
+        },
+        {
+          "id": "web:21724:0008",
+          "fuente": "web",
+          "titulo": "El ego y nuestro verdadero Ser"
+        }
+      ],
+      [
+        {
+          "id": "libro:Detenernos - El primer paso a la gratitud:0001",
+          "fuente": "libro",
+          "titulo": "Detenernos - El primer paso a la gratitud"
+        },
+        {
+          "id": "libro:Responder - El tercer paso a la gratitud:0001",
+          "fuente": "libro",
+          "titulo": "Responder - El tercer paso a la gratitud"
+        }
+      ],
+      [
+        {
+          "id": "libro:Detenernos - El primer paso a la gratitud:0002",
+          "fuente": "libro",
+          "titulo": "Detenernos - El primer paso a la gratitud"
+        },
+        {
+          "id": "libro:Mirar - El segundo paso a la gratitud:0002",
+          "fuente": "libro",
+          "titulo": "Mirar - El segundo paso a la gratitud"
+        }
+      ],
+      [
+        {
+          "id": "libro:Detenernos - El primer paso a la gratitud:0003",
+          "fuente": "libro",
+          "titulo": "Detenernos - El primer paso a la gratitud"
+        },
+        {
+          "id": "libro:Responder - El tercer paso a la gratitud:0003",
+          "fuente": "libro",
+          "titulo": "Responder - El tercer paso a la gratitud"
+        }
+      ]
+    ],
+    "mismo_arranque_grupos": 350
+  }
+}

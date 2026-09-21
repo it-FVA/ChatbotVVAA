@@ -1,0 +1,188 @@
+{
+  "id": "6lvDPDR1xsk",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=6lvDPDR1xsk",
+  "titulo": "¿Qué le ocurre a nuestra cultura? - Alan Watts",
+  "fecha": "2021-06-15",
+  "duracion_seg": 263,
+  "canal": "Vivir Agradecidos",
+  "vistas": 396,
+  "descripcion": "En este video, Alan Watts presenta un crudo análisis de la cultura moderna. Un llamado a tomar conciencia sobre el mundo que hemos construido en base a la explotación irresponsable de recursos, el consumo desmedido y el aislamiento.",
+  "miniatura": "https://i.ytimg.com/vi/6lvDPDR1xsk/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AH-BIAC6AKKAgwIABABGGUgWihJMA8=&rs=AOn4CLDHstr-hamtQxHUcmwADeTDcWuKGg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T19:00:31",
+  "idioma": "en",
+  "texto": "Why is it that we don't seem to be able to adjust ourselves to the physical environment without destroying it? Why is it that in a way, uh, this culture represents in a unique fashion the law of diminishing returns, that our success is a failure, that we are building up, in other words, uh, an enormous technological civilization, which seems to promise the fulfillment of every wish almost at the touch of a button. And yet, as in so many fairy tales, when the wishes finally materialize, they're like fairy gold. They're not really material at all. In other words, so many of our products, our cars, our homes, our clothing, our food, it looks as if it were really the instant creation of pure thought. That is to say, it's thoroughly insubstantial, lacking in what the connoisseur of wine calls body. And in so many other ways, the riches that we produce are ephemeral. And as a result of that, we're frustrated. We're terribly frustrated. We feel that the only thing is to go on getting more and more. And as a result of that, the whole landscape begins to look like the nursery of a spoiled child who's got too many toys and is bored with them and throws them away as fast as he gets them, plays them for a few minutes. Also, we're dedicated to a tremendous war on the material, the basic material dimensions of time and space. We want to obliterate their limitations. We want to get everything done as fast as possible. We want to convert the rhythms and the skills of work into cash, which indeed you can buy something with, but you can't eat it, and then rush home to get away from work and begin the real business of life, to enjoy ourselves. You know, for the vast majority of American families, the— what seems to be the real point of life, what you rush home to get to, is to watch an electronic reproduction of life. You can't touch it. It doesn't smell, and it has no taste. You might think that people getting home to the real point of life in a robust material culture would go home to a colossal banquet or an orgy of lovemaking or a riot of music and dancing. But nothing of the kind. It turns out to be this purely passive contemplation of a twittering screen. You see mile after mile of darkened houses with that that little electronic screen flickering in the room. Everybody isolated, watching this thing, and thus in real— in no real communion with each other at all. And this isolation of people into a private world of their own is really the creation of a mindless crowd. And so we don't get with each other, except for public expressions of getting rid of our hostility, like football or, um, prize fighting. And, uh, even in the spectacles one sees on this television, uh, it's perfectly proper to exhibit people slugging and slaying each other, but oh dear, no, not people loving each other, except in a rather restrained way. Uh, one can only draw the conclusion that the assumption underlying this is that, uh, expressions of physical love are far more dangerous than expressions of physical hatred. And it seems to me that a culture that has that sort of assumption is basically crazy and devoted, unintentionally indeed, but nevertheless in fact devoted, not to survival, but to the actual destruction of life.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1554,
+      "fin_ms": 11750,
+      "texto": "Why is it that we don't seem to be able to adjust ourselves to the physical environment without destroying it?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 13240,
+      "fin_ms": 39361,
+      "texto": "Why is it that in a way, uh, this culture represents in a unique fashion the law of diminishing returns, that our success is a failure, that we are building up, in other words, uh, an enormous technological civilization, which seems to promise the fulfillment of every wish almost at the touch of a button."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 40936,
+      "fin_ms": 47218,
+      "texto": "And yet, as in so many fairy tales, when the wishes finally materialize, they're like fairy gold."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 47314,
+      "fin_ms": 49001,
+      "texto": "They're not really material at all."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 50094,
+      "fin_ms": 65368,
+      "texto": "In other words, so many of our products, our cars, our homes, our clothing, our food, it looks as if it were really the instant creation of pure thought."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 65692,
+      "fin_ms": 72793,
+      "texto": "That is to say, it's thoroughly insubstantial, lacking in what the connoisseur of wine calls body."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 74199,
+      "fin_ms": 81506,
+      "texto": "And in so many other ways, the riches that we produce are ephemeral."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 81988,
+      "fin_ms": 83917,
+      "texto": "And as a result of that, we're frustrated."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 83965,
+      "fin_ms": 85090,
+      "texto": "We're terribly frustrated."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 85749,
+      "fin_ms": 88782,
+      "texto": "We feel that the only thing is to go on getting more and more."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 90680,
+      "fin_ms": 102740,
+      "texto": "And as a result of that, the whole landscape begins to look like the nursery of a spoiled child who's got too many toys and is bored with them and throws them away as fast as he gets them, plays them for a few minutes."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 104620,
+      "fin_ms": 112349,
+      "texto": "Also, we're dedicated to a tremendous war on the material, the basic material dimensions of time and space."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 114111,
+      "fin_ms": 116612,
+      "texto": "We want to obliterate their limitations."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 118468,
+      "fin_ms": 120501,
+      "texto": "We want to get everything done as fast as possible."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 120550,
+      "fin_ms": 137198,
+      "texto": "We want to convert the rhythms and the skills of work into cash, which indeed you can buy something with, but you can't eat it, and then rush home to get away from work and begin the real business of life, to enjoy ourselves."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 138620,
+      "fin_ms": 153473,
+      "texto": "You know, for the vast majority of American families, the— what seems to be the real point of life, what you rush home to get to, is to watch an electronic reproduction of life."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 154361,
+      "fin_ms": 155119,
+      "texto": "You can't touch it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 155844,
+      "fin_ms": 157887,
+      "texto": "It doesn't smell, and it has no taste."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 159560,
+      "fin_ms": 170454,
+      "texto": "You might think that people getting home to the real point of life in a robust material culture would go home to a colossal banquet or an orgy of lovemaking or a riot of music and dancing."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 171215,
+      "fin_ms": 172284,
+      "texto": "But nothing of the kind."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 173159,
+      "fin_ms": 179593,
+      "texto": "It turns out to be this purely passive contemplation of a twittering screen."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 181298,
+      "fin_ms": 189535,
+      "texto": "You see mile after mile of darkened houses with that that little electronic screen flickering in the room."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 190133,
+      "fin_ms": 198575,
+      "texto": "Everybody isolated, watching this thing, and thus in real— in no real communion with each other at all."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 200015,
+      "fin_ms": 206348,
+      "texto": "And this isolation of people into a private world of their own is really the creation of a mindless crowd."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 208197,
+      "fin_ms": 215899,
+      "texto": "And so we don't get with each other, except for public expressions of getting rid of our hostility, like football or, um, prize fighting."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 218815,
+      "fin_ms": 233608,
+      "texto": "And, uh, even in the spectacles one sees on this television, uh, it's perfectly proper to exhibit people slugging and slaying each other, but oh dear, no, not people loving each other, except in a rather restrained way."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 234218,
+      "fin_ms": 246216,
+      "texto": "Uh, one can only draw the conclusion that the assumption underlying this is that, uh, expressions of physical love are far more dangerous than expressions of physical hatred."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 247710,
+      "fin_ms": 261383,
+      "texto": "And it seems to me that a culture that has that sort of assumption is basically crazy and devoted, unintentionally indeed, but nevertheless in fact devoted, not to survival, but to the actual destruction of life."
+    }
+  ],
+  "transcript_id": "19d88d64-78c9-44fb-ae2f-6ecfa1b2fb7c"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "3wyugFb_ews",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=3wyugFb_ews",
+  "titulo": "Descubre la gratitud: Claves para nuestra transformación",
+  "fecha": "2019-12-28",
+  "duracion_seg": 46,
+  "canal": "Vivir Agradecidos",
+  "vistas": 352,
+  "descripcion": "Conversaciones entre Br. David Steindl-Rast y Christian Plebst. Un curso online que presenta un trascendente encuentro entre mente y corazón, oriente y occidente, ciencia y espiritualidad que nos invita a disfrutar cada momento como especial y único.",
+  "miniatura": "https://i.ytimg.com/vi/3wyugFb_ews/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:31:32",
+  "idioma": "es",
+  "texto": "Bienvenidos, quisiera invitarlos a una serie de conversaciones con Brother David Steindl-Rast. Vamos a estar hablando sobre gratitud, sobre prácticas de gratitud, sobre educación, sobre la aplicación de todos los conocimientos que hoy tenemos sobre inteligencia emocional a edades más tempranas, sobre lo que son las prácticas de atención plena y mindfulness, y especialmente relacionadas a lo que es la crianza.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 96,
+      "fin_ms": 6155,
+      "texto": "Bienvenidos, quisiera invitarlos a una serie de conversaciones con Brother David Steindl-Rast."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 6267,
+      "fin_ms": 26097,
+      "texto": "Vamos a estar hablando sobre gratitud, sobre prácticas de gratitud, sobre educación, sobre la aplicación de todos los conocimientos que hoy tenemos sobre inteligencia emocional a edades más tempranas, sobre lo que son las prácticas de atención plena y mindfulness, y especialmente relacionadas a lo que es la crianza."
+    }
+  ],
+  "transcript_id": "541d2af3-ea33-4753-977a-fa5dee7d4bfb"
+}

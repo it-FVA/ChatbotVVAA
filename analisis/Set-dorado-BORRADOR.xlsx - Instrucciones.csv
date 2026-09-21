@@ -1,0 +1,12 @@
+,Set dorado — BORRADOR para validar (candidatos generados por el sistema)
+,
+,Qué es esto
+,"Un primer borrador de casos para el conjunto dorado. El sistema propuso, por cada consulta, los pasajes candidatos (sacados del corpus real). El trabajo del panel NO es escribir de cero, sino VALIDAR: decir si cada pasaje candidato es una buena respuesta o no. Mucho más rápido."
+,
+,Cómo validar (hoja 'Borrador')
+,"• En la columna Validación, elegí para cada pasaje: OK (es correcto), cambiar (sirve pero hay uno mejor) o sacar (no corresponde)."
+,"• Si falta un pasaje importante que el sistema no trajo, agregalo en una fila nueva con el mismo N° de consulta."
+,"• Usá Comentario para aclaraciones (ej: 'es de un facilitador, no de Br. David')."
+,• Los candidatos se filtraron a material de Br. David. La ubicación (pág./minuto) es aproximada: la frase distintiva es lo que permite ubicar el pasaje exacto.
+,
+,Meta final: 80-120 consultas. Este borrador trae ~50 para arrancar; se amplía fácil.

@@ -1,0 +1,212 @@
+{
+  "id": "yOaWLhbu5Do",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=yOaWLhbu5Do",
+  "titulo": "Brother David y Thich Nhat Hanh sobre la paz (parte 1)",
+  "fecha": "2022-01-22",
+  "duracion_seg": 267,
+  "canal": "Vivir Agradecidos",
+  "vistas": 2989,
+  "descripcion": "Dos viejos amigos (un monje benedictino y un monje budista) comparten recuerdos, opiniones, esperanzas... En esta primera parte, el hermano David Steindl-Rast y Thich Nhat Hanh hablan de sus esfuerzos comunes por la paz, evocando cómo participaron juntos en una marcha contra la proliferación de armas nucleares.",
+  "miniatura": "https://i.ytimg.com/vi_webp/yOaWLhbu5Do/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T10:11:29",
+  "idioma": "en",
+  "texto": "I don't remember how it started, but whenever somebody tells me, \"I'm going to visit Thay, or visit Plum Village,\" then I just take a piece of paper and I put my hand and I draw the outline and I send it to you. I completely forgot where we met for the first time and how we met. It's in the mid-'60s. I got a phone call from the Buddhist Peace Fellowship and they said Thich Nhat Hanh is coming through New York, he's just changing planes in New Jersey, and would you want to entertain him there while he's in the airport? So I went to the airport in New Jersey. I remember. And you wrote a poem on a napkin for me. But I remember one time when we were together in at Columbia University. That was the time when you were there. And Dan Berrigan, the peace activist, was celebrating the Eucharist in the little room that I had rented there. And then you came and you recited the Heart Sutra. Mm-hmm. Do you remember when we walked together with a small group of people? We were protesting against nuclear proliferation in New York in '82. I think we were a group of 60 people only, and we had a flag, and they invited me to join the march, and I said that, well, I would join if they allow me to walk peacefully. So we organized a group, We walked so peacefully that many people behind us got angry. There was about half a million people walking on that day. They shouted from behind, \"Can't you walk?\" Some of them overtook us and looked back at us. They saw the way we walked and they transformed. We are doing peace, we are not demanding peace. If you are not able to be peaceful and happy in every step, the peace march is not a peace march. And then the organizers said, \"We show you a shortcut,\" and all of a sudden we were again at the head of the line, and all the people that had passed us by were coming from behind and were passing us by again and looking, how did we do it? They get here all of a sudden. The peace movement should be a practice community. Peace is a practice. When you organize a group of people and asking for peace, that's not enough. And sometimes you do it violently and with a lot of anger. And the peace movement during the Vietnam War was not very peaceful. In the beginning, it went well, but after having tried for a few years and not seeing any effect, they began to be impatient. They get angry, angrier and angrier, and finally they wanted victory of one side over the other side. So that is not really a peace movement. I think a peace movement should be a community of practice where people live together in brotherhood, sisterhood.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 38700,
+      "fin_ms": 53390,
+      "texto": "I don't remember how it started, but whenever somebody tells me, \"I'm going to visit Thay, or visit Plum Village,\" then I just take a piece of paper and I put my hand and I draw the outline and I send it to you."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 55006,
+      "fin_ms": 59812,
+      "texto": "I completely forgot where we met for the first time and how we met."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 59892,
+      "fin_ms": 60699,
+      "texto": "It's in the mid-'60s."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 61672,
+      "fin_ms": 80102,
+      "texto": "I got a phone call from the Buddhist Peace Fellowship and they said Thich Nhat Hanh is coming through New York, he's just changing planes in New Jersey, and would you want to entertain him there while he's in the airport?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 80407,
+      "fin_ms": 82346,
+      "texto": "So I went to the airport in New Jersey."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 82490,
+      "fin_ms": 83388,
+      "texto": "I remember."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 84093,
+      "fin_ms": 86929,
+      "texto": "And you wrote a poem on a napkin for me."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 87234,
+      "fin_ms": 93561,
+      "texto": "But I remember one time when we were together in at Columbia University."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 93641,
+      "fin_ms": 95289,
+      "texto": "That was the time when you were there."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 95741,
+      "fin_ms": 103511,
+      "texto": "And Dan Berrigan, the peace activist, was celebrating the Eucharist in the little room that I had rented there."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 104218,
+      "fin_ms": 107030,
+      "texto": "And then you came and you recited the Heart Sutra."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 107416,
+      "fin_ms": 109345,
+      "texto": "Mm-hmm."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 112894,
+      "fin_ms": 117629,
+      "texto": "Do you remember when we walked together with a small group of people?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 117759,
+      "fin_ms": 124078,
+      "texto": "We were protesting against nuclear proliferation in New York in '82."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 124769,
+      "fin_ms": 141817,
+      "texto": "I think we were a group of 60 people only, and we had a flag, and they invited me to join the march, and I said that, well, I would join if they allow me to walk peacefully."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 142861,
+      "fin_ms": 150845,
+      "texto": "So we organized a group, We walked so peacefully that many people behind us got angry."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 151664,
+      "fin_ms": 154411,
+      "texto": "There was about half a million people walking on that day."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 155856,
+      "fin_ms": 164819,
+      "texto": "They shouted from behind, \"Can't you walk?\" Some of them overtook us and looked back at us."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 165093,
+      "fin_ms": 169349,
+      "texto": "They saw the way we walked and they transformed."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 170565,
+      "fin_ms": 173028,
+      "texto": "We are doing peace, we are not demanding peace."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 174026,
+      "fin_ms": 180733,
+      "texto": "If you are not able to be peaceful and happy in every step, the peace march is not a peace march."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 182837,
+      "fin_ms": 198927,
+      "texto": "And then the organizers said, \"We show you a shortcut,\" and all of a sudden we were again at the head of the line, and all the people that had passed us by were coming from behind and were passing us by again and looking, how did we do it?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 199240,
+      "fin_ms": 201048,
+      "texto": "They get here all of a sudden."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 202920,
+      "fin_ms": 206777,
+      "texto": "The peace movement should be a practice community."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 208152,
+      "fin_ms": 209167,
+      "texto": "Peace is a practice."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 209747,
+      "fin_ms": 217195,
+      "texto": "When you organize a group of people and asking for peace, that's not enough."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 217684,
+      "fin_ms": 221705,
+      "texto": "And sometimes you do it violently and with a lot of anger."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 223160,
+      "fin_ms": 231223,
+      "texto": "And the peace movement during the Vietnam War was not very peaceful."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 231738,
+      "fin_ms": 241692,
+      "texto": "In the beginning, it went well, but after having tried for a few years and not seeing any effect, they began to be impatient."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 242244,
+      "fin_ms": 250009,
+      "texto": "They get angry, angrier and angrier, and finally they wanted victory of one side over the other side."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 251022,
+      "fin_ms": 254301,
+      "texto": "So that is not really a peace movement."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 255089,
+      "fin_ms": 266050,
+      "texto": "I think a peace movement should be a community of practice where people live together in brotherhood, sisterhood."
+    }
+  ],
+  "transcript_id": "5d08a1af-0bff-4064-89b9-9d98e2f6e2bb"
+}

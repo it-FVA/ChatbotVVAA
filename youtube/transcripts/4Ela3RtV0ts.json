@@ -1,0 +1,68 @@
+{
+  "id": "4Ela3RtV0ts",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=4Ela3RtV0ts",
+  "titulo": "La gratitud como puerta hacia la presencia - Brother David Steindl-Rast",
+  "fecha": "2025-03-05",
+  "duracion_seg": 69,
+  "canal": "Vivir Agradecidos",
+  "vistas": 772,
+  "descripcion": "En esta conversación, Brother David reflexiona sobre la gratitud, la vida, la presencia y el misterio que nos rodea. A través de sus palabras, invita a los oyentes a explorar la conexión entre la vida y la presencia, enfatizando la importancia de la confianza y el amor en nuestras interacciones con el mundo. En esta conversación, explora la naturaleza de la vida como una historia que todos compartimos, la búsqueda del verdadero yo, y la importancia de vivir en el presente. También aborda el ego y el miedo en la sociedad, y cómo construir un mundo basado en la confianza y la interdependencia. \n\nCapítulos\n00:00\nIntroducción y Gratitud\n04:54\nReflexiones sobre la Vida y la Presencia\n11:57\nEl Misterio de la Vida\n18:10\nConfianza y Coraje en la Vida\n23:02\nLa Importancia de la Presencia y el Amor\n26:31\nLa Historia de Nuestra Vida\n28:04\nLa Búsqueda del Verdadero Yo\n30:26\nLa Relación entre el Yo y el Mismo\n32:22\nRoles y la Unidad del Ser\n34:38\nEl Momento Presente y la Oportunidad\n36:45\nLa Importancia del Ahora\n37:49\nEl Ego y el Miedo en la Sociedad\n39:16\nConstruyendo un Mundo de Confianza\n42:43\nInterdependencia y Redes Sociales\n44:32\nLa Vida como Regalo\n46:59\nAgradecimiento y Oportunidades\n50:52\nCreando un Mundo Mejor",
+  "miniatura": "https://i.ytimg.com/vi/4Ela3RtV0ts/maxresdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T00:41:31",
+  "idioma": "en",
+  "texto": "In order to really go into the silence, we need courage, we need trust. That is the first and most important thing that we need in order to open ourselves to life: trust in life. That is very difficult, but it is the only way in which we can live, because the opposite is— Fear. That— those are the great— two great choices we have in life, the only basic choice: will I trust or will I fear? Will I trust life or will I fear? And by all means, let's make sure that we don't confuse fear with anxiety. Life is full of anxiety. Anxiety is inevitable in life, but fear is resistance against this anxiety, while trust goes through it.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 432,
+      "fin_ms": 9453,
+      "texto": "In order to really go into the silence, we need courage, we need trust."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 10046,
+      "fin_ms": 18602,
+      "texto": "That is the first and most important thing that we need in order to open ourselves to life: trust in life."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 19323,
+      "fin_ms": 29115,
+      "texto": "That is very difficult, but it is the only way in which we can live, because the opposite is— Fear."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 30142,
+      "fin_ms": 42429,
+      "texto": "That— those are the great— two great choices we have in life, the only basic choice: will I trust or will I fear?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 43071,
+      "fin_ms": 45413,
+      "texto": "Will I trust life or will I fear?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 45782,
+      "fin_ms": 52054,
+      "texto": "And by all means, let's make sure that we don't confuse fear with anxiety."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 52856,
+      "fin_ms": 54845,
+      "texto": "Life is full of anxiety."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 55648,
+      "fin_ms": 69255,
+      "texto": "Anxiety is inevitable in life, but fear is resistance against this anxiety, while trust goes through it."
+    }
+  ],
+  "transcript_id": "29f3b161-6164-4045-adbb-d46367181064"
+}

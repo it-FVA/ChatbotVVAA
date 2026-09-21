@@ -1,0 +1,116 @@
+{
+  "id": "0MZmiVyo31E",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=0MZmiVyo31E",
+  "idioma": "en",
+  "titulo": "Br. David en la Patagonia: Detenernos, mirar y responder",
+  "fecha": "2026-06-10",
+  "duracion_seg": 66,
+  "canal": "Vivir Agradecidos",
+  "vistas": 200,
+  "descripcion": "Durante su visita a la Patagonia argentina en 2014, Br. David compartió su \"receta\" para una vida agradecida y feliz: detenernos, mirar y responder.",
+  "miniatura": "https://i.ytimg.com/vi/0MZmiVyo31E/maxresdefault.jpg",
+  "texto": "What we all long for as human beings, what we really want, is to learn to be happy all the time, to live happily and to live with joy. And for this, there is a method, there is a way of learning it. And the method is very simple. It's just stop, look, go. If you don't stop, We miss the present moment. We are already with our mind way ahead of ourselves, or we still hanging on to the past with our thoughts. We are not in the present moment. So we have to stop. We have to learn to stop. If we stop, we also look, look at this present moment, look at all the gifts that are given to us. That is the second part. And the third part is Go! Do something with it. It's given to you so that you may enjoy it, that you may do something. So these three things have to come together: stop, look, go. That is the method for grateful living.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 32,
+      "fin_ms": 9897,
+      "texto": "What we all long for as human beings, what we really want, is to learn to be happy all the time, to live happily and to live with joy."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 10852,
+      "fin_ms": 16874,
+      "texto": "And for this, there is a method, there is a way of learning it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17652,
+      "fin_ms": 19870,
+      "texto": "And the method is very simple."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20160,
+      "fin_ms": 23778,
+      "texto": "It's just stop, look, go."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 24581,
+      "fin_ms": 28238,
+      "texto": "If you don't stop, We miss the present moment."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 28318,
+      "fin_ms": 34706,
+      "texto": "We are already with our mind way ahead of ourselves, or we still hanging on to the past with our thoughts."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 35685,
+      "fin_ms": 37225,
+      "texto": "We are not in the present moment."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 37787,
+      "fin_ms": 38911,
+      "texto": "So we have to stop."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 39151,
+      "fin_ms": 40596,
+      "texto": "We have to learn to stop."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 41799,
+      "fin_ms": 48764,
+      "texto": "If we stop, we also look, look at this present moment, look at all the gifts that are given to us."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 49246,
+      "fin_ms": 50562,
+      "texto": "That is the second part."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 50867,
+      "fin_ms": 52873,
+      "texto": "And the third part is Go!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 53178,
+      "fin_ms": 54399,
+      "texto": "Do something with it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 54816,
+      "fin_ms": 58493,
+      "texto": "It's given to you so that you may enjoy it, that you may do something."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 59120,
+      "fin_ms": 63375,
+      "texto": "So these three things have to come together: stop, look, go."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 63472,
+      "fin_ms": 65912,
+      "texto": "That is the method for grateful living."
+    }
+  ],
+  "transcript_id": "fe758d0e-f429-4323-b94f-1e464b2f21c9",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-11T18:44:20"
+}
