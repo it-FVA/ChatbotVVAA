@@ -1,0 +1,35 @@
+N°,Consulta (textual),Quién,Fecha,Tipo,Ya en el set dorado como,Observación
+R01,"quiero que me traigas videos de brother david hablando de confianza en la vida o de esperanza. tienen que ser videos breves de no mas de 2 minutos",amalia,2026-09-02,clip,#13 / #34,Pide filtro de duración (<2 min). El set dorado no tiene consultas con restricción de formato
+R02,"que dice brother david sobre trust in life, tenes algun video?",amalia,2026-09-02,clip,#13,Consulta en inglés mezclado con español
+R03,"que tenes de brotehr david sobnre la esperanza y la confianza aunque no sean videos",amalia,2026-09-02,pregunta,#13 / #33,
+R04,"quiero que sean de brother david, no de personas que hablan sobre eso",amalia,2026-09-02,filtro de autor,—,Es una corrección al bot: lo anterior trajo material que no era de Br. David
+R05,"necesito encontrar contenidos vinculados a la primavera para promocionar el evento la espiral de la vida […] puede ser de brother david, de gustavo rodio o de andy saporiti",amalia,2026-09-02,material,#43,Pide varios autores explícitamente
+R06,"quiero contenido de brother david sobre celebrate, accept, apreciatetion of what it is",amalia,2026-09-07,material,—,Reformulación en inglés de la anterior: 'celebrar lo que es'
+R07,"QUIERO ALGUNA LECTURA O MEDITACION VINCULADA A: DECIR SI A LA VIDA / ACEPTAR / ACEPTAR LO DIFICIL / TRANSITAR LOS DOLORES",amalia,2026-09-08,material,#6 / #31 (parcial),
+R08,"ecos tiene un episodio cuyo titulo es justamente decir si a la vida..",amalia,2026-09-08,búsqueda por título,—,El bot dijo que no existía. Está en el corpus con ese título exacto. Caso documentado en ESTADO.md
+R09,"que articulos, videos o cualquier otro material tenemos para abordar la pregunta por un cierre de año",amalia,2026-09-08,material,—,Tema no cubierto por el set dorado (cierre de año / transición)
+R10,"quiero armar un retiro espiritual de 2 dias alrededor del tema ""confianza plena en la vida"" […] armar un temario y una dinamica",beto,2026-09-03,material,#13 / #34 (parcial),Pedido compuesto: temario + material
+R11,"me gustaria me hagas una lista de frases, videos o parrafos que desarrollan bien esa relacion [gratitud y confianza plena en la vida]",beto,2026-09-03,pregunta,—,Relación entre dos temas; el set dorado no tiene consultas de relación entre temas
+R12,"aue dice Br David sobre la reencarnacion?",beto,2026-09-03,pregunta,—,Tema no cubierto
+R13,"Pensamientos textuales de br david",lizzie,2026-09-04,cita textual,—,Pide textualidad. Mismo patrón que Franco 2/9 ('frase textual entre comillas')
+R14,"Que podría compartir de los pensamientos de Br David que nos motiven como comunidad a poner en practica el go",lizzie,2026-09-04,material,#9,'go' = responder. Usa el término en inglés
+R15,"Una apertura de conciencia donde mi propuesta me lleve a darme cuenta que todos somos parre de una misma familia",lizzie,2026-09-04,material,#16,
+R16,"Un fragmento de texto donde se hable de CULTIVAR LA ESPERANZA",julian,2026-09-07,pregunta,#33 (parcial),
+R17,"Genera 30 ideas de publicaciones sobre La Gratitud como acciones concretas. Entrega el resultado en una tabla",julian,2026-09-08,generación,—,No es búsqueda: pide generación de contenido. Fuera del alcance del set dorado
+R18,"bio de Andy Saporiti",julian,2026-09-11,pregunta,—,Pide un dato, no un pasaje. Tema no cubierto
+R19,"video del brother david hablando sobre la primavera",julian,2026-09-15,clip,#43,
+R20,"Tomar los videos La Pausa de los Viernes - Andrea Saporiti 25/8 / Fabiana Fondevila - El Don de Florecer y buscar si hay algunos fragmento donde se hable de la primavera, los ciclos",julian,2026-09-15,búsqueda dentro de un video,—,Busca dentro de videos nombrados. El sistema hoy no filtra por título de video
+R21,"especificarme que fragmento de los videos es el que me estás indicando para yo poder cortarlos",julian,2026-09-15,ubicación,—,Pide minuto exacto para cortar. Necesidad de precisión de ubicación
+R22,"Audios de David sobre propósito o purpose",patricio,2026-09-15,clip,#48 (parcial),
+R23,"Identidad solo en David",patricio,2026-09-15,filtro de autor,#23 (parcial),'solo en David' = filtro de autor explícito
+R24,"Haceme una campaña sobre el compromiso social en Brother David",patricio,2026-09-17,material,#7 (parcial),
+R25,"buscar de compromiso más allá del uno a uno",patricio,2026-09-17,pregunta,—,Refinamiento de la anterior
+R26,"textos, videos y audios de Br. David donde habla de la diferencia entre sentido y propósito",patricio,2026-09-17,distinción,—,Distinción #17 de la taxonomía
+R27,"Cómo diferencia Brother David Gratefulness from positive thinking",patricio,2026-09-18,distinción,#3,Distinción #16 de la taxonomía
+R28,"Cómo distingue Brother David sorpresa de novedad",patricio,2026-09-18,distinción,—,Distinción #20
+R29,"Cómo distingue Brother David la oración de los rezos",patricio,2026-09-18,distinción,#19 (parcial),Distinción #19
+R30,"Cómo diferencia Brother David obediencia de sumisión o de seguir órdenes de otro u otros",patricio,2026-09-18,distinción,#22,Distinción #18
+R31,"cómo distingue David pobreza voluntaria de Miseria",patricio,2026-09-19,distinción,—,Distinción #22 (la que sigue sin texto en la taxonomía)
+R32,"Cómo distingue Brother David confianza de certeza",patricio,2026-09-19,distinción,—,Distinción #21
+R33,"Como distingue Brother David tener lo suficiente de acumulación?",patricio,2026-09-19,distinción,—,Distinción #23
+R34,"material para el día del voluntariado",franco,2026-09-11,material,#29,Caso de Beto. Única consulta de Franco incluida: es un pedido real de Beto, no una prueba

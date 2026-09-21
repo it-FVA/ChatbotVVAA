@@ -145,11 +145,16 @@ La "**Julia**" que aparece en las notas de reunión a cargo de los formatos y la
 
 | Qué | Dónde |
 |---|---|
-| Corpus, pipeline, análisis | `Downloads\fva-transcripcion` (este repo) |
-| App / chatbot | `Documents\GitHub\ChatbotVVAA` → https://chatbotvvaa.streamlit.app/ |
+| Corpus, pipeline, análisis | `Downloads\fva-transcripcion` → **github.com/it-FVA/fva-transcripcion** (privado, desde 21/9) |
+| App / chatbot | `Documents\GitHub\ChatbotVVAA` → github.com/it-FVA/ChatbotVVAA → https://chatbotvvaa.streamlit.app/ |
+| **Taxonomía v0.2 — MAESTRO** | **Google Sheet creado el 21/9, dueño Franco:** https://docs.google.com/spreadsheets/d/1_bJHpAHMIGyQ582SVRQgV3oCqlF0o5Y5HB3jReGkzhw — nace del xlsx fusionado (Amalia temas 1-6 + 7 distinciones de Pato #16-21 y #23; la #22 sigue vacía). Ojo: hasta ese día la v0.2 **nunca fue un Sheet compartido**, siempre circuló como `.xlsx` por mail (el único Sheet de Amalia es la v0.1). Los `.xlsx` en `analisis/` son fotos con fecha. Pato edita ahí; nadie manda archivos |
+| Material nuevo (PDFs, conferencias) | Drive → `fva-transcripcion/Material para el corpus` (creada 21/9, dueño Franco). Compartir a Pato y Beto |
+| `youtube/crudos` (660 MB, fuera de git) + `fragmentos_openai.npy` | Drive personal de Franco (respaldo 21/9) |
 | Destino final de la app | `herramienta.vivir-agradecidos.org`, con login para asesores |
-| Planilla del corpus / inventario | Google Sheets, compartida a Beto |
-| Validación de facetas · Set dorado | Google Sheets, para el panel |
+| **Carpeta maestra del equipo** | Drive → **FVA · Automatización de contenidos** (creada 21/9, dueño Franco): https://drive.google.com/drive/folders/1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh. Regla: si está acá, es la versión viva; lo que está en `analisis/` es foto |
+| Set dorado — 50 consultas | Sheet en la carpeta maestra (convertido 21/9 desde el xlsx): https://docs.google.com/spreadsheets/d/1HeUiuNwTyTswcCUQFa1cTdYr-8o36mtmWh0n20PxRIU — **0 de 200 candidatos validados** al 21/9 |
+| Validación de facetas | Sheet en la carpeta maestra: https://docs.google.com/spreadsheets/d/1XKRa_ymiawEJ0dRqDI6N9V0W8eK1thYc0PqWygaL5ng — **0 de 242 filas validadas** al 21/9 |
+| Inventario de material | Sheet en la carpeta maestra: https://docs.google.com/spreadsheets/d/1NEAWoTQJGG_wvgs8OwQwv4ormglo7IgrGyV8eI_SKf4 |
 | 591 frases | Google Drive (armado por Amalia) |
 | Canal de trabajo | Slack #automatización-de-contenidos |
 
