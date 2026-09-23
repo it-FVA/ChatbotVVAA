@@ -102,4 +102,4 @@ La mayoría de estos están atrapados en páginas huérfanas (181 de las 205 no 
 
 | Fecha | Tanda | Quién | Resultado |
 |---|---|---|---|
-| | | | |
+| 23/9/2026 23:50 | Adelanto de seguridad: **Cleverwise Daily Quotes** y **amr shortcode any widget** desactivados (no borrados) en producción, por vulnerabilidades abiertas desde may-2025 y cero uso | Franco (autorizó) / Claude (ejecutó) | Producción: 66 instalados, 54 activos, 12 inactivos. Portada, artículo, Círculo, Contacto y Quiénes somos: 200, cabecera y pie presentes, sin shortcodes crudos. Escáner: quedan 3 riesgos (jQuery Migrate, Perfit WooCommerce → tanda B; MEC → espera a Julián). |
