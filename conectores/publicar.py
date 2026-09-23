@@ -145,17 +145,23 @@ def subir_imagen_wordpress(cfg, ruta_o_bytes, nombre, titulo="", etiquetas=None,
     return {"ok": True, "modo": modo, "url": r.get("source_url"), "id": r["id"]}
 
 
-def publicar_wordpress(cfg, titulo, contenido_html, imagen_id=None, categorias=None, quien=""):
+def publicar_wordpress(cfg, titulo, contenido_html, imagen_id=None, categorias=None, quien="", fecha=None):
     """
     Crea una entrada. Según el modo:
       apagado  -> no hace nada
       simulado -> devuelve la pieza armada, no llama a la API
       borrador -> crea la entrada con status=draft (no sale por newsletter)
       real     -> status=publish (sale por newsletter si el sitio lo tiene activo)
+                  con `fecha` futura -> status=future: WordPress la publica solo ese día (Frase del día)
+    `fecha`: "AAAA-MM-DDTHH:MM:SS" en la hora del sitio. En borrador la fecha queda guardada pero no publica.
     Devuelve {"ok", "modo", "estado", "id", "link_editar", "aviso", "pieza"}.
     """
     modo = cfg.modo_wp
     pieza = {"title": titulo, "content": contenido_html, "status": "publish" if modo == "real" else "draft"}
+    if fecha:
+        pieza["date"] = fecha
+        if modo == "real" and fecha > datetime.datetime.now().isoformat(timespec="seconds"):
+            pieza["status"] = "future"
     if imagen_id:
         pieza["featured_media"] = imagen_id
     if categorias:
@@ -170,8 +176,8 @@ def publicar_wordpress(cfg, titulo, contenido_html, imagen_id=None, categorias=N
                 "aviso": "Simulado: así quedaría la entrada. No se mandó nada a WordPress."}
     if not (cfg.wp_site and cfg.wp_user and cfg.wp_pass):
         return {"ok": False, "modo": modo, "aviso": "Faltan las claves de WordPress.", "pieza": pieza}
-    # --- de acá para abajo se llama a la API. status es "publish" SOLO si modo == "real" (ver arriba).
-    assert pieza["status"] == ("publish" if modo == "real" else "draft")
+    # --- de acá para abajo se llama a la API. status sale de "draft" SOLO si modo == "real" (ver arriba).
+    assert pieza["status"] in (("publish", "future") if modo == "real" else ("draft",))
     r, err = _http(_wp_api(cfg, "posts"), "POST", _wp_headers(cfg, {"Content-Type": "application/json"}),
                    json.dumps(pieza).encode())
     if not r:
@@ -181,8 +187,8 @@ def publicar_wordpress(cfg, titulo, contenido_html, imagen_id=None, categorias=N
     _registrar({**base, "resultado": r.get("status"), "id": r["id"], "link": r.get("link")})
     return {"ok": True, "modo": modo, "estado": r.get("status"), "id": r["id"], "link_editar": link_editar,
             "link": r.get("link"), "pieza": pieza,
-            "aviso": ("Borrador creado. Se revisa y se publica desde WordPress." if r.get("status") == "draft"
-                      else "PUBLICADA.")}
+            "aviso": {"draft": "Borrador creado. Se revisa y se publica desde WordPress.",
+                      "future": f"PROGRAMADA para {fecha}. WordPress la publica sola ese día."}.get(r.get("status"), "PUBLICADA.")}
 
 
 # ----------------------------------------------------------------------------- Instagram
