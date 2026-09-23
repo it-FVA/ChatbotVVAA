@@ -30,7 +30,7 @@ Los **datos y el pipeline** del asistente de contenido de la Fundación: el corp
 
 ## Estructura
 
-    corpus/        fragmentos.jsonl        EL corpus (24.074 fragmentos). En git.
+    corpus/        fragmentos.jsonl        EL corpus (25.772 fragmentos al 23/9). En git.
                    fragmentos_openai.npy   embeddings OpenAI (text-embedding-3-small, 512). Fuera de git; regenerable.
                    fragmentos_con_taxonomia.jsonl   corpus etiquetado con la taxonomía v0.2. Fuera de git; regenerable.
     libros/        Textos de los 8 libros en español + PDFs originales + libros/ingles/ (18 archivos, 8 obras)
@@ -45,7 +45,8 @@ Los **datos y el pipeline** del asistente de contenido de la Fundación: el corp
 **Pipeline del corpus**
 
     transcribir_youtube.py    transcribe videos nuevos (AssemblyAI)
-    armar_corpus.py           arma corpus/fragmentos.jsonl
+    agregar_al_corpus.py      SUMA un documento nuevo (PDF/TXT/DOCX) al corpus + embeddings, sin regenerar nada. Usar este.
+    armar_corpus.py           armó el corpus original; NO lo reproduce (ver aviso abajo)
     reembed_openai.py         genera corpus/fragmentos_openai.npy
     etiquetar_taxonomia_v2.py etiqueta cada fragmento con tema y faceta (método por faceta, default)
 

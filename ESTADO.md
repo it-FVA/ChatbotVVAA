@@ -168,7 +168,7 @@ La "**Julia**" que aparece en las notas de reunión a cargo de los formatos y la
 
 ## 5. Lo que está hecho
 
-- **Corpus único vectorizado: 24.074 fragmentos** *(medido el 10/9)* — 15.367 de YouTube, 6.999 de web, 1.708 de libros. Embeddings OpenAI `text-embedding-3-small` a 512 dimensiones, normalizados. Cada fragmento tiene fuente, tipo, título, url, fecha, autor, idioma, speaker, minuto (videos) y página (libros; **verificado: el campo existe**).
+- **Corpus único vectorizado: 25.772 fragmentos** *(medido el 23/9; era 24.074 hasta ese día)* — 15.367 de YouTube, 6.999 de web, **3.406 de libros** (1.708 originales + 1.698 sumados el 23/9: *La música del silencio* y 6 obras en inglés, todos como Br. David). 2,87 M de palabras; **5.397 fragmentos (21%) atribuidos a Br. David** (antes 3.699, 15%). Los 15 libros están en Inventario/Libros con link al PDF. Cómo se agregaron: `agregar_al_corpus.py` (pipeline reconstruido, ver card en Trello). Embeddings OpenAI `text-embedding-3-small` a 512 dimensiones, normalizados. Cada fragmento tiene fuente, tipo, título, url, fecha, autor, idioma, speaker, minuto (videos) y página (libros; **verificado: el campo existe**).
 - **Transcripción de videos casi terminada** *(medido el 10/9)*: 614 videos listados, 587 transcriptos, 3 inutilizables → **584 utilizables. Faltan ~30, no ~500** como decían las notas de reunión.
 - **Chatbot desplegado y en uso** por Beto, Lizzie, Amalia y Julián, con login e historial por usuario. Se usa como fuente de feedback.
 - **Etiquetado contra taxonomía v0.2:** `corpus/fragmentos_con_taxonomia.jsonl`. 97,5% con tema, 81 de 83 facetas con material, ~50% en Gratitud (esperable), 93% toca varios temas.
