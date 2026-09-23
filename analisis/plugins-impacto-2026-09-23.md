@@ -1,0 +1,66 @@
+# Plugins de viviragradecidos.org — análisis de impacto
+
+*23/9/2026. 66 plugins instalados (56 activos, 10 inactivos). Evidencia: siete páginas públicas cargadas en el navegador (portada, un artículo, Círculo de Gratitud, Donaciones, Ecos, Videos de Br. David, Temas), mirando qué plugins cargan CSS/JS y qué elementos dejan en el HTML; más los tipos de contenido que el sitio expone por API (`/wp-json/wp/v2/types`).*
+
+**Regla:** nada se desactiva en producción. Todo se prueba primero en el **sitio de staging de WordPress.com** (plan Business: Hosting → Sitio de staging), de a tandas, mirando portada, un artículo, Círculo de Gratitud, Donaciones y la Frase del día entre tanda y tanda.
+
+## Qué dice la evidencia
+
+Cargan archivos en **todas** las páginas públicas: Elementor, Elementor Pro, Jetpack, WooCommerce, Contact Form 7, WPForms Lite, WP Popups Lite, Code Snippets, GTM4WP, Enable jQuery Migrate Helper, Gutenberg, Lightweight Grid Columns, Super Post, The Post Grid (y Akismet en los artículos). Que carguen no prueba que se usen, prueba que **cuestan** (cada uno es CSS y JS en cada visita).
+
+Dejan elementos reales en la página: **The Post Grid** (la grilla de la página Videos de Br. David); **Elementor** (todo el sitio está hecho con él: la portada son widgets de Elementor, incluida la Frase del día, que es un widget "Posts" que muestra el tipo de contenido `frase`). El formulario "Recibí todas las novedades" de la portada **no es de ningún plugin de formularios**: es el HTML de MyPerfit pegado a mano. En las siete páginas no apareció ningún formulario de Contact Form 7 ni de WPForms, ningún calendario de MEC, ninguna galería de Envira, ningún slider, ningún mapa, ningún popup visible.
+
+Tipos de contenido registrados por plugins: `frase` (Frase del día; sin API, probablemente de **Citatly**), `mec-events` (Modern Events Calendar), `envira` (galerías), `product` (WooCommerce, con archivo en `tienda-vieja`: la tienda actual está en `tienda.viviragradecidos.org`, otro sitio), `wppopups-templates`.
+
+## Columna A — Borrar directo (ya están inactivos, 9)
+
+Flexible Posts Widget · Happy Elementor Addons · HTTP/HTTPS Removal · Metricool · Rank Math SEO · The Post Grid Pro · Toolset Types · WordPress Quotes · Youtuber.
+
+Están desactivados y el sitio funciona sin ellos desde hace tiempo. Cero riesgo. Borrarlos saca código viejo del servidor.
+
+## Columna B — Desactivar en staging, riesgo bajo (14)
+
+Herramientas de una vez o de desarrollo que no deberían vivir activas en producción, y duplicados donde queda uno:
+
+- **Theme Check**, **Easy Theme and Plugin Upgrades**, **Importador de WordPress**, **Better Search Replace**, **Search & Replace Everything**, **Loco Translate** — se activan el día que se necesitan y se vuelven a desactivar.
+- **LightStart (modo mantenimiento)** — el sitio está público, así que no está en uso.
+- **Anti-Malware (GOTMLS)** — ya desactivado el 23/9; se borra.
+- **Stream** — hay dos registros de actividad; queda **WP Activity Log** (más completo) y Stream se va.
+- **Antispam Bee** — hay dos antispam; queda **Akismet** (lo gestiona WordPress.com) y Antispam Bee se va.
+- **Cleverwise Daily Quotes**, **VR-Frases** — dos de los cuatro plugins de frases. La Frase del día de la portada usa el tipo `frase`, que no es de ninguno de estos dos. Prueba en staging: desactivar y ver que la Frase del día siga.
+- **Perfit WooCommerce** — sincroniza la tienda de WooCommerce con Perfit; la tienda ya no está en este sitio (ver WooCommerce en C) y Perfit se está reemplazando.
+- **Enable jQuery Migrate Helper** — es un parche transitorio de 2020. Prueba: desactivar y mirar la consola del navegador en portada y artículo; si no hay errores, se va.
+
+## Columna C — Probablemente sobra, confirmar con Julián (24)
+
+Cada uno tiene una pregunta concreta que responde Julián o una prueba en staging:
+
+- **Contact Form 7 + Redirección a CF7** y **WPForms Lite** — dos plugins de formularios y en las páginas visitadas no hay formularios de ninguno (el de novedades es Perfit). *Pregunta:* en el panel, ¿Contact → Formularios y WPForms → Todos los formularios tienen algo en uso? Elementor Pro ya trae formularios. Lo probable: se van los dos.
+- **WooCommerce** — la tienda vive en `tienda.viviragradecidos.org` (otro sitio); acá quedó el archivo `tienda-vieja`. *Pregunta:* ¿queda algún producto o pago en este sitio (donaciones)? Si no, se va, y con él Perfit WooCommerce. Es el plugin más pesado del sitio.
+- **Modern Events Calendar Lite + MEC Fluent-view Layouts** — el tipo `mec-events` existe, pero las páginas de actividades están hechas en Elementor, sin calendario. *Pregunta:* ¿alguien carga eventos en MEC todavía? Si no, se van los dos.
+- **Envira Gallery** — hay galerías creadas. *Pregunta:* ¿alguna página las muestra? Prueba: desactivar en staging y recorrer Nosotros, Cien años, Biografía.
+- **Smart Slider 3** y **Slide Anything** — dos sliders, ninguno aparece en las páginas visitadas. Smart Slider además se peleaba con Anti-Malware por el buffer de salida. Prueba en staging.
+- **WP Go Maps** — ningún mapa en las páginas visitadas. *Pregunta:* ¿hay un mapa en alguna página de retiro o evento?
+- **WP Popups Lite** — carga en todas las páginas, no se vio ningún popup. *Pregunta:* ¿hay algún popup activo (Popups → lista)?
+- **Youtube Live Stream Auto Embed** — *pregunta:* ¿se transmite en vivo todavía?
+- **WPUpper Share Buttons** — no carga en ninguna página; los botones de compartir que se ven son de Elementor o Jetpack. Prueba en staging.
+- **Super Post**, **Lightweight Grid Columns**, **Display Posts**, **Taxonomy List Widget**, **amr shortcode any widget**, **Custom Sidebars**, **Widgets clásicos** — siete plugins de la época en que el sitio se armaba con widgets y shortcodes. Con Elementor, las barras laterales probablemente no existen. Prueba en staging: desactivar los siete juntos y recorrer el sitio; si algo se rompe, se reactivan de a uno.
+- **Born To Give Core** y **borntogive vc elements** — restos del tema anterior (Visual Composer). Aparece la cadena `vc_row` en el HTML, que puede ser CSS residual. *Pregunta:* ¿el tema activo sigue siendo Born To Give? Si el tema activo es otro (Hello Elementor o similar), se van. Si es Born To Give, se quedan hasta cambiar de tema.
+- **Meta Box** y **Advanced Custom Fields** — dos frameworks de campos personalizados. *Pregunta:* ¿algún tipo de contenido (frase, eventos, productos) usa campos de uno de los dos? Prueba: abrir una frase y un producto en el editor y ver qué cajas aparecen. Queda uno.
+- **Ultimate Addons for Elementor** — no carga en ninguna página visitada, lo que sugiere que ninguna usa sus widgets. Prueba en staging: desactivar y recorrer el sitio; Elementor avisa si falta un widget.
+- **SSL Insecure Content Fixer** — parche de la migración a HTTPS. Prueba: desactivar y mirar que el candado siga verde en portada y artículo.
+
+## Columna D — Se quedan (19)
+
+**Elementor** y **Elementor Pro** (el sitio entero) · **Jetpack**, **Akismet**, **Page Optimize**, **Gutenberg**, **Agente de WordPress** (los gestiona WordPress.com; no se tocan) · **The Post Grid** (grilla de Videos) · **Citatly** (Frase del día, a confirmar en staging que es el que registra `frase`) · **Code Snippets** (carga en todo el sitio; revisar qué snippets hay, uno de ellos puede ser el que rompía la API) · **Editor clásico** (el equipo edita así) · **GTM4WP** (Google Tag Manager, mediciones) · **WP Mail SMTP** (los mails del sitio) · **301 Redirects** · **Smart Custom 404** · **Missed Schedule Post Publisher** (hace falta para las 365 frases programadas) · **WP Activity Log** (queda como único registro) · **Stream** → no (ver B).
+
+## Orden de trabajo en staging
+
+1. Crear el sitio de staging desde el panel de WordPress.com. Anotar la fecha.
+2. Tanda 1: borrar la columna A (9). Recorrer las cinco páginas de control.
+3. Tanda 2: desactivar la columna B (14). Recorrer. Consola del navegador para jQuery Migrate.
+4. Reunión con Julián: las preguntas de la columna C (diez minutos con la lista en la mano).
+5. Tandas 3 a 5: la columna C en grupos (formularios; tienda; eventos, galerías, sliders, mapas, popups; widgets; campos personalizados). Recorrer después de cada grupo.
+6. Lo que sobrevivió dos semanas en staging sin que nadie extrañe nada, se aplica a producción con el mismo orden, y se borra.
+
+**Resultado esperado:** de 66 a unos 20 plugins. Menos superficie de ataque, menos conflictos como el del 23/9, y el sitio más rápido (hoy carga en cada visita el CSS y JS de al menos 15 plugins, varios sin uso).
