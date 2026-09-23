@@ -141,6 +141,9 @@ La "**Julia**" que aparece en las notas de reunión a cargo de los formatos y la
 | 21/9 | Un solo maestro por artefacto: Sheets en la carpeta de Drive del equipo; el repo guarda fotos. Nadie manda archivos | Franco |
 | 21/9 | *La música del silencio* (Steindl-Rast con Sharon Lebell, 1995) **se etiqueta como Br. David**, igual que los demás libros | Pato, Slack 16:13 |
 | 21/9 | Distinción #22 (pobreza voluntaria ≠ miseria): "pobreza voluntaria" tiene 0 apariciones en el corpus y en los libros en inglés. Pato duda que sea de Br. David; nació sin fuente en la reestructuración del 8/9. **Pendiente: sacar o dejar como "sin fuente"** | Pato / Beto |
+| 23/9 | **Instagram: no se publica imagen de prueba por API.** Instagram no tiene borradores; la primera publicación por API será una pieza real aprobada por Julián | Franco |
+| 23/9 | **Autores del Inventario: la máquina propone, Pato firma.** Se agregan columnas "Propuesta" y "De dónde sale"; la columna Autor solo la escribe una persona | Franco |
+| 23/9 | Plugin Anti-Malware (GOTMLS) **desactivado** en viviragradecidos.org: rompía las contraseñas de aplicación de WordPress. Limpieza general de plugins queda como card aparte, no urgente | Franco |
 
 ---
 
@@ -523,6 +526,15 @@ Se superpone casi campo por campo con la metadata del corpus, y su campo de auto
 
 Legacy (motor e5 local): `vectorizar.py`, `buscar.py`, `corpus/fragmentos_vectores.npy`.
 
+**Conectores (23/9)** — en `conectores/`, leen `clave.env` (nunca al repo), dos pasos cada uno (quién soy / escribir):
+
+- `probar_wordpress.py` — API REST de viviragradecidos.org con contraseña de aplicación (`WP_SITE`, `WP_USER`, `WP_APP_PASSWORD`). `--borrador` crea una entrada en borrador. ✅ probado.
+- `probar_instagram.py` — Instagram Login (`META_IG_TOKEN`, `META_IG_USER_ID`). `--publicar` publica de verdad: **no usar para pruebas**. ✅ paso 1 probado.
+
+**Curaduría asistida:**
+
+- `proponer_autores_inventario.py` — propuestas de autor/tipo para los artículos sin autor, con evidencia por fila. Sale `analisis/inventario-propuestas-autor.csv`, se importa como pestaña del Inventario. No escribe en Autor.
+
 **Escritos, sin correr:**
 
 - `inventario_libros_ingles.py` — mide los archivos de `libros/ingles/`. Solo mide, no decide.
@@ -552,6 +564,16 @@ Legacy (motor e5 local): `vectorizar.py`, `buscar.py`, `corpus/fragmentos_vector
 Columnas: Objetivos y método · Ahora · Después · Bloqueado (necesita decisión) · Hecho. 27 tarjetas, cada una con dueño entre corchetes y un "está cuando…". Refleja el plan de búsqueda (C1-C5, T1-T6) más lo que apareció después. El ritual es el del plan: 45 minutos cada 15 días, tres preguntas — qué se entregó, qué se midió, qué está bloqueado. Slack para el resto.
 
 **A partir de acá, el tablero es la fuente de "qué sigue"; este documento es la fuente de "por qué".**
+
+## 12 pre-c. Tarde del 23/9 — conectores probados y propuestas de autor
+
+- **Libros en el chatbot, verificado con uso real:** consulta de Franco a las 13:35 ("el gran silencio") devolvió *La música del silencio* con el apartado "El Gran Silencio. La matriz del tiempo", y en materiales aparecieron *You Are Here* y *Common Sense Spirituality*. Era el reinicio de Streamlit.
+- **WordPress: conector probado.** `conectores/probar_wordpress.py` entra a viviragradecidos.org por la API REST con contraseña de aplicación (usuario `adminviviragradecidos`, administrador) y creó el **borrador 65904**. Borrador = no sale por newsletter. Pendiente: borrarlo, y en otro momento una publicación real en categoría de prueba para ver el envío. Para que funcionara hubo que desactivar Anti-Malware (GOTMLS): bloqueaba la creación de contraseñas de aplicación y se peleaba con Smart Slider por el buffer de salida.
+- **Instagram: es "configurar", no "trámite".** `conectores/probar_instagram.py` con token de Instagram Login (app en modo Desarrollo, cuenta vinculada como evaluadora) responde `@vivir.agradecidos`, Business, 3.473 publicaciones. No hace falta App Review para la cuenta propia. **Token de 60 días generado el 23/9 → vence ~22/11.** Anotar la renovación.
+- **YouTube:** sin empezar, queda para otro día.
+- **Inventario, 807 artículos sin autor:** Pato hizo ~70 a mano y preguntó si "un robotito" podía. Respuesta: en parte. `proponer_autores_inventario.py` → `analisis/inventario-propuestas-autor.csv`, una fila por artículo, con Propuesta + De dónde sale + Primera oración. Resultado: 470 salen de la categoría del sitio (244 eventos, 42 videos, 34 tienda, 150 personas: Jose Chamorro 44, Bergman 17, Ana María Díaz 15…), 41 de Ecos (el texto dice el invitado), 36 porque la primera oración nombra a un solo autor conocido, **259 sin señal** (van con la primera oración para leer sin abrir el link). Se importa como pestaña nueva del Inventario; Autor no se toca. **Dos preguntas abiertas a Pato:** dónde cargó los 70 (el Inventario del maestro se modificó el 23/9 a las 14:06, así que probablemente ahí), y si vale su criterio "Carl Rogers como autor" = el pensador cuyas ideas trae el artículo, aunque lo escriba alguien de la Fundación.
+- **"Me pide hacer copia" (Pato, Set dorado y Validación):** la carpeta está compartida con edición a patricio.grehan@gmail.com (y Beto, it@; Julián comentarista). Los tres Sheets heredan. Pato confirma que abren con el Gmail y no con su otra cuenta: el problema es el navegador donde se abre el link. Solución: entrar por Drive con el Gmail, o compartir directo a ese mail.
+- **Plugins de WordPress:** 66 instalados, con redundancias claras (4 de frases, 2 de formularios, 2 registros de actividad, restos del tema viejo con Visual Composer, herramientas de desarrollador en producción). Card "🔐 Seguridad · Limpieza de plugins" en Técnica, con método por tandas y backup. No urgente.
 
 ## 12 pre-b. Reunión Franco–Pato del 21/9 (16:30, 21 min, Fathom)
 
