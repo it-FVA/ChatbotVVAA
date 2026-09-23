@@ -78,6 +78,12 @@ Veredictos: **Base** (imprescindible o lo gestiona WordPress.com) · **Se queda*
 
 Con las respuestas de Julián y la auditoría de páginas, el sitio puede quedar en **unos 16 plugins**: los 9 de base (con Hello Elementor, 7), Citatly, Missed Schedule, WP Mail SMTP, Code Snippets, 301 Redirects, 404, GTM4WP, WP Activity Log, y el Editor clásico si el equipo lo quiere. Todo lo demás lo hace Elementor Pro, que ya está pagado.
 
+## Dos datos más (24/9, madrugada)
+
+**El calendario MEC no tiene parche.** El botón "Corregir amenaza" del escáner de WordPress.com **no actualiza el plugin: lo borra** (el cuadro lo dice: "Jetpack Scan eliminará el archivo o el directorio afectados"). La 6.2.5 es la última versión Lite y la vulnerabilidad alta está abierta desde mayo de 2025. Opciones: sacarlo (los 145 eventos quedan en la base, sin mostrarse; hoy tampoco se muestran en ninguna página del menú) o pagar MEC Pro. **La respuesta de Julián decide; hasta entonces no se toca.** Si es "ya no cargamos eventos", el "Corregir" en producción hace exactamente lo que queremos.
+
+**Línea de base de rendimiento de producción (portada, 24/9 00:30, prueba del panel de WordPress.com, móvil):** **73/100 · "Necesita mejorar"**. First Contentful Paint 3,16 s (pobre; bueno es < 1,8), Largest Contentful Paint 3,27 s, Time to First Byte 1,86 s, Total Blocking Time 0,26 s, Cumulative Layout Shift 0. Página de **4 MB**. Recomendaciones que apuntan directo a los plugins: CSS sin usar 341 KiB, JavaScript sin usar 931 KiB, recursos que bloquean el renderizado 3,3 s, trabajo del hilo principal 2,5 s. Es el "antes"; se vuelve a medir después de cada paso.
+
 ## Orden propuesto
 
 1. **Mañana, producción, dos clics de seguridad:** desactivar Cleverwise y amr shortcode (riesgo alto, cero uso), actualizar MEC.
