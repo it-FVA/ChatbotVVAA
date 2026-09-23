@@ -25,14 +25,25 @@
 
 **Pendiente nuestro, sin bloqueo:** (a) agenda de una carilla para la reunión; (b) script para sumar los libros en inglés al corpus sin regenerarlo — espera que Franco confirme las 6 versiones de `analisis/libros-ingles-inventario.md`; (c) propuesta "la app lee la taxonomía directo del Sheet maestro" (card en Propuestas de Trello); (d) borrar `SYSTEM_MSG` viejo cuando Franco diga "va"; (e) `analisis/mensaje-beto-borrador.md` está obsoleto (11/9): reescribir o reemplazar por la reunión.
 
+**Cómo escribir en los Sheets del equipo (probado 22/9, funciona).** El conector de Drive lee, crea, mueve, renombra y copia archivos, pero **no escribe celdas** ni comparte. Para escribir:
+1. Navegador integrado de la app (`mcp__Claude_Browser__preview_start` con la URL del Sheet). Tiene sesión de Google con **`it@viviragradecidos.org`**, que es editor de toda la carpeta maestra (Franco la compartió el 22/9). La extensión Claude in Chrome no estaba conectada; no hizo falta.
+2. Cambiar de hoja clickeando la pestaña abajo. Verificar la hoja activa con JS: `document.querySelector('.docs-sheet-active-tab .docs-sheet-tab-name').innerText`.
+3. Ir a una celda con JS sobre el name box: `nb=document.querySelector('#t-name-box'); nb.value='J1'; dispatch input + keydown Enter`. Leer la celda activa: `document.querySelector('#t-formula-bar-input').innerText`. (Las flechas del teclado no movían la selección; el name box por JS sí.)
+4. Pegar: `navigator.clipboard.writeText` está bloqueado; lo que funciona es **despachar un `ClipboardEvent('paste')` con un `DataTransfer` que lleva TSV en `text/plain`** sobre `document.activeElement`. Sheets lo toma como pegado normal: filas por `\n`, columnas por `\t`, y un texto que empieza con `=` entra como fórmula. Sheets recorta líneas vacías al final.
+5. Verificar leyendo celdas con el formula bar (paso 3) o con `read_file_content` del conector.
+6. Nombrar la versión: Archivo → Historial de versiones → Asignar nombre.
+**Antes de pegar valores, mirar si la celda tiene fórmula** (el 22/9 "Filas" y "Pendientes" de Temas eran COUNTIF/COUNTIFS y el Excel de Beto las mostraba como números). Si la ventana de Claude queda detrás de otra, los screenshots dan timeout; JS y el formula bar siguen funcionando.
+
 **Rutina de vigilancia (pedido de Franco, 21/9), igual que las conversaciones.** Cuando Franco pida "revisá si actualizaron los archivos", comparar `modifiedTime` de estos cinco contra la última línea de base y leer lo que cambió:
 
 | Archivo | id de Drive | Última modificación conocida |
 |---|---|---|
-| Taxonomía v0.2 — MAESTRO | `1_bJHpAHMIGyQ582SVRQgV3oCqlF0o5Y5HB3jReGkzhw` | 2026-09-21 13:28 UTC (el renombre; sin ediciones de contenido) |
-| Set dorado — 50 consultas | `1HeUiuNwTyTswcCUQFa1cTdYr-8o36mtmWh0n20PxRIU` | 2026-09-21 13:46 UTC — 0/200 validados |
+| Taxonomía — MAESTRO (renombrada 22/9, sin versión en el nombre) | `1_bJHpAHMIGyQ582SVRQgV3oCqlF0o5Y5HB3jReGkzhw` | 2026-09-22 13:10 UTC — v0.3 de Beto incorporado por Claude (versión nombrada). Sin ediciones de Pato |
+| Set dorado — 50 consultas | `1HeUiuNwTyTswcCUQFa1cTdYr-8o36mtmWh0n20PxRIU` | 2026-09-22 12:40 UTC — columna J Link pegada por Claude. **0/200 validados** |
 | Validación de facetas | `1XKRa_ymiawEJ0dRqDI6N9V0W8eK1thYc0PqWygaL5ng` | 2026-09-21 13:46 UTC — 0/242 |
-| Inventario de material | `1NEAWoTQJGG_wvgs8OwQwv4ormglo7IgrGyV8eI_SKf4` | 2026-09-21 13:46 UTC |
+| Inventario de material | `1NEAWoTQJGG_wvgs8OwQwv4ormglo7IgrGyV8eI_SKf4` | 2026-09-22 12:42 UTC — pestaña Libros ampliada por Claude (4 columnas + 9 libros) |
+
+Última revisión: **23/9** — sin cambios de Pato en planillas ni conversaciones nuevas en Supabase desde el 19/9.
 | Material nuevo (bandeja de entrada)/ | `1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw` | 2026-09-21 15:39 UTC — 1 archivo: `La música del silencio COMPLETO (1).docx` (Pato), ya extraído |
 
 Consulta: los 4 Sheets están en la raíz de la carpeta maestra → `parentId = '1d7U_riu1dJrelimHAQ39C_-jSyyMbFRh'` (Franco sacó la subcarpeta Planillas el 21/9 a la noche); la bandeja, renombrada "📥 SUBIR ACÁ el material faltante a procesar" → `parentId = '1NYo6k-RoHf9Aw3iu15AI12JlwPgRd7Nw'`. **Buscar siempre dentro de la carpeta del equipo, nunca en todo el Drive:** Drive para escritorio sincroniza Documents y Downloads, así que cada xlsx del repo aparece también en Drive y confunde. Conversaciones: `select usuario, creado from conversaciones where revisado=false`. Después de cada revisión, actualizar esta tabla.
