@@ -530,6 +530,7 @@ Legacy (motor e5 local): `vectorizar.py`, `buscar.py`, `corpus/fragmentos_vector
 
 - `probar_wordpress.py` — API REST de viviragradecidos.org con contraseña de aplicación (`WP_SITE`, `WP_USER`, `WP_APP_PASSWORD`). `--borrador` crea una entrada en borrador. ✅ probado.
 - `probar_instagram.py` — Instagram Login (`META_IG_TOKEN`, `META_IG_USER_ID`). `--publicar` publica de verdad: **no usar para pruebas**. ✅ paso 1 probado.
+- **`publicar.py` — el módulo de publicación con switch por canal** (`PUBLICAR_WORDPRESS` = apagado/simulado/borrador/real; `PUBLICAR_INSTAGRAM` = apagado/simulado/real). Sin `real` exacto no se llama al endpoint de publicar. Sube imágenes a la biblioteca de medios de WP (Instagram exige URL pública). Registro en `registro_publicaciones.jsonl` (no va al repo). Lo usan los scripts hoy y la app mañana. `probar_publicar.py` lo maneja desde la terminal. Paso a paso para Julián: `COMO-PROBAR.md`. Decisión 23/9: WP arranca en borrador (circuito definitivo: la herramienta escribe, Julián publica), IG en simulado hasta 3-4 piezas a mano sin correcciones.
 
 **Curaduría asistida:**
 
