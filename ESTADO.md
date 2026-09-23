@@ -162,7 +162,7 @@ La "**Julia**" que aparece en las notas de reunión a cargo de los formatos y la
 | Set dorado — 50 consultas | Sheet en la carpeta maestra (convertido 21/9 desde el xlsx): https://docs.google.com/spreadsheets/d/1HeUiuNwTyTswcCUQFa1cTdYr-8o36mtmWh0n20PxRIU — **0 de 200 candidatos validados** al 21/9 |
 | Validación de facetas | Sheet en la carpeta maestra: https://docs.google.com/spreadsheets/d/1XKRa_ymiawEJ0dRqDI6N9V0W8eK1thYc0PqWygaL5ng — **0 de 242 filas validadas** al 21/9 |
 | Inventario de material | Sheet en la carpeta maestra: https://docs.google.com/spreadsheets/d/1NEAWoTQJGG_wvgs8OwQwv4ormglo7IgrGyV8eI_SKf4 |
-| 591 frases | Google Drive (armado por Amalia) |
+| 591 frases | Sheet `Frases_consolidadas_591` en la carpeta maestra (subido el 23/9 desde el .xlsm de Amalia, para que Pato tenga acceso): https://docs.google.com/spreadsheets/d/1JBG4m2dBpsoZu5nE8Il1ElqMpEChbyYfixm52NnaN1A — quedan en Drive el .xlsm original (26/8) y dos CSV del 10/9; el Sheet es el maestro |
 | Canal de trabajo | Slack #automatización-de-contenidos |
 
 **Logins del chatbot** (contraseña única `david`): amalia · julian · beto · lizzie
