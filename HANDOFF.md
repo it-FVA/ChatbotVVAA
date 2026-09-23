@@ -1,4 +1,4 @@
-# HANDOFF — sesión del 10/9/2026
+# HANDOFF — actualizado al 23/9/2026
 
 *De un Claude al siguiente. Este documento dice **qué se hizo, qué está verificado y qué no**.*
 
@@ -6,7 +6,24 @@
 
 ---
 
-## Estado al cierre (21/9, mediodía) — leer esto primero
+## Estado al cierre (23/9, tarde) — leer esto primero
+
+**Lo que cambió el 23/9** (detalle en `ESTADO.md` §12 pre-c y §11 "Conectores"):
+
+- **Conectores probados.** WordPress por API REST con contraseña de aplicación (borrador 65904 creado; Franco lo borra a mano). Instagram con token de Instagram Login: responde `@vivir.agradecidos`, Business; **no hace falta App Review**. Token de 60 días generado el 23/9, vence ~22/11 (confirmar el 24/9 corriendo `probar_instagram.py`: si sigue vivo, es de 60 días). YouTube sin empezar.
+- **`conectores/publicar.py` = el módulo de publicación con switch por canal.** `PUBLICAR_WORDPRESS` (apagado/simulado/**borrador**/real) y `PUBLICAR_INSTAGRAM` (apagado/**simulado**/real), en `clave.env` (ya puestos) y en el `secrets.toml` de la app (todavía no). Sin `real` exacto no se llama al endpoint de publicar. Imágenes: suben a la biblioteca de medios de WP (Instagram exige URL pública). Registro en `conectores/registro_publicaciones.jsonl` (gitignored). `probar_publicar.py` lo maneja desde la terminal; `COMO-PROBAR.md` es el paso a paso para Julián. **Decisión:** WP en borrador es el circuito definitivo (la herramienta escribe, Julián publica desde WP = newsletter); IG simulado hasta 3-4 piezas a mano sin correcciones. Pestaña "Publicar" en la app: pendiente, pensarla con la card de plantillas de Julián.
+- **Autores del Inventario.** Pato hizo ~70 a mano y están en el maestro. `proponer_autores_inventario.py` → pestaña **"Propuestas de autor"** en el Sheet Inventario (807 filas, ordenada por "De dónde sale", con el formato de las otras pestañas). Se le pidió a Pato **3 decisiones** en vez de 800 tildes: sacar del corpus las ~330 páginas de eventos/tienda (también a Beto), regla "autor = el pensador cuyas ideas trae" para ~150, "Vivir Agradecidos (sin firma)" para ~260 sin firma. Con eso el script completa y Pato revisa ~80. **Esperando sus respuestas.** Pato también preguntó qué va en Estado de Distinciones: se le propuso "Con fuente / Sin fuente / Dudosa".
+- **Cómo escribir en Sheets, actualizado:** el 23/9 funcionó **Claude in Chrome** (`mcp__claude-in-chrome__*`), con la sesión de Google de Franco. Lo que anduvo: importar un CSV como pestaña = subirlo a Drive (Nuevo → Subir archivo → el `input[type=file]` aparece en el DOM después de clickear el menú y `file_upload` lo llena) → Abrir con Hojas de cálculo → Ctrl+A/Ctrl+C en la hoja convertida → hoja nueva en el maestro → Ctrl+V → borrar los temporales. Formato: copiar A1 de otra pestaña y **Editar → Pegado especial → Formato solamente** por refs de menú (Ctrl+Alt+V no llegó). Inmovilizar y ordenar por menús con `find` + refs; los clics por coordenada en diálogos no siempre entran, los refs sí. El name box se encuentra con `find "Cuadro de nombre"`. El Picker de "Archivo → Importar" es un iframe inaccesible: no usarlo. Ojo: los screenshots cambian de escala entre llamadas; verificar la selección antes de tipear (una vez se pisó A1 y se deshizo con Ctrl+Z).
+- **WordPress del sitio:** plugin Anti-Malware (GOTMLS) desactivado (rompía contraseñas de aplicación). 66 plugins instalados; card de limpieza en Técnica, no urgente.
+- **Drive:** `Frases_consolidadas_591` ahora es Sheet en la carpeta maestra (Franco, 23/9). Pato abre los Sheets con su Gmail; "me pide hacer copia" era otra cuenta en el navegador.
+- **Trello:** columna nueva **🔄 En progreso · los tres** (entre Propuestas y Hecho): Contenidos/Técnica/Propuestas son backlog; lo que se está haciendo va ahí. Hoy tiene 6 cards (3 de Pato, plantillas de Julián, conectores y circuito seguro de Franco). Card "Cómo funciona este tablero" actualizada. Card nueva de circuito seguro; card de autores reescrita con las 3 decisiones.
+- **Reunión Franco–Julián 24/9:** punteo dado a Franco (qué hizo con el chatbot, cómo arma una pieza hoy e imágenes, circuito seguro, probar el newsletter de WP.com, los 3-4 formatos reales). Franco trae el Fathom.
+
+**Vigilancia (última revisión 23/9 18:45 UTC):** Inventario modificado por Pato el 23/9 ~17:06 UTC (sus 70 autores) y por Claude después (pestaña nueva); Taxonomía: Pato está cargando citas en Distinciones (columnas I/J agregadas por Franco el 23/9 a la mañana); Set dorado y Validación sin cambios de Pato. Sheet nuevo: `Frases_consolidadas_591` (`1JBG4m2dBpsoZu5nE8Il1ElqMpEChbyYfixm52NnaN1A`).
+
+---
+
+## Estado al cierre anterior (21/9, mediodía)
 
 **Dónde está todo ahora (cambió el 21/9):**
 
