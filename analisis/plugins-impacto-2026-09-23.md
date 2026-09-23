@@ -54,6 +54,14 @@ Cada uno tiene una pregunta concreta que responde Julián o una prueba en stagin
 
 **Elementor** y **Elementor Pro** (el sitio entero) · **Jetpack**, **Akismet**, **Page Optimize**, **Gutenberg**, **Agente de WordPress** (los gestiona WordPress.com; no se tocan) · **The Post Grid** (grilla de Videos) · **Citatly** (Frase del día, a confirmar en staging que es el que registra `frase`) · **Code Snippets** (carga en todo el sitio; revisar qué snippets hay, uno de ellos puede ser el que rompía la API) · **Editor clásico** (el equipo edita así) · **GTM4WP** (Google Tag Manager, mediciones) · **WP Mail SMTP** (los mails del sitio) · **301 Redirects** · **Smart Custom 404** · **Missed Schedule Post Publisher** (hace falta para las 365 frases programadas) · **WP Activity Log** (queda como único registro) · **Stream** → no (ver B).
 
+## Hecho el 23/9 a la noche
+
+- **Staging:** ya existía (`staging-3803-viviragradecidosdotorg.wpcomstaging.com`). Se le hizo **pull desde producción** (archivos + base) para que sea copia exacta del sitio de hoy. Producción no se tocó.
+- **Tanda A aplicada en staging:** borrados los 12 inactivos (los 9 de la columna A + Anti-Malware + dos que no estaban en la lista original: ActiveCampaign y Advanced Order Export For WooCommerce). 68 → 56.
+- **Tanda B aplicada en staging:** desactivados los 13 de la columna B. 56 activos → 43 activos. Portada, artículo, Círculo de Gratitud y Donaciones del staging: intactos, Frase del día igual, **cero errores en la consola del navegador** (jQuery Migrate Helper no hace falta).
+- **Corrección a la columna C:** el tema activo **es Born To Give** (se ve en la pantalla de login). Born To Give Core y borntogive vc elements **se quedan** hasta que se cambie de tema.
+- **Los 5 riesgos del escáner de WordPress.com (producción):** todos "plugin vulnerable, versión vieja": Enable jQuery Migrate Helper 1.4.1 (medio), Perfit WooCommerce 1.0.1 (medio), **Modern Events Calendar Lite 6.2.5 (alto, abierto desde 29/7/2025)**, **Cleverwise Daily Quotes 3.2 (alto, desde 19/5/2025)**, amr shortcode any widget 4.0 (medio). Tres son de la tanda B (ya desactivados en staging); MEC y amr son de la columna C. **Recomendación para producción, mañana:** desactivar Cleverwise (sin uso, riesgo alto) y actualizar MEC (hay actualización disponible); el resto cae con la limpieza.
+
 ## Orden de trabajo en staging
 
 1. Crear el sitio de staging desde el panel de WordPress.com. Anotar la fecha.
