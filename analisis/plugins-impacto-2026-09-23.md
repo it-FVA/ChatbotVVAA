@@ -62,6 +62,18 @@ Cada uno tiene una pregunta concreta que responde Julián o una prueba en stagin
 - **Corrección a la columna C:** el tema activo **es Born To Give** (se ve en la pantalla de login). Born To Give Core y borntogive vc elements **se quedan** hasta que se cambie de tema.
 - **Los 5 riesgos del escáner de WordPress.com (producción):** todos "plugin vulnerable, versión vieja": Enable jQuery Migrate Helper 1.4.1 (medio), Perfit WooCommerce 1.0.1 (medio), **Modern Events Calendar Lite 6.2.5 (alto, abierto desde 29/7/2025)**, **Cleverwise Daily Quotes 3.2 (alto, desde 19/5/2025)**, amr shortcode any widget 4.0 (medio). Tres son de la tanda B (ya desactivados en staging); MEC y amr son de la columna C. **Recomendación para producción, mañana:** desactivar Cleverwise (sin uso, riesgo alto) y actualizar MEC (hay actualización disponible); el resto cae con la limpieza.
 
+### Tanda C-técnica, también hecha el 23/9 (más tarde)
+
+**Evidencia nueva, dos pasadas sobre el staging:** (1) búsqueda de shortcodes en el contenido de páginas y artículos; (2) rastreo de las **207 páginas del sitemap** buscando las clases CSS que cada plugin deja en la página renderizada; más el panel (formularios, popups, eventos, galerías).
+
+**Cambian de columna, se quedan (se usan de verdad):** **Smart Slider 3** (shortcode en 49 páginas + 18 artículos; el hero de "Quiénes somos" es un slider) · **Lightweight Grid Columns** (`[lgc_column]` en 68 páginas + 75 artículos) · **Envira Gallery** (20 galerías, shortcode en 14 contenidos) · **Contact Form 7 + Redirection** (7 formularios: Contacto, Donaciones, Quiero ofrecer actividades, Quiero ser escuchado, Quiero ser voluntario, Suscripción boletín…; en la página Contacto) · **The Post Grid** (shortcode en 37 páginas) · **Modern Events Calendar** (145 eventos cargados; sigue en C solo para preguntar a Julián si siguen cargando).
+
+**Desactivados en staging (12), cero evidencia de uso en 207 páginas ni en el panel:** Ultimate Addons for Elementor (cabecera y pie los hace Elementor Pro, verificado después de desactivar) · WP Go Maps · WPUpper Share Buttons · Taxonomy List Widget · Custom Sidebars · Youtube Live Stream Auto Embed · SSL Insecure Content Fixer · Super Post · amr shortcode any widget (solo en una página "test") · Display Posts (solo en "Blog", que no renderiza nada) · Slide Anything (solo en su página de preview) · WP Popups Lite (2 popups creados, ningún disparador en ninguna página).
+
+**Verificación después de la tanda:** portada, artículo, Círculo, Donaciones, Contacto, Quiénes somos, Videos, Fotos Sudamérica 2013, Pausa de los viernes: todas 200, cabecera y pie en todas, CF7 en Contacto, slider en Quiénes somos, galería en Fotos, grilla en Videos, cero errores de consola. Único cartel: reCAPTCHA "dominio inválido", normal en staging (la clave es de viviragradecidos.org).
+
+**Staging al cierre del 23/9: 31 activos / 25 inactivos** (de 68). **Quedan para Julián (columna C, 6):** WPForms Lite (4 formularios; "Inscripción Mes de la gratitud" modificado hace poco: ¿se usa?) · Modern Events Calendar + Fluent (145 eventos: ¿siguen cargando eventos?) · WooCommerce (68 productos, 1.403 pedidos históricos, tienda actual en tienda.viviragradecidos.org: ¿queda algo acá?) · Meta Box y ACF (¿campos en uso? se ve en el editor) · Widgets clásicos (solo afecta el panel; preferencia).
+
 ## Orden de trabajo en staging
 
 1. Crear el sitio de staging desde el panel de WordPress.com. Anotar la fecha.
