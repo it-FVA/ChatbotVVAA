@@ -1,8 +1,23 @@
-# HANDOFF — actualizado al 23/9/2026
+# HANDOFF — actualizado al 24/9/2026
 
 *De un Claude al siguiente. Este documento dice **qué se hizo, qué está verificado y qué no**.*
 
 > **Actualizado al cierre de la sesión.** Las secciones marcadas ~~así~~ quedaron resueltas durante el día; se dejan por trazabilidad. **Leer primero el bloque "Estado al cierre" de abajo, después `ESTADO.md`, `FOCO.md` y `ARQUITECTURA-BUSCADOR.md`.**
+
+---
+
+## Estado al cierre (24/9, tarde) — leer esto primero
+
+**Lo que cambió el 24/9** (detalle en `ESTADO.md` §12 pre-d; plugins en `analisis/plugins-*.md`):
+
+- **Reunión Franco–Julián** (transcript Granola, resumido en ESTADO §12 pre-d). Tres cosas dichas en la reunión no eran ciertas a la mañana y se arreglaron a la tarde: la pestaña Publicar, Facebook, y la licencia de Elementor Pro.
+- **Pestaña "Publicar" en `ChatbotVVAA`, en vivo.** `publicar_ui.py` (pantalla), `publicar.py` (copia del módulo de conectores + Facebook + hook `REGISTRAR_EXTRA`), `db.py` (`registrar_publicacion`, `listar_publicaciones` → tabla `publicaciones` en Supabase), `app.py` (radio "Vista" en el sidebar, `PUBLICAR_USUARIOS`, botón "Llevar a Publicar" bajo cada respuesta → `st.session_state.pub_prefill`). Probada con `AppTest`, en local y en la nube. **Secrets de Streamlit Cloud = copia del `secrets.toml` local**, que se reescribió en TOML válido (antes tenía líneas formato env y duplicados); Franco lo pega a mano en Settings → Secrets y hace Reboot. Sesión de Streamlit es por pestaña del navegador: para probar la app en la nube con Claude in Chrome, Franco tiene que loguearse en la pestaña que maneja Claude.
+- **Facebook conectado (modo simulado).** App de Meta "Vivir Agradecidos" (1365474177851120), la misma de Instagram y WhatsApp. Faltaban los permisos en el caso de uso "Administrar páginas": se agregaron `pages_manage_posts` y `pages_read_engagement` desde developers.facebook.com → Casos de uso → Personalizar. Token: Explorador de la API Graph → "Obtener token de acceso a la página" (popup de Facebook que aprueba Franco, solo la página Vivir Agradecidos) → Depurador → "Ampliar" (60 días) → `GET /me/accounts?fields=id,name,access_token` con ese token → token de página con `expires_at: 0`. Página ID `267335090073960`. Claves `META_FB_PAGE_ID` / `META_FB_PAGE_TOKEN` en `clave.env`, secrets local y Cloud (Franco las pegó; verificadas: mismo largo, sin comillas de más). **El sandbox de Claude no llega a graph.facebook.com** (403 del proxy): las llamadas reales se prueban desde PowerShell de Franco o desde el navegador. Cambios de Facebook en `publicar.py`/`publicar_ui.py` **pendientes de commit** al cierre (comandos dados).
+- **Staging del sitio (WordPress.com Business):** purga de plugins 68 → 31 hecha el 23/9 con acta (`analisis/plugins-registro-de-bajas-2026-09-23.md` + PDF) y explicación de los 31 que quedan; producción solo con Cleverwise y amr desactivados. Performance base 73/100. Jetpack Scan marca MEC con amenaza; el "corregir" borra el plugin → espera a Julián. **Elementor Pro activado en el staging** (cuenta administracion@, Advanced, vence abr 2027), producción intacta.
+- **Páginas del sitio:** 207 páginas; 24 en el menú, ~181 huérfanas, 9 con visitas en 2026 (Jetpack Stats). Sheet "Páginas del sitio — revisión" (`1njTozjHgEmMXeVt-5j_ISSCfhTbcR6EXXWPB7OitpXY`) para que Julián decida. Se hizo pasando el CSV por una tabla temporal de Supabase (ya borrada) porque el output del navegador bloqueaba slugs largos.
+- **Trello:** pestaña Publicar → Hecho; card de Conectores con estado de los tres canales y cómo renovar tokens; card de licencia en Hecho; card de 181 páginas con el Sheet. Reunión semanal: lunes 10:30.
+- **Pendiente de Franco al cierre:** commit/push de ChatbotVVAA (Facebook) y de ESTADO/HANDOFF; mensaje a Juli; borrar borradores de prueba en WP (65904 y "Prueba pestaña — borrar"); probar la credencial de Facebook desde PowerShell (comando dado).
+- **Esperando a otros:** Pato (3 decisiones de autores); Julián (WPForms, MEC, tienda, ACF/Meta Box, huérfanas, 7 páginas del menú, formato de Frase del día, newsletter). Sin empezar: YouTube, cola de publicación, Frase del día script, tandas de plugins en producción.
 
 ---
 

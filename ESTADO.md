@@ -566,6 +566,21 @@ Columnas: Objetivos y método · Ahora · Después · Bloqueado (necesita decisi
 
 **A partir de acá, el tablero es la fuente de "qué sigue"; este documento es la fuente de "por qué".**
 
+## 12 pre-d. Reunión Franco–Julián del 24/9 (Granola) — lo que salió y lo que hay que corregir
+
+- **Julián ya usa el chatbot** como buscador: pidió material sobre primavera/ciclos para el reel del evento de noviembre, el bot le trajo videos y artículos, y él armó el guion a mano. Podría haberle pedido el guion. **Medida de partida: una pieza (carrusel) = ~1 h 30** (30 min imagen, 30 min ida y vuelta con el bot, algo menos de diseño).
+- **Decisiones:** banco de imágenes controlado por la Fundación (Julián lo arma en Drive con carpetas y etiquetas en el nombre; el bot no genera ni busca en internet); Julián revisa y borra las 181 páginas huérfanas; las 7 páginas del menú se rehacen con Elementor Pro; WPForms a confirmar; el calendario MEC nadie sabe qué es → se saca; la tienda ya no existe en este sitio; editor y widgets clásicos se prueban en staging. **Reunión semanal: lunes 10:30, los tres.** Julián cambió su día de oficina al lunes. Julián tiene acceso de administrador al staging y notó que va "notablemente más rápido".
+- **Newsletter:** el del 2/10 sale por Perfit. Jetpack manda un mail por entrada a una sola lista: no reemplaza a Perfit para campañas a varias bases (~250 c/u). Opciones: MailPoet (plugin) o MailerLite (servicio); card en Decisiones.
+- **Tres cosas que se dijeron en la reunión y no son exactas (corregir con Julián):** (1) el bot **no** arma ni publica piezas todavía, ni en simulacro: la app no tiene pestaña "Publicar"; `publicar.py` es un módulo y scripts en la máquina de Franco. La pestaña pasa a ser lo primero de Técnica. (2) **Facebook no está conectado**; ayer se conectaron Instagram y WordPress. Arranca en simulado en la pestaña. (3) El push de staging a producción **pisa la base de datos**; solo es seguro con producción congelada. Las páginas huérfanas se borran directo en producción (papelera, 30 días), los plugins según el acta.
+- **Elementor Pro en el staging:** la licencia dice "no coincide con el dominio". Card para Franco.
+
+**Tarde del 24/9 — lo que se corrigió el mismo día:**
+- **Pestaña "Publicar" en vivo** en la app (Streamlit Cloud), solo para franco y julian. Botón **"Llevar a Publicar"** bajo cada respuesta del bot: el texto viaja sin copiar y pegar. Título, texto, imagen (archivo → biblioteca de WordPress, o URL), canal, fecha opcional; muestra el modo por canal y qué va a pasar antes de apretar. Cada intento queda en la tabla `publicaciones` de Supabase. Modos: WordPress `borrador`, Instagram `simulado`, Facebook `simulado`. Los secrets de Streamlit Cloud se copian del `secrets.toml` local (reescrito en TOML válido; backup `.bak-2026-09-24`).
+- **Facebook conectado.** Misma app de Meta que Instagram (modo Desarrollo alcanza para la página propia). Se habilitaron `pages_manage_posts` y `pages_read_engagement` en el caso de uso "Administrar páginas"; token de usuario ampliado a 60 días → token de **página** (Vivir Agradecidos, ID 267335090073960) **sin vencimiento**. Claves `META_FB_PAGE_ID` / `META_FB_PAGE_TOKEN` en `clave.env`, secrets local y Streamlit Cloud. El código publica (foto+texto o texto) y programa (`scheduled_publish_time`, mínimo 10 min) en modo real; queda en simulado hasta 3-4 piezas simuladas de Julián. Instagram sigue sin programar por API.
+- **Elementor Pro activado en el staging** sin tocar producción (cuenta administracion@, licencia Advanced, vence abr 2027).
+- **Sheet "Páginas del sitio — revisión"** para Julián: las 207 páginas con menú/huérfana, visitas 2026 (Jetpack) y columna para su decisión. Link en la card de las 181 páginas.
+- Pendiente de Franco: mensaje a Juli (botón "Llevar a Publicar", Sheet de páginas, Elementor Pro en el clonado); borrar el borrador "Prueba pestaña — borrar"; commit de este archivo.
+
 ## 12 pre-c. Tarde del 23/9 — conectores probados y propuestas de autor
 
 - **Libros en el chatbot, verificado con uso real:** consulta de Franco a las 13:35 ("el gran silencio") devolvió *La música del silencio* con el apartado "El Gran Silencio. La matriz del tiempo", y en materiales aparecieron *You Are Here* y *Common Sense Spirituality*. Era el reinicio de Streamlit.
