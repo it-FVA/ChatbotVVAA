@@ -39,3 +39,4 @@ conectores/registro_publicaciones.jsonl
 # YouTube (25/9): cliente OAuth y permiso otorgado, nunca al repo
 client_secret_youtube.json
 youtube_token.json
+banco_subidas.json

@@ -37,9 +37,11 @@
    └─ n resultados con fuente, locator (pág. / minuto), procedencia visible
 
  REDACCIÓN (el que escribe la respuesta)
-   ├─ system message actual ······························ ✅ en producción
-   └─ [5] bloque V2: procedencia "—", Go=Responder, 7 distinciones,
-          línea editorial de Beto ····························· ✅ escrito, apagado — SYSTEM_MSG_V2=1
+   └─ system message unificado (único desde el 25/9): fidelidad, quién habla,
+          procedencia "—", Go=Responder, 7 distinciones, línea editorial de
+          Beto, + reglas de texto pegado / publicar desde el chat / datos
+          fijos ········································ ✅ en producción (el viejo y su
+          interruptor SYSTEM_MSG_V2 se borraron; hasta el 25/9 producción corría el viejo)
 
  EVALUACIÓN (transversal)
    └─ banco_de_pruebas.py ······························ ✅ corre — set dorado sin validar
