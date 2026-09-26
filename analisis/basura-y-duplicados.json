@@ -1,8 +1,8 @@
 {
-  "fragmentos": 24074,
+  "fragmentos": 25830,
   "basura": {
-    "filtro_actual_junk": 1394,
-    "filtro_actual_indices": 34,
+    "filtro_actual_junk": 1398,
+    "filtro_actual_indices": 58,
     "candidatos": {
       "solapa_bio": {
         "fragmentos": 13,
@@ -89,13 +89,13 @@
         ]
       },
       "catalogo": {
-        "fragmentos": 11,
-        "documentos": 8,
-        "ya_filtrados": 6,
+        "fragmentos": 14,
+        "documentos": 11,
+        "ya_filtrados": 7,
         "por_fuente": {
           "youtube": 1,
           "web": 1,
-          "libro": 9
+          "libro": 12
         },
         "ejemplos": [
           {
@@ -131,13 +131,13 @@
         ]
       },
       "url_suelta": {
-        "fragmentos": 245,
-        "documentos": 206,
-        "ya_filtrados": 82,
+        "fragmentos": 266,
+        "documentos": 212,
+        "ya_filtrados": 88,
         "por_fuente": {
           "youtube": 3,
           "web": 223,
-          "libro": 19
+          "libro": 40
         },
         "ejemplos": [
           {
@@ -173,12 +173,12 @@
         ]
       },
       "creditos": {
-        "fragmentos": 7,
-        "documentos": 7,
+        "fragmentos": 8,
+        "documentos": 8,
         "ya_filtrados": 3,
         "por_fuente": {
           "web": 2,
-          "libro": 5
+          "libro": 6
         },
         "ejemplos": [
           {
@@ -3028,8 +3028,56 @@
           "fuente": "libro",
           "titulo": "Responder - El tercer paso a la gratitud"
         }
+      ],
+      [
+        {
+          "id": "libro:Mirar - El segundo paso a la gratitud:0163",
+          "fuente": "libro",
+          "titulo": "Mirar - El segundo paso a la gratitud"
+        },
+        {
+          "id": "articulo:Reflexiones sobre la Dignidad Humana:0007",
+          "fuente": "articulo",
+          "titulo": "Reflexiones sobre la Dignidad Humana"
+        }
+      ],
+      [
+        {
+          "id": "libro:Mirar - El segundo paso a la gratitud:0164",
+          "fuente": "libro",
+          "titulo": "Mirar - El segundo paso a la gratitud"
+        },
+        {
+          "id": "articulo:Reflexiones sobre la Dignidad Humana:0008",
+          "fuente": "articulo",
+          "titulo": "Reflexiones sobre la Dignidad Humana"
+        }
+      ],
+      [
+        {
+          "id": "libro:Mirar - El segundo paso a la gratitud:0170",
+          "fuente": "libro",
+          "titulo": "Mirar - El segundo paso a la gratitud"
+        },
+        {
+          "id": "articulo:Reflexiones sobre la Dignidad Humana:0014",
+          "fuente": "articulo",
+          "titulo": "Reflexiones sobre la Dignidad Humana"
+        }
+      ],
+      [
+        {
+          "id": "libro:Mirar - El segundo paso a la gratitud:0171",
+          "fuente": "libro",
+          "titulo": "Mirar - El segundo paso a la gratitud"
+        },
+        {
+          "id": "articulo:Reflexiones sobre la Dignidad Humana:0015",
+          "fuente": "articulo",
+          "titulo": "Reflexiones sobre la Dignidad Humana"
+        }
       ]
     ],
-    "mismo_arranque_grupos": 350
+    "mismo_arranque_grupos": 362
   }
 }
