@@ -2,12 +2,17 @@
 subir_banco.py — Sube el banco de imágenes de Julián (carpeta con subcarpetas) a la
 biblioteca de medios de WordPress, con las etiquetas del nombre de archivo (25/9).
 
-Convención acordada el 24/9: Julián arma en Drive una carpeta con subcarpetas por formato/uso
-(posteo_cuadrado, story, carrusel, fondo_frase…) y pone las etiquetas en el nombre de cada
-archivo, separadas por guiones bajos o guiones: `atardecer_naturaleza_calma_cuadrado.jpg`.
+Convención acordada el 24/9 y precisada en la reunión del 5/10: Julián arma en Drive una carpeta
+con subcarpetas por formato (FB / IG / Stories) y, dentro, opcionalmente por categoría
+("Brother David", "Día de la madre"…); el nombre de cada archivo empieza por las medidas y sigue
+con las etiquetas separadas por guiones bajos: `1080x1080_mano_flor_naturaleza.jpg`.
 Este script:
   - recorre la carpeta (y subcarpetas), toma jpg/jpeg/png/webp;
-  - etiquetas = palabras del nombre + nombre de la subcarpeta;
+  - etiquetas = palabras del nombre + nombres de las subcarpetas;
+  - formato = palabra fija que el recuadro usa para filtrar (cuadrado / vertical / historia),
+    deducida de las medidas del nombre (1080x1080, 1080x1350, 1080x1920) o de la carpeta
+    (fb, facebook, cuadrado → cuadrado; ig, instagram, post, vertical → vertical;
+    stories, story, historia, historias → historia); se agrega como etiqueta;
   - título en WordPress = etiquetas separadas por espacio (es lo que busca el bot);
   - sube con publicar.subir_imagen_wordpress (respeta el switch: si PUBLICAR_WORDPRESS es
     apagado/simulado no sube nada);
@@ -29,6 +34,33 @@ EXT = {".jpg", ".jpeg", ".png", ".webp"}
 IGNORAR = {"y", "de", "la", "el", "con", "en", "para", "img", "image", "foto", "photo", "final", "copia", "copy"}
 
 
+# Medidas en el nombre → formato del recuadro (publicar_ui: cuadrado / vertical / historia)
+MEDIDAS = {"1080x1080": "cuadrado", "1200x1200": "cuadrado", "1080x1350": "vertical", "1080x1920": "historia"}
+# Nombres de carpeta → formato
+CARPETAS = {"fb": "cuadrado", "facebook": "cuadrado", "cuadrado": "cuadrado", "post": "vertical",
+            "ig": "vertical", "instagram": "vertical", "vertical": "vertical", "feed": "vertical",
+            "stories": "historia", "story": "historia", "historia": "historia", "historias": "historia"}
+FORMATOS = set(MEDIDAS.values())
+
+
+def formato_de(ruta, raiz):
+    """Deduce el formato por las medidas del nombre; si no, por la carpeta. None si no se sabe."""
+    rel = os.path.relpath(ruta, raiz).replace("\\", "/").lower()
+    m = re.search(r"(\d{3,4})\s*[x×]\s*(\d{3,4})", rel)
+    if m:
+        w, h = int(m.group(1)), int(m.group(2))
+        f = MEDIDAS.get(f"{w}x{h}")
+        if f:
+            return f
+        if w == h:
+            return "cuadrado"
+        return "historia" if h / w >= 1.6 else "vertical"
+    for parte in re.split(r"[/\s_\-]+", rel):
+        if parte in CARPETAS:
+            return CARPETAS[parte]
+    return None
+
+
 def etiquetas_de(ruta, raiz):
     rel = os.path.relpath(ruta, raiz)
     partes = rel.replace("\\", "/").split("/")
@@ -41,8 +73,13 @@ def etiquetas_de(ruta, raiz):
         t = t.strip()
         if not t or t in IGNORAR or t.isdigit() or len(t) < 3:
             continue
+        if re.fullmatch(r"\d{3,4}x\d{3,4}", t):      # las medidas no son etiqueta: van como formato
+            continue
         if t not in out:
             out.append(t)
+    f = formato_de(ruta, raiz)
+    if f and f not in out:
+        out.append(f)
     return out
 
 
