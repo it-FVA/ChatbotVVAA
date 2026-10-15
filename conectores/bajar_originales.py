@@ -18,6 +18,9 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPUS = os.path.join(HERE, "..", "..", "ChatbotVVAA", "fragmentos.jsonl")
 DESTINO = r"G:\Mi unidad\VIVIR AGRADECIDOS\chatbot\Videos originales"
+# (15/10) yt-dlp baja a una carpeta local y recién el .mp4 terminado se mueve a Drive: si baja directo a G:,
+# Drive para escritorio intenta subir los .part a medio escribir y tira "no tienes permiso para añadir archivos".
+STAGING = os.path.join(HERE, "staging")
 LOG = os.path.join(HERE, "..", "analisis", "originales-bajada.log")
 FFMPEG_DIR = os.path.join(HERE, "bin")   # ffmpeg.exe copiado del paquete imageio-ffmpeg (yt-dlp necesita ese nombre para unir video y audio)
 PRIORIDAD = ["Br. David"]
@@ -39,18 +42,22 @@ def bajar(vid):
     if os.path.exists(salida) and os.path.getsize(salida) > 1_000_000:
         return "ya estaba"
     # (15/10, Franco) 1080p primero: para publicar clips y para el vertical (1080x1920) hace falta; 720p solo si YouTube no da más.
+    os.makedirs(STAGING, exist_ok=True)
     for fmt in ("bestvideo[ext=mp4][height<=1080]+bestaudio[ext=m4a]/best[ext=mp4][height<=1080]",
                 "bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4][height<=720]",
                 "bv*[height<=720]+ba/b[height<=720]", "best"):
         cmd = ["yt-dlp", "--quiet", "--no-warnings", "--ffmpeg-location", FFMPEG_DIR, "-f", fmt,
-               "--merge-output-format", "mp4", "-o", os.path.join(DESTINO, "%(id)s.%(ext)s"),
+               "--merge-output-format", "mp4", "-o", os.path.join(STAGING, "%(id)s.%(ext)s"),
                f"https://www.youtube.com/watch?v={vid}"]
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
-        if r.returncode == 0 and os.path.exists(salida):
+        temp = os.path.join(STAGING, f"{vid}.mp4")
+        if r.returncode == 0 and os.path.exists(temp):
+            import shutil
+            shutil.move(temp, salida)
             return f"ok ({os.path.getsize(salida) // 1_000_000} MB, {fmt[:18]})"
-        for p in os.listdir(DESTINO):
-            if p.startswith(vid) and p.endswith(".part"):
-                os.remove(os.path.join(DESTINO, p))
+        for p in os.listdir(STAGING):
+            if p.startswith(vid):
+                os.remove(os.path.join(STAGING, p))
         err = (r.stderr or "").strip().splitlines()[-1:] or ["?"]
         time.sleep(5)
     return "ERROR: " + err[0][:160]
