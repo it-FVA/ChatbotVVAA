@@ -1,6 +1,6 @@
 """
 BAJAR LOS ORIGINALES DE YOUTUBE A LA CARPETA DE DRIVE (15/10). Una tanda, desde la computadora de Franco
-(desde un servidor YouTube bloquea). Baja cada video del corpus a 720p como <id>.mp4 en la carpeta de Drive
+(desde un servidor YouTube bloquea). Baja cada video del corpus a 1080p (o 720p si YouTube no da más) como <id>.mp4 en la carpeta de Drive
 para escritorio "VIVIR AGRADECIDOS/chatbot/Videos originales" (G:), que se sincroniza sola; de ahí los lee
 recortar_clip.py en GitHub Actions.
 
@@ -38,7 +38,10 @@ def bajar(vid):
     salida = os.path.join(DESTINO, f"{vid}.mp4")
     if os.path.exists(salida) and os.path.getsize(salida) > 1_000_000:
         return "ya estaba"
-    for fmt in ("bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4][height<=720]", "bv*[height<=720]+ba/b[height<=720]", "best"):
+    # (15/10, Franco) 1080p primero: para publicar clips y para el vertical (1080x1920) hace falta; 720p solo si YouTube no da más.
+    for fmt in ("bestvideo[ext=mp4][height<=1080]+bestaudio[ext=m4a]/best[ext=mp4][height<=1080]",
+                "bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4][height<=720]",
+                "bv*[height<=720]+ba/b[height<=720]", "best"):
         cmd = ["yt-dlp", "--quiet", "--no-warnings", "--ffmpeg-location", FFMPEG_DIR, "-f", fmt,
                "--merge-output-format", "mp4", "-o", os.path.join(DESTINO, "%(id)s.%(ext)s"),
                f"https://www.youtube.com/watch?v={vid}"]
