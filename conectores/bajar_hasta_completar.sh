@@ -3,7 +3,7 @@
 # recuperar los videos que fallaron por cortes de internet (el script salta los que ya están).
 # Mira el proceso de python (no yt-dlp: entre video y video hay una pausa sin yt-dlp y arrancaría de más).
 cd "$(dirname "$0")/.."
-corriendo() { powershell -NoProfile -Command "(Get-CimInstance Win32_Process | Where-Object { \$_.CommandLine -match 'bajar_originales.py' }).Count" | tr -d '\r'; }
+corriendo() { powershell -NoProfile -ExecutionPolicy Bypass -File conectores/_corriendo_bajada.ps1 | tr -d '\r '; }
 while [ "$(corriendo)" != "0" ]; do sleep 60; done
 for i in 1 2 3; do
   echo "== pasada extra $i $(date)" >> analisis/originales-bajada.out
