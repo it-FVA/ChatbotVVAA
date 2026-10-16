@@ -1,0 +1,95 @@
+# Auditoría de YouTube API Services — respuestas listas para pegar (16/10/2026)
+
+Formulario: https://support.google.com/youtube/contact/yt_api_form?hl=en
+(abrirlo con la cuenta franco@viviragradecidos.org, que es la dueña del proyecto de Google Cloud; es un formulario
+largo, siete secciones, y las últimas son declaraciones que tiene que firmar una persona de la Fundación).
+
+**Para qué:** mientras Google no audite el proyecto, todo video que el bot sube por API queda **privado**.
+Con la auditoría aprobada, se cambia `PUBLICAR_YOUTUBE` a `real` y los recortes salen públicos directo.
+No se pide más cuota: la cuota por defecto (10.000 unidades/día, ~6 subidas diarias) alcanza de sobra.
+
+Lo que yo no sé y tiene que completar Franco está marcado con **[FRANCO]**.
+
+---
+
+## Sección 1 · Request Type
+- ☑ Complete a compliance audit to request for additional quota
+  (es la opción para una auditoría nueva; en la sección 5 se aclara que no hace falta más cuota).
+
+## Sección 2 · Organization and Contact Information
+- ☑ As an organization or on behalf of an organization or registered entity
+- Your Full Legal Name: **[FRANCO]** (nombre completo como figura en el documento)
+- Your Organization's Legal Name: **[FRANCO]** (razón social exacta de la Fundación Vivir Agradecidos)
+- Parent Company Name: *(vacío)*
+- Your Organization's Primary Website: `https://viviragradecidos.org`
+- Country: Argentina
+- Street Address / City / State / Postal Code: **[FRANCO]** (domicilio legal de la Fundación)
+- Category: ☑ Non-Profit Organization
+- Primary Contact — Name: **[FRANCO]** · Email: `franco@viviragradecidos.org`
+- Technical Contact: ☑ Same as Primary Contact
+- Business/Legal Contact: **[FRANCO]** (si corresponde otra persona, por ejemplo Beto; si no, "Same as Primary Contact")
+
+## Sección 3 · Business Model and Google Contacts
+- Describe your organization's work as it relates to YouTube:
+
+  > Fundación Vivir Agradecidos is a non-profit organization based in Argentina that shares the teachings of
+  > Br. David Steindl-Rast on gratitude. We run the YouTube channel "Vivir Agradecidos"
+  > (webviviragradecidos@gmail.com, ~19,500 subscribers, ~750 videos) where we publish our own talks,
+  > meditations and interviews. The API client is an internal content tool used only by our three content
+  > editors to cut short clips from our own videos and upload them to our own channel.
+
+- Who are your users: ☑ Internal Users
+- Business model: ☑ Free service (we do not charge users)
+- Do you sell ads on/within YouTube content: ☑ Not applicable
+- Google contacts / written approval: ☑ No, we have not received approval (no tenemos contacto en Google)
+
+## Sección 4 · API Client Overview and Access Information
+- API Client name: `Chatbot Vivir Agradecidos`
+- Google Cloud project: `n8n1` · Project number: `975482475680` · Project ID: `n8n1-464819`
+- OAuth client ID: `975482475680-jgag5fl31nh3sq55704mbolgbbdm4pev.apps.googleusercontent.com`
+- Type of client: internal web application (Streamlit) + scheduled job (GitHub Actions). Not distributed to the public.
+- URL of the client: `https://chatbotvvaa.streamlit.app` (requiere usuario y contraseña; solo el equipo de la Fundación)
+- Privacy policy: `https://viviragradecidos.org/politica-de-privacidad/`
+- Terms of service: `https://viviragradecidos.org/terminos-y-condiciones/`
+- Access for the audit team: la app es interna con login. Si piden acceso de prueba, crear un usuario `google-audit`
+  en los secrets (sección `[usuarios]`) y darles la contraseña por el formulario. **[FRANCO: decidir]**
+- API Services used: YouTube Data API v3 — `videos.insert` (subir un clip al canal propio), `channels.list`
+  (`mine=true`, para confirmar el canal conectado). Nada más.
+- Scopes: `https://www.googleapis.com/auth/youtube.upload`, `https://www.googleapis.com/auth/youtube.readonly`
+- Number of users: 3 (los editores de contenido de la Fundación). Number of channels: 1 (el propio).
+
+## Sección 5 · Use Cases and Quota Extension Details
+- Describe each use case:
+
+  > Use case 1 — Upload clips to our own channel. Our editors search our own transcribed talks in an internal
+  > chatbot, pick an exact passage, and the tool cuts that passage from the original video file (which we own
+  > and keep in our Google Drive) and uploads the resulting clip to our own YouTube channel with
+  > videos.insert, with a title and description written by the editor. Every upload is reviewed and approved
+  > by an editor before it is sent; nothing is uploaded automatically without a human decision.
+  >
+  > Use case 2 — Read our own channel info. channels.list with mine=true is called once per upload to confirm
+  > the connected channel. We do not read, store, display or analyze any data about other channels, videos
+  > or users. We do not display YouTube content inside the tool; the tool only produces our own clips.
+
+- Quota requested: **no additional quota** — el default de 10.000 unidades/día alcanza (cada subida cuesta
+  ~1.600 unidades; hacemos como mucho unas pocas por día). Si el formulario obliga a poner un número, poner `10000`
+  y aclarar en el texto que es la cuota actual.
+- Expected daily calls: 1–10 uploads per day at most; typically fewer than 5.
+
+## Sección 6 · Additional Evidence and Documentation
+Piden capturas o un video corto que muestre el uso de la API dentro del producto. Material disponible:
+- Captura de la tarjeta del chat con el botón "📣 Publicar el vertical" y el formulario con el video cargado
+  (canal YouTube seleccionado). **[FRANCO: sacar las capturas desde chatbotvvaa.streamlit.app, o pedírmelas]**
+- Captura de YouTube Studio con el video de prueba subido por API (id 3VkrwhKvToQ, "PRUEBA bot…", privado).
+- Si piden un video demo: grabar la pantalla pidiendo un recorte, mandándolo a YouTube y viéndolo aparecer en Studio
+  (2 minutos).
+
+## Sección 7 · Attestations and Submission
+Declaraciones de cumplimiento de las YouTube API Services Terms of Service y Developer Policies. Las firma Franco
+(o quien represente a la Fundación). Todas aplican: no almacenamos datos de usuarios de YouTube, no mostramos
+contenido de terceros, no vendemos publicidad sobre contenido de YouTube, respetamos la marca.
+
+---
+
+Plazo típico de respuesta de Google: 1 a 2 semanas; a veces piden más información por mail a la dirección de contacto.
+Cuando llegue la aprobación: poner `PUBLICAR_YOUTUBE = "real"` en local, Streamlit Cloud y GitHub (secret). Sin cambios de código.
