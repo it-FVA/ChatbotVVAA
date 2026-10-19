@@ -191,7 +191,7 @@ Streamlit sigue funcionando en paralelo durante todas las fases. Las dos usan la
 
 1. **Hosting:** VPS de Hostinger (recomendado) o Render + Vercel (US$25-45/mes, sin mantenimiento propio). Confirmar en hPanel si es KVM 1 o KVM 2 y si ya corre algo ahí.
 2. **Cuándo arrancar:** propuesta: fase 0 la semana del **2/11**, cuando la campaña «Gratitud en Acción» ya esté en marcha (plan el 26/10). Ojo con el **15/11** (evento; Julián tomado) y con el **token de Instagram que vence ~22/11** (renovarlo no depende de la migración).
-3. **Login con Google:** sí o no, y cuándo (en la fase 0 o al apagar Streamlit). Si es sí: quién crea el proyecto en Google Cloud con la cuenta de FVA, y la lista de excepciones (Patricio, cuentas en/de).
+3. **Login con Google:** sí o no, y cuándo (en la fase 0 o al apagar Streamlit). **Decidido por Franco el 19/10:** entran las cuentas que terminan en el dominio de la Fundación **más una lista de autorizados** (para Patricio, las comunidades en/de, etc.), administrable desde el Panel admin. Si es sí: quién crea el proyecto en Google Cloud con la cuenta de FVA, y la lista de excepciones (Patricio, cuentas en/de).
 4. **Stack:** React + Vite (recomendado) o HTML/JS plano.
 5. **Cola:** sigue en GitHub Actions (recomendado) o se muda al VPS más adelante.
 6. **Dominio:** `viviragradecidos.org` o `vivir-agradecidos.org`, y quién da acceso al DNS.
