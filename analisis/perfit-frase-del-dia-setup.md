@@ -29,6 +29,12 @@ la frase encima, agregar `${imagen_url}` a la plantilla.
   «Recuperar versión no guardada»: alguien empezó a editarla en su momento y no guardó. Hay que abrir el editor,
   revisar o descartar esa versión, pegar el HTML de la plantilla (bloque de código HTML), poner el asunto
   («Frase del día · ${fecha_texto}») y guardar. Si se quiere la foto con la frase encima, sumar `<img src="${imagen_url}">`.
+- **Hecho por Claude el 26/10 (Chrome de franco@), ya guardado en Perfit:** el email del Automation quedó con asunto
+  «Frase del día · ${fecha_texto}», preheader `${frase}`, un bloque de imagen con `${imagen_url}` (la foto con la frase
+  encima) arriba de `${frase}` y `— ${autor}`, el botón «Leer más» (enlace `${url}`), y el pie de siempre; se borró el
+  bloque «¿Tuviste alguna duda? / Contactar» de la plantilla de bienvenida. Queda el logo de «Tienda online» arriba:
+  si Julián quiere otro, se cambia desde «Editar contenido». La versión no guardada del 19/8 era la plantilla por
+  defecto, no se restauró.
 - **API key:** Integraciones → «API para desarrolladores» → link «obtener un API Key» (lleva al Perfil). Es `PERFIT_API_KEY`.
 - **Lista:** la de la Frase del día (3.140) se elige cuando Julián termine; nombre exacto o id → `PERFIT_LISTA_FRASE`.
 
@@ -59,7 +65,7 @@ la frase encima, agregar `${imagen_url}` a la plantilla.
 |---|---|---|
 | `PUBLICAR_MAIL` | Render (ya está en `simulado` por render.yaml) + GitHub Actions secrets + local | `simulado` para probar sin mandar; `real` para mandar |
 | `PERFIT_API_KEY` | Render + GitHub Actions + local | paso 1 |
-| `PERFIT_CUENTA` | Render + GitHub Actions + local | paso 2 |
+| `PERFIT_CUENTA` | ya está (`viviragradecido`, en render.yaml y cola.yml) | — |
 | `PERFIT_TRIGGER_URL` | Render + GitHub Actions + local | paso 3 |
 | `PERFIT_LISTA_FRASE` | Render + GitHub Actions + local | paso 5 |
 
