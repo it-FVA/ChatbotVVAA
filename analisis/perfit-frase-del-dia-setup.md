@@ -16,6 +16,22 @@ Automation sigue activo no hay que crear nada**: solo verificar en Perfit → Au
 copiar la URL del webhook de Integraciones → Custom Triggers (`PERFIT_TRIGGER_URL`). Si se quiere sumar la imagen con
 la frase encima, agregar `${imagen_url}` a la plantilla.
 
+## 0 bis. Lo que Claude verificó en Perfit el 26/10 (Chrome de franco@, sin tocar nada)
+
+- **Cuenta:** `viviragradecido` (aparece arriba a la derecha y en la URL del webhook). Es `PERFIT_CUENTA`.
+- **Custom Triggers:** activado. En Integraciones → Custom Triggers está el «Endpoint para envío de eventos» con el botón
+  Copiar: eso es `PERFIT_TRIGGER_URL`.
+- **Automation «Frase del Dia (CORPUS)»:** existe y está **activo**, disparador `Custom trigger: frase_del_dia_corpus`,
+  sin espera, un envío de email. Iniciados: 0 (nunca se disparó).
+- **Lo que falta ahí:** el email del Automation todavía tiene la plantilla por defecto de Perfit (asunto «¡Te damos la
+  bienvenida!», logo de la tienda, botón «Leer más», «Contactar»): la plantilla de la Frase del día
+  (`distribucion/newsletter/plantilla-myperfit.html`) **nunca se pegó**. Al entrar a «Editar contenido» Perfit avisa
+  «Recuperar versión no guardada»: alguien empezó a editarla en su momento y no guardó. Hay que abrir el editor,
+  revisar o descartar esa versión, pegar el HTML de la plantilla (bloque de código HTML), poner el asunto
+  («Frase del día · ${fecha_texto}») y guardar. Si se quiere la foto con la frase encima, sumar `<img src="${imagen_url}">`.
+- **API key:** Integraciones → «API para desarrolladores» → link «obtener un API Key» (lleva al Perfil). Es `PERFIT_API_KEY`.
+- **Lista:** la de la Frase del día (3.140) se elige cuando Julián termine; nombre exacto o id → `PERFIT_LISTA_FRASE`.
+
 ## 1. En Perfit (con el usuario administración@)
 
 1. **API key.** Perfit → Perfil → *API key* (si no existe, generarla). Es `PERFIT_API_KEY`.
