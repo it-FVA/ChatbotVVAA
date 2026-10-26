@@ -1,0 +1,61 @@
+# Frase del día por mail con Perfit: qué tiene que hacer Franco (26/10/2026)
+
+Decisión de Beto (reunión 26/10): la Frase del día vuelve por mail ya, con el disparador personalizado de Perfit
+(200 envíos por hora), como solución provisoria hasta elegir la herramienta de email nueva. El código ya está
+(`perfit.py`, `frase_mail.py`, canal `mail` en `programar_frases.py` y `procesar_cola.py`, pantalla en la web).
+Faltan los secretos y la automation en Perfit, que son de la cuenta y los pone Franco.
+
+## 1. En Perfit (con el usuario administración@)
+
+1. **API key.** Perfit → Perfil → *API key* (si no existe, generarla). Es `PERFIT_API_KEY`.
+2. **Nombre de la cuenta.** Es el `micuenta` que aparece en la URL de la API (`https://api.myperfit.com/v2/micuenta/…`)
+   y en los links de Perfit. Es `PERFIT_CUENTA`. Si no está claro, el chat de soporte de Perfit lo dice en un minuto.
+3. **Custom Triggers.** Perfit → Integraciones → *Custom Triggers* → activar. Perfit muestra una URL del tipo
+   `https://webhooks.myperfit.net/events/customtriggers/<cuenta>/init/<id1>/<id2>`. Es `PERFIT_TRIGGER_URL`
+   (lleva las claves adentro: es secreta).
+4. **La automation.** Perfit → Automations → nueva → disparador «Custom trigger» → clave del evento `frase_del_dia`
+   → acción «Enviar email». Plantilla del mail con las variables del contexto del evento (Perfit las muestra como
+   `{{context.nombre}}` o parecido; confirmar en el editor):
+   - `frase` (el texto), `autor`
+   - `imagen_url` (la foto con la frase encima, 1080×1080, ya alojada en WordPress; va como imagen del mail)
+   - `fecha` (AAAA-MM-DD), `fecha_texto` («lunes 27 de octubre»)
+   - `pie` (los hashtags) y `link` (el sitio)
+   Asunto sugerido: «Frase del día · {{context.fecha_texto}}». Remitente: el de siempre.
+   Activar la automation.
+5. **La lista.** Cuando Julián termine la depuración, el nombre exacto o el id de la lista de la Frase del día
+   (hoy 3.140 contactos). Es `PERFIT_LISTA_FRASE`. El sistema lee los contactos **activos** de esa lista por la API,
+   no hace falta exportar nada; cada día toma la lista como esté en ese momento.
+
+## 2. Secretos (los pega Franco, nunca Claude)
+
+| Variable | Dónde | Valor |
+|---|---|---|
+| `PUBLICAR_MAIL` | Render (ya está en `simulado` por render.yaml) + GitHub Actions secrets + local | `simulado` para probar sin mandar; `real` para mandar |
+| `PERFIT_API_KEY` | Render + GitHub Actions + local | paso 1 |
+| `PERFIT_CUENTA` | Render + GitHub Actions + local | paso 2 |
+| `PERFIT_TRIGGER_URL` | Render + GitHub Actions + local | paso 3 |
+| `PERFIT_LISTA_FRASE` | Render + GitHub Actions + local | paso 5 |
+
+GitHub Actions: repo `it-FVA/ChatbotVVAA` → Settings → Secrets and variables → Actions (la cola corre ahí cada 15 min).
+Render: servicio `fva-api` → Environment (la API usa Perfit para la pantalla y el botón de prueba).
+Local: `.streamlit/secrets.toml` (procesar_cola y la API local los leen de ahí).
+
+## 3. Probar, en este orden
+
+1. Con `PUBLICAR_MAIL=simulado`: Administración → Configuración → Frase del día → cargar los mails de prueba del equipo
+   (10 a 15) y guardar. En Frase del día → panel «Frase por mail» → «Probar el mail de hoy»: registra sin mandar.
+2. Pasar a `PUBLICAR_MAIL=real` en Render y volver a apretar «Probar el mail de hoy»: tienen que llegar los mails a
+   la lista de prueba. Si no llegan, mirar en Perfit → Automations si el evento entró (y la clave es `frase_del_dia`).
+3. Prender el canal `mail` en Configuración → Canales y poner `PUBLICAR_MAIL=real` también en GitHub Actions. Esa
+   misma tarde a las 15:00 (config `frase_mail_inicio`) la cola arma la lista y empieza a mandar de a 50 por pasada;
+   el panel muestra enviados / pendientes / errores. A la mañana están todos.
+
+## 4. Lo que hay que saber
+
+- Perfit descarta con 429 lo que pasa de 200 por hora: por eso 50 por pasada de 15 minutos. Si Perfit frena, la tanda
+  para y sigue en la pasada siguiente, no se pierde nada.
+- Solo se manda a contactos en estado *active* de la lista (los rebotados, desuscriptos y marcados como spam quedan
+  afuera solos).
+- El mail es un canal más del calendario: si la frase de un día se mueve o se salta, el mail también.
+- Costo: el disparador entra en el plan actual de Perfit; no hay costo extra por evento (verificado en la doc el
+  26/10; confirmar con Perfit si cambia el plan).
