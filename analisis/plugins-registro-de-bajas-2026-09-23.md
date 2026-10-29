@@ -103,3 +103,19 @@ La mayoría de estos están atrapados en páginas huérfanas (181 de las 205 no 
 | Fecha | Tanda | Quién | Resultado |
 |---|---|---|---|
 | 23/9/2026 23:50 | Adelanto de seguridad: **Cleverwise Daily Quotes** y **amr shortcode any widget** desactivados (no borrados) en producción, por vulnerabilidades abiertas desde may-2025 y cero uso | Franco (autorizó) / Claude (ejecutó) | Producción: 66 instalados, 54 activos, 12 inactivos. Portada, artículo, Círculo, Contacto y Quiénes somos: 200, cabecera y pie presentes, sin shortcodes crudos. Escáner: quedan 3 riesgos (jQuery Migrate, Perfit WooCommerce → tanda B; MEC → espera a Julián). |
+
+## Actualización 29/10/2026 — Modern Events Calendar fuera, en pruebas y en producción
+
+**Pedido de Franco (29/10):** el escáner de WordPress.com seguía marcando «Modern Events Calendar Lite 6.2.5» con vulnerabilidad alta (abierta desde el 29/7/2025); desactivar y borrar en el sitio de pruebas y, si no afecta nada, en producción.
+
+**Chequeo antes de tocar (datos del 27 al 29/10):**
+- 136 eventos cargados en producción; el último se creó el 30/10/2023 y la última modificación fue el 28/11/2023. Nadie carga eventos desde hace tres años.
+- El menú del sitio no enlaza a ningún evento ni calendario: «Actividades» lleva a /comunidad-de-practica/ y «Eventos» a /noche-de-la-gratitud/. La portada no enlaza a /events/.
+- Las únicas páginas que usaban el plugin son tres huérfanas de 2023 con **cero visitas en 2026** según la revisión del 24/9 (`paginas-web-2026-09-24.csv`, ya marcadas «Estructura vieja o prueba, sin visitas: Papelera»): /actividades/ (shortcode `[MEC id=32415]` con «próximas propuestas»), /agenda/ (el calendario) y /nuestras-actividades/.
+- Respaldo: los 136 eventos (título, fecha, texto, link) quedaron en `analisis/respaldos/mec-events-viviragradecidos-2026-10-27.json`, bajados por la API pública antes de borrar.
+
+**Prueba en el sitio de pruebas (staging):** se desactivaron MEC Lite y MEC Fluent-view Layouts y se compararon ocho páginas (portada, Mes de la gratitud, Retiro 2025, Donaciones, Quiénes somos, Actividades, Frase del día, Contacto) con una foto tomada antes: siete idénticas; la única que cambió fue /actividades/, que ahora muestra el shortcode en crudo en vez de la lista de eventos (página huérfana, sin visitas). Las URLs /events/… responden 301 a la portada. Después se borraron los dos plugins: 31 → 29 activos.
+
+**Producción (29/10):** mismo procedimiento, mismo resultado: siete páginas idénticas, /actividades/ con el shortcode en crudo, /events/… con 301. Plugins borrados; quedan 64 instalados. Se corrió el escáner de WordPress.com después (resultado abajo).
+
+**Queda:** las tres páginas huérfanas van a la papelera con la tanda de Julián (tarjeta «181 páginas huérfanas»); si se quiere, /actividades/ se reescribe sin el calendario. De las otras cuatro amenazas del escáner: Cleverwise Daily Quotes y amr shortcode any widget están inactivos desde el 23/9 pero siguen instalados (borrarlos los saca del escáner); Enable jQuery Migrate Helper y Perfit WooCommerce siguen activos y caen con la limpieza general (tandas B y C).
