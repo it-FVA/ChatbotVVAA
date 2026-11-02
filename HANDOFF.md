@@ -508,3 +508,29 @@ Cambio (ChatbotVVAA `dff4734`, main → Render y Vercel): columna `clips.compart
 ### 2/11 (11:50) · Bug de Julián: una prueba («Ver simulado») no se podía retomar
 
 Julián diseñó una historia de Instagram («La GRATITUD», 11:28), apretó «Ver simulado» sin guardar borrador y en Mis publicaciones la pieza quedó como «prueba (simulado)» sin botón Retomar: `retomable` era solo para estado `borrador`, y la fila de prueba no guardaba el formulario (solo canal, foto y texto de la imagen). Arreglo (ChatbotVVAA `a4e95df`): el envío real, el simulado y el de aprobación guardan en el registro el mismo dict `pieza` que un borrador (diseño completo), «Retomar» aparece también en estado `prueba` (al guardar crea un borrador nuevo, con aviso en el formulario), y las pruebas anteriores al 2/11 rescatan al menos el formato historia del registro. La prueba de Julián se retoma con canal, foto, texto de la imagen y formato historia; tipografía, logo y posición vuelven a los valores por defecto.
+
+### 2/11 (reunión Chatbot FVA follow-up, 67 min, Alberto / Julián / Patricio / Franco) · Pendientes que salieron
+
+Grabación: https://fathom.video/share/B9AJezLDsUw_YmpTxwpDzgM1asiQGEus
+
+**Resuelto en el día**
+- «Falta el botón para abrir el diseño guardado» (57:40): era la prueba de Julián sin Retomar. Arreglado (ChatbotVVAA `a4e95df`, ver entrada anterior).
+
+**Franco · plataforma**
+- Rediseñar el menú (Alberto, 44:16 a 53:00): de lo general a lo particular. Títulos: **Canales** (Email, Instagram, Facebook, WhatsApp, YouTube, Web: lo que hoy es Publicar, renombrado **Diseñar**), **Campañas** (Frase del día, Newsletter y las que vengan: «Lo común nos convoca», «Gratitud en Acción»), **Proyectos** (queda como está, carpetas colaborativas), **Herramientas** (Mis recortes, chat). «Equipo» pasa a llamarse **Aprobación**. «Compartido conmigo» se mueve adentro de algo. Patricio pidió que Frase del día siga teniendo entrada propia y visible aunque esté dentro de Campañas.
+- Frase del día, pantalla del aprobador (Alberto y Julián, 10:02 a 16:49): vista previa del mail tal cual sale por Perfit, para hacer un chequeo semanal de lo que va a salir; y poder cambiar la foto de fondo por frase (hoy es la plantilla estática de Perfit).
+- Frase del día multicanal (15:17 en adelante): activar/desactivar por canal: email (principal), Instagram (post o story, a estudiar cuál), WhatsApp (grupo comunitario, con la cuenta común de la fundación, no business: Julián avisó que a su escuela le bloquearon un WhatsApp Business por mandar lo mismo a muchos) y home de WordPress.
+- Investigar actualizar la home de WordPress con la frase del día en automático (lo hacía Maxi a mano). Dato de la reunión: unas 118 visitas a la home en 7 días, unos 15 por día; 2.200 vistas y 1.500 visitantes al sitio en 7 días.
+- Prototipar una interfaz para que la frase salga al grupo de WhatsApp desde la plataforma (27:46).
+- Instructivo del flujo diseñar → enviar a aprobación → aprobar/publicar (Julián lo pidió, 30:44).
+- Averiguar el precio del plan pago de Render (Alberto cree unos 7 USD; Render ya cerca del límite gratuito).
+- Mandar el link de la plataforma por Slack. Streamlit se da de baja después de la reunión.
+
+**Hoy a la tarde**
+- Lanzamiento de la Frase del día por Perfit con Julián (la lista quedó depurada: de 3.000 y pico a unos 2.000; Perfit manda hasta 200 por hora, así que tarda unas 11 horas). Alberto y Julián revisan, Patricio observa. Primera frase sale mañana 3/11.
+
+**El equipo prueba la plataforma esta semana**
+- Julián: sus publicaciones reales de redes. Patricio: la campaña «Lo común nos convoca» (6 piezas, un mes, Instagram y WhatsApp). Alberto: «Gratitud en Acción». Los bugs los reportan en el canal de Slack.
+
+**Newsletter (sin pedido técnico todavía)**
+- Pasa de calendario de actividades a contenido de práctica de la gratitud, con repetición en vez de dispersión (Patricio). Julián y Lizy lo desarrollan; diciembre sin actividades es el primer mes. Referencia: la campaña «Discover Your Inner Monk» de Grateful Living, Alberto se la reenvía a Julián.
