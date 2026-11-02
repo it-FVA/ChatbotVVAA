@@ -534,3 +534,7 @@ Grabación: https://fathom.video/share/B9AJezLDsUw_YmpTxwpDzgM1asiQGEus
 
 **Newsletter (sin pedido técnico todavía)**
 - Pasa de calendario de actividades a contenido de práctica de la gratitud, con repetición en vez de dispersión (Patricio). Julián y Lizy lo desarrollan; diciembre sin actividades es el primer mes. Referencia: la campaña «Discover Your Inner Monk» de Grateful Living, Alberto se la reenvía a Julián.
+
+### 2/11 (12:40) · Menú rediseñado (ChatbotVVAA `732fd2e`)
+
+Como lo pidió Alberto: Chat · **Canales · Diseñar** (Instagram, Facebook, Blogpost, YouTube, Email; WhatsApp aparece gris como «pronto») · **Campañas** (Frase del día para aprobadores, Newsletter) · **Proyectos** (Mis proyectos, Compartidos conmigo) · **Herramientas** (Mis publicaciones, Mis recortes) · **Equipo** (Aprobación, Administración). «Publicar» se llama «Diseñar» en toda la web (menú, título, botones en recortes y en el chat); la URL sigue siendo /publicar y los links viejos funcionan. Entrar por un canal del menú abre Diseñar con ese canal ya elegido (`?canal=`). Email y Newsletter apuntan los dos al editor del newsletter hasta que haya un diseñador de email aparte. Sin cambios en la API. Pendiente de la misma lista: vista previa del mail de la frase, foto de fondo por frase, WordPress home, WhatsApp, instructivo, precio de Render.
