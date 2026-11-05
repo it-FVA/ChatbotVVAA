@@ -1,70 +1,45 @@
-# FVA — Corpus y pipeline (Vivir Agradecidos)
+# FVA — Corpus y archivo (Vivir Agradecidos)
 
-Los **datos y el pipeline** del asistente de contenido de la Fundación: el corpus único
-(web + videos + libros de Br. David), buscable por significado, y todo lo que lo mide y lo mejora.
-
-> La **app** (el chatbot) vive en el repo `ChatbotVVAA`. Corre en local (`streamlit run app.py`)
-> y en Streamlit Cloud. Consume `corpus/fragmentos.jsonl` y `corpus/fragmentos_openai.npy`.
+Desde el 5/11/2026 este repo es el **corpus y archivo** de la plataforma. La plataforma (API, web, cola de publicación, chat)
+vive en el repo hermano **ChatbotVVAA**. Acá quedan los insumos pesados, el pipeline que arma el corpus, el diario de trabajo
+y los análisis. La app de Streamlit se dio de baja el 2/11 y ya no existe `app.py`.
 
 ## Si retomás el proyecto, leé en este orden
 
-1. `HANDOFF.md` — qué está verificado, qué no, y el estado al cierre de la última sesión.
-2. `ESTADO.md` — el proyecto completo: objetivo, actores, decisiones, plan, taxonomía, blockers.
-3. `FOCO.md` — qué nos pidieron y qué sigue.
-4. `ARQUITECTURA-BUSCADOR.md` — el pipeline de búsqueda como capas con interruptor.
-5. `SUGERENCIAS.md` — observaciones nuestras, separadas de lo que pidió el equipo.
+1. `HANDOFF.md`: diario de trabajo, qué está verificado y el estado al cierre de la última sesión.
+2. `ESTADO.md`: objetivo, actores, decisiones, plan, taxonomía.
+3. `FOCO.md`: qué pidió el equipo. `SUGERENCIAS.md`: observaciones nuestras. `ARQUITECTURA-BUSCADOR.md`: capas del buscador.
 
-**Qué sigue** vive en el tablero de Trello. **Por qué** vive en `ESTADO.md`.
+Qué sigue vive en el tablero de Trello. Por qué, en `ESTADO.md`.
 
-## Dónde vive la verdad de cada cosa
+## Qué hay en cada carpeta
 
-| Artefacto | Dónde | Quién edita |
-|---|---|---|
-| Taxonomía | Un solo Google Sheet (el de Amalia). Los `.xlsx` en `analisis/` son fotos con fecha | Pato |
-| Set dorado, validación de facetas, inventario | Google Sheets | Pato / equipo |
-| Corpus, scripts, análisis, documentos | Este repo | Franco |
-| La app | `ChatbotVVAA` | Franco |
-| Material nuevo (PDFs, conferencias) | Carpeta Drive compartida → Franco lo pasa a `libros/` | Quien lo tenga |
+| Carpeta | Qué es |
+|---|---|
+| `corpus/` | `fragmentos.jsonl` (EL corpus, en git) y `fragmentos_openai.npy` (embeddings OpenAI 512, fuera de git, regenerable). Los dos son idénticos a los de la raíz de ChatbotVVAA al 5/11 |
+| `youtube/` | `transcripts/` (587 transcripciones limpias, en git) y `crudos/` (JSON de AssemblyAI, 657 MB, **fuera de git y no regenerable: respaldar aparte**) |
+| `libros/` | Textos y PDFs originales de los libros, `ingles/` incluido |
+| `web/` | `articulos.jsonl`, artículos del sitio (captura del 21/9) |
+| `conectores/` | Solo la bajada de los mp4 originales a Drive (`bajar_originales.py`, `bajar_hasta_completar.sh`, `_corriendo_bajada.ps1`) |
+| `analisis/` | Planillas, taxonomías, set dorado en versiones, planes e informes. ChatbotVVAA enlaza `plan-interfaz-propia-2026-10.md`, `perfit-frase-del-dia-setup.md` y `newsletter-formato.md` |
+| `documentos/` | Textos para terceros (auditoría de YouTube) |
+| `marca/` | Identidad visual |
+| `archivo/` | Lo que ya no se usa y se conserva por si hace falta. Ver `archivo/README.md` |
 
-**Regla:** nadie descarga la taxonomía para editarla. Se edita en el Sheet.
+La verdad de la taxonomía, el set dorado y la validación de facetas vive en Google Sheets. Los archivos de `analisis/` son fotos con fecha.
 
-## Estructura
+## Pipeline del corpus en 5 pasos
 
-    corpus/        fragmentos.jsonl        EL corpus (25.772 fragmentos al 23/9). En git.
-                   fragmentos_openai.npy   embeddings OpenAI (text-embedding-3-small, 512). Fuera de git; regenerable.
-                   fragmentos_con_taxonomia.jsonl   corpus etiquetado con la taxonomía v0.2. Fuera de git; regenerable.
-    libros/        Textos de los 8 libros en español + PDFs originales + libros/ingles/ (18 archivos, 8 obras)
-    web/           articulos.jsonl (1.388 artículos)
-    youtube/       transcripts/ (587 videos limpios, en git) · crudos/ (658 MB, FUERA de git: respaldar aparte)
-    analisis/      Planillas, documentos de trabajo, histórico de corridas
-    distribucion/  Frase del día (emails)
-    marca/         Identidad visual
+1. **Insumos.** Videos nuevos: `transcribir_youtube.py` (AssemblyAI) deja `youtube/crudos` y `youtube/transcripts`. Libros, PDF y DOCX nuevos: carpeta `libros/`. Artículos: `web/articulos.jsonl`.
+2. **Sumar al corpus.** `agregar_al_corpus.py` corta en fragmentos de hasta 1.000 caracteres, pide los embeddings a OpenAI y los agrega al final de `corpus/fragmentos.jsonl` y `corpus/fragmentos_openai.npy`, con backup. Si el `.npy` queda desalineado, `reembed_openai.py` lo rehace entero (unos US$0,10).
+3. **Opcional.** `etiquetar_taxonomia_v2.py` etiqueta tema y faceta. Nada de producción lo consume hoy.
+4. **Publicar el corpus.** Copiar los dos archivos de `corpus/` a la raíz de ChatbotVVAA, correr allá `subir_embeddings.py` (pgvector, idempotente, verifica el conteo) y pushear. Render redespliega.
+5. **Subtítulos.** `herramientas/exportar_palabras.py` de ChatbotVVAA saca las palabras con tiempos de `youtube/crudos` y las deja en Drive para los recortes.
 
-## Scripts
-
-**Pipeline del corpus**
-
-    transcribir_youtube.py    transcribe videos nuevos (AssemblyAI)
-    agregar_al_corpus.py      SUMA un documento nuevo (PDF/TXT/DOCX) al corpus + embeddings, sin regenerar nada. Usar este.
-    armar_corpus.py           armó el corpus original; NO lo reproduce (ver aviso abajo)
-    reembed_openai.py         genera corpus/fragmentos_openai.npy
-    etiquetar_taxonomia_v2.py etiqueta cada fragmento con tema y faceta (método por faceta, default)
-
-> ⚠ `armar_corpus.py` **no reproduce el corpus actual**: el corpus tiene el campo `pagina` en los
-> libros y el script no lo genera. No correrlo sin leer `HANDOFF.md` §5.6. Para agregar material,
-> sumarlo al corpus existente sin regenerarlo.
-
-**Medición (solo miden, no tocan nada)**
-
-    banco_de_pruebas.py            recall@10, recall@20, MRR sobre el set dorado. Histórico en analisis/
-    medir_basura_y_duplicados.py   qué basura no atrapan los filtros, qué duplicados hay
-    cobertura_catalogacion.py      cuántos campos de la metodología de catalogación se llenan hoy
-    inventario_libros_ingles.py    qué hay en libros/ingles/: obra, idioma, versión
-
-Legacy (motor e5 local, ya no se usa): `vectorizar.py`, `buscar.py`, `corpus/fragmentos_vectores.npy`.
+> **Hueco conocido:** no hay un script verificado que sume al corpus existente un video nuevo desde `youtube/transcripts/`. `agregar_al_corpus.py` lee PDF, TXT y DOCX. Cómo se sumaron los videos nuevos del 20/10 hay que confirmarlo en `HANDOFF.md` o con Franco antes de apoyarse en este paso.
+>
+> No correr `archivo/scripts/armar_corpus.py`: no reproduce el corpus actual (pierde el campo `pagina`) y lo pisaría.
 
 ## Secretos
 
-La API key va en `clave.env` (ignorado por git):
-
-    OPENAI_API_KEY=sk-...
+La API key va en `clave.env` (ignorado por git): `OPENAI_API_KEY=...`. ChatbotVVAA también la lee desde ahí cuando se corre en local.

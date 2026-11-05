@@ -69,7 +69,7 @@ Lo que yo no sé y tiene que completar Franco está marcado con **[FRANCO]**.
 - OAuth client ID: `975482475680-jgag5fl31nh3sq55704mbolgbbdm4pev.apps.googleusercontent.com`
 - Type of client: internal web application (React, en Vercel) + API (Render) + scheduled job (GitHub Actions). Not distributed to the public.
 - URL of the client: `https://chatbot-vvaa.vercel.app` (requiere usuario y contraseña o login con Google del dominio; solo el equipo de la Fundación). (5/11: la app de Streamlit se dio de baja el 2/11.)
-- Privacy policy: `https://viviragradecidos.org/politica-de-privacidad/`
+- Privacy policy: `https://viviragradecidos.org/politica-de-privacidad/politica-de-privacidad-youtube/` (5/11: página publicada por la API de WordPress, hija de la política general, con la sección «Uso de los servicios de la API de YouTube» que exige III.A.2: aviso de uso de la API, link a la Política de Google, cómo revocar. La política general es una página de Elementor y no se pudo tocar por API: **Julián o Franco le agregan un link a esta página hija** desde el editor de Elementor. La línea en Términos y condiciones sí quedó agregada por API el 5/11.)
 - Terms of service: `https://viviragradecidos.org/terminos-y-condiciones/`
 - Access for the audit team: la app es interna con login. Si piden acceso de prueba, crear un usuario `google-audit`
   desde Administración → Usuarios (rol creador) y darles la contraseña por el formulario. **[FRANCO: decidir]**
