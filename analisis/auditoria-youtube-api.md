@@ -47,12 +47,12 @@ Lo que yo no sé y tiene que completar Franco está marcado con **[FRANCO]**.
 - API Client name: `Chatbot Vivir Agradecidos`
 - Google Cloud project: `n8n1` · Project number: `975482475680` · Project ID: `n8n1-464819`
 - OAuth client ID: `975482475680-jgag5fl31nh3sq55704mbolgbbdm4pev.apps.googleusercontent.com`
-- Type of client: internal web application (Streamlit) + scheduled job (GitHub Actions). Not distributed to the public.
-- URL of the client: `https://chatbotvvaa.streamlit.app` (requiere usuario y contraseña; solo el equipo de la Fundación)
+- Type of client: internal web application (React, en Vercel) + API (Render) + scheduled job (GitHub Actions). Not distributed to the public.
+- URL of the client: `https://chatbot-vvaa.vercel.app` (requiere usuario y contraseña o login con Google del dominio; solo el equipo de la Fundación). (5/11: la app de Streamlit se dio de baja el 2/11.)
 - Privacy policy: `https://viviragradecidos.org/politica-de-privacidad/`
 - Terms of service: `https://viviragradecidos.org/terminos-y-condiciones/`
 - Access for the audit team: la app es interna con login. Si piden acceso de prueba, crear un usuario `google-audit`
-  en los secrets (sección `[usuarios]`) y darles la contraseña por el formulario. **[FRANCO: decidir]**
+  desde Administración → Usuarios (rol creador) y darles la contraseña por el formulario. **[FRANCO: decidir]**
 - API Services used: YouTube Data API v3 — `videos.insert` (subir un clip al canal propio), `channels.list`
   (`mine=true`, para confirmar el canal conectado). Nada más.
 - Scopes: `https://www.googleapis.com/auth/youtube.upload`, `https://www.googleapis.com/auth/youtube.readonly`
@@ -79,7 +79,7 @@ Lo que yo no sé y tiene que completar Franco está marcado con **[FRANCO]**.
 ## Sección 6 · Additional Evidence and Documentation
 Piden capturas o un video corto que muestre el uso de la API dentro del producto. Material disponible:
 - Captura de la tarjeta del chat con el botón "📣 Publicar el vertical" y el formulario con el video cargado
-  (canal YouTube seleccionado). **[FRANCO: sacar las capturas desde chatbotvvaa.streamlit.app, o pedírmelas]**
+  (canal YouTube seleccionado). **[FRANCO: sacar las capturas desde chatbot-vvaa.vercel.app (Diseñar → YouTube, paso 2 con el video elegido), o pedírmelas]**
 - Captura de YouTube Studio con el video de prueba subido por API (id 3VkrwhKvToQ, "PRUEBA bot…", privado).
 - Si piden un video demo: grabar la pantalla pidiendo un recorte, mandándolo a YouTube y viéndolo aparecer en Studio
   (2 minutos).
@@ -92,4 +92,4 @@ contenido de terceros, no vendemos publicidad sobre contenido de YouTube, respet
 ---
 
 Plazo típico de respuesta de Google: 1 a 2 semanas; a veces piden más información por mail a la dirección de contacto.
-Cuando llegue la aprobación: poner `PUBLICAR_YOUTUBE = "real"` en local, Streamlit Cloud y GitHub (secret). Sin cambios de código.
+Cuando llegue la aprobación: poner `PUBLICAR_YOUTUBE = "real"` en local, Render y GitHub (secret). Sin cambios de código.
