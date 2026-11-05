@@ -32,16 +32,22 @@ Lo que yo no sé y tiene que completar Franco está marcado con **[FRANCO]**.
 
 ## Sección 2 · Organization and Contact Information
 - ☑ As an organization or on behalf of an organization or registered entity
-- Your Full Legal Name: **[FRANCO]** (nombre completo como figura en el documento)
-- Your Organization's Legal Name: **[FRANCO]** (razón social exacta de la Fundación Vivir Agradecidos)
+- Your Full Legal Name: Franco Manochi **[FRANCO: confirmar que es el nombre completo como figura en el documento]**
+- Your Organization's Legal Name: `Fundación Vivir Agradecidos para la Difusión de la Gratitud como una Forma que nos Permita Vivir Más Plenamente`
+  (razón social según el padrón público del CUIT 33-71604174-9, fuente Dateas 5/11; antes se llamaba «Fundación Juan y María», mismo CUIT,
+  fuente W20 Argentina. **Supuesto a confirmar con una constancia de ARCA**: la mayúscula/minúscula y los acentos exactos.)
 - Parent Company Name: *(vacío)*
 - Your Organization's Primary Website: `https://viviragradecidos.org`
 - Country: Argentina
-- Street Address / City / State / Postal Code: **[FRANCO]** (domicilio legal de la Fundación)
+- Street Address / City / State / Postal Code: `Ciudad de la Paz 1234, Piso 7, Dpto. B` / `Ciudad Autónoma de Buenos Aires` / `Ciudad Autónoma de Buenos Aires` / `1426`
+  (domicilio legal: es el que fijan los Términos y condiciones del propio sitio, y coincide con el domicilio registrado en el Registro
+  Nacional de Sociedades según W20 Argentina, contrato del 25/11/2014; el CP 1426 sale de esa misma fuente. El domicilio FISCAL es otro:
+  Arenales 605, Vicente López, CP 1638; no va acá.)
+- CUIT (no lo pide el formulario; por si lo piden por mail): 33-71604174-9
 - Category: ☑ Non-Profit Organization
 - Primary Contact — Name: **[FRANCO]** · Email: `franco@viviragradecidos.org`
 - Technical Contact: ☑ Same as Primary Contact
-- Business/Legal Contact: **[FRANCO]** (si corresponde otra persona, por ejemplo Beto; si no, "Same as Primary Contact")
+- Business/Legal Contact: "Same as Primary Contact" (salvo que la Fundación quiera que figure otra persona)
 
 ## Sección 3 · Business Model and Google Contacts
 - Describe your organization's work as it relates to YouTube:
