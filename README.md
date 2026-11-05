@@ -30,13 +30,13 @@ La verdad de la taxonomía, el set dorado y la validación de facetas vive en Go
 
 ## Pipeline del corpus en 5 pasos
 
-1. **Insumos.** Videos nuevos: `transcribir_youtube.py` (AssemblyAI) deja `youtube/crudos` y `youtube/transcripts`. Libros, PDF y DOCX nuevos: carpeta `libros/`. Artículos: `web/articulos.jsonl`.
-2. **Sumar al corpus.** `agregar_al_corpus.py` corta en fragmentos de hasta 1.000 caracteres, pide los embeddings a OpenAI y los agrega al final de `corpus/fragmentos.jsonl` y `corpus/fragmentos_openai.npy`, con backup. Si el `.npy` queda desalineado, `reembed_openai.py` lo rehace entero (unos US$0,10).
+1. **Insumos.** Videos nuevos: `python agregar_video.py <id o URL> [...]` hace los pasos 1 y 2 de punta a punta (ver abajo). Si solo querés transcribir en tanda el canal, `transcribir_youtube.py` (AssemblyAI) deja `youtube/crudos` y `youtube/transcripts`. Libros, PDF y DOCX nuevos: carpeta `libros/`. Artículos: `web/articulos.jsonl`.
+2. **Sumar al corpus.** Videos: `agregar_video.py` transcribe lo que falta (necesita `ASSEMBLYAI_API_KEY`), lo suma a `youtube/videos.json`, corta con la misma regla que armó el corpus (frases acumuladas hasta 45 s o 900 caracteres, con inicio y fin en ms), pide los embeddings y agrega al final de los dos archivos con backup. No duplica un video que ya está, y `--probar` muestra cuántos fragmentos saldrían y el costo estimado sin escribir nada. Libros: `agregar_al_corpus.py` corta en fragmentos de hasta 1.000 caracteres, pide los embeddings a OpenAI y los agrega al final de `corpus/fragmentos.jsonl` y `corpus/fragmentos_openai.npy`, con backup. Si el `.npy` queda desalineado, `reembed_openai.py` lo rehace entero (unos US$0,10).
 3. **Opcional.** `etiquetar_taxonomia_v2.py` etiqueta tema y faceta. Nada de producción lo consume hoy.
 4. **Publicar el corpus.** Copiar los dos archivos de `corpus/` a la raíz de ChatbotVVAA, correr allá `subir_embeddings.py` (pgvector, idempotente, verifica el conteo) y pushear. Render redespliega.
 5. **Subtítulos.** `herramientas/exportar_palabras.py` de ChatbotVVAA saca las palabras con tiempos de `youtube/crudos` y las deja en Drive para los recortes.
 
-> **Hueco conocido:** no hay un script verificado que sume al corpus existente un video nuevo desde `youtube/transcripts/`. `agregar_al_corpus.py` lee PDF, TXT y DOCX. Cómo se sumaron los videos nuevos del 20/10 hay que confirmarlo en `HANDOFF.md` o con Franco antes de apoyarse en este paso.
+> **Autor de los videos nuevos.** `agregar_video.py` lo deduce del título (lista de oradores de `autor_por_texto`) y queda en `null` si no reconoce a nadie. Se puede forzar con `--autor` y se corrige después con el Inventario (`aplicar_autores_inventario.py`). No se puede reconstruir desde el crudo.
 >
 > No correr `archivo/scripts/armar_corpus.py`: no reproduce el corpus actual (pierde el campo `pagina`) y lo pisaría.
 
