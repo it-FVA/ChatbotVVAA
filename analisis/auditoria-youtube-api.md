@@ -123,11 +123,11 @@ Cuando llegue la aprobación: poner `PUBLICAR_YOUTUBE = "real"` en local, Render
 | 1 | Datos legales (razón social Fundación Juan y María, domicilio Ciudad de la Paz 1234 7º B CABA 1426, contacto Franco) | listo | — |
 | 2 | Página de política con la sección de la API de YouTube publicada: https://viviragradecidos.org/politica-de-privacidad/politica-de-privacidad-youtube/ | listo (por API, 5/11) | — |
 | 3 | Línea en Términos y condiciones que remite a los Términos de YouTube | listo (por API, 5/11) | — |
-| 4 | Link desde la política general (página de Elementor) a la página hija de YouTube | pendiente | Julián o Franco, en Elementor |
+| 4 | Link desde la política general (página de Elementor) a la página hija de YouTube | listo (5/11 9:30, por la API JS de Elementor desde el Chrome de admin; la general ya tiene la sección «Uso de los servicios de la API de YouTube» con los tres links) | — |
 | 5 | Lo mismo en el WordPress de testing/staging (no encontré la URL en el diario) | pendiente | Franco pasa la URL o lo pega él |
 | 6 | Links legales en la app (login y Diseñar → YouTube) | listo, en producción (commit 9566de5) | — |
 | 7 | Capturas: política con la sección de la API, Diseñar → YouTube con los links, términos | listas en `analisis/auditoria-youtube/` (01, 02, 03) | — |
-| 8 | Captura de la pantalla de consentimiento de Google (OAuth), de los scopes y de cómo se revoca | pendiente | Franco (al autorizar de nuevo con `python autorizar_youtube.py` o desde Google → Seguridad → Accesos de terceros) |
+| 8 | Captura de la pantalla de consentimiento de Google (OAuth), de los scopes y de cómo se revoca | pendiente | Franco: `python autorizar_youtube.py` en ChatbotVVAA imprime el link; abrirlo con la cuenta del canal (webviviragradecidos@gmail.com), sacar la captura de la pantalla de permisos ANTES de aceptar (y una de Google → Seguridad → Accesos de terceros → la app). Armar el link a mano no sirve: da redirect_uri_mismatch, el script usa el puerto 8767 con su servidor local |
 | 9 | Usuario de prueba para Google (`google-audit`, rol creador) | pendiente | Franco, en Administración → Usuarios (es una cuenta con contraseña en producción: la sesión no la crea) |
 | 10 | Screencast de punta a punta (Diseñar → YouTube → aprobar → la cola sube → se ve en Studio) o el script de subida completo | pendiente | Franco graba 2 min, o se adjunta `publicar.py` (función `publicar_youtube`) como script |
 | 11 | Completar y enviar el formulario con la cuenta franco@ | pendiente | la sesión lo completa en el Chrome de franco@ y Franco toca Enviar |
