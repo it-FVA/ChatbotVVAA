@@ -1,4 +1,18 @@
-# Auditoría de YouTube API Services — respuestas listas para pegar (16/10/2026)
+# Auditoría de YouTube API Services — respuestas listas para pegar (16/10/2026; verificado contra el formulario el 5/11/2026)
+
+**Verificación 5/11 (formulario leído de nuevo):** NO pide CUIT, número de registro ni firma de un representante con cargo. De la
+Fundación solo hacen falta la razón social exacta y el domicilio legal (lo demás lo completa Franco). Lo que SÍ pide y es de Franco:
+- Sección 2: «Organization size/type» (desplegable) además de la categoría.
+- Sección 4: cuenta demo con usuario y contraseña de acceso completo para que Google pruebe la app (crear un usuario `google-audit`
+  en Administración → Usuarios, rol creador), URL de login, y aceptar que Google no queda atado a los términos de la cuenta.
+- Sección 5, archivos obligatorios: captura de la política de privacidad; captura de la home con el link a la política y la marca de
+  YouTube; los términos y condiciones (captura o PDF). Como subimos video: capturas de la pantalla de subida (Diseñar → YouTube) y,
+  obligatorio para subida o herramienta interna, **un script de subida completo o un screencast de punta a punta** mostrando el video
+  apareciendo en YouTube; las capturas solas no alcanzan. Como usamos OAuth: capturas de la pantalla de consentimiento, los scopes y
+  cómo se revoca el acceso.
+- Sección 5, cuota: por proyecto, número de proyecto de Google Cloud, categorías de uso, volumen esperado, y cuota por día con
+  justificación, separada para `videos.insert` (y `search.list` si se marcara; no lo usamos).
+
 
 Formulario: https://support.google.com/youtube/contact/yt_api_form?hl=en
 (abrirlo con la cuenta franco@viviragradecidos.org, que es la dueña del proyecto de Google Cloud; es un formulario
