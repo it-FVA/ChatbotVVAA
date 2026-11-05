@@ -67,7 +67,7 @@ def costo_embeddings(textos):
 
 def transcribir(vid):
     """Transcribe con transcribir_youtube.procesar y suma al manifiesto. Devuelve el registro."""
-    _cargar_env(os.path.join(BASE, "clave.env"))
+    _cargar_env(next((r for r in (os.path.join(os.path.expanduser("~"), ".fva", "clave.env"), os.path.join(BASE, "clave.env")) if os.path.exists(r)), os.path.join(BASE, "clave.env")))  # (5/11) primero ~/.fva, fuera de Drive
     if not os.environ.get("ASSEMBLYAI_API_KEY"):
         raise SystemExit("Falta ASSEMBLYAI_API_KEY (variable de entorno o clave.env) para transcribir.")
     import transcribir_youtube as ty                  # importa yt_dlp y assemblyai: recién acá

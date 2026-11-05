@@ -109,7 +109,7 @@ def _cargar_env(path):
 
 
 def embed_todo(textos):
-    _cargar_env(os.path.join(BASE, "clave.env"))
+    _cargar_env(next((r for r in (os.path.join(os.path.expanduser("~"), ".fva", "clave.env"), os.path.join(BASE, "clave.env")) if os.path.exists(r)), os.path.join(BASE, "clave.env")))  # (5/11) primero ~/.fva, fuera de Drive
     api = os.environ.get("OPENAI_API_KEY")
     if not api:
         raise SystemExit("Falta OPENAI_API_KEY (clave.env o variable de entorno).")
