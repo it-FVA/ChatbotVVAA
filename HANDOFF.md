@@ -754,6 +754,9 @@ Informe: `analisis/revision-codigo-2026-11.md`, sección 5.3. Orden hecho: 17, 1
 - Vercel: el deploy automático volvió solo (9842dbc, 832a2d7 y d950dac entraron sin ayuda). El hueco de las 15:00 fue transitorio; el deploy manual del carrusel queda como anécdota.
 - Movimiento de hoy (consulta a Supabase): Pato 3 historias de Instagram a aprobación («Que la cadena termine en vos» 16/11, «Al mismo nivel» 13/11, «Lo común nos convoca» 6/11) y 1 foto al banco; Julián y Beto sin actividad hoy; Amalia, Lizzie, dankbarleben y gratefulness nunca entraron. La pieza de prueba del carrusel del coordinador se borró de `publicaciones`. Ojo: `usuarios.ultimo_login` no se actualiza con el ingreso por Google (Franco figura 26/10); dato para una tarjeta chica si se quiere medir uso.
 - Seguridad: el aviso de Supabase marcó `banco_imagenes` sin RLS (la creó la migración 20261105_0045). El clasificador bloqueó aplicarlo por MCP; quedó `api/migraciones/20261105_1900_banco_imagenes_rls.sql` (RLS + política `cola_todo` idempotente) para que Franco lo pegue en el SQL Editor y registre con `python api/migrar.py --registrar 20261105_1900_banco_imagenes_rls`.
+- RLS del banco aplicada: el coordinador dejó el SQL pegado en el SQL Editor (Chrome it@) y Franco hizo Run; verificado (RLS activo, política `cola_todo`, registrada en `migraciones`).
+- «Ayuda» salió del menú de la izquierda (Franco: confundía al lado de la guía interactiva). La página `/ayuda` sigue y se llega desde «¿Cómo se usa?» → «Leer la ayuda» (`Barra.tsx`, commit `0369e3d`).
+- Las 3 historias de Pato esperan que Julián las apruebe y programe: primera prueba real del circuito creador → aprobador → cola. Revisar cómo salió cuando pase.
 - Franco: «queda más del lado de los usuarios para que prueben y nos pasen su feedback». Semana cerrada.
 
 ### 5/11 (tarde) · Carruseles en Instagram y Facebook (ChatbotVVAA `29c1d1e` API, `eb4cceb` web, mergeados y subidos)
