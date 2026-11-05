@@ -33,9 +33,9 @@ Lo que yo no sé y tiene que completar Franco está marcado con **[FRANCO]**.
 ## Sección 2 · Organization and Contact Information
 - ☑ As an organization or on behalf of an organization or registered entity
 - Your Full Legal Name: Franco Manochi **[FRANCO: confirmar que es el nombre completo como figura en el documento]**
-- Your Organization's Legal Name: `Fundación Vivir Agradecidos para la Difusión de la Gratitud como una Forma que nos Permita Vivir Más Plenamente`
-  (razón social según el padrón público del CUIT 33-71604174-9, fuente Dateas 5/11; antes se llamaba «Fundación Juan y María», mismo CUIT,
-  fuente W20 Argentina. **Supuesto a confirmar con una constancia de ARCA**: la mayúscula/minúscula y los acentos exactos.)
+- Your Organization's Legal Name: `Fundación Juan y María` (razón social ACTUAL, confirmada por Franco el 5/11; CUIT 33-71604174-9, fuente
+  W20 Argentina. El nombre anterior era «Fundación Vivir Agradecidos para la Difusión de la Gratitud como una Forma que nos Permita Vivir
+  Más Plenamente», que todavía aparece en Dateas. «Vivir Agradecidos» es el nombre de fantasía / la marca.)
 - Parent Company Name: *(vacío)*
 - Your Organization's Primary Website: `https://viviragradecidos.org`
 - Country: Argentina
