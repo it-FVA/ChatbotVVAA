@@ -749,6 +749,9 @@ Informe: `analisis/revision-codigo-2026-11.md`, sección 5.3. Orden hecho: 17, 1
 - **Capas:** (1) textos sin jerga: «simulado/simulada» → «prueba», «Ver simulado» → «Ver cómo quedaría», «cola» → «programada», «API» → «el asistente», rol «admin» → «administra», etc. (T1 a T35 en el archivo); (2) coherencia: componentes `Cabecera` y `ChipEstado` (una paleta de estados: pendiente ámbar, programada verde claro, publicada verde, rechazada/error rojo, borrador/prueba/cancelada gris) usados en todas las pantallas, `EstadoVacio` y esqueletos compartidos; (3) CSS muerto fuera; (4) sin desbordes a 375 px ni en Administración, prueba nueva. 47 pruebas web, 289 API. Un texto que no se tocó porque lo arma la API: el aviso del paso 3 de Diseñar (`aviso_con_fecha`), anotado como T6b.
 - Segunda pasada en producción pedida a la misma sesión después del deploy.
 
+### 6/11 · Google acusó recibo de la auditoría de YouTube
+- Mail de YouTube API Services (6/11, 7:52) a franco@: la solicitud está en revisión, vieron Project Key y adjuntos; si falta algo lo piden por el mismo hilo. Nada que hacer hasta que respondan. Fila 12 del checklist en `analisis/auditoria-youtube-api.md`, con los pasos para cuando aprueben (`PUBLICAR_YOUTUBE=real` en Render y GitHub).
+
 ### 5/11 (cierre) · Contador de Aprobación, movimiento del día y RLS del banco (ChatbotVVAA `832a2d7`, `d950dac`)
 - Franco mandó captura: en notebook con el panel abierto (901–1400 px) el menú de Aprobación pasa a íconos y el «3» de «Para aprobar» quedaba pegado al ícono. Causa: Aprobación usaba `.conteo-pendientes` y no la clase `.badge` ni `data-texto` del menú de Administración. Ahora usa el mismo menú (badge al ángulo, nombre como tooltip) e importa `admin.css`; fuera el CSS viejo. Desplegado.
 - Vercel: el deploy automático volvió solo (9842dbc, 832a2d7 y d950dac entraron sin ayuda). El hueco de las 15:00 fue transitorio; el deploy manual del carrusel queda como anécdota.

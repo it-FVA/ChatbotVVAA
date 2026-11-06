@@ -131,3 +131,7 @@ Cuando llegue la aprobación: poner `PUBLICAR_YOUTUBE = "real"` en local, Render
 | 9 | Usuario de prueba para Google (`google-audit`, rol creador) | listo (Franco, 5/11) | — |
 | 10 | Screencast o script de subida | listo: se adjuntó el script de subida (extracto de `publicar.py`) en PDF, más diagramas de arquitectura y flujo | — |
 | 11 | Completar y enviar el formulario con la cuenta franco@ | **ENVIADO el 5/11** (la sesión lo completó con siete adjuntos; Franco cargó el usuario demo, las declaraciones y envió). Esperar 1 a 2 semanas; si piden screencast, grabar 2 min | — |
+| 12 | Acuse de Google | **recibido el 6/11, 7:52** desde youtube-disputes+…@google.com: «We are already in the process of reviewing your request», vieron Project Key y Attachments; si necesitan algo más, lo piden por el mismo hilo. Responder solo si piden algo; el hilo es el canal | Franco (mirar el mail) |
+
+**Cuando llegue la aprobación:** `PUBLICAR_YOUTUBE=real` en Render y en los secrets de GitHub Actions (cola), probar una subida privada desde Diseñar → YouTube, y después pasar los videos subidos por API a públicos desde YouTube Studio si corresponde.
+
