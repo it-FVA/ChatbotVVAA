@@ -264,6 +264,10 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 8/11 (noche) · Todo lo del domingo en producción: Métricas v2, chat con marketing y modo campaña, YouTube
+Franco pidió «avanzar con todo». Quedó en producción y verificado con su sesión: Métricas v2 (asesor que nombra las piezas y habla por campaña, Frase del día como campaña automática, «Mover a campaña», clave `metricas_excluir_usuarios` para desarrollo interno, borradores y pruebas aparte, enlaces visibles, «Cargar números a mano»); el chat con la guía de canales de Beto en la consigna (`GUIA_CANALES_RESUMEN` en nucleo.py) y el modo campaña (`proponer_campana` → Proyecto + borradores por canal, `api/campana.py`, componente `CampanaPropuesta`); YouTube en Métricas (`metricas_youtube.py`: vistas y suscriptores del canal con el permiso actual). Además se corrigió el bug de la búsqueda del chat que venía del 5/11 (`db._rpc`). Pestaña Métricas sigue oculta del menú.
+Pendiente de Franco: habilitar la YouTube Analytics API en el proyecto de Google Cloud n8n1 (975482475680) con la cuenta franco@ (la dueña; con webviviragradecidos@gmail.com da «Necesitas acceso adicional») y reautorizar con `autorizar_youtube.py` (scope nuevo), pegando el JSON en Render y GitHub. Trello: tarjetas 96, 98 y 99 al día.
+
 ### 8/11 (tarde) · Métricas desarrollada entera, oculta en el menú
 Franco pidió avanzar todo el desarrollo de Métricas el domingo y subirlo a producción con el ítem del menú OCULTO (`MOSTRAR_METRICAS = false` en `web/src/paginas/admin/Administracion.tsx`); se destapa cuando él lo pida. La ruta `/administracion/metricas` funciona por URL. A mitad de camino sumó el **asesor de campañas**: un chat dentro de la pestaña que conoce campañas, piezas, números (por API o anotados a mano) y la guía de canales de Beto; recibe con un resumen del momento (uno por día) y responde preguntas libres con fuentes y faltantes.
 
