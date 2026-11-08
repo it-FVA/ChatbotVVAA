@@ -264,6 +264,14 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 8/11 (tarde) · Métricas desarrollada entera, oculta en el menú
+Franco pidió avanzar todo el desarrollo de Métricas el domingo y subirlo a producción con el ítem del menú OCULTO (`MOSTRAR_METRICAS = false` en `web/src/paginas/admin/Administracion.tsx`); se destapa cuando él lo pida. La ruta `/administracion/metricas` funciona por URL. A mitad de camino sumó el **asesor de campañas**: un chat dentro de la pestaña que conoce campañas, piezas, números (por API o anotados a mano) y la guía de canales de Beto; recibe con un resumen del momento (uno por día) y responde preguntas libres con fuentes y faltantes.
+
+- Contrato API ↔ web: `ChatbotVVAA/web/maquetas/metricas-contrato.md`. Guía de Beto en texto: `ChatbotVVAA/fuentes/guia_canales.md`.
+- API: tabla `metricas` (migración `20261108_1200_metricas.sql`), `db/metricas.py`, `metricas.py`, `metricas_meta.py` (Instagram y Facebook), `metricas_asesor.py`, rutas `/admin/metricas/*`, captura cada hora desde la cola. Web: `Metricas.tsx` + tipos provisionales en `adminApi.ts`. 330 pruebas API y 68 web en verde; main unido en commit 5e5effb.
+- Pendiente de Franco: `git push` (el clasificador bloqueó el push todo el día), correr la migración en el SQL Editor y registrarla, verificar en producción.
+- Pendiente nuestro: confirmar los permisos de Meta en vivo (`instagram_manage_insights`, `read_insights`), nombres de métricas de Meta (listas en `metricas_meta.py`), reemplazar los tipos provisionales de `adminApi.ts` por `tiposApi.d.ts`, YouTube Analytics cuando Google responda.
+
 ### 5.1 Cifras del corpus — RESUELTO (medido el 10/9)
 
 Contado sobre `corpus/fragmentos.jsonl` con búsqueda de texto (sin shell):
