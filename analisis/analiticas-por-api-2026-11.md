@@ -46,6 +46,11 @@ La primera se puede tener en días. La segunda es un trabajo por canal, y no tod
 - A favor: hay algo útil pronto y el resto crece con evidencia de qué se mira.
 - En contra: tres piezas distintas que hay que mantener coherentes.
 
+**E. Panel único con resumen por IA (propuesta del 8/11).** Un panel «Métricas» con una tarjeta por canal: donde hay API se ven los números; donde no, el acceso directo a la plataforma y un campo para anotar a mano. Sobre eso, un botón «¿Cómo le fue a esta campaña?» que junta las piezas del proyecto, sus métricas (por API o cargadas) y la guía de canales, y devuelve un resumen en texto: qué rindió, en qué canal, comparado con la campaña anterior, y qué sugiere la guía para la próxima.
+- A favor: una sola puerta para todo; el resumen traduce números a decisiones; lo que no tiene API igual queda a un clic.
+- En contra: el resumen vale lo que valen los datos de entrada, así que necesita B o C antes; tiene que declarar la fuente de cada número y qué faltó, comparar contra algo (campaña anterior o promedio) y tolerar que Meta cambie las métricas; el modelo tiene costo por uso, bajo si se pide por campaña y no en cada vista.
+- Orden posible: capa interna de campañas (A), Instagram y Facebook, sitio, botón de resumen; YouTube cuando Google responda; Perfit cuando se confirme el endpoint.
+
 ## Lo que hay que decidir
 
 1. Qué significa «cómo nos está yendo»: ¿un tablero semanal para el equipo, un informe mensual para la comisión, o las dos cosas?
