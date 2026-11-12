@@ -134,4 +134,4 @@ Cuando llegue la aprobación: poner `PUBLICAR_YOUTUBE = "real"` en local, Render
 | 12 | Acuse de Google | **recibido el 6/11, 7:52** desde youtube-disputes+…@google.com: «We are already in the process of reviewing your request», vieron Project Key y Attachments; si necesitan algo más, lo piden por el mismo hilo. Responder solo si piden algo; el hilo es el canal | Franco (mirar el mail) |
 
 **Cuando llegue la aprobación:** `PUBLICAR_YOUTUBE=real` en Render y en los secrets de GitHub Actions (cola), probar una subida privada desde Diseñar → YouTube, y después pasar los videos subidos por API a públicos desde YouTube Studio si corresponde.
-
+| 13 | Cierre de Google | **12/11, 4:26**: «videos uploaded via the API are not automatically marked as private… We are closing this request». No hace falta nada más: la API respeta la privacidad pedida (probado el 12/11, «unlisted» devuelto). Canal a `real` en Render y GitHub | — |
