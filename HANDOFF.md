@@ -264,6 +264,9 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 12/11 (15:30) · Render en Starter; inventario del sitio con el MCP (plugins y seguridad)
+Render pasó a Starter (US$ 7/mes, aprobado por finanzas): `render.yaml` ya dice `plan: starter` y Servicios y costos lo refleja. El MCP de WordPress.com apareció en la sesión coordinadora al turno siguiente de conectarlo desde la tarjeta de conectores de la app (igual que en la sesión del relevamiento); con `wpcom-user-sites environment=all` sí aparece el clon de prueba (blog 237827906, staging-3803-viviragradecidosdotorg.wpcomstaging.com). Inventario: producción 65 plugins (52 activos), clon 29 (todos activos); Jetpack Scan del 11/11 con 4 vulnerables reparables (enable-jquery-migrate-helper y perfit-woocommerce activos; cleverwise-daily-quotes y amr-shortcode-any-widget inactivos). Julián estaba editando «home 2026» en producción a las 11:00-11:21 (hora AR): no tocar plugins mientras edita. Plan por tandas, cada una con OK de Franco: borrar los 13 inactivos; desactivar los 2 activos vulnerables (confirmar si la tienda usa Perfit WooCommerce); después los otros 21 activos que el clon no tiene, en dos tandas con chequeo de home, tienda y contacto. Pendiente de Franco: las 5 decisiones de estilo de `analisis/sitio-ortografia-2026-11.md` y el spam inyectado en la página de Ana María Díaz (borrar y revisar cómo entró).
+
 ### 12/11 · Sitio: relevamiento de ortografía con el MCP de WordPress
 Resultado en `analisis/sitio-ortografia-2026-11.md`. Se revisaron las 203 páginas publicadas de viviragradecidos.org (producción; las entradas del blog no). Hay 168 con correcciones: 875 propuestas, de las cuales 26 son links rotos, y 762 dudas. Las 24 páginas del menú van primero, según `analisis/paginas-web-2026-09-24.csv`. **No se cambió nada en el sitio.** Franco aprueba la tabla y después se corrige página por página.
 
