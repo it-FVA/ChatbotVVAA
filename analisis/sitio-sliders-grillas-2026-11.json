@@ -1,0 +1,1234 @@
+{
+ "fuente": "HTML público de viviragradecidos.org leído el 2026-11-12",
+ "sliders": {
+  "24": {
+   "pagina": 5509,
+   "url": "/columnistas/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/columnistas-3.jpg",
+     "titulo": "COLUMNISTAS",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "33": {
+   "pagina": 22179,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/ampliar-mirada-1.jpg",
+     "titulo": "Ampliar la mirada",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "34": {
+   "pagina": 22181,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/crisis-oportunidad.jpg",
+     "titulo": "Crisis y oportunidad",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "35": {
+   "pagina": 6648,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/cuidado-tierra.jpg",
+     "titulo": "Cuidado de la Tierra",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "36": {
+   "pagina": 22182,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/cultivar-gratitud-1.jpg",
+     "titulo": "Gratitud",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "37": {
+   "pagina": 22186,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/detenernos-mirar-actuar.jpg",
+     "titulo": "Detenernos, mirar, responder",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "38": {
+   "pagina": 769,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/dialogo-interreligioso.jpg",
+     "titulo": "Diálogo interreligioso",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "40": {
+   "pagina": 22188,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/formar-comunidad.jpg",
+     "titulo": "Comunidad",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "42": {
+   "pagina": 22193,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/resignificar-espiritualidad.jpg",
+     "titulo": "Espiritualidad",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "43": {
+   "pagina": 22195,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/revincularnos-naturaleza-2.jpg",
+     "titulo": "Revincularnos con la Naturaleza",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "44": {
+   "pagina": 642,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/vida-en-plenitud.jpg",
+     "titulo": "Vida en plenitud",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "45": {
+   "pagina": 1675,
+   "url": "(las de /temas-1/ hoy salen bajo /temas-1__trashed/...)",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2019/11/vivir-el-presente-2.jpg",
+     "titulo": "Vivir el presente",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x150."
+  },
+  "124": {
+   "pagina": 42096,
+   "url": "/nuestros-columnistas/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/slider123/columnistas-1200x250.jpeg",
+     "titulo": "Columnistas",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x250. Fondo en CSS."
+  },
+  "125": {
+   "pagina": 132,
+   "url": "/contacto/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2021/09/contacto-1200x250-1.jpg",
+     "titulo": "Contacto",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x250. Fondo en CSS."
+  },
+  "126": {
+   "pagina": 224,
+   "url": "/quienes-somos/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2021/09/quienes-somos-1200x250-1.jpg",
+     "titulo": "Quiénes somos",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x250. Fondo en CSS."
+  },
+  "127": {
+   "pagina": 30886,
+   "url": "/bienvenido-a-vivir-agradecidos/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2021/09/bienvenido-1200x250-1.jpg",
+     "titulo": "¡Bienvenido!",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x250. Fondo en CSS."
+  },
+  "131": {
+   "pagina": 46,
+   "url": "/hno-david-steindl-rast/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2021/09/br-david-1200x250-1.jpg",
+     "titulo": "Hermano David Steindl-Rast",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x250. El fondo está en el CSS del slider (--n2bgimage), no en un img."
+  },
+  "132": {
+   "pagina": 38852,
+   "url": "/practicandolagratitud/",
+   "cantidad_slides": 0,
+   "slides": [],
+   "nota": "La página pública NO renderiza el slider 132 ni grilla ni shortcode en texto: el cuerpo muestra solo el menú. Nada que copiar; verificar en el editor."
+  },
+  "134": {
+   "pagina": 700,
+   "url": "/frase-del-dia/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2021/09/frase-del-dia-1200x250-1.jpg",
+     "titulo": "Frase del día",
+     "texto": "",
+     "link": null
+    }
+   ],
+   "nota": "Una sola imagen de fondo con el título como texto superpuesto, sin link ni más slides (es un banner). 1200x250. Fondo en CSS."
+  },
+  "184": {
+   "pagina": 54206,
+   "url": "/nuestra-alma-y-el-mundo/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2023/12/alma-mundo-slider-1200x150-1.jpg",
+     "titulo": "Nuestra alma y el mundo",
+     "texto": "¡Tu tiempo libre vale oro: aprovéchalo para generar más bienestar! Una serie de talleres para iluminar tu mundo interno y renovar tus vínculos más significativos.",
+     "link": null,
+     "imagen_capa": "https://viviragradecidos.org/wp-content/uploads/2023/12/logo-alma-mundo-139x145-1.png"
+    }
+   ],
+   "nota": "Una sola slide: fondo 1200x150, logo superpuesto y tres textos. Sin link."
+  },
+  "193": {
+   "pagina": 58736,
+   "url": "/regala-libros-de-gratitud-de-brother-david/",
+   "cantidad_slides": 1,
+   "slides": [
+    {
+     "imagen": "https://viviragradecidos.org/wp-content/uploads/2024/10/libreria-gratitud-slide-2024b.jpg",
+     "titulo": "Librería de la GRATITUD",
+     "texto": "La gratitud es el camino hacia una vida más plena y consciente. ¡Regalá un libro y compartí una mirada agradecida hacia la vida!",
+     "link": null,
+     "imagen_capa": "https://viviragradecidos.org/wp-content/uploads/2024/10/navidad-2024-1.png"
+    }
+   ],
+   "nota": "Una sola slide: fondo, imagen superpuesta (navidad-2024-1.png) y tres textos. Sin link."
+  }
+ },
+ "grillas": {
+  "29972": {
+   "pagina": 64,
+   "categoria_id": 29,
+   "categoria": "Artículos Hermano David",
+   "post_type": "post",
+   "estilo": "isotope1 even (mampostería)",
+   "columnas": "4 desktop / 3 tablet / 1 móvil",
+   "por_pagina": "todas juntas (136 entradas en la página)",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Del «yo» al «nosotros»",
+     "link": "https://viviragradecidos.org/del-yo-al-nosotros/"
+    },
+    {
+     "titulo": "100 años de Brother David Steindl-Rast",
+     "link": "https://viviragradecidos.org/100-anos-de-brother-david-steindl-rast/"
+    },
+    {
+     "titulo": "Hermano David: una semblanza",
+     "link": "https://viviragradecidos.org/hermano-david-una-semblanza/"
+    }
+   ],
+   "nota": "Sin fecha ni categoría visibles. Barra de filtro por etiquetas propia del isotope. La categoría 29 tiene 140 entradas según la API, la grilla muestra 136."
+  },
+  "29976": {
+   "pagina": 66,
+   "categoria_id": 30,
+   "categoria": "Videos Hermano David",
+   "post_type": "post",
+   "estilo": "isotope1 even (mampostería)",
+   "columnas": "4 desktop / 3 tablet / 1 móvil",
+   "por_pagina": "todas juntas (58 entradas en la página)",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Tres consejos para cambiar el mundo",
+     "link": "https://viviragradecidos.org/tres-consejos-para-cambiar-el-mundo/"
+    },
+    {
+     "titulo": "Una nueva noción de Dios",
+     "link": "https://viviragradecidos.org/una-nueva-nocion-de-dios/"
+    },
+    {
+     "titulo": "El torrente vital del universo",
+     "link": "https://viviragradecidos.org/el-torrente-vital-del-universo/"
+    }
+   ],
+   "nota": "Barra de filtro por etiquetas. La categoría 30 tiene 60 entradas según la API, la grilla muestra 58."
+  },
+  "29980": {
+   "pagina": 22179,
+   "categoria_id": 86,
+   "categoria": "Ampliar la mirada",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (2 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "La persona, humanidad en miniatura",
+     "link": "https://viviragradecidos.org/la-persona-humanidad-en-miniatura/"
+    },
+    {
+     "titulo": "«Todos deberíamos ser feministas»",
+     "link": "https://viviragradecidos.org/todos-deberiamos-ser-feministas/"
+    },
+    {
+     "titulo": "El humor inconsciente",
+     "link": "https://viviragradecidos.org/el-humor-inconsciente/"
+    }
+   ]
+  },
+  "29986": {
+   "pagina": 22181,
+   "categoria_id": 87,
+   "categoria": "Crisis y oportunidad",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (6 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Lágrimas cósmicas",
+     "link": "https://viviragradecidos.org/lagrimas-cosmicas/"
+    },
+    {
+     "titulo": "El fin de nuestra infancia",
+     "link": "https://viviragradecidos.org/el-fin-de-nuestra-infancia/"
+    },
+    {
+     "titulo": "¿Qué hacer con el dolor?",
+     "link": "https://viviragradecidos.org/que-hacer-con-el-dolor/"
+    }
+   ]
+  },
+  "29992": {
+   "pagina": 6648,
+   "categoria_id": 50,
+   "categoria": "Cuidado de la Tierra",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (3 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Oda a la Tierra",
+     "link": "https://viviragradecidos.org/oda-a-la-tierra/"
+    },
+    {
+     "titulo": "Una sola Tierra",
+     "link": "https://viviragradecidos.org/una-sola-tierra/"
+    },
+    {
+     "titulo": "Es hora de decir ¡basta!",
+     "link": "https://viviragradecidos.org/es-hora-de-decir-basta/"
+    }
+   ]
+  },
+  "29997": {
+   "pagina": 22182,
+   "categoria_id": 89,
+   "categoria": "Gratitud",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (7 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Hermano David: una semblanza",
+     "link": "https://viviragradecidos.org/hermano-david-una-semblanza/"
+    },
+    {
+     "titulo": "Para comprometernos a vivir agradecidos",
+     "link": "https://viviragradecidos.org/para-comprometernos-a-vivir-agradecidos/"
+    },
+    {
+     "titulo": "Bendecir la mesa, bendecir la vida",
+     "link": "https://viviragradecidos.org/bendecir-la-mesa-bendecir-la-vida/"
+    }
+   ],
+   "nota": "Todas las entradas tienen la categoría 89 (y casi todas también 385 Inspiración). Se asume 89 por el título."
+  },
+  "30001": {
+   "pagina": 22186,
+   "estado": "No renderiza entradas: la web pública muestra «No post found». Layout sin resultados hoy.",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil",
+   "categoria_id": null,
+   "categoria": null,
+   "ejemplos": []
+  },
+  "30028": {
+   "pagina": 769,
+   "categoria_id": 22,
+   "categoria": "Diálogo interreligioso",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (5 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "La fe que nos une",
+     "link": "https://viviragradecidos.org/la-fe-que-nos-une/"
+    },
+    {
+     "titulo": "Dios: Esencia, experiencia, consecuencias (cuarta parte)",
+     "link": "https://viviragradecidos.org/dios-esencia-experiencia-consecuencias-cuarta-parte/"
+    },
+    {
+     "titulo": "Recuerdos de los últimos días de Thomas Merton",
+     "link": "https://viviragradecidos.org/recuerdos-de-los-ultimos-dias-de-thomas-merton-en-occidente/"
+    }
+   ]
+  },
+  "30038": {
+   "pagina": 22188,
+   "categoria_id": 20,
+   "categoria": "Comunidad y pertenencia",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (más de 5 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Del «yo» al «nosotros»",
+     "link": "https://viviragradecidos.org/del-yo-al-nosotros/"
+    },
+    {
+     "titulo": "Aceptarse y aceptar",
+     "link": "https://viviragradecidos.org/aceptarse-y-aceptar/"
+    },
+    {
+     "titulo": "La comunicación no violenta",
+     "link": "https://viviragradecidos.org/comunicacion-no-violenta/"
+    }
+   ]
+  },
+  "30044": {
+   "pagina": 22193,
+   "categoria_id": 31,
+   "categoria": "Espiritualidad",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (más de 5 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Una nueva noción de Dios",
+     "link": "https://viviragradecidos.org/una-nueva-nocion-de-dios/"
+    },
+    {
+     "titulo": "El poder de la Vida",
+     "link": "https://viviragradecidos.org/el-poder-de-la-vida/"
+    },
+    {
+     "titulo": "Estrecho es el camino",
+     "link": "https://viviragradecidos.org/estrecho-es-el-camino/"
+    }
+   ],
+   "nota": "Las 3 entradas de muestra también tienen la categoría 385 Inspiración. Con el HTML público no se distingue si el layout filtra solo por 31 o por 31 y 385. Se asume 31 por el título de la página."
+  },
+  "30047": {
+   "pagina": 22195,
+   "estado": "No renderiza entradas: la web pública muestra «No se encontraron resultados». Layout sin resultados hoy.",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil",
+   "categoria_id": null,
+   "categoria": null,
+   "ejemplos": []
+  },
+  "30051": {
+   "pagina": 642,
+   "categoria_id": 16,
+   "categoria": "Vida en plenitud",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (más de 5 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Del autoodio a la autoamistad: un camino para recorrer",
+     "link": "https://viviragradecidos.org/del-autoodio-a-la-autoamistad-un-camino-para-recorrer/"
+    },
+    {
+     "titulo": "Mujer fenomenal",
+     "link": "https://viviragradecidos.org/mujer-fenomenal/"
+    },
+    {
+     "titulo": "¿Cuál será tu destino?",
+     "link": "https://viviragradecidos.org/cual-sera-tu-destino/"
+    }
+   ]
+  },
+  "30055": {
+   "pagina": 1675,
+   "categoria_id": 36,
+   "categoria": "Vivir el presente",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (2 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "¿Le tenemos miedo al silencio?",
+     "link": "https://viviragradecidos.org/miedo-al-silencio/"
+    },
+    {
+     "titulo": "Acallar la mente",
+     "link": "https://viviragradecidos.org/acallar-la-mente/"
+    },
+    {
+     "titulo": "Fortalecer el sistema inmune",
+     "link": "https://viviragradecidos.org/fortalecer-el-sistema-inmune/"
+    }
+   ]
+  },
+  "30167": {
+   "pagina": 6118,
+   "categoria_id": 48,
+   "categoria": "Fabiana Fondevila",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (más de 5 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Alimentar la Gran Canción",
+     "link": "https://viviragradecidos.org/alimentar-la-gran-cancion/"
+    },
+    {
+     "titulo": "¡Gracias, Jane Goodall!",
+     "link": "https://viviragradecidos.org/gracias-jane-goodall/"
+    },
+    {
+     "titulo": "Joanna Macy, la profeta del Gran Giro",
+     "link": "https://viviragradecidos.org/joanna-macy-la-profeta-del-gran-giro/"
+    }
+   ],
+   "nota": "No muestra la categoría en la tarjeta. La categoría 48 sale de la intersección de las categorías de las entradas."
+  },
+  "30170": {
+   "pagina": 13716,
+   "categoria_id": 70,
+   "categoria": "Jose Chamorro",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (4 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Al dibujar una sonrisa",
+     "link": "https://viviragradecidos.org/al-dibujar-una-sonrisa/"
+    },
+    {
+     "titulo": "Despedir para acoger",
+     "link": "https://viviragradecidos.org/despedir-para-acoger/"
+    },
+    {
+     "titulo": "Alegato a lo inútil",
+     "link": "https://viviragradecidos.org/alegato-a-lo-inutil/"
+    }
+   ]
+  },
+  "30173": {
+   "pagina": 5643,
+   "categoria_id": 44,
+   "categoria": "Virginia Gawel",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (9 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Conocer para amar",
+     "link": "https://viviragradecidos.org/conocer-para-amar/"
+    },
+    {
+     "titulo": "Ser “psicopateados”: cómo detectarlo",
+     "link": "https://viviragradecidos.org/ser-psicopateados-como-detectarlo/"
+    },
+    {
+     "titulo": "Del autoodio a la autoamistad: un camino para recorrer",
+     "link": "https://viviragradecidos.org/del-autoodio-a-la-autoamistad-un-camino-para-recorrer/"
+    }
+   ]
+  },
+  "30189": {
+   "pagina": 30183,
+   "categoria_id": 43,
+   "categoria": "Hugo Mujica",
+   "post_type": "post",
+   "estilo": "layout2 even",
+   "columnas": "1 desktop / 2 tablet / 1 móvil (lista: imagen a la izquierda 25% y texto 75%)",
+   "por_pagina": 12,
+   "paginacion": "Numeración ajax (9 páginas visibles, con › »)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Lo impermanente y lo eterno",
+     "link": "https://viviragradecidos.org/lo-impermanente-y-lo-eterno/"
+    },
+    {
+     "titulo": "La perennidad del amor",
+     "link": "https://viviragradecidos.org/la-perennidad-del-amor/"
+    },
+    {
+     "titulo": "Al borde del camino",
+     "link": "https://viviragradecidos.org/al-borde-del-camino/"
+    }
+   ]
+  },
+  "40296": {
+   "pagina": 38852,
+   "estado": "La página pública no muestra ninguna grilla: el shortcode no se renderiza ni sale como texto.",
+   "ejemplos": []
+  },
+  "53368": {
+   "pagina": 53364,
+   "categoria_id": 385,
+   "categoria": "Inspiración",
+   "post_type": "post",
+   "estilo": "layout1 even",
+   "columnas": "3 desktop / 2 tablet / 1 móvil (layout1, tarjetas)",
+   "por_pagina": 24,
+   "paginacion": "Numeración ajax (9 páginas)",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "categorias",
+    "extracto",
+    "leer_mas"
+   ],
+   "ejemplos": [
+    {
+     "titulo": "Hermano David: una semblanza",
+     "link": "https://viviragradecidos.org/hermano-david-una-semblanza/"
+    },
+    {
+     "titulo": "Aceptarse y aceptar",
+     "link": "https://viviragradecidos.org/aceptarse-y-aceptar/"
+    },
+    {
+     "titulo": "La comunicación no violenta",
+     "link": "https://viviragradecidos.org/comunicacion-no-violenta/"
+    }
+   ]
+  }
+ },
+ "tpg_widgets": {
+  "63206": {
+   "pagina": "/temas/gratitud/",
+   "categoria_id": 89,
+   "widget_hoy": "Posts de Elementor (ya no es tpg-grid-layout)",
+   "columnas": "4 desktop / 2 tablet / 1 móvil",
+   "por_pagina": 12,
+   "paginacion": "botón «Cargar más» (load_more_on_click), centrado",
+   "campos": [
+    "imagen arriba",
+    "titulo",
+    "meta",
+    "extracto",
+    "leer_mas"
+   ],
+   "separacion_filas_px": 35,
+   "ejemplos": [
+    {
+     "titulo": "Hermano David: una semblanza",
+     "link": "https://viviragradecidos.org/hermano-david-una-semblanza/"
+    },
+    {
+     "titulo": "Para comprometernos a vivir agradecidos",
+     "link": "https://viviragradecidos.org/para-comprometernos-a-vivir-agradecidos/"
+    },
+    {
+     "titulo": "Bendecir la mesa, bendecir la vida",
+     "link": "https://viviragradecidos.org/bendecir-la-mesa-bendecir-la-vida/"
+    }
+   ],
+   "nota": "Es el modelo ya armado con Elementor Pro, sirve para copiar al resto. La categoría 89 se deduce de las entradas, el widget no la expone."
+  },
+  "63339": {
+   "pagina": "/temas/naturaleza/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63357": {
+   "pagina": "/temas/detenernos-mirar-y-responder/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63362": {
+   "pagina": "/temas/dialogo-interreligioso/",
+   "categoria_id_deducida": 22,
+   "categoria": "Diálogo interreligioso",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height",
+   "columnas": "3 desktop (rt-col-md-4) / 2 tablet / 1 móvil",
+   "por_pagina": 12,
+   "paginacion": "no se ve «cargar más» ni numeración en el HTML estático",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "extracto",
+    "leer_mas"
+   ],
+   "tarjeta": "imagen 600x400 arriba, título, fecha, extracto corto terminado en «...», botón «Leer más»",
+   "ejemplos": [
+    {
+     "titulo": "La fe que nos une",
+     "link": "https://viviragradecidos.org/la-fe-que-nos-une/"
+    },
+    {
+     "titulo": "Dios: Esencia, experiencia, consecuencias (cuarta parte)",
+     "link": "https://viviragradecidos.org/dios-esencia-experiencia-consecuencias-cuarta-parte/"
+    },
+    {
+     "titulo": "Recuerdos de los últimos días de Thomas Merton",
+     "link": "https://viviragradecidos.org/recuerdos-de-los-ultimos-dias-de-thomas-merton-en-occidente/"
+    }
+   ]
+  },
+  "63375": {
+   "pagina": "/temas/pertenencia/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63382": {
+   "pagina": "/temas/paz/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63389": {
+   "pagina": "/temas/misterio/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63397": {
+   "pagina": "/temas/felicidad-y-plenitud/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63404": {
+   "pagina": "/temas/confianza-plena-en-la-vida/",
+   "categoria_id_deducida": 432,
+   "categoria": "Confianza plena (slug temas-confianza-plena; las muestras también tienen 385 Inspiración)",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height",
+   "columnas": "3 desktop (rt-col-md-4) / 2 tablet / 1 móvil",
+   "por_pagina": 12,
+   "paginacion": "no se ve «cargar más» ni numeración en el HTML estático",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "extracto",
+    "leer_mas"
+   ],
+   "tarjeta": "imagen 600x400 arriba, título, fecha, extracto corto terminado en «...», botón «Leer más»",
+   "ejemplos": [
+    {
+     "titulo": "El poder de la Vida",
+     "link": "https://viviragradecidos.org/el-poder-de-la-vida/"
+    },
+    {
+     "titulo": "Estrecho es el camino",
+     "link": "https://viviragradecidos.org/estrecho-es-el-camino/"
+    },
+    {
+     "titulo": "Aprender a fluir con la Vida",
+     "link": "https://viviragradecidos.org/aprender-a-fluir-con-la-vida/"
+    }
+   ]
+  },
+  "63409": {
+   "pagina": "/temas/atencion-plena/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63414": {
+   "pagina": "/temas/cuerpo-mente-emociones/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63419": {
+   "pagina": "/temas/compasion/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63424": {
+   "pagina": "/temas/cuidado/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4",
+   "estado": "Muestra «No se han encontrado entradas.» en la web pública. Categoría no visible (el widget no expone data-el-settings).",
+   "ejemplos": []
+  },
+  "63429": {
+   "pagina": "/temas/compromiso-social/",
+   "categoria_id_deducida": 442,
+   "categoria": "Compromiso social (slug temas-compromiso-social)",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height",
+   "columnas": "3 desktop (rt-col-md-4) / 2 tablet / 1 móvil",
+   "por_pagina": 12,
+   "paginacion": "no se ve «cargar más» ni numeración en el HTML estático",
+   "campos": [
+    "imagen",
+    "titulo",
+    "fecha",
+    "extracto",
+    "leer_mas"
+   ],
+   "tarjeta": "imagen 600x400 arriba, título, fecha, extracto corto terminado en «...», botón «Leer más»",
+   "ejemplos": [
+    {
+     "titulo": "Tres consejos para cambiar el mundo",
+     "link": "https://viviragradecidos.org/tres-consejos-para-cambiar-el-mundo/"
+    },
+    {
+     "titulo": "Constructores de paz",
+     "link": "https://viviragradecidos.org/constructores-de-paz/"
+    },
+    {
+     "titulo": "Joanna Macy, la profeta del Gran Giro",
+     "link": "https://viviragradecidos.org/joanna-macy-la-profeta-del-gran-giro/"
+    }
+   ]
+  },
+  "63631": {
+   "pagina": "/cien-anios-de-br-david/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 1,
+   "ejemplos": [
+    {
+     "titulo": "Para comprometernos a vivir agradecidos",
+     "link": null
+    },
+    {
+     "titulo": "La gratitud y la transformación de la sociedad",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  },
+  "64039": {
+   "pagina": "/br-david-nos-habla-de-la-confianza/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 2,
+   "ejemplos": [
+    {
+     "titulo": "Aprender a fluir con la Vida",
+     "link": null
+    },
+    {
+     "titulo": "Esperanza: apertura a la sorpresa",
+     "link": null
+    },
+    {
+     "titulo": "Una misteriosa Fuerza evolutiva",
+     "link": null
+    },
+    {
+     "titulo": "Confiar en Dios, confiar en la Vida",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  },
+  "64041": {
+   "pagina": "/br-david-nos-habla-del-misterio/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 2,
+   "ejemplos": [
+    {
+     "titulo": "El misterio de la vida",
+     "link": null
+    },
+    {
+     "titulo": "Una reverencia profunda",
+     "link": null
+    },
+    {
+     "titulo": "El torrente vital del universo",
+     "link": null
+    },
+    {
+     "titulo": "La fe que nos une",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  },
+  "64043": {
+   "pagina": "/br-david-nos-habla-de-la-paz/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 2,
+   "ejemplos": [
+    {
+     "titulo": "Cinco gestos para la paz",
+     "link": null
+    },
+    {
+     "titulo": "El precio de la paz",
+     "link": null
+    },
+    {
+     "titulo": "Conversaciones poco comunes – Quinta parte: Recuerdos de Martin Luther King",
+     "link": null
+    },
+    {
+     "titulo": "Conversaciones poco comunes – Primera parte: La paz",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  },
+  "64045": {
+   "pagina": "/br-david-nos-habla-de-la-pertenencia/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 2,
+   "ejemplos": [
+    {
+     "titulo": "Del «yo» al «nosotros»",
+     "link": null
+    },
+    {
+     "titulo": "Meditación y acción social",
+     "link": null
+    },
+    {
+     "titulo": "Tres consejos para cambiar el mundo",
+     "link": null
+    },
+    {
+     "titulo": "Dador de todos los bienes",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  },
+  "64047": {
+   "pagina": "/br-david-nos-habla-de-la-naturaleza/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 1,
+   "ejemplos": [
+    {
+     "titulo": "¿Cuán grande es nuestra familia?",
+     "link": null
+    },
+    {
+     "titulo": "La naturaleza y la intuición poética",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  },
+  "64466": {
+   "pagina": "/br-david-nos-habla-de-la-gratitud/",
+   "widget_hoy": "tpg-grid-layout, grid-layout4 tpg-full-height, entradas fijas",
+   "columnas": "3 desktop / 2 tablet / 1 móvil",
+   "por_pagina": "3 entradas por grilla",
+   "paginacion": "ninguna",
+   "campos": [
+    "imagen",
+    "titulo",
+    "extracto",
+    "leer_mas"
+   ],
+   "grillas_visibles": 2,
+   "ejemplos": [
+    {
+     "titulo": "Para comprometernos a vivir agradecidos",
+     "link": null
+    },
+    {
+     "titulo": "Consejos prácticos para vivir la gratitud",
+     "link": null
+    },
+    {
+     "titulo": "Un Buen Día",
+     "link": null
+    },
+    {
+     "titulo": "Sabiduría, conciencia y compasión",
+     "link": null
+    }
+   ],
+   "nota": "Solo los títulos de las dos primeras entradas de cada grilla. Los links no se extrajeron: los ids de las entradas están en analisis/sitio-dudosas-decision-2026-11.md. Sin fecha."
+  }
+ }
+}
