@@ -264,6 +264,36 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 12/11 · Sitio: relevamiento de ortografía con el MCP de WordPress
+Resultado en `analisis/sitio-ortografia-2026-11.md`. Se revisaron las 203 páginas publicadas de viviragradecidos.org (producción; las entradas del blog no). Hay 168 con correcciones: 875 propuestas, de las cuales 26 son links rotos, y 762 dudas. Las 24 páginas del menú van primero, según `analisis/paginas-web-2026-09-24.csv`. **No se cambió nada en el sitio.** Franco aprueba la tabla y después se corrige página por página.
+
+**Conector.** WordPress.com no aparecía en la sesión aunque la web lo mostraba «Connected». Se conectó desde la tarjeta de conectores de la app de escritorio, y las herramientas aparecieron al turno siguiente. No se averiguó por qué la conexión anterior no llegaba; puede ser otra organización o una autorización a medias. Prefijo de las herramientas: `mcp__914307d7-28bf-485d-abb5-ccf951773b54__`. Sitio `235490878` (atomic, Business). En la lista de la cuenta no figura el clon de prueba.
+- Lectura (las únicas usadas): `wpcom-user-sites`, `wpcom-mcp-pages-list`, `wpcom-mcp-pages-get` (con `context=edit` trae el contenido crudo) y `wpcom-page-sections-list`.
+- Escritura (no usadas): `wpcom-mcp-pages-update`, `wpcom-page-sections-replace/insert/remove/move` (piden `expected_modified` y hashes de `sections-list`), `wpcom-mcp-posts-*`, `wpcom-mcp-media-*`, `wpcom-plugin-install/activate/deactivate/update/uninstall`, `wpcom-templates-*`, `wpcom-menus-*`, `wpcom-site-settings-update` y `wpcom-manage-revisions`.
+- Ojo, sin comprobar: en las páginas de Elementor, lo que se ve sale de los datos de Elementor y no del contenido del post. Editar con `pages-update` podría no cambiar nada en pantalla. Probar en una página de poco tráfico antes de corregir en serie.
+
+**Hallazgos para Franco antes que la ortografía:**
+- Spam inyectado al final de «Ana María Díaz» (id 7018): un párrafo en inglés con link a lawessaywritingservice.org. Se comprobó con el conector.
+- Página pública con un tablero de ventas de libros (id 62369).
+- Términos y condiciones (30829) con el domicilio «Ciudad de la Paz 1234», que parece de relleno, una oración duplicada y una garantía de 1 mes que conviene mirar con legales.
+- 40 páginas con texto de prueba, shortcodes a la vista o grillas vacías.
+- 38 páginas con eventos vencidos, varias con el botón de inscripción activo.
+- 48 páginas mezclan vos y tú: decidir el registro antes de corregir.
+
+**Qué falta:**
+- Revisar a mano 9 páginas que el conector devolvió vacías o cortadas (lista al final del análisis).
+- Encabezado, pie, menús y widgets: no se revisaron.
+- 816 links internos sin comprobar. El firewall del sitio devuelve 403 o 429 ante pedidos seguidos y también ante un User-Agent con «check»; no se insistió.
+- Las frases no se recotejaron contra la página pública, salvo las de 7018 y 30829.
+
+**Archivos de trabajo** (una nota por tanda, links con su estado, `pages.tsv` con las 203 páginas y los scripts que arman el análisis): carpeta de notas compartidas, `side-session-notes/local_c43152d3-…/sitio-ortografia-2026-11/`. Para regenerar el análisis: `python tools/build_report.py <esa carpeta> <repo>`.
+
+**Para seguir:**
+1. Franco decide las cinco cuestiones de estilo de «Dudas».
+2. Aprueba filas de la tabla.
+3. Se corrige una página de prueba con el conector y se mira cómo queda en pantalla.
+4. Recién ahí se sigue página por página, cada cambio aprobado.
+
 ### 12/11 (tarde) · YouTube: Google cerró la revisión; la API no fuerza privado; canal pasa a real
 Mail de YouTube API Services (12/11, 4:26): «videos uploaded via the API are not automatically marked as private… We are closing this request». La nota del 16/10 («hasta que Google audite, quedan privados») venía de terceros desactualizados. Prueba del 12/11 con `herramientas/youtube_probar.py` (Franco la corrió): subida como «unlisted», YouTube devolvió «unlisted». Video de prueba `aw-8iC2RN4c` a borrar desde Studio (la API no puede: faltan scopes). Se sacó el aviso del código (canales.py, publicar.py). Pasos para `PUBLICAR_YOUTUBE=real`: Render (valor cargado, falta Save de Franco), GitHub (valor escrito, falta el código de «Confirm access» que llega a it@). La fila 12 de `analisis/auditoria-youtube-api.md` queda cerrada con este resultado.
 
