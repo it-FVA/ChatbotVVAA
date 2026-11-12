@@ -1,0 +1,2391 @@
+[
+ {
+  "id": 46,
+  "titulo": "Hermano David Steindl-Rast",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2023-02-24T17:20:28"
+ },
+ {
+  "id": 64,
+  "titulo": "Artículos del hermano David Steindl-Rast",
+  "titulo_nuevo": "Artículos del Hermano David Steindl-Rast",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "<h1 style=\"text-align: center;\">Artículos del hermano David",
+    "despues": "<h1 style=\"text-align: center;\">Artículos del Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "palabras del hermano David Steindl-Rast para",
+    "despues": "palabras del Hermano David Steindl-Rast para",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Puedes buscar por temas",
+    "despues": "Podés buscar por temas",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "title=\"Articulos Hermano David\"",
+    "despues": "title=\"Artículos Hermano David\"",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2022-01-20T07:23:11"
+ },
+ {
+  "id": 66,
+  "titulo": "Videos del hermano David Steindl-Rast",
+  "titulo_nuevo": "Videos del Hermano David Steindl-Rast",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "<h1 style=\"text-align: center;\">Videos del hermano David",
+    "despues": "<h1 style=\"text-align: center;\">Videos del Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "esta sección videos del hermano David",
+    "despues": "esta sección videos del Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Puedes buscar por temas, o bien",
+    "despues": "Podés buscar por temas, o bien",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "haz click en",
+    "despues": "hacé clic en",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-02-02T10:23:49"
+ },
+ {
+  "id": 224,
+  "titulo": "Quiénes Somos",
+  "titulo_nuevo": "Quiénes somos",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "pensado para ti y te lo dedicamos",
+    "despues": "pensado para vos y te lo dedicamos",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "simplemente \"pasamos\" por la vida",
+    "despues": "simplemente «pasamos» por la vida",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "ser “uno” con el otro",
+    "despues": "ser «uno» con el otro",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Incluir en el “otro” a todos",
+    "despues": "Incluir en el «otro» a todos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "una \"red de redes\", tendiendo",
+    "despues": "una «red de redes», tendiendo",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2021-09-07T09:57:36"
+ },
+ {
+  "id": 374,
+  "titulo": "Biografía del hermano David Steindl-Rast",
+  "titulo_nuevo": "Biografía del Hermano David Steindl-Rast",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Biografía del hermano David Steindl-Rast</h1>",
+    "despues": "Biografía del Hermano David Steindl-Rast</h1>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "</strong>l hermano David Steindl-Rast, O.S.B.",
+    "despues": "</strong>l Hermano David Steindl-Rast, O.S.B.",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Durante décadas, el hermano David ha dividido",
+    "despues": "Durante décadas, el Hermano David ha dividido",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<h2>El hermano David cerró como orador",
+    "despues": "<h2>El Hermano David cerró como orador",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": ">Budismo Zen</a>",
+    "despues": ">budismo zen</a>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "retiros Sufis",
+    "despues": "retiros sufíes",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "(Un Corazón Atento)",
+    "despues": "(Un corazón atento)",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "(Pertenecer al Universo)",
+    "despues": "(Pertenecer al universo)",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "maestro Zen y activista social",
+    "despues": "maestro zen y activista social",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": ">La Gratitud, corazón de la plegaria</a>",
+    "despues": ">La gratitud, corazón de la plegaria</a>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Henry Nouwen",
+    "despues": "Henri Nouwen",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "prólogo de su Santidad el Dalai Lama",
+    "despues": "prólogo de Su Santidad el Dalai Lama",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Es co-fundador de",
+    "despues": "Es cofundador de",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "https://www.ted.com/2013/06/14/want-to-be-happy-be-grateful-brother-david-steindl-rast-at-tedglobal-2013/",
+    "despues": "https://www.ted.com/talks/david_steindl_rast_want_to_be_happy_be_grateful",
+    "motivo": "link",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-20T12:52:35"
+ },
+ {
+  "id": 642,
+  "titulo": "Vida en plenitud",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“La gloria de Dios es",
+    "despues": "«La gloria de Dios es",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "ser humano plenamente vivo”",
+    "despues": "ser humano plenamente vivo»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Dios nos habla a través",
+    "despues": "«Dios nos habla a través",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "el tacto y el gusto”",
+    "despues": "el tacto y el gusto»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Lo que cuenta en el camino",
+    "despues": "«Lo que cuenta en el camino",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "más vivos que nunca”",
+    "despues": "más vivos que nunca»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:20:20"
+ },
+ {
+  "id": 769,
+  "titulo": "Diálogo interreligioso",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“hay fidelidad en el corazón de todas las cosas”",
+    "despues": "«hay fidelidad en el corazón de todas las cosas»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Las religiones son como los vitrales",
+    "despues": "«Las religiones son como los vitrales",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "descomponiéndose en colores”",
+    "despues": "descomponiéndose en colores»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“formas y colores”",
+    "despues": "«formas y colores»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Podemos decir que las diferentes",
+    "despues": "«Podemos decir que las diferentes",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "por motivos religiosos”",
+    "despues": "por motivos religiosos»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:16:26"
+ },
+ {
+  "id": 1675,
+  "titulo": "Vivir el presente",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“El regalo más valioso",
+    "despues": "«El regalo más valioso",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "entonces viviremos agradecidos”",
+    "despues": "entonces viviremos agradecidos»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“atrapados en el tiempo”",
+    "despues": "«atrapados en el tiempo»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“existir”",
+    "despues": "«existir»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "(“ex-stare”:",
+    "despues": "(«ex-stare»:",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Cuando somos agradecidos",
+    "despues": "«Cuando somos agradecidos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "el ahora no pertenece al tiempo”",
+    "despues": "el ahora no pertenece al tiempo»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:20:34"
+ },
+ {
+  "id": 6648,
+  "titulo": "Cuidado de la Tierra",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "ha ido ampliado su sentido",
+    "despues": "ha ido ampliando su sentido",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "“La pregunta clave es:",
+    "despues": "«La pregunta clave es:",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "depender de nuestra respuesta”",
+    "despues": "depender de nuestra respuesta»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“cuidado de la Tierra”",
+    "despues": "«cuidado de la Tierra»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:16:29"
+ },
+ {
+  "id": 21647,
+  "titulo": "Visitas a Sudamérica",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Visitas del hermano David Steindl-Rast a Sudamérica</h1>",
+    "despues": "Visitas del Hermano David Steindl-Rast a Sudamérica</h1>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "el hermano David Steindl-Rast ha visitado",
+    "despues": "el Hermano David Steindl-Rast ha visitado",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<hr/ >",
+    "despues": "<hr />",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2022-02-01T09:33:12"
+ },
+ {
+  "id": 22179,
+  "titulo": "Ampliar la mirada",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“La persona más evolucionada",
+    "despues": "«La persona más evolucionada",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "todo tipo de personas”",
+    "despues": "todo tipo de personas»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“ponernos en los zapatos”",
+    "despues": "«ponernos en los zapatos»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "punto de vista ajeno.<span",
+    "despues": "punto de vista ajeno. <span",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "“Dudar, aunque sea solo",
+    "despues": "«Dudar, aunque sea solo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "compartida o no por los demás”",
+    "despues": "compartida o no por los demás»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:13:13"
+ },
+ {
+  "id": 22181,
+  "titulo": "Crisis y oportunidad",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“El don dentro de cada don es la oportunidad”",
+    "despues": "«El don dentro de cada don es la oportunidad»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“La palabra ‘crisis’ deriva",
+    "despues": "«La palabra “crisis” deriva",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "‘tamizar’ o ‘separar’",
+    "despues": "“tamizar” o “separar”",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "de aquello que tiene que morir”",
+    "despues": "de aquello que tiene que morir»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“El fracaso es parte de la vida.",
+    "despues": "«El fracaso es parte de la vida.",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "no aprendes, no cambias”",
+    "despues": "no aprendes, no cambias»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:13:36"
+ },
+ {
+  "id": 22182,
+  "titulo": "Gratitud",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“No es la felicidad lo que nos hace agradecidos; es la gratitud lo que nos hace felices”",
+    "despues": "«No es la felicidad lo que nos hace agradecidos; es la gratitud lo que nos hace felices»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:18:48"
+ },
+ {
+  "id": 22186,
+  "titulo": "Detenernos, mirar, responder",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "este “hacer” se traduce",
+    "despues": "este «hacer» se traduce",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Mi receta simple para un día feliz es ésta:",
+    "despues": "«Mi receta simple para un día feliz es esta:",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "es como contemplar una huerta repleta de frutas”",
+    "despues": "es como contemplar una huerta repleta de frutas»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:16:15"
+ },
+ {
+  "id": 22188,
+  "titulo": "Comunidad",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "decirle “sí” a nuestra pertenencia",
+    "despues": "decirle «sí» a nuestra pertenencia",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Tu verdadero ser incluye",
+    "despues": "«Tu verdadero ser incluye",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "te dices ‘sí’ a ti mismo",
+    "despues": "te dices “sí” a ti mismo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "decirle ‘sí’ con todo",
+    "despues": "decirle “sí” con todo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "de acuerdo a ello”",
+    "despues": "de acuerdo a ello»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“yo” y “el otro”",
+    "despues": "«yo» y «el otro»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:13:06"
+ },
+ {
+  "id": 22193,
+  "titulo": "Espiritualidad",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "la palabra “espiritualidad” proviene",
+    "despues": "la palabra «espiritualidad» proviene",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“aliento de vida”",
+    "despues": "«aliento de vida»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“estar vivos”",
+    "despues": "«estar vivos»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“¿Es usted espiritual pero no religioso?”",
+    "despues": "«¿Es usted espiritual pero no religioso?»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Muchos que no se identifican",
+    "despues": "«Muchos que no se identifican",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en experiencias espirituales”",
+    "despues": "en experiencias espirituales»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "devolverle a las instituciones religiosas",
+    "despues": "devolverles a las instituciones religiosas",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "“Es nuestra responsabilidad",
+    "despues": "«Es nuestra responsabilidad",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "vuelvan a ser religiosas”",
+    "despues": "vuelvan a ser religiosas»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:18:39"
+ },
+ {
+  "id": 22195,
+  "titulo": "Revincularnos con la Naturaleza",
+  "titulo_nuevo": "Revincularnos con la naturaleza",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "ser “humanos”, hechos",
+    "despues": "ser «humanos», hechos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "del “humus” de la tierra",
+    "despues": "del «humus» de la tierra",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“En la actualidad, una de",
+    "despues": "«En la actualidad, una de",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "actitud: '¿Cómo puedo usar la naturaleza?' Y así",
+    "despues": "actitud: “¿Cómo puedo usar la naturaleza?” Y así",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Ésta es la actitud que necesitamos”",
+    "despues": "Esta es la actitud que necesitamos»",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2024-01-03T09:21:45"
+ },
+ {
+  "id": 27317,
+  "titulo": "¿Quieres hacer una donación?",
+  "titulo_nuevo": "¿Querés hacer una donación?",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "Si tienes alguna duda o sugerencia",
+    "despues": "Si tenés alguna duda o sugerencia",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "desde el resto del Mundo",
+    "despues": "desde el resto del mundo",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "comunidad de pr\\u00e1cticas",
+    "despues": "Comunidad de Pr\\u00e1cticas",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-15T14:44:20"
+ },
+ {
+  "id": 27883,
+  "titulo": "Política de Privacidad",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2026-11-05T09:14:55"
+ },
+ {
+  "id": 30829,
+  "titulo": "Términos y condiciones",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Fundación Vivir Agradecidos.podrá modificar",
+    "despues": "Fundación Vivir Agradecidos podrá modificar",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "del producto.- En caso de que",
+    "despues": "del producto. En caso de que",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "del mismo. Art 11 ley 24.240).",
+    "despues": "del mismo (art. 11, Ley 24.240).",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "ofrecidos por  la Fundación Vivir Agradecidos. Para mayor",
+    "despues": "ofrecidos por la Fundación Vivir Agradecidos. Para mayor",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "previstas por en el presente",
+    "despues": "previstas en el presente",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "se deriven. la Fundación",
+    "despues": "se deriven. La Fundación",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "posible. la Fundación",
+    "despues": "posible. La Fundación",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "enunciativa). la Fundación",
+    "despues": "enunciativa). La Fundación",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "enviar un comentario. La Fundación Vivir Agradecidos podrá exigir sin previo aviso que los usuarios se registren previamente para poder enviar un comentario.",
+    "despues": "enviar un comentario.",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-11-05T02:32:28"
+ },
+ {
+  "id": 30847,
+  "titulo": "Data fiscal",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2020-02-14T10:19:09"
+ },
+ {
+  "id": 38852,
+  "titulo": "Practicando la gratitud",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "relacionados con la Gratitud y el Bienestar",
+    "despues": "relacionados con la gratitud y el bienestar",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "enseñanzas del hermano David Steindl-Rast adaptado",
+    "despues": "enseñanzas del Hermano David Steindl-Rast adaptado",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Las prácticas de este libro",
+    "despues": "<em>«Las prácticas de este libro",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "más feliz y plena”.</em>",
+    "despues": "más feliz y plena».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "haz click aquí",
+    "despues": "hacé clic aquí",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "¿Quieres recibir novedades?",
+    "despues": "¿Querés recibir novedades?",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "nuestras actividades y otras novedades, puedes <strong>",
+    "despues": "nuestras actividades y otras novedades, podés <strong>",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "El Arte y la Ciencia de Vivir Agradecidos</strong></span></h4>",
+    "despues": "El arte y la ciencia de vivir agradecidos</strong></span></h4>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "¡Súmate a nuestra comunidad!",
+    "despues": "¡Sumate a nuestra comunidad!",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-30T11:31:28"
+ },
+ {
+  "id": 43852,
+  "titulo": "Libros del Hermano David Steindl-Rast",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "<h1 style=\"text-align: center;\">Libros del hermano David",
+    "despues": "<h1 style=\"text-align: center;\">Libros del Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Haz click en cada imagen",
+    "despues": "Hacé clic en cada imagen",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Puedes adquirir estos libros en nuestra <button>",
+    "despues": "Podés adquirir estos libros en nuestra <button>",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": ">Tienda Online</a></button>",
+    "despues": ">tienda online</a></button>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Puedes adquirirlos también",
+    "despues": "Podés adquirirlos también",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "visita nuestra Tienda online",
+    "despues": "visitá nuestra tienda online",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-29T07:08:52"
+ },
+ {
+  "id": 45042,
+  "titulo": "La Pausa de los Viernes",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "19:30hs en @vivir",
+    "despues": "19:30 h en @vivir",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Compartiremos, el cierre de la semana, a trav\\u00e9s de diferentes recursos,",
+    "despues": "Compartiremos el cierre de la semana a trav\\u00e9s de diferentes recursos,",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "de nuestros queridos \\\"Pausantes\\\":",
+    "despues": "de nuestros queridos \\u00abPausantes\\u00bb:",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "las Psicolog\\u00edas de Oriente",
+    "despues": "las psicolog\\u00edas de Oriente",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Es Directora y fundadora",
+    "despues": "Es directora y fundadora",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "\\u201cEl fin del autoodio\\u201d (disponible en nuestra Librer\\u00eda, con env\\u00edos hacia toda Argentina.",
+    "despues": "\\u00abEl fin del autoodio\\u00bb (disponible en nuestra librer\\u00eda, con env\\u00edos a toda la Argentina).",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "(2012) Hizo su formaci\\u00f3n",
+    "despues": "(2012). Hizo su formaci\\u00f3n",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "libros(2010) \\\"S.O.S Padres en extinci\\u00f3n. \\u00bfCrisis adolescente o adultos en crisis?\\\" Ed. Bergerac. (2024) \\\"Buenas Noches C\\u00f3mo acompa\\u00f1ar al mundo de los sue\\u00f1os<\\/span>",
+    "despues": "libros (2010) \\u00abS.O.S. Padres en extinci\\u00f3n. \\u00bfCrisis adolescente o adultos en crisis?\\u00bb Ed. Bergerac. (2024) \\u00abBuenas noches: c\\u00f3mo acompa\\u00f1ar al mundo de los sue\\u00f1os\\u00bb<\\/span>",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "institutos terciarios.Es creador",
+    "despues": "institutos terciarios. Es creador",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "novelas \\\"Gardelia\\\" (Editorial",
+    "despues": "novelas \\u00abGardelia\\u00bb (Editorial",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "y \\u201cLa laguna de Offer\\u201d (Editorial",
+    "despues": "y \\u00abLa laguna de Offer\\u00bb (Editorial",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "principios de la Naturaleza.Mag\\u00edster",
+    "despues": "principios de la naturaleza. Mag\\u00edster",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Entre 20 y 30 minutos",
+    "despues": "entre 20 y 30 minutos",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Instagram<\\/a> y <a href=\\\"https:\\/\\/www.youtube.com\\/@VivirAgradecidosOficial\\/videos\\\">Youtube<\\/a>",
+    "despues": "Instagram<\\/a> y <a href=\\\"https:\\/\\/www.youtube.com\\/@VivirAgradecidosOficial\\/videos\\\">YouTube<\\/a>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\\u00a1Dejal\\u00e9 tu mensaje a los Pausantes!",
+    "despues": "\\u00a1Dejales tu mensaje a los Pausantes!",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Reviv\\u00ed las pausas del a\\u00f1os anteriores",
+    "despues": "Reviv\\u00ed las pausas de a\\u00f1os anteriores",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-03-26T15:18:51"
+ },
+ {
+  "id": 56114,
+  "titulo": "Actividades semanales",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "Para que gratitud pueda transformar",
+    "despues": "Para que la gratitud pueda transformar",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "La importancia de deternernos",
+    "despues": "La importancia de detenernos",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "El Poder Transformador <BR> de la Gratitud",
+    "despues": "El poder transformador <BR> de la gratitud",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Es mucho m\\u00e1s que decir \\u201cgracias\\u201d en",
+    "despues": "Es mucho m\\u00e1s que decir \\u00abgracias\\u00bb en",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "no s\\u00f3lo porque mejora",
+    "despues": "no solo porque mejora",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Usa tu tel\\u00e9fono o una c\\u00e1mara",
+    "despues": "Us\\u00e1 tu tel\\u00e9fono o una c\\u00e1mara",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "reflexiona sobre tus fotos",
+    "despues": "reflexion\\u00e1 sobre tus fotos",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "nuestras comunidades.Es una forma de Ser,",
+    "despues": "nuestras comunidades. Es una forma de ser,",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "acciones conscientes y deliberadamente para",
+    "despues": "acciones conscientes y deliberadas para",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Como dice Joaqu\\u00edn: \\\"La vida nada",
+    "despues": "Como dice Joaqu\\u00edn: \\u00abLa vida nada",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "experimentar la gratitud.\\\"<\\/p>",
+    "despues": "experimentar la gratitud.\\u00bb<\\/p>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\\u201cEl poder transformador de la gratitud\\u201d con Andy Saporiti",
+    "despues": "\\u00abEl poder transformador de la gratitud\\u00bb con Andy Saporiti",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "El hermano David Steindl-Rast se\\u00f1ala la presencia de un \\u00fanico y gran \\u201cT\\u00fa\\u201d que",
+    "despues": "El Hermano David Steindl-Rast se\\u00f1ala la presencia de un \\u00fanico y gran \\u00abT\\u00fa\\u00bb que",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Gratitud sin Condiciones",
+    "despues": "Gratitud sin condiciones",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Sorpresa y Gratitud",
+    "despues": "Sorpresa y gratitud",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "sorpresa y gratitud: \\u201cLa medida en que",
+    "despues": "sorpresa y gratitud: \\u00abLa medida en que",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "nuestra gratitud\\\"",
+    "despues": "nuestra gratitud\\u00bb",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Haz clic aqu\\u00ed",
+    "despues": "Hac\\u00e9 clic aqu\\u00ed",
+    "motivo": "voseo",
+    "todas": true
+   }
+  ],
+  "modified": "2026-07-16T18:03:51"
+ },
+ {
+  "id": 58959,
+  "titulo": "ECOS &#8211; Podcast de Fundación Vivir Agradecidos",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "- 3 de Diciembre, 2024",
+    "despues": "- 3 de diciembre de 2024",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 17 de Diciembre, 2024",
+    "despues": "- 17 de diciembre de 2024",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 7 de Enero, 2025",
+    "despues": "- 7 de enero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 14 de Enero, 2025",
+    "despues": "- 14 de enero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 21 de Enero, 2025",
+    "despues": "- 21 de enero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 28 de Enero, 2025",
+    "despues": "- 28 de enero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 4 de Febrero, 2025",
+    "despues": "- 4 de febrero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 11 de Febrero, 2025",
+    "despues": "- 11 de febrero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 18 de Febrero, 2025",
+    "despues": "- 18 de febrero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 25 de Febrero, 2025",
+    "despues": "- 25 de febrero de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 5 de Marzo, 2025",
+    "despues": "- 5 de marzo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 11 de Marzo, 2025",
+    "despues": "- 11 de marzo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 18 de Marzo, 2025",
+    "despues": "- 18 de marzo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 25 de Marzo, 2025",
+    "despues": "- 25 de marzo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 8 de Abril, 2025",
+    "despues": "- 8 de abril de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 15 de Abril, 2025",
+    "despues": "- 15 de abril de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 22 de Abril, 2025",
+    "despues": "- 22 de abril de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 29 de Abril, 2025",
+    "despues": "- 29 de abril de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 6 de Mayo, 2025",
+    "despues": "- 6 de mayo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 22 de Mayo, 2025",
+    "despues": "- 22 de mayo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 27 de Mayo, 2025",
+    "despues": "- 27 de mayo de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 3 de Junio, 2025",
+    "despues": "- 3 de junio de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 10 de Junio, 2025",
+    "despues": "- 10 de junio de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 17 de Junio, 2025",
+    "despues": "- 17 de junio de 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "- 12 de Mayo, 2026",
+    "despues": "- 12 de mayo de 2026",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "incitan a la reflexiones profundas",
+    "despues": "incitan a reflexiones profundas",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Episodios Destacados",
+    "despues": "Episodios destacados",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "La Gratitud como camino: el legado de Brother David Steindl-Rast con Lizzie Testa",
+    "despues": "La gratitud como camino: el legado de Brother David Steindl-Rast, con Lizzie Testa",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Sabidur\\u00eda del Ermita\\u00f1o: Espiritualidad y S\\u00edmbolos con Ana Mar\\u00eda Llamazares",
+    "despues": "Sabidur\\u00eda del ermita\\u00f1o: espiritualidad y s\\u00edmbolos, con Ana Mar\\u00eda Llamazares",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "di\\u00e1logos\\u00a0 para la convergencia espiritual",
+    "despues": "di\\u00e1logos para la convergencia espiritual",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "claridad en tiempos de incertidumbre<\\/p>",
+    "despues": "claridad en tiempos de incertidumbre.<\\/p>",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\u00bfC\\u00f3mo Cultivar la Inteligencia Espiritual? con Andy Saporiti",
+    "despues": "\\u00bfC\\u00f3mo cultivar la inteligencia espiritual?, con Andy Saporiti",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<\\/strong>.Hablamos sobre los desafios actuales",
+    "despues": "<\\/strong>. Hablamos sobre los desaf\\u00edos actuales",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "pero tambien de la alegria, la gratitud",
+    "despues": "pero tambi\\u00e9n de la alegr\\u00eda, la gratitud",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Incertidumbre, Creatividad y Presencia, con Diego",
+    "despues": "Incertidumbre, creatividad y presencia, con Diego",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "con Christian Plebst (Parte 1)",
+    "despues": "con Christian Plebst (parte 1)",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Autoconocimiento, Pr\\u00e1ctica y Crianza: Claves para Potenciar el Desarrollo Humano con Cristian Plebst (Parte 2)",
+    "despues": "Autoconocimiento, pr\\u00e1ctica y crianza: claves para potenciar el desarrollo humano, con Christian Plebst (parte 2)",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Portada capitulo 10 del podcast",
+    "despues": "Portada cap\\u00edtulo 10 del podcast",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Honrar la vida: Del Ddolor a la gratitud",
+    "despues": "Honrar la vida: del dolor a la gratitud",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Conoce m\\u00e1s sobre su propuesta",
+    "despues": "Conoc\\u00e9 m\\u00e1s sobre su propuesta",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "la culpa posible indicador de crecimiento",
+    "despues": "la culpa como posible indicador de crecimiento",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "A lo largo de la charla,\\u00a0 tambi\\u00e9n se aborda",
+    "despues": "A lo largo de la charla, tambi\\u00e9n se aborda",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "vivir mejor? con Joaquin Grehan",
+    "despues": "vivir mejor?, con Joaqu\\u00edn Grehan",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "exploramos junto a\\u00a0 <strong>Juan Catalano",
+    "despues": "exploramos junto a <strong>Juan Catalano",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "\\u00bfC\\u00f3mo pasar del auto odio al autoamor? con Virginia Gawel",
+    "despues": "\\u00bfC\\u00f3mo pasar del autoodio al autoamor?, con Virginia Gawel",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "papel vital de las ONGs y el voluntariado",
+    "despues": "papel vital de las ONG y el voluntariado",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Habitar el Cuerpo: claves del Focusing para conectar con la Sabidur\\u00eda Interna con Fernanda Acu\\u00f1a",
+    "despues": "Habitar el cuerpo: claves del focusing para conectar con la sabidur\\u00eda interna, con Fernanda Acu\\u00f1a",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Es co-autora del libro",
+    "despues": "Es coautora del libro",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-12T10:10:10"
+ },
+ {
+  "id": 60257,
+  "titulo": "Retiros",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "Nuestros Retiros del 2026",
+    "despues": "Nuestros retiros del 2026",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Nuestros Retiros del 2025",
+    "despues": "Nuestros retiros del 2025",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "para un vida en conexi\\u00f3n",
+    "despues": "para una vida en conexi\\u00f3n",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Virgnia Gawel",
+    "despues": "Virginia Gawel",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Casa de Maria",
+    "despues": "Casa de Mar\\u00eda",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "\"name\":\"Lucia\"",
+    "despues": "\"name\":\"Luc\\u00eda\"",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "\\u201cFue una vivencia",
+    "despues": "\\u00abFue una vivencia",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "desde que llegu\\u00e9 a casa.\\u201d",
+    "despues": "desde que llegu\\u00e9 a casa\\u00bb.",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\\"Destaco la capacidad",
+    "despues": "\\u00abDestaco la capacidad",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en mi camino.\\\"",
+    "despues": "en mi camino\\u00bb.",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\\"Las pr\\u00e1cticas realizadas",
+    "despues": "\\u00abLas pr\\u00e1cticas realizadas",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a nuestro alcance.\\u201d",
+    "despues": "a nuestro alcance\\u00bb.",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\u201cMe gust\\u00f3 mucho",
+    "despues": "\\u00abMe gust\\u00f3 mucho",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "con el ahora.\\u201d",
+    "despues": "con el ahora\\u00bb.",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "Si tienes dudas o quieres m\\u00e1s informaci\\u00f3n, escr\\u00edbenos a",
+    "despues": "Si ten\\u00e9s dudas o quer\\u00e9s m\\u00e1s informaci\\u00f3n, escribinos a",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-27T11:41:18"
+ },
+ {
+  "id": 61173,
+  "titulo": "Comunidad de Práctica",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "Pausa de los Viernes",
+    "despues": "Pausa de los viernes",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "No dejes de Participar",
+    "despues": "No dejes de participar",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Descubr\\u00ed M\\u00e1s",
+    "despues": "Descubr\\u00ed m\\u00e1s",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "la observaci\\u00f3n y la respuesta<\\/p>",
+    "despues": "la observaci\\u00f3n y la respuesta.<\\/p>",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "los terceros s\\u00e1bados de cada mes<\\/p>",
+    "despues": "los terceros s\\u00e1bados de cada mes.<\\/p>",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "Yoga - Respiraci\\u00f3n y Movimiento",
+    "despues": "Yoga: respiraci\\u00f3n y movimiento",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "las ense\\u00f1anzas del hno. David Steindl-Rast",
+    "despues": "las ense\\u00f1anzas del Hermano David Steindl-Rast",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Si deseas apoyar nuestras iniciativas, puedes hacerlo",
+    "despues": "Si dese\\u00e1s apoyar nuestras iniciativas, pod\\u00e9s hacerlo",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "\\u00a1Quiero Colaborar!",
+    "despues": "\\u00a1Quiero colaborar!",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Nuestra Tienda Online\\u200b",
+    "despues": "Nuestra tienda online",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Visita la Tienda",
+    "despues": "Visit\\u00e1 la tienda",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-01-30T14:05:36"
+ },
+ {
+  "id": 61189,
+  "titulo": "Círculo de Gratitud",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "Sum\\u00e1nte los",
+    "despues": "Sumate a los",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Podes unirte",
+    "despues": "Pod\\u00e9s unirte",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "si participas con continuidad",
+    "despues": "si particip\\u00e1s con continuidad",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Encuentros online por zoom",
+    "despues": "Encuentros online por Zoom",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Gratitud...fueguito",
+    "despues": "Gratitud... fueguito",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "entre \\u201cdesconocidos\\u201d",
+    "despues": "entre \\u00abdesconocidos\\u00bb",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "de que \\u201csomos todos\\u201d",
+    "despues": "de que \\u00absomos todos\\u00bb",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "simplemente por eso...Gracias...por crearlo",
+    "despues": "simplemente por eso... Gracias... \\u00a1por crearlo",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "mi \\u201coraci\\u00f3n de silencio\\u201d",
+    "despues": "mi \\u00aboraci\\u00f3n de silencio\\u00bb",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "al Hno David",
+    "despues": "al Hno. David",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "Y as\\u00ed fu\\u00e9.",
+    "despues": "Y as\\u00ed fue.",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "de gratitud  es un estilo",
+    "despues": "de gratitud es un estilo",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "y c\\u00f3mo tal es",
+    "despues": "y como tal es",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "puedes sumarte a nuestro grupo",
+    "despues": "pod\\u00e9s sumarte a nuestro grupo",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-08-25T14:51:58"
+ },
+ {
+  "id": 61194,
+  "titulo": "Club de Lectura",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "\\u00a0los 98 a\\u00f1os",
+    "despues": "A\\u00a0los 98 a\\u00f1os",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\u201cMe gustar\\u00eda",
+    "despues": "<em>\\u00abMe gustar\\u00eda",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "antes de que se acabe.\\u201d",
+    "despues": "antes de que se acabe\\u00bb.",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "A cargo de el coautor",
+    "despues": "A cargo del coautor",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Orientaci\\u00f3n para una Vida Plena",
+    "despues": "Orientaci\\u00f3n para una vida plena",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "La M\\u00fasica del Silencio",
+    "despues": "La m\\u00fasica del silencio",
+    "motivo": "mayuscula",
+    "todas": true
+   },
+   {
+    "antes": "Bit\\u00e1cora de una B\\u00fasqueda",
+    "despues": "Bit\\u00e1cora de una b\\u00fasqueda",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "M\\u00e1s All\\u00e1 de las Palabras",
+    "despues": "M\\u00e1s all\\u00e1 de las palabras",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Detenernos, Mirar y Responder",
+    "despues": "Detenernos, mirar y responder",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Gratitud, Coraz\\u00f3n de la Plegaria",
+    "despues": "Gratitud, coraz\\u00f3n de la plegaria",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": " JULIO",
+    "despues": " Julio",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": " SEPTIEMBRE",
+    "despues": " Septiembre",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Completa el formulario",
+    "despues": "Complet\\u00e1 el formulario",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-27T11:18:44"
+ },
+ {
+  "id": 62602,
+  "titulo": "Respiración y movimiento yoga",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "y Movimiento<br>",
+    "despues": "y movimiento<br>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "cultivar la Gratitud",
+    "despues": "cultivar la gratitud",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "nos llevara a hacer",
+    "despues": "nos llevará a hacer",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<i>“El Yoga conecta",
+    "despues": "<i>«El Yoga conecta",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "palabra y silencio.”<\\/i>",
+    "despues": "palabra y silencio.»<\\/i>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "libro Orientación para una Vida Plena de Br. David",
+    "despues": "libro «Orientación para una vida plena» de Br. David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "enseñanzas de Brother David en comunidad",
+    "despues": "enseñanzas de Br. David en comunidad",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2026-02-19T14:57:56"
+ },
+ {
+  "id": 63530,
+  "titulo": "Temas",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "Si deseas apoyar nuestras iniciativas, puedes hacerlo",
+    "despues": "Si dese\\u00e1s apoyar nuestras iniciativas, pod\\u00e9s hacerlo",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "\\u00a1Quiero Colaborar!",
+    "despues": "\\u00a1Quiero colaborar!",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Nuestra Tienda Online\\u200b",
+    "despues": "Nuestra tienda online",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Visita la Tienda",
+    "despues": "Visit\\u00e1 la tienda",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-13T21:18:31"
+ },
+ {
+  "id": 63631,
+  "titulo": "Cien años de Br. David",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "del hermano David Steindl-Rast",
+    "despues": "del Hermano David Steindl-Rast",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "inter-dependientes",
+    "despues": "interdependientes",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "cumplea\\u00f1os n\\u00b0100",
+    "despues": "cumplea\\u00f1os n.\\u00ba 100",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "David Steidl-Rast naci\\u00f3",
+    "despues": "David Steindl-Rast naci\\u00f3",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Durante los a\\u00f1os \\u201860 conoci\\u00f3",
+    "despues": "Durante los a\\u00f1os 60 conoci\\u00f3",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "En los a\\u00f1os \\u201870 se convirti\\u00f3",
+    "despues": "En los a\\u00f1os 70 se convirti\\u00f3",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "renovaci\\u00f3n de la iglesia cat\\u00f3lica",
+    "despues": "renovaci\\u00f3n de la Iglesia cat\\u00f3lica",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "budismo zen en occidente",
+    "despues": "budismo zen en Occidente",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "establecer en centro zen",
+    "despues": "establecer el centro zen",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "al d\\u00ed\\u00e1logo entre",
+    "despues": "al di\\u00e1logo entre",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<em>Pertenecer al Universo,<\\/em>",
+    "despues": "<em>Pertenecer al universo,<\\/em>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"Para m\\u00ed es como un sue\\u00f1o",
+    "despues": "<em>\\u00abPara m\\u00ed es como un sue\\u00f1o",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "naturalmente feliz\\\".<\\/em>",
+    "despues": "naturalmente feliz\\u00bb.<\\/em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"El cielo de verano",
+    "despues": "<em>\\u00abEl cielo de verano",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a la que estoy acostumbrado\\\".<\\/em>",
+    "despues": "a la que estoy acostumbrado\\u00bb.<\\/em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"Cuando pienso en el Hogar San Camilo",
+    "despues": "<em>\\u00abCuando pienso en el Hogar San Camilo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en mi coraz\\u00f3n\\\".<\\/em>",
+    "despues": "en mi coraz\\u00f3n\\u00bb.<\\/em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"Nada es m\\u00e1s urgentemente",
+    "despues": "<em>\\u00abNada es m\\u00e1s urgentemente",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en todos los \\u00e1mbitos\\\".<\\/em>",
+    "despues": "en todos los \\u00e1mbitos\\u00bb.<\\/em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"Hay una fuerza enorme en la mentalidad del 'nosotros'; en la comunidad hay una fuerza enorme, y hay que aprovecharla\\\".<\\/em>",
+    "despues": "<em>\\u00abHay una fuerza enorme en la mentalidad del \\u201cnosotros\\u201d; en la comunidad hay una fuerza enorme, y hay que aprovecharla\\u00bb.<\\/em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "retiro \\\"La fuerza del nosotros\\\", llevado",
+    "despues": "retiro \\u00abLa fuerza del nosotros\\u00bb, llevado",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"Muchos amigos se sumaron",
+    "despues": "<em>\\u00abMuchos amigos se sumaron",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "m\\u00e1s de cien ni\\u00f1os ciegos\\\".<\\/em>",
+    "despues": "m\\u00e1s de cien ni\\u00f1os ciegos\\u00bb.<\\/em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\\u00bfQuieres ser feliz? \\u00a1S\\u00e9 agradecido!",
+    "despues": "\\u00bfQuer\\u00e9s ser feliz? \\u00a1S\\u00e9 agradecido!",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Haz clic aqu\\u00ed para leer una biograf\\u00eda",
+    "despues": "Hac\\u00e9 clic aqu\\u00ed para leer una biograf\\u00eda",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Haz clic aqu\\u00ed para ver m\\u00e1s videos",
+    "despues": "Hac\\u00e9 clic aqu\\u00ed para ver m\\u00e1s videos",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Haz clic aqu\\u00ed para leer m\\u00e1s art\\u00edculos",
+    "despues": "Hac\\u00e9 clic aqu\\u00ed para leer m\\u00e1s art\\u00edculos",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Si deseas apoyar nuestras iniciativas, puedes hacerlo",
+    "despues": "Si dese\\u00e1s apoyar nuestras iniciativas, pod\\u00e9s hacerlo",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-07-14T11:17:19"
+ },
+ {
+  "id": 63656,
+  "titulo": "Espiritualidad",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "“No es la felicidad lo que",
+    "despues": "«No es la felicidad lo que",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "hace felices\\\" (Br. David). Descubre",
+    "despues": "hace felices» (Br. David). Descubrí",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "significa \\\"plenitud de vida\\\".",
+    "despues": "significa «plenitud de vida».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“La confianza en la vida",
+    "despues": "«La confianza en la vida",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "llamamos coraje” (Br. David)",
+    "despues": "llamamos coraje» (Br. David)",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Si deseas apoyar nuestras iniciativas, puedes hacerlo",
+    "despues": "Si deseás apoyar nuestras iniciativas, podés hacerlo",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "¡Quiero Colaborar!",
+    "despues": "¡Quiero colaborar!",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Nuestra Tienda Online​",
+    "despues": "Nuestra tienda online",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Visita la Tienda",
+    "despues": "Visitá la tienda",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-13T22:18:58"
+ },
+ {
+  "id": 63692,
+  "titulo": "Bienestar",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "\\u201cde coraz\\u00f3n\\u201d",
+    "despues": "\\u00abde coraz\\u00f3n\\u00bb",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\u201cCompasi\\u00f3n significa \\u2018sufrir juntos\\u2019",
+    "despues": "\\u00abCompasi\\u00f3n significa \\u201csufrir juntos\\u201d",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\u2018pasi\\u00f3n compartida\\u2019",
+    "despues": "\\u201cpasi\\u00f3n compartida\\u201d",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "una visi\\u00f3n de un mundo mejor\\u201d (Br. David)",
+    "despues": "una visi\\u00f3n de un mundo mejor\\u00bb (Br. David)",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "Si deseas apoyar nuestras iniciativas, puedes hacerlo",
+    "despues": "Si dese\\u00e1s apoyar nuestras iniciativas, pod\\u00e9s hacerlo",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "\\u00a1Quiero Colaborar!",
+    "despues": "\\u00a1Quiero colaborar!",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Nuestra Tienda Online\\u200b",
+    "despues": "Nuestra tienda online",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Visita la Tienda",
+    "despues": "Visit\\u00e1 la tienda",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-13T22:28:33"
+ },
+ {
+  "id": 63696,
+  "titulo": "Vínculos",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "\\u201cSomos plenamente espirituales",
+    "despues": "\\u00abSomos plenamente espirituales",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "cuidado de nuestro planeta\\u201d (Br. David)",
+    "despues": "cuidado de nuestro planeta\\u00bb (Br. David)",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\u201cEn la actualidad, una de las grandes",
+    "despues": "\\u00abEn la actualidad, una de las grandes",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "con la naturaleza\\\" (Br. David)",
+    "despues": "con la naturaleza\\u00bb (Br. David)",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\\"Mediante el compartir",
+    "despues": "\\u00abMediante el compartir",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "sociedad sana\\u201d (Br. David)",
+    "despues": "sociedad sana\\u00bb (Br. David)",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "Si deseas apoyar nuestras iniciativas, puedes hacerlo",
+    "despues": "Si dese\\u00e1s apoyar nuestras iniciativas, pod\\u00e9s hacerlo",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "\\u00a1Quiero Colaborar!",
+    "despues": "\\u00a1Quiero colaborar!",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Nuestra Tienda Online\\u200b",
+    "despues": "Nuestra tienda online",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Visita la Tienda",
+    "despues": "Visit\\u00e1 la tienda",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-04-13T22:43:17"
+ },
+ {
+  "id": 63980,
+  "titulo": "Noche de la Gratitud",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "17 de Julio - Online",
+    "despues": "17 de julio - Online",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<b>17 de Julio<\\/b>",
+    "despues": "<b>17 de julio<\\/b>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Viernes, 19:00 hs",
+    "despues": "Viernes, 19:00 h",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Viernes 17 de Julio",
+    "despues": "Viernes 17 de julio",
+    "motivo": "mayuscula",
+    "todas": true
+   },
+   {
+    "antes": "19:30 hs",
+    "despues": "19:30 h",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "D\\u00f3nde y Cu\\u00e1ndo",
+    "despues": "D\\u00f3nde y cu\\u00e1ndo",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "colectiv<i>a<\\/i>",
+    "despues": "colectiva",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\\\"No son los felices",
+    "despues": "<em>\\u00abNo son los felices",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "los que son felices.\\\"<\\/em>",
+    "despues": "los que son felices.\\u00bb<\\/em>",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "Es Orientadora Familiar por",
+    "despues": "Es orientadora familiar por",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "(2012) Hizo su formaci\\u00f3n en Mindfulness",
+    "despues": "(2012). Hizo su formaci\\u00f3n en mindfulness",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "libros(2010) \\\"S.O.S Padres",
+    "despues": "libros (2010) \\u00abS.O.S. Padres",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "en crisis?\\\" Ed. Bergerac. (2024) \\\"Buenas Noches C\\u00f3mo",
+    "despues": "en crisis?\\u00bb Ed. Bergerac. (2024) \\u00abBuenas noches. C\\u00f3mo",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "los sue\\u00f1os\\\"",
+    "despues": "los sue\\u00f1os\\u00bb",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "instrospecci\\u00f3n",
+    "despues": "introspecci\\u00f3n",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Reservar m lugar",
+    "despues": "Reservar mi lugar",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Noche de la Graitutd",
+    "despues": "Noche de la Gratitud",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-07-24T15:01:56"
+ },
+ {
+  "id": 64008,
+  "titulo": "home 2026",
+  "campo": "_elementor_data",
+  "reemplazos": [
+   {
+    "antes": "\\u00c9ste <b>15 de NOVIEMBRE<\\/b>",
+    "despues": "Este <b>15 de noviembre<\\/b>",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "15 DE NOVIMEBRE EL EVENTO PRESENCIAL",
+    "despues": "15 DE NOVIEMBRE: EL EVENTO PRESENCIAL",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "La ESPIRAL de la VIDA",
+    "despues": "La espiral de la vida",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "esp\\u00edrutu",
+    "despues": "esp\\u00edritu",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Circulo de Gratitud: Volver a la Esencia",
+    "despues": "C\\u00edrculo de Gratitud: volver a la esencia",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<p>Encuentro mensual por zoom<\\/p>",
+    "despues": "<p>Encuentro mensual por Zoom<\\/p>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<p dir=\\\"ltr\\\">\\u201cLa pr\\u00e1ctica de la gratitud",
+    "despues": "<p dir=\\\"ltr\\\">\\u00abLa pr\\u00e1ctica de la gratitud",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "pasi\\u00f3n por lo posible.\\\" \\u2014William",
+    "despues": "pasi\\u00f3n por lo posible.\\u00bb \\u2014William",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "\\u00bfNo sabes por d\\u00f3nde empezar?",
+    "despues": "\\u00bfNo sab\\u00e9s por d\\u00f3nde empezar?",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "Respiraci\\u00f3n &amp; movimiento",
+    "despues": "Respiraci\\u00f3n y movimiento",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "d\\u00eda de la gratitud \\u00b7 Centenario br David",
+    "despues": "D\\u00eda de la Gratitud \\u00b7 Centenario Br. David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "legado del hermano David Steindl-Rast",
+    "despues": "legado del Hermano David Steindl-Rast",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "\"title\":\"Frase del D\\u00eda\"",
+    "despues": "\"title\":\"Frase del d\\u00eda\"",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2026-11-12T11:19:04"
+ }
+]
