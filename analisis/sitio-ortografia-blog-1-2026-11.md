@@ -2,6 +2,8 @@
 
 *Preparado el 12/11/2026 en solo lectura. Fuente: el contenido crudo de cada entrada leído con el conector WordPress.com (`wpcom-mcp-posts-get`, `context=edit`, sitio 235490878). No se cambió nada en el sitio. Los reemplazos están en `analisis/sitio-ortografia-blog-1-2026-11.json`, con el mismo formato que el de las páginas.*
 
+> **Aplicado el 13/11/2026 (03:50)** por REST desde el wp-admin de producción, en 4 lotes con conteo de ocurrencias antes de cada reemplazo. 83 entradas, 4 lotes, todas con respuesta 200. Saltados y resueltos a mano: 29200 (dos cierres de cita con punto antes de `</blockquote>`), 39158 (el crudo dice `negro spiritual`, no `espiritual`), 62310 (el doble espacio era otro carácter), 60456 (dos reemplazos que no aparecían, aplicados con el crudo actual). **Saltados por criterio, sin aplicar** (no son ortografía, los decide Franco): «Brother David» → «Br. David» en 65463 (contenido y título), 62377 y 59987; la raya añadida en 63771. Chequeo posterior: en las 83 entradas, « y » quedaron emparejadas y no quedó ninguna “ ” suelta. Verificado en pantalla: 29200.
+
 ## Hoy
 
 - **110 entradas** publicadas entre 2025-01-01 y 2026-12-31 (lista completa con `wpcom-mcp-posts-list`, 2 páginas), **436 reemplazos** en 83 entradas. Sin reemplazos: 27.
