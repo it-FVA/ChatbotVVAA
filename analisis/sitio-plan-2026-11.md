@@ -1,5 +1,7 @@
 # Plan del sitio viviragradecidos.org (12/11/2026)
 
+> **Estado (13/11/2026, 18:40):** las siete etapas están cerradas. El detalle de cada una está en `HANDOFF.md` (entradas del 12/11 y 13/11).
+
 **Objetivo (Franco):** producción y staging iguales, optimizados, con cada plugin justificado, sin duplicados, sin errores de ortografía, rendimiento en verde en móvil y escritorio, y un diseño prolijo que encaje en los dos formatos.
 
 ## Hecho (12/11)
