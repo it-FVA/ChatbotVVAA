@@ -264,6 +264,9 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 13/11 (05:00) · Etapa 3, tanda 2 del blog aplicada (entradas 2023-2024)
+Un subagente (Sonnet) dejó `analisis/sitio-ortografia-blog-2-2026-11.json` (540 reemplazos en 106 de 109 entradas). Aplicado por REST igual que la tanda 1, en 5 lotes, todo con 200; detalle y dos arreglos a mano en el `.md`. Chequeo de comillas en las 106: emparejadas. **Pendiente de la tanda 2:** tres links rotos que no se tocaron (29781 y 26174 apuntan a páginas de /temas/ que dan 404; 53209 tiene dos botones con slugs distintos para Argentina y Chile). **Siguen:** tanda 3 (2020-2022, 563 entradas, en preparación por subagente en lotes de ~100) y tanda 4 (hasta 2019, 606).
+
 ### 13/11 (03:50) · Etapa 3, tanda 1 del blog aplicada (entradas 2025-2026)
 La sesión `sitio-ortografia-blog-1` dejó `analisis/sitio-ortografia-blog-1-2026-11.json` (436 reemplazos en 83 entradas de 110; mismo formato que el de las páginas). Aplicado por REST (`/wp-json/wp/v2/posts/{id}`, campos `content` y `title`) desde el wp-admin de producción en 4 lotes, con conteo de ocurrencias: cada `antes` se reemplaza solo si aparece exactamente una vez (o con `todas: true`). Todas las entradas con 200; detalle de los saltos y arreglos en el `.md`. «Brother David» → «Br. David» (65463 con título, 62377, 59987) aplicado el 13/11 (04:10) con el OK de Franco; la raya en 63771 queda sin aplicar. Chequeo posterior en las 83: comillas « » emparejadas, sin “ ” sueltas. Las entradas no usan Elementor, así que no hace falta vaciar su caché. **Siguen:** tanda 2 (2023-2024, 109 entradas), tanda 3 (2020-2022, 563), tanda 4 (hasta 2019, 606), textos de formularios y listados.
 
