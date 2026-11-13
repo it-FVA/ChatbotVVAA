@@ -26,6 +26,7 @@ Línea de base con el panel de WordPress.com (Rendimiento) y PageSpeed, en produ
 
 ### Etapa 5 · Diseño
 Revisión página por página en móvil y escritorio, con Franco: retoques (ej. botones «flotantes» de la home: fondo sólido o borde), tipografía consistente, espaciados. Primero las 38 del menú, después lo que quede.
+Criterios de Franco (13/11): **no se pierde contenido escrito y nada queda en 404 o inaccesible**; se arranca por lo publicado y visible en la navegación del sitio, y después lo demás. Los links rotos que aparezcan en la ortografía del blog (29781 y 26174 hacia /temas/ viejas) se arreglan acá apuntando a las Temas 2026 o se dejan como texto, nunca a un 404.
 
 ### Etapa 6 · Cierre
 Rehacer el staging desde producción, verificar que son iguales, dejar la lista de plugins con su justificación y el procedimiento de mantenimiento.

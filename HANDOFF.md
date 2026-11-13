@@ -264,6 +264,9 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 13/11 (05:20) · «Cómo educamos» (53209) solo con el botón de Argentina
+Franco: de los tres botones de compra del taller grabado (Argentina, Chile, resto del mundo, con slugs distintos en la tienda), dejar solo Argentina. Hecho por REST: se quitaron las dos columnas, el texto pasó a «hacé clic acá:» y la columna que queda ocupa el ancho completo. Criterios para la etapa 5 anotados en el plan: no se pierde contenido, nada en 404, primero lo visible.
+
 ### 13/11 (05:00) · Etapa 3, tanda 2 del blog aplicada (entradas 2023-2024)
 Un subagente (Sonnet) dejó `analisis/sitio-ortografia-blog-2-2026-11.json` (540 reemplazos en 106 de 109 entradas). Aplicado por REST igual que la tanda 1, en 5 lotes, todo con 200; detalle y dos arreglos a mano en el `.md`. Chequeo de comillas en las 106: emparejadas. **Pendiente de la tanda 2:** tres links rotos que no se tocaron (29781 y 26174 apuntan a páginas de /temas/ que dan 404; 53209 tiene dos botones con slugs distintos para Argentina y Chile). **Siguen:** tanda 3 (2020-2022, 563 entradas, en preparación por subagente en lotes de ~100) y tanda 4 (hasta 2019, 606).
 
