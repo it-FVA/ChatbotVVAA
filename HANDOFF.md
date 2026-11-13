@@ -264,6 +264,9 @@ Leído directamente, con mis propios ojos, en esta sesión:
 
 Esto es lo importante de este documento.
 
+### 13/11 (06:45) · Etapa 3, tanda 3 del blog aplicada (entradas 2020-2022) y spam fuera
+Un subagente (Sonnet, con 16 lectores) dejó `analisis/sitio-ortografia-blog-3-2026-11.json` (2.210 reemplazos en 510 de 563 entradas). Como el archivo pesa 177 KB, entró al navegador por un `<input type=file>` creado en el wp-admin (la herramienta de subir archivos de Claude in Chrome) y se leyó con FileReader: así no hace falta pegar el JSON en la consola. Aplicado por REST en una sola pasada (unos 25 minutos), con conteo de ocurrencias y fallback para títulos con comillas rectas; 510 con 200. Cuatro saltos arreglados a mano y dos citas sin cerrar (ya venían así) cerradas; chequeo de comillas en las 510 limpio. **Spam:** siete entradas (2015-2022) tenían un párrafo final de casinos o un link ajeno (33559, 26628, 29733, 15785, 16699, 8288, 46157): se buscó con el conector («casino», «slots», «bonus», «kmsauto») y se quitó solo ese párrafo o link. Conviene repetir la búsqueda al cierre y mirar si Jetpack avisa de dónde entró. **Sigue:** tanda 4 (hasta 2019, 606 entradas), en preparación por subagente.
+
 ### 13/11 (05:20) · «Cómo educamos» (53209) solo con el botón de Argentina
 Franco: de los tres botones de compra del taller grabado (Argentina, Chile, resto del mundo, con slugs distintos en la tienda), dejar solo Argentina. Hecho por REST: se quitaron las dos columnas, el texto pasó a «hacé clic acá:» y la columna que queda ocupa el ancho completo. Criterios para la etapa 5 anotados en el plan: no se pierde contenido, nada en 404, primero lo visible.
 
