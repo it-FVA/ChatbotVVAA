@@ -31,3 +31,6 @@ Revisión página por página en móvil y escritorio, con Franco: retoques (ej. 
 Rehacer el staging desde producción, verificar que son iguales, dejar la lista de plugins con su justificación y el procedimiento de mantenimiento.
 
 **Por qué este orden:** lo funcional protege lo que ya usa la gente; sacar páginas y plugins antes de optimizar evita medir ruido; la ortografía y el diseño se hacen sobre lo que va a quedar; el staging se rehace al final para no repetir trabajo.
+
+### Etapa 7 · Corpus del chatbot (al final de todo)
+Cuando el sitio esté terminado (etapas 1 a 6 cerradas), volver a traer al corpus todas las entradas y páginas de la web, porque van a venir con la ortografía corregida, y reemplazar los fragmentos actuales de origen web en `fragmentos.jsonl` y en Supabase (`fragmentos_emb`). Pedido de Franco del 13/11. Es un paso posterior a todo lo demás, no se mezcla con las etapas del sitio.
