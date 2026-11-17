@@ -60,6 +60,10 @@ Nota sobre el texto chico: en todas las páginas aparece 1 elemento falso positi
 - /mes-de-la-gratitud/ y / (home): textos de 12 px en rótulos y párrafos de apoyo. Parece decisión de diseño, pero está bajo el umbral de 14 px.
 - /terminos-y-condiciones/: sin h1, lo que afecta jerarquía y accesibilidad (lectores de pantalla y SEO).
 
+## Arreglos aplicados (17/11)
+
+CSS en el kit del sitio (ver HANDOFF 17/11 16:00): videos del blog a 100 % y 16:9, botón del menú 44 px, textos chicos a 14 px (13 en testimonios), botones del acordeón a 44 px. Medido después de publicar: las 7 páginas no OK pasan a OK salvo el h1 oculto en /retiros/ y el h1 faltante en /terminos-y-condiciones/, que requieren editar la página.
+
 ## Resumen
 
 1. 42 páginas medidas. 35 OK, 6 revisar, 1 falla. Ninguna da 404.
