@@ -62,7 +62,7 @@ Nota sobre el texto chico: en todas las páginas aparece 1 elemento falso positi
 
 ## Arreglos aplicados (17/11)
 
-Primero se cargó el CSS en el kit del sitio por el MCP y pisó los demás ajustes del kit (revertido, ver HANDOFF 17/11 16:10). Después quedó como snippet 11 de Code Snippets (HANDOFF 17/11 16:30). : videos del blog a 100 % y 16:9, botón del menú 44 px, textos chicos a 14 px (13 en testimonios), botones del acordeón a 44 px. Medido después de publicar: las 7 páginas no OK pasan a OK salvo el h1 oculto en /retiros/ y el h1 faltante en /terminos-y-condiciones/, que requieren editar la página.
+Primero se cargó el CSS en el kit del sitio por el MCP y pisó los demás ajustes del kit (revertido, ver HANDOFF 17/11 16:10). Después quedó como snippet 11 de Code Snippets (HANDOFF 17/11 16:30). : videos del blog a 100 % y 16:9, botón del menú 44 px, textos chicos a 14 px (13 en testimonios), botones del acordeón a 44 px. Medido después de publicar: las 7 páginas no OK pasan a OK. El h1 oculto en /retiros/ y el h1 faltante en /terminos-y-condiciones/ se corrigieron el 18/11 editando las páginas (HANDOFF 18/11). Sin pendientes.
 
 ## Resumen
 
