@@ -85,3 +85,28 @@ Para estas 9 el trabajo no es traducir sino encontrar el texto original (Santa T
 - No se corrieron las 927 ni se cargó nada a `frases`.
 - La columna «Fuente del bot» es autodeclarada por el modelo (ver arriba).
 - Las 71 de Grateful Living no se tocaron: son de ellos.
+
+## Corrida completa de las 927 (20/11, mediodía; Franco aprobó «mezclar»)
+
+**Sheet:** «Prácticas del día · 927 para curar (20/11)» en la carpeta maestra: https://docs.google.com/spreadsheets/d/1miy4_TGkIhkhBimLrc6K2-1PCuD7PsTMomf1bH6fxDQ. Hoja «927 para curar» (las mismas columnas de la muestra, con «Mejor (B/bot/ninguna)» y «Nota de Pato» vacías) y hoja «Las 71 de Grateful Living» tal cual vinieron. Las 40 de la muestra se reusaron; se generaron las 887 restantes.
+
+**Método:** igual que la muestra, más la regla de variedad: en el prompt van las últimas 10 prácticas generadas con la orden de no repetir gesto ni arranque, no empezar con «Detenete» ni «Hoy,», no usar «concreto» y no medir siempre en minutos. Tres llamadas en paralelo, reintento por tres, guardado parcial tras cada frase (se podía cortar y seguir), tope US$ 20 con corte automático.
+
+| | Real |
+|---|---|
+| Frases generadas | 887 (más 40 reusadas = 927; 0 fallidas, 0 repetidas textualmente) |
+| Tokens | 8,16 M de entrada (6,54 M cacheados), 69.745 de salida |
+| Costo OpenAI (las 927, incluida la muestra) | **US$ 10,47** (estimado previo: 9,40) |
+| Tiempo | 30 min 34 s (3 en paralelo) |
+
+**Qué logró y qué no la regla de variedad** (sobre las 887 nuevas):
+
+- Funcionó para lo pedido: 0 arrancan con «Detenete», 0 con «Hoy,», «concreto» bajó de 11 en 40 a 0 en 887, «minuto» de 12 en 40 a 0 en 887.
+- Pero el bot cambió una muletilla por otra: «Antes de que termine el día…» abre 178 (20 %), «En algún momento de este día…» 93, «En una conversación de este día…» 76, «A lo largo de este día…» 59, «En un encuentro de este día…» 54. Entre las cinco, el 52 % de los arranques. Casi todas dicen «de este día» en vez de «hoy» (solo 6 de 887 usan la palabra «hoy»).
+- Se alargaron: 25,6 palabras de promedio (la muestra tenía 20; Beto, 14). Siguen siendo una sola oración.
+- Otra persona del otro lado: 801 de 927 del bot contra 205 de 927 de Beto (conteo con la misma lista de verbos de la muestra, aproximado).
+- Apoyo en el corpus autodeclarado en 926 de 927; vale la misma advertencia que en la muestra.
+
+**Para la curaduría:** las del bot sirven como segunda columna «hacia el otro», pero la mayoría necesita que Pato les corte la fórmula de arranque y las acorte. Una pasada de edición con el bot («reescribí más corto, sin la muletilla de arranque») costaría otros ~US$ 10 y no se corrió para no pasar el tope de 20. La alternativa barata es que la regla de variedad prohíba también esos cinco arranques y pida máximo 18 palabras.
+
+**No se cargó nada** a la tabla `frases` ni al calendario.
