@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-11-27",
+  "contactos_en_cuenta": 27857,
+  "contactos_revisados": 27857,
+  "muestra": null,
+  "estados": {
+    "active": 22453,
+    "bounced": 2682,
+    "unsubscribed": 2443,
+    "complaint": "no existe ese estado (Perfit devuelve la cuenta entera)",
+    "inactive": 5404,
+    "invalid": "no existe ese estado (Perfit devuelve la cuenta entera)",
+    "pending": "no existe ese estado (Perfit devuelve la cuenta entera)"
+  },
+  "observaciones": 364,
+  "contactos_marcados": 364,
+  "por_problema": {
+    "dominio mal escrito": 71,
+    "dirección de rol": 271,
+    "posible misma persona (grupos)": 11
+  },
+  "detalles_bajados": 0,
+  "segundos": 270,
+  "nota": "Solo lectura: nada se modificó en Perfit. El CSV con mails queda local (no va al repo). hotmail.cl y similares sacados de los errores de dominio (son dominios reales)."
+}

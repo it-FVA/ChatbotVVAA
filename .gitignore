@@ -43,3 +43,6 @@ banco_subidas.json
 /originales-prueba/
 /conectores/bin/
 /conectores/staging/
+
+# Depuración de Perfit: el CSV tiene mails de personas, queda local
+analisis/perfit-depuracion-*.csv
