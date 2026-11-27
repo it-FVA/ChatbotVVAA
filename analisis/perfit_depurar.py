@@ -205,7 +205,7 @@ def main():
     t0 = time.time()
     pl.secretos.cargar_al_entorno(avisar=True)
     if not (os.environ.get("PERFIT_API_KEY") or "").strip() or not (os.environ.get("PERFIT_CUENTA") or "").strip():
-        print("Faltan PERFIT_API_KEY o PERFIT_CUENTA (entorno o %USERPROFILE%\.fva\secrets.toml).")
+        print(r"Faltan PERFIT_API_KEY o PERFIT_CUENTA (entorno o %USERPROFILE%\.fva\secrets.toml).")
         return 1
 
     print("Bajando contactos de la cuenta (id y mail)…")
