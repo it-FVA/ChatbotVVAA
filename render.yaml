@@ -126,7 +126,7 @@ services:
         sync: false
       - key: PERFIT_LISTA_FRASE
         sync: false
-      # (2/11) Avisos al equipo: Incoming Webhook del canal, y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación).
+      # (2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación).
       - key: SLACK_WEBHOOK_URL
         sync: false
       - key: SMTP_HOST
