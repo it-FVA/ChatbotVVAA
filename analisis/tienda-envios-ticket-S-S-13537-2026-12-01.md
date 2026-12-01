@@ -1,6 +1,6 @@
 # Ticket S-S-13537 · Envíos de la tienda después de la baja de Urbano
 
-Borrador para que Franco lo mande (1/12/2026). Responder a todos, sin sacar S-S-13537 del asunto. Nada de lo de abajo está aplicado todavía.
+Borrador para que Franco lo mande (1/12/2026). Responder a todos, sin sacar S-S-13537 del asunto. El cambio en OCA ya está aplicado (OK de Franco, 1/12 por la tarde).
 
 ---
 
@@ -13,9 +13,10 @@ Qué encontré
 - Esto no tiene que ver con la baja de Urbano. El 30/11 OCA pidió reconfirmar el plugin por la actualización y lo hicimos copiando la configuración que había, así que quedó igual que antes, con sucursal sola.
 - Urbano quedó apagado en Medios de envío y la app sigue instalada. Envia Paquetería es una app instalada hace tiempo, de Envia.com, que nunca se configuró y no está en uso.
 
-Qué propongo hacer ya
+Qué hice hoy
 
-- Habilitar Sucursal a Puerta en los dos lados, en el panel de OCA y en Tiendanube. Con eso el comprador vuelve a poder elegir envío a domicilio y vos seguís despachando igual que hasta ahora, llevando los paquetes al punto OCA Labrador Turismo de San Isidro. No hay que contratar nada ni cambia la facturación de OCA. Avisame si estás de acuerdo y lo activo en el momento, lleva cinco minutos.
+- Habilité Sucursal a Puerta en los dos lados, en el panel de OCA y en Tiendanube. Ya está andando. Con un combo de tres libros en el carrito el checkout ofrece OCA envío a domicilio a 13.909 pesos en Capital y zona norte y a 17.473 a Tucumán o Córdoba, además del retiro en la oficina y del Punto de retiro OCA que ya estaba. OCA aplica el cambio solo a los envíos nuevos.
+- Para vos no cambia nada en la operatoria. Seguís llevando los paquetes al punto OCA Labrador Turismo de San Isidro, con la diferencia de que ahora algunos van a domicilio. No contratamos nada ni cambia la facturación de OCA.
 - Si en algún momento preferís que OCA pase a retirar por la oficina, existe la modalidad Retiro en domicilio, pero OCA pide un mínimo de 5 envíos por retiro o cobra el retiro. Lo vemos aparte si te sirve.
 - Los envíos nuevos de OCA se crean desde Ventas, menú Aplicaciones, OCA Panel de órdenes NEW. El panel viejo deja de funcionar.
 
@@ -31,7 +32,7 @@ Lo que no pude comprobar en ningún caso son las tarifas reales para nuestro paq
 
 Para avanzar
 
-- Vos me confirmás si habilitamos Sucursal a Puerta en OCA y lo activo.
+- Probá vos el checkout con algún código postal que no hayas usado antes, porque la tienda guarda unos minutos la cotización de cada CP y los que ya consultaste pueden seguir mostrando solo sucursal.
 - Si querés un segundo correo para comparar precios, Envío Nube se activa sin compromiso y vemos las tarifas reales en el checkout.
 - Cuando tengas los contactos de ATN y Libre Market los sumamos a la comparación.
 
