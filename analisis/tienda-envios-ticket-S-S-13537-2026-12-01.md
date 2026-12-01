@@ -4,7 +4,11 @@ Borrador para que Franco lo mande (1/12/2026). Responder a todos, sin sacar S-S-
 
 ---
 
-Hola Guille, revisé la tienda y el panel de OCA. Te paso lo que encontré y lo que propongo.
+Hola Guille, revisé la tienda y el panel de OCA. Resumen en tres líneas y abajo el detalle.
+
+- Hoy la tienda vuelve a enviar a domicilio por OCA, ya está activo y probado.
+- Urbano queda pausado como está. No desinstalo la app hasta que la baja sea definitiva, por si vuelve vía ATN o Libre Market y se reusa esa integración. Verifiqué que no aparece en el checkout.
+- La comparación de alternativas con las cotizaciones que pediste es para decidir después, sin apuro. No activé ni instalé nada nuevo.
 
 Qué encontré
 
@@ -28,7 +32,7 @@ Las alternativas que planteaste, con lo que pude verificar en las páginas ofici
 - ATN. No encontré ninguna empresa de logística con ese nombre, ni sitio ni app en Tiendanube. Necesito que Urbano te pase el nombre completo y el contacto.
 - Libre Market. Encontré una sociedad Libremarket S.A. de CABA con actividad de correo postal, pero su sitio no abre y no tiene app en Tiendanube. Tampoco pude verificar costos ni mínimos. Mismo pedido, que Urbano pase el contacto.
 
-Lo que no pude comprobar en ningún caso son las tarifas reales para nuestro paquete, porque ninguno las publica. Se ven recién con la cuenta creada. Antes de abrir cuentas nuevas prefiero que decidamos juntos cuál probar.
+Lo que no pude comprobar en ningún caso son las tarifas reales para nuestro paquete, porque ninguno las publica. Se ven recién con la cuenta creada. Por eso no instalé Zipnova ni Envíopack, los dos piden cuenta propia. Envío Nube es nativo de Tiendanube y se activa cuando lo decidamos. Envia Paquetería queda instalada sin configurar como estaba.
 
 Para avanzar
 
