@@ -15,7 +15,10 @@ Qué avisa:
   «Una vez por día» se lleva en config.avisos_diarios ({nombre: 'AAAA-MM-DD'}): una_vez_por_dia / marcar_avisado_hoy.
 
 Por dónde (los dos son opcionales; sin configuración no hace nada y nunca rompe el pedido que lo llamó):
-  - Slack: SLACK_WEBHOOK_URL (un «Incoming Webhook» del canal del equipo). Un mensaje por aviso.
+  - Slack: SLACK_WEBHOOK_URL (un «Incoming Webhook» de la app «Avisos de la plataforma»). Un mensaje por aviso.
+    (1/12) Apunta al canal privado #app-vvaa-alertas, solo avisos; #automatización-de-contenidos queda para charlar.
+    Para cambiar de canal: api.slack.com/apps → Avisos de la plataforma → Incoming Webhooks → Add New Webhook, y pegar
+    la URL nueva en Render (fva-api → Environment) y en GitHub (Settings → Secrets → SLACK_WEBHOOK_URL).
   - Mail: SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS, AVISOS_DESDE (remitente). Con Google Workspace:
     smtp.gmail.com + una contraseña de aplicación de la cuenta que manda.
   WEB_URL es el link a la plataforma en los avisos (default https://chatbot-vvaa.vercel.app).

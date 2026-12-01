@@ -85,7 +85,7 @@ VARIABLES = [
     _v("PERFIT_TRIGGER_URL", secreto=True, cola=SECRET),
     _v("PERFIT_LISTA_FRASE", secreto=True, cola=SECRET),
     # --- Avisos al equipo (avisos.py): opcionales, alcanza con Slack o con SMTP ---
-    _v("SLACK_WEBHOOK_URL", secreto=True, requerida=False, nota="(2/11) Avisos al equipo: Incoming Webhook del canal, y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación)."),
+    _v("SLACK_WEBHOOK_URL", secreto=True, requerida=False, nota="(2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación)."),
     _v("SMTP_HOST", requerida=False),
     _v("SMTP_PORT", requerida=False),
     _v("SMTP_USER", requerida=False),
