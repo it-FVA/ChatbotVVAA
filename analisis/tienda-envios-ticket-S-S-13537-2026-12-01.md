@@ -4,43 +4,48 @@ Borrador para que Franco lo mande (1/12/2026). Responder a todos, sin sacar S-S-
 
 ---
 
-Hola Guille, revisé la tienda y el panel de OCA. Resumen en tres líneas y abajo el detalle.
+Hola Guille
 
-- Hoy la tienda vuelve a enviar a domicilio por OCA, ya está activo y probado.
-- Urbano queda pausado como está. No desinstalo la app hasta que la baja sea definitiva, por si vuelve vía ATN o Libre Market y se reusa esa integración. Verifiqué que no aparece en el checkout.
-- La comparación de alternativas con las cotizaciones que pediste es para decidir después, sin apuro. No activé ni instalé nada nuevo.
+Me metí en la tienda y en el panel de OCA. Resumen
 
-Qué encontré
+- hoy la tienda vuelve a enviar a domicilio por OCA, ya lo activé y lo probé
+- Urbano queda pausado como lo dejaste, la app no la desinstalo hasta que la baja sea definitiva por si vuelve vía ATN o Libre Market
+- lo de las alternativas y cotizaciones es para decidir después, sin apuro, no instalé ni activé nada nuevo
 
-- OCA sí está activa y sí aparece en el checkout, pero con el nombre Punto de retiro. Son las sucursales y puntos OCA. Lo probé con códigos postales de Capital, de Vicente López y de Tucumán con un combo de libros en el carrito. En los tres casos ofrece retiro gratis en la oficina y Punto de retiro OCA a unos 9.200 pesos en AMBA y 10.000 a Tucumán.
-- Lo que no aparece es el envío a domicilio. La causa es que OCA tiene habilitada una sola operativa, la 325289 Sucursal a Sucursal, tanto en el panel de OCA como en Tiendanube. La cuenta ya tiene la operativa 325286 Sucursal a Puerta, que es la que entrega en el domicilio del comprador, pero no está elegida en ningún lado.
-- Esto no tiene que ver con la baja de Urbano. El 30/11 OCA pidió reconfirmar el plugin por la actualización y lo hicimos copiando la configuración que había, así que quedó igual que antes, con sucursal sola.
-- Urbano quedó apagado en Medios de envío y la app sigue instalada. Envia Paquetería es una app instalada hace tiempo, de Envia.com, que nunca se configuró y no está en uso.
+Qué pasaba
 
-Qué hice hoy
+- OCA sí aparecía en el checkout pero con el nombre "Punto de retiro", que son las sucursales OCA, por eso parecía que no estaba
+- lo probé con CP de Capital, Vicente López y Tucumán con un combo de libros, en los tres salía retiro gratis en la oficina y Punto de retiro OCA a unos 9.200 pesos en AMBA y 10.000 a Tucumán
+- lo que no salía era domicilio, porque OCA tenía habilitada una sola operativa, la 325289 Sucursal a Sucursal, en el panel de OCA y en Tiendanube
+- la cuenta ya tiene la 325286 Sucursal a Puerta, que es la que entrega en el domicilio, pero no estaba elegida en ningún lado
+- no tiene que ver con la baja de Urbano, el 30/11 OCA pidió reconfirmar el plugin y lo dejamos igual que estaba, con sucursal sola
+- Envia Paquetería es una app vieja de Envia.com que nunca se configuró, no está en uso
 
-- Habilité Sucursal a Puerta en los dos lados, en el panel de OCA y en Tiendanube. Ya está andando. Con un combo de tres libros en el carrito el checkout ofrece OCA envío a domicilio a 13.909 pesos en Capital y zona norte y a 17.473 a Tucumán o Córdoba, además del retiro en la oficina y del Punto de retiro OCA que ya estaba. OCA aplica el cambio solo a los envíos nuevos.
-- Para vos no cambia nada en la operatoria. Seguís llevando los paquetes al punto OCA Labrador Turismo de San Isidro, con la diferencia de que ahora algunos van a domicilio. No contratamos nada ni cambia la facturación de OCA.
-- Si en algún momento preferís que OCA pase a retirar por la oficina, existe la modalidad Retiro en domicilio, pero OCA pide un mínimo de 5 envíos por retiro o cobra el retiro. Lo vemos aparte si te sirve.
-- Los envíos nuevos de OCA se crean desde Ventas, menú Aplicaciones, OCA Panel de órdenes NEW. El panel viejo deja de funcionar.
+Qué hice
 
-Las alternativas que planteaste, con lo que pude verificar en las páginas oficiales
+- habilité Sucursal a Puerta en el panel de OCA y en Tiendanube
+- con el combo de tres libros el checkout ahora ofrece OCA a domicilio a 13.909 en Capital y zona norte y 17.473 a Tucumán o Córdoba, además del retiro en la oficina y del Punto de retiro de siempre
+- para vos no cambia nada, seguís llevando los paquetes a Labrador Turismo en San Isidro, solo que ahora algunos van a domicilio
+- no contratamos nada ni cambia la facturación de OCA
+- si algún día preferís que OCA retire por la oficina existe la modalidad Retiro en domicilio, pero piden mínimo 5 envíos por retiro o lo cobran, lo vemos aparte
+- los envíos nuevos se crean desde Ventas, Aplicaciones, OCA Panel de órdenes NEW, el panel viejo deja de funcionar
 
-- Envío Nube de Tiendanube. Integra Correo Argentino, Andreani y E-pick, no OCA. Sin abono ni mínimo, se activa con un botón en el admin y se paga por etiqueta de forma prepaga cargando saldo con tarjeta o Mercado Pago. Se despacha llevando el paquete a una sucursal o punto de Correo Argentino o Andreani. La colecta en la oficina es para tiendas de más de 15 paquetes por día, no aplica a nuestro volumen. Precios de referencia que muestra el admin para 1 kg con Correo Argentino, desde 5.020 a sucursal en la misma ciudad y desde 7.885 a domicilio en la misma ciudad. Es la opción más rápida de sumar como segundo correo.
-- Zipnova (antes Zippin). Agregador con app oficial en Tiendanube, plan Starter gratis, se paga solo el envío con saldo prepago, recarga por Mercado Pago con 2 por ciento de recargo. Red con OCA, Correo Argentino, Cruz del Sur y Vía Cargo entre otros, no encontré a Urbano. Retiro en la oficina con 10 a 12 envíos por colecta en zona norte o se paga 3.900 pesos por envío faltante. Sin colecta se despacha en sucursal del correo o en su centro de Tortuguitas. Alta autogestionada con CUIT. Tarifas solo se ven dentro de la cuenta.
-- Envíopack. Agregador con app oficial en Tiendanube. El servicio básico no tiene costo de plataforma y usa OCA y Urbano con despacho en sucursal, o sea que por acá se podría seguir usando Urbano sin cuenta propia. Prepago, se carga crédito por transferencia o Mercado Pago. La colecta en la oficina no tiene mínimo pero el precio depende del volumen y la tiene que aprobar su soporte. Pide peso y medidas cargados en todos los productos. Tarifas solo se ven dentro de la cuenta.
-- ATN. No encontré ninguna empresa de logística con ese nombre, ni sitio ni app en Tiendanube. Necesito que Urbano te pase el nombre completo y el contacto.
-- Libre Market. Encontré una sociedad Libremarket S.A. de CABA con actividad de correo postal, pero su sitio no abre y no tiene app en Tiendanube. Tampoco pude verificar costos ni mínimos. Mismo pedido, que Urbano pase el contacto.
+Las alternativas, con lo que pude verificar en las páginas oficiales
 
-Lo que no pude comprobar en ningún caso son las tarifas reales para nuestro paquete, porque ninguno las publica. Se ven recién con la cuenta creada. Por eso no instalé Zipnova ni Envíopack, los dos piden cuenta propia. Envío Nube es nativo de Tiendanube y se activa cuando lo decidamos. Envia Paquetería queda instalada sin configurar como estaba.
+- Envío Nube de Tiendanube. Correo Argentino, Andreani y E-pick, OCA no. Sin abono ni mínimo, se activa con un botón y se paga por etiqueta cargando saldo. Se despacha en sucursal, la colecta es para más de 15 paquetes por día. Referencia 1 kg con Correo Argentino desde 5.020 a sucursal y 7.885 a domicilio en la misma ciudad. Es lo más rápido para sumar un segundo correo
+- Zipnova, el ex Zippin. App oficial, plan gratis, se paga solo el envío con saldo. Red con OCA, Correo Argentino, Cruz del Sur, Vía Cargo, Urbano no lo vi. Colecta en la oficina con 10 a 12 envíos por retiro o cobran 3.900 por cada envío que falte, si no se despacha en sucursal. Tarifas solo dentro de la cuenta
+- Envíopack. App oficial, el servicio básico no cobra plataforma y usa OCA y Urbano despachando en sucursal, o sea que por acá se podría seguir con Urbano sin cuenta propia. Prepago. La colecta no tiene mínimo pero el precio va por volumen y la aprueba su soporte. Pide peso y medidas en todos los productos. Tarifas solo dentro de la cuenta
+- ATN. No encontré ninguna empresa de logística con ese nombre, ni sitio ni app. Pedile a Urbano el nombre completo y el contacto
+- Libre Market. Hay una Libremarket S.A. de CABA que figura como correo postal, pero el sitio no abre y no tiene app. Tampoco pude ver costos ni mínimos. Lo mismo, que Urbano pase el contacto
+- las tarifas reales para nuestro paquete no las publica ninguno, se ven recién con la cuenta creada, por eso no instalé Zipnova ni Envíopack
 
-Para avanzar
+Para seguir
 
-- Probá vos el checkout con algún código postal que no hayas usado antes, porque la tienda guarda unos minutos la cotización de cada CP y los que ya consultaste pueden seguir mostrando solo sucursal.
-- Si querés un segundo correo para comparar precios, Envío Nube se activa sin compromiso y vemos las tarifas reales en el checkout.
-- Cuando tengas los contactos de ATN y Libre Market los sumamos a la comparación.
+- probá el checkout con algún CP que no hayas usado antes, la tienda guarda un rato la cotización de cada CP y los que ya consultaste pueden seguir mostrando solo sucursal
+- si querés un segundo correo para comparar precios, Envío Nube se activa sin compromiso y vemos las tarifas en el checkout
+- cuando tengas los contactos de ATN y Libre Market los sumo a la comparación
 
-Abrazo,
+Abrazo
 Franco
 
 ---
