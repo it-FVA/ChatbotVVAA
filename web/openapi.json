@@ -2931,6 +2931,17 @@
    },
    "Pope": {
     "properties": {
+     "etiqueta": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Etiqueta"
+     },
      "fragmentos": {
       "title": "Fragmentos",
       "type": "integer"

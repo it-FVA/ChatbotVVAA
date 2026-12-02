@@ -1,6 +1,7 @@
 // (2/12, Franco) «Cómo responde el asistente»: el engranaje a la izquierda del cuadro abre el modal con las diez preferencias del chat,
-// cada cambio hace un PUT con lo que cambió, en cada opción se ve «lo de siempre», las fuentes «a pedido» arrancan cerradas y el
-// interruptor viejo «Solo Br. David» (localStorage) migra a la API una sola vez.
+// en cada opción se ve el valor predeterminado, las fuentes «a pedido» arrancan cerradas y el interruptor viejo «Solo Br. David»
+// (localStorage) migra a la API una sola vez.
+// (3/12, Franco) El modal no guarda en cada cambio: los controles tocan un borrador y «Guardar» hace un solo PUT con lo que difiere.
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -34,6 +35,7 @@ const OPCIONES = {
   autores: [
     { nombre: "Francisco", fragmentos: 120 },
     { nombre: "Benedicto XVI", fragmentos: 45 },
+    { nombre: "León XIV", etiqueta: "Papa León XIV", fragmentos: 12 },
   ],
   canales: ["facebook", "instagram"],
   idiomas_citas: ["original", "es", "en", "de"],
@@ -93,61 +95,123 @@ describe("Cómo responde el asistente (preferencias del chat)", () => {
     await userEvent.click(await engranaje());
 
     const modal = screen.getByRole("dialog", { name: "Cómo responde el asistente" });
-    expect(within(modal).getByText("Esto vale para todos tus chats. Se guarda solo.")).toBeInTheDocument();
+    expect(within(modal).getByText("Esto vale para todos tus chats. Los cambios se aplican al tocar Guardar.")).toBeInTheDocument();
     for (const nombre of ["Solo Br. David, sin los popes", "Qué popes entran", "Las citas", "Idioma de las citas", "Canal para las piezas", "Largo de las respuestas", "Las fuentes", "Pregunta al final", "Hashtags", "Modo campaña"]) {
       expect(within(modal).getByRole("heading", { level: 4, name: nombre })).toBeInTheDocument();
     }
     expect(within(modal).getByRole("switch", { name: "Solo Br. David, sin los popes" })).toHaveAttribute("aria-checked", "true");
+    expect(within(modal).getByText("(predeterminado: no)")).toBeInTheDocument();
     expect(within(modal).getByRole("radio", { name: /^Largo$/ })).toBeChecked();
     expect(within(modal).getByText("Cuánto se extiende cada respuesta (texto de la API).")).toBeInTheDocument();
-    // los popes con su cantidad de fragmentos, deshabilitados porque está «Solo Br. David»
+    // los popes con su cantidad de fragmentos, deshabilitados porque está «Solo Br. David»; con etiqueta si la API la manda
     expect(within(modal).getByRole("checkbox", { name: /Francisco · 120 fragmentos/ })).toBeDisabled();
-    expect(within(modal).getByRole("checkbox", { name: /^Todos/ })).toBeChecked();
-    // el canal con su nombre bonito y «Que me pregunte» como lo de siempre
+    expect(within(modal).getByRole("checkbox", { name: /Papa León XIV · 12 fragmentos/ })).toBeInTheDocument();
+    expect(within(modal).getByRole("checkbox", { name: /^Todos \(predeterminado\)/ })).toBeChecked();
+    // el canal con su nombre bonito y «Que me pregunte» como predeterminado
     const canal = within(modal).getByRole("combobox", { name: "Canal para las piezas" });
-    expect(within(canal).getByRole("option", { name: "Que me pregunte (lo de siempre)" })).toBeInTheDocument();
+    expect(within(canal).getByRole("option", { name: "Que me pregunte (predeterminado)" })).toBeInTheDocument();
     expect(within(canal).getByRole("option", { name: "Facebook" })).toBeInTheDocument();
+    expect(within(within(modal).getByRole("combobox", { name: "Idioma de las citas" })).getByRole("option", { name: "Como está en el original (predeterminado)" })).toBeInTheDocument();
+    // el pie: dos ajustes distintos, Guardar apagado porque no se tocó nada
+    expect(within(modal).getByRole("status")).toHaveTextContent("2 ajustes distintos del predeterminado");
+    expect(within(modal).getByRole("button", { name: "Guardar" })).toBeDisabled();
     // el engranaje avisa que hay dos ajustes distintos
-    expect(await engranaje()).toHaveAccessibleName(/2 ajustes distintos de lo de siempre/);
+    expect(await engranaje()).toHaveAccessibleName(/2 ajustes distintos del predeterminado/);
   });
 
-  it("cambiar el largo manda un PUT solo con el largo", async () => {
+  it("cambiar el largo no guarda nada hasta tocar Guardar; ahí va un solo PUT con el largo y el modal se cierra", async () => {
+    const llamadas = api();
+    montar();
+    await userEvent.click(await engranaje());
+    const modal = screen.getByRole("dialog");
+    await userEvent.click(screen.getByRole("radio", { name: /^Corto$/ }));
+    expect(screen.getByRole("radio", { name: /^Corto$/ })).toBeChecked();
+    expect(within(modal).getByRole("status")).toHaveTextContent("Hay cambios sin guardar");
+    expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(0);
+
+    await userEvent.click(within(modal).getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1));
+    expect(llamadas.de("PUT", "/chat/preferencias")[0].cuerpo).toEqual({ largo: "corto" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(await engranaje()).toHaveAccessibleName(/1 ajuste distinto del predeterminado/);
+    // al reabrir, lo guardado es lo que se ve
+    await userEvent.click(await engranaje());
+    expect(screen.getByRole("radio", { name: /^Corto$/ })).toBeChecked();
+    expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1);
+  });
+
+  it("dos cambios van juntos en un solo PUT", async () => {
     const llamadas = api();
     montar();
     await userEvent.click(await engranaje());
     await userEvent.click(screen.getByRole("radio", { name: /^Corto$/ }));
+    await userEvent.click(screen.getByRole("switch", { name: "Pregunta al final" }));
+    await userEvent.click(screen.getByRole("button", { name: "Guardar" }));
     await waitFor(() => expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1));
-    expect(llamadas.de("PUT", "/chat/preferencias")[0].cuerpo).toEqual({ largo: "corto" });
-    expect(await screen.findByText("Guardado")).toBeInTheDocument();
+    expect(llamadas.de("PUT", "/chat/preferencias")[0].cuerpo).toEqual({ largo: "corto", pregunta_final: true });
+  });
+
+  it("Cancelar con cambios no hace PUT y el engranaje sigue sin contador", async () => {
+    const llamadas = api();
+    montar();
+    await userEvent.click(await engranaje());
+    await userEvent.click(screen.getByRole("radio", { name: /^Corto$/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(0);
+    expect(await engranaje()).toHaveAccessibleName("Cómo responde el asistente");
+    // al reabrir, el borrador descartado no quedó
+    await userEvent.click(await engranaje());
+    expect(screen.getByRole("radio", { name: "Normal (predeterminado)" })).toBeChecked();
+  });
+
+  it("si el PUT falla, avisa y el modal queda abierto con el borrador", async () => {
+    const llamadas = api({}, { "PUT /chat/preferencias": () => { throw new Error("se cayó"); } });
+    montar();
+    await userEvent.click(await engranaje());
+    await userEvent.click(screen.getByRole("radio", { name: /^Corto$/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1));
+    expect(await screen.findByText("No pude guardar los cambios.")).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: /^Corto$/ })).toBeChecked();
   });
 
-  it("en cada opción se ve lo de siempre; la que se aparta se nota y tiene su «volver a lo de siempre»", async () => {
+  it("en cada opción se ve el predeterminado; la que se aparta se nota y su «volver al predeterminado» toca solo el borrador", async () => {
     const llamadas = api({ largo: "largo" });
     montar();
     await userEvent.click(await engranaje());
     const fila = screen.getByRole("region", { name: "Largo de las respuestas" });
     expect(fila).toHaveClass("distinta");
-    expect(within(fila).getByRole("radio", { name: "Normal (lo de siempre)" })).not.toBeChecked();
-    // una fila que está en lo de siempre no se marca ni ofrece volver
+    expect(within(fila).getByRole("radio", { name: "Normal (predeterminado)" })).not.toBeChecked();
+    // una fila que está en el predeterminado no se marca ni ofrece volver
     const citas = screen.getByRole("region", { name: "Las citas" });
     expect(citas).not.toHaveClass("distinta");
-    expect(within(citas).queryByRole("button", { name: "volver a lo de siempre" })).toBeNull();
-    expect(within(citas).getByRole("radio", { name: "Textuales, tal como están (lo de siempre)" })).toBeChecked();
+    expect(within(citas).queryByRole("button", { name: "volver al predeterminado" })).toBeNull();
+    expect(within(citas).getByRole("radio", { name: "Textuales, tal como están (predeterminado)" })).toBeChecked();
 
-    await userEvent.click(within(fila).getByRole("button", { name: "volver a lo de siempre" }));
-    await waitFor(() => expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1));
-    expect(llamadas.de("PUT", "/chat/preferencias")[0].cuerpo).toEqual({ largo: "normal" });
-    await waitFor(() => expect(screen.getByRole("region", { name: "Largo de las respuestas" })).not.toHaveClass("distinta"));
+    await userEvent.click(within(fila).getByRole("button", { name: "volver al predeterminado" }));
+    expect(screen.getByRole("region", { name: "Largo de las respuestas" })).not.toHaveClass("distinta");
+    expect(within(fila).getByRole("radio", { name: "Normal (predeterminado)" })).toBeChecked();
+    expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(0);
+    expect(screen.getByRole("status")).toHaveTextContent("Hay cambios sin guardar");
+    // y si se vuelve a marcar lo guardado, ya no hay cambios
+    await userEvent.click(within(fila).getByRole("radio", { name: /^Largo$/ }));
+    expect(screen.getByRole("status")).toHaveTextContent("1 ajuste distinto del predeterminado");
+    expect(screen.getByRole("button", { name: "Guardar" })).toBeDisabled();
   });
 
-  it("«Volver a lo de siempre» manda todos los valores por defecto", async () => {
+  it("«Volver a lo predeterminado» y Guardar mandan los predeterminados de lo que difería", async () => {
     const llamadas = api({ largo: "corto", hashtags: "nunca" });
     montar();
     await userEvent.click(await engranaje());
-    await userEvent.click(screen.getByRole("button", { name: "Volver a lo de siempre" }));
+    await userEvent.click(screen.getByRole("button", { name: "Volver a lo predeterminado" }));
+    expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(0);
+    await userEvent.click(screen.getByRole("button", { name: "Guardar" }));
     await waitFor(() => expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1));
-    expect(llamadas.de("PUT", "/chat/preferencias")[0].cuerpo).toEqual(DEFECTO);
+    expect(llamadas.de("PUT", "/chat/preferencias")[0].cuerpo).toEqual({ largo: "normal", hashtags: "proponer" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(await engranaje()).toHaveAccessibleName("Cómo responde el asistente");
   });
 
   it("con fuentes «a pedido» las fuentes de un mensaje arrancan cerradas con «Ver fuentes»", async () => {
@@ -191,13 +255,15 @@ describe("Cómo responde el asistente (preferencias del chat)", () => {
     expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(1);
   });
 
-  it("el modal se cierra con Escape y con la X", async () => {
-    api();
+  it("el modal se cierra con Escape y con la X; con Escape los cambios se descartan sin preguntar", async () => {
+    const llamadas = api();
     montar();
     await userEvent.click(await engranaje());
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("radio", { name: /^Corto$/ }));
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(llamadas.de("PUT", "/chat/preferencias")).toHaveLength(0);
     await userEvent.click(await engranaje());
     await userEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cerrar" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

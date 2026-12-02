@@ -93,7 +93,8 @@ export interface Preferencias {
 }
 
 export interface OpcionesPreferencias {
-  autores: { nombre: string; fragmentos: number }[];
+  /** `etiqueta` (3/12): cómo se muestra el autor, p. ej. «Papa León XIV» para el nombre «León XIV». Lo que se guarda sigue siendo `nombre`. */
+  autores: { nombre: string; etiqueta?: string; fragmentos: number }[];
   canales: string[];
   idiomas_citas: string[];
   largos: string[];

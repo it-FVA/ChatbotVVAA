@@ -57,7 +57,7 @@ def test_get_devuelve_defaults_y_opciones(logueado, corpus):
     assert r.status_code == 200, r.text
     d = r.json()
     assert d["preferencias"] == prefs.PREFERENCIAS_DEFECTO
-    assert d["opciones"] == {"autores": [{"nombre": "Hugo Mujica", "fragmentos": 120}, {"nombre": "Virginia Gawel", "fragmentos": 100}],
+    assert d["opciones"] == {"autores": [{"nombre": "Hugo Mujica", "fragmentos": 120, "etiqueta": None}, {"nombre": "Virginia Gawel", "fragmentos": 100, "etiqueta": None}],
                              "canales": nucleo.CANALES_CHAT, "idiomas_citas": ["original", "es", "en", "de"],
                              "largos": ["corto", "normal", "largo"], "citas": ["textuales", "adaptadas"],
                              "fuentes": ["siempre", "a_pedido"], "hashtags": ["proponer", "nunca"], "explicaciones": prefs.EXPLICACIONES}

@@ -91,6 +91,7 @@ class PreferenciasParciales(BaseModel):
 class Pope(BaseModel):
     nombre: str
     fragmentos: int
+    etiqueta: Optional[str] = None   # (3/12) cómo se muestra, si difiere del nombre (p. ej. «Papa León XIV»)
 
 
 class OpcionesPreferencias(BaseModel):

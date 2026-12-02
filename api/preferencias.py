@@ -115,6 +115,10 @@ def normalizar(d, autores_validos=None, estricto=False):
 _POPES = {"frs": None, "lista": []}
 
 
+# (3/12, Franco) Cómo se muestra un pope cuando el nombre del corpus queda corto. El valor que se guarda sigue siendo `nombre`.
+ETIQUETAS_POPES = {"León XIV": "Papa León XIV"}
+
+
 def popes():
     """[{nombre, fragmentos}] de los autores del corpus con >= MIN_FRAGMENTOS_POPE fragmentos que NO son palabra de Br. David
     (nucleo._es_de_david: directa, coautoría, cita o mixta quedan afuera; también «sin autor»), ordenados por fragmentos desc y
@@ -134,7 +138,8 @@ def popes():
         if not a or a == "—" or "institucional" in a.lower():   # (2/12) la voz institucional no es un pope: no se ofrece
             continue
         conteo[a] = conteo.get(a, 0) + 1
-    lista = [{"nombre": a, "fragmentos": n} for a, n in conteo.items() if n >= MIN_FRAGMENTOS_POPE]
+    lista = [{"nombre": a, "fragmentos": n, **({"etiqueta": ETIQUETAS_POPES[a]} if a in ETIQUETAS_POPES else {})}
+             for a, n in conteo.items() if n >= MIN_FRAGMENTOS_POPE]
     lista.sort(key=lambda x: (-x["fragmentos"], x["nombre"].lower()))
     _POPES["frs"], _POPES["lista"] = frs, lista
     return list(lista)

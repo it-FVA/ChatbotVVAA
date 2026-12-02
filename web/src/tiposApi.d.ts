@@ -3350,6 +3350,8 @@ export interface components {
         };
         /** Pope */
         Pope: {
+            /** Etiqueta */
+            etiqueta?: string | null;
             /** Fragmentos */
             fragmentos: number;
             /** Nombre */

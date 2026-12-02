@@ -1,10 +1,12 @@
 // (2/12, Franco) «Cómo responde el asistente»: el modal que abre el engranaje a la izquierda del cuadro de escribir, con las diez
-// preferencias del chat (GET/PUT /chat/preferencias). Cada cambio se guarda solo (un PUT con lo que cambió) y vale para todos los
-// chats de la persona. En cada opción se ve cuál es «lo de siempre» (el valor por defecto): la fila que se aparta se nota y tiene su
-// propio «volver a lo de siempre», además del botón general. Reemplaza al interruptor «Solo Br. David» del 26/11.
+// preferencias del chat (GET/PUT /chat/preferencias). Vale para todos los chats de la persona. En cada opción se ve cuál es el valor
+// predeterminado: la fila que se aparta se nota y tiene su propio «volver al predeterminado», además del botón general. Reemplaza al
+// interruptor «Solo Br. David» del 26/11.
+// (3/12, Franco) Ya no guarda en cada cambio: los controles tocan un borrador local y recién «Guardar» hace UN PUT con las claves que
+// difieren de lo guardado, después cierra. «Cancelar», Escape, la X o el clic afuera descartan el borrador sin preguntar.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ErrorApi } from "../api";
-import { apiChat, esDefecto, cuantasDistintas, PREFERENCIAS_DEFECTO, type OpcionesPreferencias, type Preferencias, type RespuestaPreferencias } from "../apiChat";
+import { apiChat, esDefecto, cuantasDistintas, CLAVES_PREFERENCIAS, PREFERENCIAS_DEFECTO, type OpcionesPreferencias, type Preferencias, type RespuestaPreferencias } from "../apiChat";
 import type { CanalInfo } from "../tipos";
 import { textos } from "../textos";
 import type { Idioma } from "../util/fechas";
@@ -55,22 +57,61 @@ function etiqueta(clave: string, valor: string) {
   return ETIQUETAS[clave]?.[valor] ?? valor;
 }
 
+/** ¿Las dos preferencias valen lo mismo? (autores se compara como lista, sin importar el orden). */
+function iguales<K extends keyof Preferencias>(clave: K, a: Preferencias[K], b: Preferencias[K]): boolean {
+  if (clave === "autores") {
+    const la = [...(a as string[])].sort();
+    const lb = [...(b as string[])].sort();
+    return la.length === lb.length && la.every((x, i) => x === lb[i]);
+  }
+  return a === b;
+}
+
+/** Las claves del borrador que difieren de lo guardado: eso es lo único que viaja en el PUT. */
+export function diferencias(guardadas: Preferencias, borrador: Preferencias): Partial<Preferencias> {
+  const salida: Partial<Preferencias> = {};
+  for (const k of CLAVES_PREFERENCIAS) {
+    if (!iguales(k, guardadas[k], borrador[k])) (salida as Record<string, unknown>)[k] = borrador[k];
+  }
+  return salida;
+}
+
 export default function PreferenciasChat({ prefs, opciones, idioma, canales, onGuardado, onCerrar }: Props) {
   const t = textos(idioma);
   const { avisar } = useToast();
+  const [borrador, setBorrador] = useState<Preferencias>(prefs);
   const [estado, setEstado] = useState<"" | "guardando" | "guardado">("");
   const temporizador = useRef<number | null>(null);
   useEffect(() => () => {
     if (temporizador.current) window.clearTimeout(temporizador.current);
   }, []);
 
-  async function guardar(parcial: Partial<Preferencias>) {
+  const cambios = diferencias(prefs, borrador);
+  const hayCambios = Object.keys(cambios).length > 0;
+
+  // Si lo guardado cambia desde afuera (otra pestaña, la migración) y acá no se tocó nada, el borrador sigue a lo guardado.
+  const prefsAnteriores = useRef(prefs);
+  useEffect(() => {
+    if (prefsAnteriores.current === prefs) return;
+    const sinTocar = Object.keys(diferencias(prefsAnteriores.current, borrador)).length === 0;
+    prefsAnteriores.current = prefs;
+    if (sinTocar) setBorrador(prefs);
+  }, [prefs, borrador]);
+
+  function tocar(parcial: Partial<Preferencias>) {
+    setBorrador((b) => ({ ...b, ...parcial }));
+  }
+
+  async function guardar() {
+    if (!hayCambios || estado === "guardando") return;
     setEstado("guardando");
     try {
-      onGuardado(await apiChat.guardarPreferencias(parcial));
+      const r = await apiChat.guardarPreferencias(cambios);
+      onGuardado(r);
       setEstado("guardado");
       if (temporizador.current) window.clearTimeout(temporizador.current);
       temporizador.current = window.setTimeout(() => setEstado(""), 2500);
+      onCerrar();
     } catch (e) {
       setEstado("");
       avisar(e instanceof ErrorApi ? e.message : t("prefsNoGuardo"), "error");
@@ -82,18 +123,18 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
     const lista = k === "idioma_citas" ? opciones?.idiomas_citas : k === "largo" ? opciones?.largos : opciones?.[k];
     return lista && lista.length ? lista : VALORES[k];
   };
-  const distintas = cuantasDistintas(prefs);
+  const distintas = cuantasDistintas(borrador);
 
-  // La fila: nombre, «volver a lo de siempre» si se apartó, explicación y el control. Son funciones que devuelven JSX, no componentes:
+  // La fila: nombre, «volver al predeterminado» si se apartó, explicación y el control. Son funciones que devuelven JSX, no componentes:
   // si fueran componentes definidos acá adentro, React los recrearía en cada render y el foco se iría del control que se acaba de tocar.
   function fila(clave: keyof Preferencias, nombre: string, children: ReactNode) {
-    const def = esDefecto(clave, prefs[clave]);
+    const def = esDefecto(clave, borrador[clave]);
     return (
       <section className={"pref" + (def ? "" : " distinta")} aria-labelledby={`pref-${clave}`}>
         <div className="pref-cabecera">
           <h4 id={`pref-${clave}`}>{nombre}</h4>
           {!def && (
-            <button type="button" className="pref-volver" onClick={() => guardar({ [clave]: PREFERENCIAS_DEFECTO[clave] })}>
+            <button type="button" className="pref-volver" onClick={() => tocar({ [clave]: PREFERENCIAS_DEFECTO[clave] })}>
               {t("prefsVolverUna")}
             </button>
           )}
@@ -107,17 +148,17 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
   const siempre = <span className="pref-siempre suave">{t("prefsDeSiempre")}</span>;
 
   function interruptor(clave: "solo_david" | "pregunta_final" | "modo_campana") {
-    const v = prefs[clave];
+    const v = borrador[clave];
     const def = PREFERENCIAS_DEFECTO[clave];
     return (
       <div className="pref-interruptor">
-        <button type="button" role="switch" aria-checked={v} aria-labelledby={`pref-${clave}`} className={"interruptor" + (v ? " encendido" : "")} onClick={() => guardar({ [clave]: !v })}>
+        <button type="button" role="switch" aria-checked={v} aria-labelledby={`pref-${clave}`} className={"interruptor" + (v ? " encendido" : "")} onClick={() => tocar({ [clave]: !v })}>
           <span className="interruptor-pista" aria-hidden="true">
             <span className="interruptor-perilla" />
           </span>
           <span className="interruptor-texto">{v ? "Sí" : "No"}</span>
         </button>
-        {v === def ? siempre : <span className="pref-siempre suave">(lo de siempre: {def ? "sí" : "no"})</span>}
+        {v === def ? siempre : <span className="pref-siempre suave">(predeterminado: {def ? "sí" : "no"})</span>}
       </div>
     );
   }
@@ -127,7 +168,7 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
       <div className="pref-radios" role="radiogroup" aria-labelledby={`pref-${clave}`}>
         {valores(clave).map((v) => (
           <label key={v} className="radio pref-radio">
-            <input type="radio" name={`pref-${clave}`} value={v} checked={prefs[clave] === v} onChange={() => guardar({ [clave]: v } as Partial<Preferencias>)} />
+            <input type="radio" name={`pref-${clave}`} value={v} checked={borrador[clave] === v} onChange={() => tocar({ [clave]: v } as Partial<Preferencias>)} />
             <span>
               {etiqueta(clave, v)} {v === PREFERENCIAS_DEFECTO[clave] && siempre}
             </span>
@@ -137,12 +178,14 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
     );
   }
 
-  const autoresTodos = prefs.autores.length === 0;
+  const autoresTodos = borrador.autores.length === 0;
   function alternarAutor(nombre: string) {
-    const lista = prefs.autores.includes(nombre) ? prefs.autores.filter((a) => a !== nombre) : [...prefs.autores, nombre];
-    guardar({ autores: lista });
+    const lista = borrador.autores.includes(nombre) ? borrador.autores.filter((a) => a !== nombre) : [...borrador.autores, nombre];
+    tocar({ autores: lista });
   }
   const canalesLista = opciones?.canales ?? [];
+
+  const textoEstado = hayCambios && estado === "" ? t("prefsSinGuardar") : estado === "guardando" ? t("prefsGuardando") : estado === "guardado" ? t("prefsGuardado") : distintas > 0 ? t("prefsActivas")(distintas) : "";
 
   return (
     <Modal titulo={t("prefsTitulo")} onCerrar={onCerrar} ancho={560}>
@@ -155,19 +198,19 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
         {fila(
           "autores",
           t("prefAutores"),
-          <fieldset className="pref-autores" disabled={prefs.solo_david} aria-labelledby="pref-autores">
-            {prefs.solo_david && <p className="suave chico pref-nota">Mientras esté «Solo Br. David», los popes quedan afuera y esta lista no se usa.</p>}
+          <fieldset className="pref-autores" disabled={borrador.solo_david} aria-labelledby="pref-autores">
+            {borrador.solo_david && <p className="suave chico pref-nota">Mientras esté «Solo Br. David», los popes quedan afuera y esta lista no se usa.</p>}
             <label className="casilla">
-              <input type="checkbox" checked={autoresTodos} onChange={() => guardar({ autores: [] })} disabled={autoresTodos} />
+              <input type="checkbox" checked={autoresTodos} onChange={() => tocar({ autores: [] })} disabled={autoresTodos} />
               <span>
                 Todos {siempre}
               </span>
             </label>
             {(opciones?.autores ?? []).map((a) => (
               <label key={a.nombre} className="casilla">
-                <input type="checkbox" checked={prefs.autores.includes(a.nombre)} onChange={() => alternarAutor(a.nombre)} />
+                <input type="checkbox" checked={borrador.autores.includes(a.nombre)} onChange={() => alternarAutor(a.nombre)} />
                 <span>
-                  {a.nombre} <span className="suave chico">· {a.fragmentos} fragmentos</span>
+                  {a.etiqueta ?? a.nombre} <span className="suave chico">· {a.fragmentos} fragmentos</span>
                 </span>
               </label>
             ))}
@@ -180,7 +223,7 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
         {fila(
           "idioma_citas",
           t("prefIdiomaCitas"),
-          <select value={prefs.idioma_citas} aria-labelledby="pref-idioma_citas" onChange={(e) => guardar({ idioma_citas: e.target.value as Preferencias["idioma_citas"] })}>
+          <select value={borrador.idioma_citas} aria-labelledby="pref-idioma_citas" onChange={(e) => tocar({ idioma_citas: e.target.value as Preferencias["idioma_citas"] })}>
             {valores("idioma_citas").map((v) => (
               <option key={v} value={v}>
                 {etiqueta("idioma_citas", v)}
@@ -193,14 +236,14 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
         {fila(
           "canal_defecto",
           t("prefCanal"),
-          <select value={prefs.canal_defecto} aria-labelledby="pref-canal_defecto" onChange={(e) => guardar({ canal_defecto: e.target.value })}>
+          <select value={borrador.canal_defecto} aria-labelledby="pref-canal_defecto" onChange={(e) => tocar({ canal_defecto: e.target.value })}>
             <option value="">Que me pregunte {t("prefsDeSiempre")}</option>
             {canalesLista.map((c) => (
               <option key={c} value={c}>
                 {nombreCanal(canales, c)}
               </option>
             ))}
-            {prefs.canal_defecto && !canalesLista.includes(prefs.canal_defecto) && <option value={prefs.canal_defecto}>{nombreCanal(canales, prefs.canal_defecto)}</option>}
+            {borrador.canal_defecto && !canalesLista.includes(borrador.canal_defecto) && <option value={borrador.canal_defecto}>{nombreCanal(canales, borrador.canal_defecto)}</option>}
           </select>,
         )}
 
@@ -215,12 +258,20 @@ export default function PreferenciasChat({ prefs, opciones, idioma, canales, onG
         {fila("modo_campana", t("prefModoCampana"), interruptor("modo_campana"))}
 
         <div className="prefs-pie">
-          <span className="prefs-estado suave chico" role="status">
-            {estado === "guardando" ? t("prefsGuardando") : estado === "guardado" ? t("prefsGuardado") : distintas > 0 ? t("prefsActivas")(distintas) : ""}
+          <span className={"prefs-estado chico" + (hayCambios && estado === "" ? " prefs-estado-pendiente" : " suave")} role="status">
+            {textoEstado}
           </span>
-          <button type="button" className="boton sutil chico" onClick={() => guardar({ ...PREFERENCIAS_DEFECTO })} disabled={distintas === 0 || estado === "guardando"}>
-            {t("prefsVolverTodo")}
-          </button>
+          <div className="prefs-acciones">
+            <button type="button" className="boton sutil chico" onClick={() => setBorrador({ ...PREFERENCIAS_DEFECTO })} disabled={distintas === 0 || estado === "guardando"}>
+              {t("prefsVolverTodo")}
+            </button>
+            <button type="button" className="boton sutil chico" onClick={onCerrar} disabled={estado === "guardando"}>
+              {t("cancelar")}
+            </button>
+            <button type="button" className="boton primario chico" onClick={guardar} disabled={!hayCambios || estado === "guardando"}>
+              {t("prefsGuardar")}
+            </button>
+          </div>
         </div>
       </div>
     </Modal>

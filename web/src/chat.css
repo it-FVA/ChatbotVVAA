@@ -1055,3 +1055,15 @@
 .prefs-estado {
   min-height: 1.2em;
 }
+/* (3/12, Franco) el pie guarda recién con «Guardar»: a la izquierda el estado, a la derecha los botones */
+.prefs-estado-pendiente {
+  color: var(--tinta);
+  font-weight: 600;
+}
+.prefs-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
