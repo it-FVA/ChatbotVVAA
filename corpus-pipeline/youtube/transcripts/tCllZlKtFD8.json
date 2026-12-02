@@ -1,0 +1,218 @@
+{
+  "id": "tCllZlKtFD8",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=tCllZlKtFD8",
+  "titulo": "Br. David dialoga con Thich Nhat Hanh: no hay muerte (parte 2)",
+  "fecha": "2022-01-22",
+  "duracion_seg": 185,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1339,
+  "descripcion": "En esta segunda parte, el hermano David y Thich Nhat Hanh dialogan acerca de la gratitud incluso en situaciones de dolor y de muerte. La muerte es parte de la vida, y no implica una aniquilación, sino una transformación.",
+  "miniatura": "https://i.ytimg.com/vi_webp/tCllZlKtFD8/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T10:11:15",
+  "idioma": "en",
+  "texto": "We say that gratefulness is really always gratefulness for opportunity. When you see the flowers, it's the opportunity to enjoy them and to smell them. So even suffering is the opportunity to learn compassion. What you're grateful for is never the thing itself, but it's always the opportunity that this present given moment offers you. And it's always a given moment. Then when we respond, then we find this compassion. Death is not an enemy, because without death, life and birth would be impossible. The death The death of something can bring about the birth of something. When you look into your body in the present moment, you see death is happening right in here and now. Millions of cells are dying in this very moment in order for new cells to be born. Even death is a necessity for life. And that is what we call in Buddhism, the nature of interbeing. Gratefulness can be felt with every step. You are alive, and your feet are still strong enough for you to make steps on this beautiful planet. So with mindfulness of breathing, Mindfulness of walking, every step you make brings you home to the here and the now so that you can get in touch with all the wonders of life. And every step like that can be nourishing and healing. During walking meditation, you stop the thinking. I think, therefore I am not truly there. You can feel the contact between your foot and the ground. Mother Earth is there. Mother Earth is in you. And there is a communion between you and Mother Earth. Mother Earth is the mother of all the saints, all the Buddhas and Bodhisattvas. You carry Mother Earth in you. You cannot die. You can transform. It's like a cloud transforming herself into the rain. The cloud can never die. There is no birth, no death. We spoke about birth and death, that is on the superficial level. But go deep down, the nature of everything is no birth and no death. From something, you can never become nothing. From someone, you can never become no one.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 9647,
+      "fin_ms": 14836,
+      "texto": "We say that gratefulness is really always gratefulness for opportunity."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 15223,
+      "fin_ms": 20345,
+      "texto": "When you see the flowers, it's the opportunity to enjoy them and to smell them."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20603,
+      "fin_ms": 25246,
+      "texto": "So even suffering is the opportunity to learn compassion."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 25947,
+      "fin_ms": 34650,
+      "texto": "What you're grateful for is never the thing itself, but it's always the opportunity that this present given moment offers you."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 34714,
+      "fin_ms": 36448,
+      "texto": "And it's always a given moment."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 36705,
+      "fin_ms": 40061,
+      "texto": "Then when we respond, then we find this compassion."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 41056,
+      "fin_ms": 49406,
+      "texto": "Death is not an enemy, because without death, life and birth would be impossible."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 50112,
+      "fin_ms": 53957,
+      "texto": "The death The death of something can bring about the birth of something."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 54472,
+      "fin_ms": 63868,
+      "texto": "When you look into your body in the present moment, you see death is happening right in here and now."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 65227,
+      "fin_ms": 70609,
+      "texto": "Millions of cells are dying in this very moment in order for new cells to be born."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 71110,
+      "fin_ms": 74047,
+      "texto": "Even death is a necessity for life."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 74596,
+      "fin_ms": 79966,
+      "texto": "And that is what we call in Buddhism, the nature of interbeing."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 86310,
+      "fin_ms": 89758,
+      "texto": "Gratefulness can be felt with every step."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 90860,
+      "fin_ms": 100979,
+      "texto": "You are alive, and your feet are still strong enough for you to make steps on this beautiful planet."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 101561,
+      "fin_ms": 113190,
+      "texto": "So with mindfulness of breathing, Mindfulness of walking, every step you make brings you home to the here and the now so that you can get in touch with all the wonders of life."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 113687,
+      "fin_ms": 116859,
+      "texto": "And every step like that can be nourishing and healing."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 117372,
+      "fin_ms": 120064,
+      "texto": "During walking meditation, you stop the thinking."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 121282,
+      "fin_ms": 123541,
+      "texto": "I think, therefore I am not truly there."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 124006,
+      "fin_ms": 128317,
+      "texto": "You can feel the contact between your foot and the ground."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 128990,
+      "fin_ms": 130095,
+      "texto": "Mother Earth is there."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 131956,
+      "fin_ms": 134553,
+      "texto": "Mother Earth is in you."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 135892,
+      "fin_ms": 139103,
+      "texto": "And there is a communion between you and Mother Earth."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 139797,
+      "fin_ms": 145711,
+      "texto": "Mother Earth is the mother of all the saints, all the Buddhas and Bodhisattvas."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 146210,
+      "fin_ms": 147902,
+      "texto": "You carry Mother Earth in you."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 148385,
+      "fin_ms": 148981,
+      "texto": "You cannot die."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 149674,
+      "fin_ms": 151034,
+      "texto": "You can transform."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 151471,
+      "fin_ms": 156137,
+      "texto": "It's like a cloud transforming herself into the rain."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 156734,
+      "fin_ms": 157769,
+      "texto": "The cloud can never die."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 158474,
+      "fin_ms": 160001,
+      "texto": "There is no birth, no death."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 161370,
+      "fin_ms": 166594,
+      "texto": "We spoke about birth and death, that is on the superficial level."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 168890,
+      "fin_ms": 173626,
+      "texto": "But go deep down, the nature of everything is no birth and no death."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 176032,
+      "fin_ms": 178834,
+      "texto": "From something, you can never become nothing."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 180097,
+      "fin_ms": 183628,
+      "texto": "From someone, you can never become no one."
+    }
+  ],
+  "transcript_id": "598225b6-fe26-4430-b75b-11ac60b224c7"
+}

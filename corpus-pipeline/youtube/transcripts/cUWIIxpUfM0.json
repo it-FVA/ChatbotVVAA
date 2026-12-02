@@ -1,0 +1,86 @@
+{
+  "id": "cUWIIxpUfM0",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=cUWIIxpUfM0",
+  "titulo": "Exprimentos sobre el altruismo en niños",
+  "fecha": "2017-07-28",
+  "duracion_seg": 143,
+  "canal": "Vivir Agradecidos",
+  "vistas": 10611,
+  "descripcion": "Exprimentos llevados a cabo por Michael Tomasello y Felix Warneken en el Instituto Max Planck de Leipzig (Alemania), que muestran una conducta espontáneamente altruista y desinteresada en niños pequeños.",
+  "miniatura": "https://i.ytimg.com/vi/cUWIIxpUfM0/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHAA4AC6AKKAgwIABABGGUgWChZMA8=&rs=AOn4CLD5evWR84DgG2XSEylIIZImf1hywA",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:44:38",
+  "idioma": "de",
+  "texto": "Ciao! Oh! Hmm. Oh! Hmm. So, so, one more here, one more. Oh, oh, oh, yes. So, so, oh. Oh, super, kann ich wieder umpolen. Aye! Thanks.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 4716,
+      "fin_ms": 4736,
+      "texto": "Ciao!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 4736,
+      "fin_ms": 4801,
+      "texto": "Oh!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 7396,
+      "fin_ms": 11066,
+      "texto": "Hmm."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 11276,
+      "fin_ms": 11292,
+      "texto": "Oh!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 14160,
+      "fin_ms": 17044,
+      "texto": "Hmm."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 29306,
+      "fin_ms": 32508,
+      "texto": "So, so, one more here, one more."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 36666,
+      "fin_ms": 41688,
+      "texto": "Oh, oh, oh, yes."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 47502,
+      "fin_ms": 51463,
+      "texto": "So, so, oh."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 92896,
+      "fin_ms": 95130,
+      "texto": "Oh, super, kann ich wieder umpolen."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 117044,
+      "fin_ms": 118765,
+      "texto": "Aye!"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 135693,
+      "fin_ms": 136571,
+      "texto": "Thanks."
+    }
+  ],
+  "transcript_id": "a5badfd3-cb8b-4259-a9cf-681c04970864"
+}

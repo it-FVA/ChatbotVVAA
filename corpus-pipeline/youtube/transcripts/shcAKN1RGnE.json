@@ -1,0 +1,98 @@
+{
+  "id": "shcAKN1RGnE",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=shcAKN1RGnE",
+  "titulo": "Dios y el problema del mal",
+  "fecha": "2018-05-06",
+  "duracion_seg": 190,
+  "canal": "Vivir Agradecidos",
+  "vistas": 360,
+  "descripcion": "Diálogo de David Steindl-Rast con Inés Ordóñez de Lanús. Podemos ver al mundo dividio entre el bien y el mal, o entender que el bien y el mal forman una unidad. Así, comprendemos que Dios no está \"afuera\" contemplando el mal en el mundo, sino que está con nosotros y en nosotros, especialmente en momentos difíciles.",
+  "miniatura": "https://i.ytimg.com/vi/shcAKN1RGnE/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:42:41",
+  "idioma": "es",
+  "texto": "Pas algo terrible encima, ¿cómo puede Dios permitir esto? Esto presupone la idea de Dios como un director detrás de escena. Es más correcto decir: Dios y nosotros estamos juntos en esto, tenemos que hacer esto juntos. Even in Psalm 91, the psalmist makes God say, I am with you in your trouble. And when you hear that, you would like to say, no, no, please, that's the worst when we are both in trouble. I wish somebody would stand up there and pull me out of my troubles. Entonces, ahí nos confrontamos con este misterio que es el mal. Hay mal en el mundo y no podemos acallarlo ni mirar para otro lado. Pero hay dos formas de lidiar con el mal: o podemos ver al mundo como dividido entre el bien y el mal, And of course you want to be on the side of the good, and you fight against evil. But the fighting itself is the center of evil. And the only other way that I have found is to think, look at evil in all its evilness, and to say it's not yet good. And I believe that it's an image, poetic image, but I believe that God looks at the evil in the world with the eyes of a mother. A mother looks at the children when they are really not so good at all, but the way she looks says already, \"You can do it better, you can do it better.\" Una madre mira a sus hijos cuando no se están portando muy bien, pero los mira con unos ojos que dicen, \"Podés hacerlo mejor\".",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 16,
+      "fin_ms": 7820,
+      "texto": "Pas algo terrible encima, ¿cómo puede Dios permitir esto?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 8032,
+      "fin_ms": 19122,
+      "texto": "Esto presupone la idea de Dios como un director detrás de escena."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 19865,
+      "fin_ms": 34400,
+      "texto": "Es más correcto decir: Dios y nosotros estamos juntos en esto, tenemos que hacer esto juntos."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 34709,
+      "fin_ms": 44449,
+      "texto": "Even in Psalm 91, the psalmist makes God say, I am with you in your trouble."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 50446,
+      "fin_ms": 57301,
+      "texto": "And when you hear that, you would like to say, no, no, please, that's the worst when we are both in trouble."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 58008,
+      "fin_ms": 66862,
+      "texto": "I wish somebody would stand up there and pull me out of my troubles."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 84303,
+      "fin_ms": 89704,
+      "texto": "Entonces, ahí nos confrontamos con este misterio que es el mal."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 90108,
+      "fin_ms": 100430,
+      "texto": "Hay mal en el mundo y no podemos acallarlo ni mirar para otro lado."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 100622,
+      "fin_ms": 121426,
+      "texto": "Pero hay dos formas de lidiar con el mal: o podemos ver al mundo como dividido entre el bien y el mal, And of course you want to be on the side of the good, and you fight against evil."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 122103,
+      "fin_ms": 128190,
+      "texto": "But the fighting itself is the center of evil."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 128802,
+      "fin_ms": 146851,
+      "texto": "And the only other way that I have found is to think, look at evil in all its evilness, and to say it's not yet good."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 150516,
+      "fin_ms": 161879,
+      "texto": "And I believe that it's an image, poetic image, but I believe that God looks at the evil in the world with the eyes of a mother."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 169394,
+      "fin_ms": 189341,
+      "texto": "A mother looks at the children when they are really not so good at all, but the way she looks says already, \"You can do it better, you can do it better.\" Una madre mira a sus hijos cuando no se están portando muy bien, pero los mira con unos ojos que dicen, \"Podés hacerlo mejor\"."
+    }
+  ],
+  "transcript_id": "8aae0c39-a037-4c39-9111-10b0401ecc85"
+}

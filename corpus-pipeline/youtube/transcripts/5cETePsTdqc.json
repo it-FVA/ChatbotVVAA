@@ -1,0 +1,50 @@
+{
+  "id": "5cETePsTdqc",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=5cETePsTdqc",
+  "titulo": "Una invitación a Vivir plenamente la vida",
+  "fecha": "2024-06-26",
+  "duracion_seg": 76,
+  "canal": "Vivir Agradecidos",
+  "vistas": 746,
+  "descripcion": "Durante todo el mes de julio propondremos prácticas, experiencias,\ry acciones en comunidad para incorporar la gratitud como camino\rhacia una vida plena, feliz y fecunda.\n\nQueremos celebrar el mes del cumpleaños 98 de Brother David,\rconectando con sus enseñanzas y su sabiduría y desde la\rexperiencia del poder transformador de la gratitud.\n\n¡Sumate a esta iniciativa de Vivir Agradecidos!\n\nhttps://www.viviragradecidos.org/celebrandoelmesdelagratitudconbrotherdavidsteindlrast/\n\n¡Te esperamos!",
+  "miniatura": "https://i.ytimg.com/vi/5cETePsTdqc/maxresdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T01:09:17",
+  "idioma": "en",
+  "texto": "Thank you all. I think it's a wonderful idea to make one month of the year the month of Thanksgiving. It's a wonderful idea, and if you think not only of us here but of the whole world, because through the network we are reaching out over the whole world and we are celebrating together with so many people whom we don't know and whom we will never know, celebrating with them life, gratitude for life, for life, this every moment given to us as a wonderful gift, undeserved, and the joy that this creates in us, we can give and pass on to everyone. And imagine the many, many other people who doing that in the world. That makes the world a better place.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 737,
+      "fin_ms": 1892,
+      "texto": "Thank you all."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 2438,
+      "fin_ms": 9063,
+      "texto": "I think it's a wonderful idea to make one month of the year the month of Thanksgiving."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 10042,
+      "fin_ms": 55448,
+      "texto": "It's a wonderful idea, and if you think not only of us here but of the whole world, because through the network we are reaching out over the whole world and we are celebrating together with so many people whom we don't know and whom we will never know, celebrating with them life, gratitude for life, for life, this every moment given to us as a wonderful gift, undeserved, and the joy that this creates in us, we can give and pass on to everyone."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 55882,
+      "fin_ms": 60504,
+      "texto": "And imagine the many, many other people who doing that in the world."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 61082,
+      "fin_ms": 63891,
+      "texto": "That makes the world a better place."
+    }
+  ],
+  "transcript_id": "cfa10b53-7612-4a01-af0b-c8f21da2b03b"
+}

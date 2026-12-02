@@ -1,0 +1,5 @@
+#;Punto;Detalle;Decisi¢n del panel
+1;Subtema duplicado;"""Integridad frente a la corrupci¢n"" aparece dos veces: como subtema de El Amor (fila 60 del original) y como subtema de El Misterio (fila 62). Hay que decidir d¢nde vive, o dejarlo en uno y vincularlo al otro con la columna de conceptos relacionados.";
+2;Espiritualidad en dos niveles;"Es subtema del tema 1 y a la vez el tema principal 5 se llama ""Religiosidad y espiritualidad"". Las cuatro facetas migradas de Espiritualidad hablan justamente de la relaci¢n entre religi¢n y religiones, que es materia del tema 5.";
+3;T°tulo con barra sin resolver;"El tema 1 se llama ""camino hacia una vida plena/hacia la felicidad"". La barra parece esconder una decisi¢n pendiente sobre cu†l de los dos tÇrminos es el central, sobre todo porque la propia definici¢n distingue el gozo de la felicidad ordinaria.";
+4;Obras citadas en forma abreviada;"Los textos terminan con referencias como ""Orientaci¢n"", ""Confiar"", ""Mirar"", ""Detenernos"". Conviene fijar un identificador £nico por obra para que cada faceta quede enlazada al corpus sin ambigÅedad.";

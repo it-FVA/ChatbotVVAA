@@ -1,0 +1,116 @@
+{
+  "id": "o6QuAK9LT8c",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=o6QuAK9LT8c",
+  "idioma": "en",
+  "titulo": "Br. David en TED: Detenernos, mirar y responder",
+  "fecha": "2026-06-10",
+  "duracion_seg": 66,
+  "canal": "Vivir Agradecidos",
+  "vistas": 73,
+  "descripcion": "En su charla TED de 2013, Br. David comparte su método para una vida feliz: detenernos, mirar y responder.",
+  "miniatura": "https://i.ytimg.com/vi/o6QuAK9LT8c/maxresdefault.jpg",
+  "texto": "How can each one of us find a method for living gratefully? Not just once in a while being grateful, but moment by moment to be grateful. How can we do it? It's a very simple method: Stop. Look. Go. That's all. But how often do we stop? We rush through life. We don't stop. We miss the opportunity because we don't stop. And when you stop, Then the next thing is to look. You look, you open your eyes, you open your ears, you open your nose, you open all your senses for this wonderful richness that is given to us. And when we open our hearts to the opportunities, the opportunities invite us to do something. And that is the third: stop, look, and then go and really do something. And that little \"stop, look, go\" is such a potent seed that it can revolutionize our world.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 0,
+      "fin_ms": 4978,
+      "texto": "How can each one of us find a method for living gratefully?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 5027,
+      "fin_ms": 9427,
+      "texto": "Not just once in a while being grateful, but moment by moment to be grateful."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 9652,
+      "fin_ms": 10632,
+      "texto": "How can we do it?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 11033,
+      "fin_ms": 14101,
+      "texto": "It's a very simple method: Stop."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 15129,
+      "fin_ms": 15434,
+      "texto": "Look."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 16092,
+      "fin_ms": 16253,
+      "texto": "Go."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17201,
+      "fin_ms": 17715,
+      "texto": "That's all."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 18823,
+      "fin_ms": 20830,
+      "texto": "But how often do we stop?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 21698,
+      "fin_ms": 23015,
+      "texto": "We rush through life."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 23159,
+      "fin_ms": 23946,
+      "texto": "We don't stop."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 24524,
+      "fin_ms": 27496,
+      "texto": "We miss the opportunity because we don't stop."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 27961,
+      "fin_ms": 31606,
+      "texto": "And when you stop, Then the next thing is to look."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32216,
+      "fin_ms": 42249,
+      "texto": "You look, you open your eyes, you open your ears, you open your nose, you open all your senses for this wonderful richness that is given to us."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 43212,
+      "fin_ms": 50580,
+      "texto": "And when we open our hearts to the opportunities, the opportunities invite us to do something."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 51094,
+      "fin_ms": 56279,
+      "texto": "And that is the third: stop, look, and then go and really do something."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 57101,
+      "fin_ms": 65805,
+      "texto": "And that little \"stop, look, go\" is such a potent seed that it can revolutionize our world."
+    }
+  ],
+  "transcript_id": "f0bd3bee-5049-4226-86a3-847fce092625",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-11T18:44:10"
+}

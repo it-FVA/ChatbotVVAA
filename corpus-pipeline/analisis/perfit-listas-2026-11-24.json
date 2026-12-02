@@ -1,0 +1,105 @@
+{
+  "fecha": "2026-11-24T14:49:58",
+  "cuenta": "viviragradecido",
+  "solo_lectura": true,
+  "pedidos_http": 0,
+  "tiempos_seg": {
+    "listas": 2.1,
+    "prueba_campos": 1.7,
+    "export_cuenta_entera": 252.6,
+    "contactos_por_lista": 2674.0
+  },
+  "campos": {
+    "lista (GET /lists)": [
+      "activeContacts",
+      "activeContactsP",
+      "created",
+      "description",
+      "id",
+      "inactiveContacts",
+      "inactiveContactsP",
+      "lastMailed",
+      "liveContacts",
+      "liveContactsP",
+      "name",
+      "quality",
+      "tags",
+      "totalContacts"
+    ],
+    "contacto en el listado (GET /contacts)": [
+      "email",
+      "id"
+    ],
+    "contacto en el detalle (GET /contacts/{id})": [
+      "created",
+      "customFields",
+      "email",
+      "firstName",
+      "gender",
+      "id",
+      "inactivated",
+      "interests",
+      "language",
+      "lastAction",
+      "lastMailed",
+      "lastModified",
+      "lastName",
+      "lists",
+      "preferredFormat",
+      "quality",
+      "source",
+      "state"
+    ],
+    "tipos del detalle": {
+      "id": "int",
+      "email": "str",
+      "firstName": "str",
+      "lastName": "str",
+      "gender": "str",
+      "language": "str",
+      "preferredFormat": "str",
+      "source": "str",
+      "state": "str",
+      "quality": "float",
+      "lastMailed": "str",
+      "lastAction": "str",
+      "created": "str",
+      "lastModified": "str",
+      "inactivated": "NoneType",
+      "lists": "list",
+      "interests": "list",
+      "customFields": "list"
+    }
+  },
+  "avisos": [],
+  "listas_total": 184,
+  "contactos_total_segun_perfit": 27853,
+  "detalle_muestra": {
+    "contactos": 50,
+    "seg_por_contacto": 0.902,
+    "horas_estimadas_cuenta_entera": 6.98
+  },
+  "contactos_bajados_cuenta": 27853,
+  "contactos_unicos_por_email": 27853,
+  "contactos_por_estado": {
+    "None": 27853
+  },
+  "contactos_unicos_en_listas": 27853,
+  "contactos_sin_ninguna_lista": 0,
+  "listas_por_familia": {
+    "docentes/Presencia": 39,
+    "histórico/copia completa": 26,
+    "otra": 60,
+    "producto o tienda": 8,
+    "newsletter": 4,
+    "campaña de donación": 5,
+    "evento o retiro pasado": 40,
+    "frase del día": 2
+  },
+  "listas_por_propuesta": {
+    "archivar": 40,
+    "fusionar en «Total»": 76,
+    "conservar": 39,
+    "revisar": 29
+  }
+}

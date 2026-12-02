@@ -1,0 +1,110 @@
+{
+  "id": "MdHmic8JzpY",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=MdHmic8JzpY",
+  "titulo": "Hoy puede ser un gran día  - Joan Manuel Serrat",
+  "fecha": "2020-08-14",
+  "duracion_seg": 125,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1032,
+  "descripcion": "“Hoy puede ser un gran día, plantéatelo así”, dice Joan Manuel Serrat en esta bella canción. Una invitación a vivir la vida plenamente, aprovechando de cada momento al máximo.",
+  "miniatura": "https://i.ytimg.com/vi/MdHmic8JzpY/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:52:03",
+  "idioma": "es",
+  "texto": "Hoy puede ser un gran día, plantéatelo así. Aprovechar lo que pase, de largo dependen paredes de ti. Dale el día libre a la experiencia para comenzar y recibelo como si fuera fiesta de guardar. No consientas que se esfume a su Tómate y consume la vida, Granel. Hoy puede ser un gran día, duro con él. Hoy puede ser un gran día donde todo está por descubrir. Si lo empleas como el último que te toca vivir, saca de paseo a tus instintos y ventílalos al al sol y no dosifiques los placeres, si puedes derrochalo. Si la rutina te aplasta, dile que ya basta de mediocridad. Hoy puede ser un gran día, date una oportunidad. Hoy puede ser un gran día, imposible de recuperar. Un ejemplo ¡Un icono! No lo dejes escapar, que todo cuanto te rodea lo han puesto para ti. No lo mires desde la ventana y siéntate al festín. Pelea por lo que quieres y no desesperes si algo no anda bien. Hoy puede ser un gran día y mañana también.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 10184,
+      "fin_ms": 14130,
+      "texto": "Hoy puede ser un gran día, plantéatelo así."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 15360,
+      "fin_ms": 20240,
+      "texto": "Aprovechar lo que pase, de largo dependen paredes de ti."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20514,
+      "fin_ms": 28666,
+      "texto": "Dale el día libre a la experiencia para comenzar y recibelo como si fuera fiesta de guardar."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 28780,
+      "fin_ms": 34545,
+      "texto": "No consientas que se esfume a su Tómate y consume la vida, Granel."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 34836,
+      "fin_ms": 39998,
+      "texto": "Hoy puede ser un gran día, duro con él."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 49813,
+      "fin_ms": 54231,
+      "texto": "Hoy puede ser un gran día donde todo está por descubrir."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 55245,
+      "fin_ms": 68971,
+      "texto": "Si lo empleas como el último que te toca vivir, saca de paseo a tus instintos y ventílalos al al sol y no dosifiques los placeres, si puedes derrochalo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 69857,
+      "fin_ms": 73735,
+      "texto": "Si la rutina te aplasta, dile que ya basta de mediocridad."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 75000,
+      "fin_ms": 78970,
+      "texto": "Hoy puede ser un gran día, date una oportunidad."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 89426,
+      "fin_ms": 93195,
+      "texto": "Hoy puede ser un gran día, imposible de recuperar."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 93325,
+      "fin_ms": 97055,
+      "texto": "Un ejemplo ¡Un icono!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 97329,
+      "fin_ms": 103653,
+      "texto": "No lo dejes escapar, que todo cuanto te rodea lo han puesto para ti."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 104830,
+      "fin_ms": 108767,
+      "texto": "No lo mires desde la ventana y siéntate al festín."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 109285,
+      "fin_ms": 113630,
+      "texto": "Pelea por lo que quieres y no desesperes si algo no anda bien."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 114516,
+      "fin_ms": 118720,
+      "texto": "Hoy puede ser un gran día y mañana también."
+    }
+  ],
+  "transcript_id": "3dadc2ff-a559-4f73-8af4-27a8f64ad636"
+}

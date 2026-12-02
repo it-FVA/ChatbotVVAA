@@ -1,0 +1,50 @@
+{
+  "id": "041YtAk5RQg",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=041YtAk5RQg",
+  "titulo": "Poema \"A Golpes\", de Jose Chamorro",
+  "fecha": "2020-06-01",
+  "duracion_seg": 51,
+  "canal": "Vivir Agradecidos",
+  "vistas": 586,
+  "descripcion": "Lectura del poema 'A Golpes' de Jose Chamorro, con música de Juan José Bustos.",
+  "miniatura": "https://i.ytimg.com/vi/041YtAk5RQg/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:59:23",
+  "idioma": "es",
+  "texto": "A golpes, a golpes, no solo se forja, se ablanda la vida. Rigidez de esta máscara que asoma. Es a golpes que llegamos, que blandimos tantas esperas. Tiempo que arde sin tregua. Arte de permitirnos ser lo que somos, hijos de las estrellas.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 10936,
+      "fin_ms": 18220,
+      "texto": "A golpes, a golpes, no solo se forja, se ablanda la vida."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20260,
+      "fin_ms": 22091,
+      "texto": "Rigidez de esta máscara que asoma."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 23023,
+      "fin_ms": 27795,
+      "texto": "Es a golpes que llegamos, que blandimos tantas esperas."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 27939,
+      "fin_ms": 29722,
+      "texto": "Tiempo que arde sin tregua."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32179,
+      "fin_ms": 38763,
+      "texto": "Arte de permitirnos ser lo que somos, hijos de las estrellas."
+    }
+  ],
+  "transcript_id": "fde66c70-fbb5-4a3d-929a-5d83a932c84c"
+}

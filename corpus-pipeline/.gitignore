@@ -1,0 +1,48 @@
+# ===== SECRETOS — nunca al repo =====
+clave.env
+*.env
+.streamlit/secrets.toml
+
+# ===== Pesado y regenerable =====
+# Embeddings: se regeneran con reembed_openai.py (~US$0,10). 119 MB.
+corpus/*.npy
+# Salidas de etiquetado: se regeneran con etiquetar_taxonomia_v2.py (centavos).
+corpus/fragmentos_con_taxonomia.jsonl
+corpus/fragmentos_con_temas.jsonl
+# Backups manuales: git es el backup ahora.
+corpus/*.backup-*.jsonl
+
+# ===== Pesado y NO regenerable — respaldar aparte, no en git =====
+# 658 MB de JSON crudo de AssemblyAI y YouTube (1.171 archivos). Rehacerlo cuesta
+# plata y tiempo. Copia en un disco o en Drive; no cabe en GitHub.
+youtube/crudos/
+
+# ===== Lo que SÍ va (para que quede explícito) =====
+# corpus/fragmentos.jsonl   <- EL corpus. armar_corpus.py no lo reproduce (pierde 'pagina').
+# youtube/transcripts/      <- transcripciones limpias, 28 MB
+# web/articulos.jsonl       <- 5 MB
+# libros/                   <- txt + PDF originales, 32 MB
+# analisis/                 <- planillas, documentos, histórico de corridas
+
+# ===== Basura de herramientas =====
+__pycache__/
+*.pyc
+.~lock.*#
+*.tmp
+libros/ingles/txt/_lo/
+Trash Can/
+nul
+Thumbs.db
+.DS_Store
+conectores/registro_publicaciones.jsonl
+
+# YouTube (25/9): cliente OAuth y permiso otorgado, nunca al repo
+client_secret_youtube.json
+youtube_token.json
+banco_subidas.json
+/originales-prueba/
+/conectores/bin/
+/conectores/staging/
+
+# Depuración de Perfit: el CSV tiene mails de personas, queda local
+analisis/perfit-depuracion-*.csv

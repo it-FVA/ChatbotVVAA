@@ -1,0 +1,116 @@
+{
+  "id": "cmYrt5doVow",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=cmYrt5doVow",
+  "idioma": "en",
+  "titulo": "El torrente vital del universo",
+  "fecha": "2026-03-16",
+  "duracion_seg": 165,
+  "canal": "Vivir Agradecidos",
+  "vistas": 182,
+  "descripcion": "Desde el corazón del universo fluye la bendición, que es como \"el torrente sanguíneo del cosmos\". En este intercambio vital, somos bendecidos y bendecimos.",
+  "miniatura": "https://i.ytimg.com/vi/cmYrt5doVow/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHeA4AC6AKKAgwIABABGGUgUShFMA8=&rs=AOn4CLBLR9IFFeXmRdKYlXHhQuHxEiJ2Ag",
+  "texto": "I like to use the term blessing where other people use the term grace, particularly since in my own tradition, in the Catholic tradition, grace has been— the word grace has been, and the whole concept has been abused. It has been broken down in so many kinds of packages and kinds of grace and amounts of grace, and it all amounts to some institutional authority brokering the ultimate grace that comes to us. And this brokerage of grace is something with which I want to have nothing to do. So, I speak of blessing, which is also a term that everybody understands more easily than grace. And blessing comes from the same root linguistically as the word blood. And so, blood— blessing is the cosmic bloodstream that flows through us. The Divine is kind of the heart that pumps blessings through us And we bless God. It's not only that we are being blessed, but we bless. And we bless one another by channeling that life stream, if you want, the Holy Spirit or whatever you want to call it, to one another, that flow of blessing that goes through everything. It's the cosmic bloodstream. And then you can bring in the concept of grace, not in the sense of something that's portioned out to you, but grace like we speak of a dancer having grace. And the gracefulness of a dancer is not achieved by adding something to the clumsiness, but by taking away the clumsiness, by taking away self-consciousness, by just taking away until the flow is absolutely free. And that free flow is graceful, that's the graceful dance. So the more we open ourselves to blessing, the more we will be full of grace, graceful in that sense, and we move with it. And that's something that can be shared with the whole world. The whole world can be filled, more filled with grace, the more we open ourselves and let it flow out from us.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1031,
+      "fin_ms": 22776,
+      "texto": "I like to use the term blessing where other people use the term grace, particularly since in my own tradition, in the Catholic tradition, grace has been— the word grace has been, and the whole concept has been abused."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 23983,
+      "fin_ms": 46087,
+      "texto": "It has been broken down in so many kinds of packages and kinds of grace and amounts of grace, and it all amounts to some institutional authority brokering the ultimate grace that comes to us."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 46553,
+      "fin_ms": 51599,
+      "texto": "And this brokerage of grace is something with which I want to have nothing to do."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 52050,
+      "fin_ms": 60507,
+      "texto": "So, I speak of blessing, which is also a term that everybody understands more easily than grace."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 61213,
+      "fin_ms": 68707,
+      "texto": "And blessing comes from the same root linguistically as the word blood."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 69253,
+      "fin_ms": 76346,
+      "texto": "And so, blood— blessing is the cosmic bloodstream that flows through us."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 77582,
+      "fin_ms": 84259,
+      "texto": "The Divine is kind of the heart that pumps blessings through us And we bless God."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 85222,
+      "fin_ms": 87984,
+      "texto": "It's not only that we are being blessed, but we bless."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 88497,
+      "fin_ms": 102369,
+      "texto": "And we bless one another by channeling that life stream, if you want, the Holy Spirit or whatever you want to call it, to one another, that flow of blessing that goes through everything."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 102802,
+      "fin_ms": 104472,
+      "texto": "It's the cosmic bloodstream."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 105034,
+      "fin_ms": 117691,
+      "texto": "And then you can bring in the concept of grace, not in the sense of something that's portioned out to you, but grace like we speak of a dancer having grace."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 118268,
+      "fin_ms": 134497,
+      "texto": "And the gracefulness of a dancer is not achieved by adding something to the clumsiness, but by taking away the clumsiness, by taking away self-consciousness, by just taking away until the flow is absolutely free."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 134946,
+      "fin_ms": 138972,
+      "texto": "And that free flow is graceful, that's the graceful dance."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 139293,
+      "fin_ms": 150842,
+      "texto": "So the more we open ourselves to blessing, the more we will be full of grace, graceful in that sense, and we move with it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 151323,
+      "fin_ms": 155734,
+      "texto": "And that's something that can be shared with the whole world."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 156199,
+      "fin_ms": 163803,
+      "texto": "The whole world can be filled, more filled with grace, the more we open ourselves and let it flow out from us."
+    }
+  ],
+  "transcript_id": "7a53470b-cfae-40ac-98d4-c1aa7f17f9ec",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-11T18:57:49"
+}

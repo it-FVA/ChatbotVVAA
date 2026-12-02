@@ -1,0 +1,3652 @@
+[
+ {
+  "id": 65714,
+  "titulo": "Alimentar la Gran Canción",
+  "campo": "content",
+  "modified": "2026-11-12T19:13:29",
+  "reemplazos": [
+   {
+    "antes": "los 100 años Br. David",
+    "despues": "los 100 años de Br. David",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "La Noche de la Gratitud abrió",
+    "despues": "la Noche de la Gratitud abrió",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "llevan a aislarlos",
+    "despues": "llevan a aislarnos",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "nuestras rostros",
+    "despues": "nuestros rostros",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "con ojos nuevos: ¿Qué vasta",
+    "despues": "con ojos nuevos: ¿qué vasta",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "esta internada",
+    "despues": "está internada",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "aun no he ido",
+    "despues": "aún no he ido",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "inteciones",
+    "despues": "intenciones",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ]
+ },
+ {
+  "id": 60437,
+  "titulo": "Del «yo» al «nosotros»",
+  "campo": "content",
+  "modified": "2026-07-23T14:50:53",
+  "reemplazos": [
+   {
+    "antes": "\"El Padrenuestro - Una oración para todos\"",
+    "despues": "«El padrenuestro - Una oración para todos»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Sólo el pensamiento",
+    "despues": "Solo el pensamiento",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "sólo",
+    "despues": "solo",
+    "motivo": "acento",
+    "todas": true
+   },
+   {
+    "antes": "Ésta",
+    "despues": "Esta",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ]
+ },
+ {
+  "id": 65463,
+  "titulo": "100 años de Brother David Steindl-Rast",
+  "campo": "content",
+  "modified": "2026-11-12T19:16:44",
+  "reemplazos": [
+   {
+    "antes": "\"Cuando la contemplación y la gratitud se convierte en compromiso\"",
+    "despues": "«Cuando la contemplación y la gratitud se convierten en compromiso»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Fuí invitado",
+    "despues": "Fui invitado",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<h4En el año 1993",
+    "despues": "<h4>En el año 1993",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "\"Europa Kloster\"",
+    "despues": "«Europa Kloster»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": ": Todo aquello que lo sostuvo",
+    "despues": ": todo aquello que lo sostuvo",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "aún cuando ya no",
+    "despues": "aun cuando ya no",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "invitados, Tuve el",
+    "despues": "invitados, tuve el",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "y sus sonrisa",
+    "despues": "y su sonrisa",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Brother David",
+    "despues": "Br. David",
+    "motivo": "forma",
+    "todas": true
+   }
+  ]
+ },
+ {
+  "id": 65463,
+  "titulo": "100 años de Brother David Steindl-Rast",
+  "campo": "title",
+  "modified": "2026-11-12T19:16:44",
+  "reemplazos": [
+   {
+    "antes": "Brother David",
+    "despues": "Br. David",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 65238,
+  "titulo": "La muerte como maestra: presencia, amor y lo que de verdad importa con Rochi Hernández",
+  "campo": "content",
+  "modified": "2026-07-08T15:18:22",
+  "reemplazos": []
+ },
+ {
+  "id": 65173,
+  "titulo": "El juego como camino de presencia, humor y libertad con Eduardo Jáuregui",
+  "campo": "content",
+  "modified": "2026-06-25T13:03:16",
+  "reemplazos": []
+ },
+ {
+  "id": 29200,
+  "titulo": "Hermano David: una semblanza",
+  "campo": "content",
+  "modified": "2026-05-27T21:20:47",
+  "reemplazos": [
+   {
+    "antes": "el hermano David",
+    "despues": "el Hermano David",
+    "motivo": "mayuscula",
+    "todas": true
+   },
+   {
+    "antes": "El hermano David",
+    "despues": "El Hermano David",
+    "motivo": "mayuscula",
+    "todas": true
+   },
+   {
+    "antes": "al hermano David",
+    "despues": "al Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "como hermano David",
+    "despues": "como Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "propio hermano David",
+    "despues": "propio Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "escribe: \"5 de junio",
+    "despues": "escribe: «5 de junio",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<blockquote>\"...él lograba",
+    "despues": "<blockquote>«...él lograba",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en el futuro\"</blockquote>",
+    "despues": "en el futuro»</blockquote>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<blockquote>\"Nada produce",
+    "despues": "<blockquote>«Nada produce",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "más profundo\"</blockquote>",
+    "despues": "más profundo»</blockquote>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "mayo del ‘44",
+    "despues": "mayo del ’44",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "febrero del ‘45",
+    "despues": "febrero del ’45",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "En los años ‘60, después",
+    "despues": "En los años ’60, después",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Durante los años ‘60 conoció",
+    "despues": "Durante los años ’60 conoció",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "35° aniversario",
+    "despues": "35.º aniversario",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>Buda Viviente, Cristo Viviente</em>",
+    "despues": "<em>Buda viviente, Cristo viviente</em>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "El Dharma de San Benito: Reflexiones budistas",
+    "despues": "El dharma de San Benito: reflexiones budistas",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<em>Escritos Esenciales de David Steindl-Rast.</em>",
+    "despues": "<em>Escritos esenciales de David Steindl-Rast.</em>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ]
+ },
+ {
+  "id": 15812,
+  "titulo": "Aceptarse y aceptar",
+  "campo": "content",
+  "modified": "2026-05-21T10:15:18",
+  "reemplazos": [
+   {
+    "antes": "sea aun más importante",
+    "despues": "sea aún más importante",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "3.- Llegamos",
+    "despues": "3. Llegamos",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ]
+ },
+ {
+  "id": 64101,
+  "titulo": "El poder sanador del arte: por qué necesitamos más creatividad en la vida con Mariana Attwell",
+  "campo": "content",
+  "modified": "2026-05-13T14:41:35",
+  "reemplazos": []
+ },
+ {
+  "id": 16423,
+  "titulo": "La comunicación no violenta",
+  "campo": "content",
+  "modified": "2026-05-12T21:07:17",
+  "reemplazos": [
+   {
+    "antes": "Comunicación No Violenta, un Lenguaje de Vida",
+    "despues": "Comunicación no violenta, un lenguaje de vida",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "El libro “Comunicación No Violenta” expresa",
+    "despues": "El libro «Comunicación no violenta» expresa",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "forma de Comunicación Empática",
+    "despues": "forma de comunicación empática",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Si, debería ser",
+    "despues": "Sí, debería ser",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "¿Está claro? Inclusive",
+    "despues": "¿Está claro?» Inclusive",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ]
+ },
+ {
+  "id": 62195,
+  "titulo": "Tres consejos para cambiar el mundo",
+  "campo": "content",
+  "modified": "2026-05-04T11:49:43",
+  "reemplazos": [
+   {
+    "antes": "Conferencia del hermano David",
+    "despues": "Conferencia del Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63780,
+  "titulo": "Qué es realmente el trauma y cómo empezar a sanar con María Macaya",
+  "campo": "content",
+  "modified": "2026-04-14T10:10:31",
+  "reemplazos": [
+   {
+    "antes": "Sobre Ecos Ecos es",
+    "despues": "Sobre Ecos. Ecos es",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63636,
+  "titulo": "Una nueva noción de Dios",
+  "campo": "content",
+  "modified": "2026-04-13T15:12:18",
+  "reemplazos": [
+   {
+    "antes": "Br. David: \"Los males",
+    "despues": "Br. David: «Los males",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "extremadamente peligrosa\"",
+    "despues": "extremadamente peligrosa»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63434,
+  "titulo": "El poder de la Vida",
+  "campo": "content",
+  "modified": "2026-05-22T08:33:10",
+  "reemplazos": [
+   {
+    "antes": "Permitanme",
+    "despues": "Permítanme",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "es mas poderosa",
+    "despues": "es más poderosa",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "aún mas profundo",
+    "despues": "aún más profundo",
+    "motivo": "acento",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63775,
+  "titulo": "Felicidad, dinero y relaciones: lo que la ciencia dice sobre vivir bien con Lucía Macchia",
+  "campo": "content",
+  "modified": "2026-04-14T10:08:42",
+  "reemplazos": []
+ },
+ {
+  "id": 3607,
+  "titulo": "Estrecho es el camino",
+  "campo": "content",
+  "modified": "2026-03-31T09:27:29",
+  "reemplazos": [
+   {
+    "antes": "gozo: “Una vez",
+    "despues": "gozo: «Una vez",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "esta verdad”. Palabras",
+    "despues": "esta verdad». Palabras",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Angosta",
+    "despues": "<em>«Angosta",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a la vida...”</em>",
+    "despues": "a la vida...»</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Una vez más, “estrecho” no es",
+    "despues": "Una vez más, «estrecho» no es",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Estrecho” es el nombre",
+    "despues": "«Estrecho» es el nombre",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“tribulación”, que literalmente significa “trillar el grano.”",
+    "despues": "«tribulación», que literalmente significa «trillar el grano.»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Vamos a instituir",
+    "despues": "<em>«Vamos a instituir",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "mandatos de Dios”.</em>",
+    "despues": "mandatos de Dios».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "estrecho sólo al principio",
+    "despues": "estrecho solo al principio",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "es “indescriptible”, como",
+    "despues": "es «indescriptible», como",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“No es tan simple",
+    "despues": "<em>«No es tan simple",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "los demás”.</em>",
+    "despues": "los demás».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Hablar del Silencio: Cristianos y Budistas en diálogo",
+    "despues": "Hablar del silencio: cristianos y budistas en diálogo",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "(Segunda edición)",
+    "despues": "(segunda edición)",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Discursos Edificantes: Una selección",
+    "despues": "Discursos edificantes: una selección",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63771,
+  "titulo": "Cómo reconciliar mente, cuerpo y corazón para volver a sentir la vida? con Christian Plebst",
+  "campo": "content",
+  "modified": "2026-04-14T10:02:11",
+  "reemplazos": [
+   {
+    "antes": "reconociendo que somos parte de la vida.",
+    "despues": "reconociendo que somos parte de la vida—.",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63771,
+  "titulo": "Cómo reconciliar mente, cuerpo y corazón para volver a sentir la vida? con Christian Plebst",
+  "campo": "title",
+  "modified": "2026-04-14T10:02:11",
+  "reemplazos": [
+   {
+    "antes": "Cómo reconciliar mente",
+    "despues": "¿Cómo reconciliar mente",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63148,
+  "titulo": "El torrente vital del universo",
+  "campo": "content",
+  "modified": "2026-03-16T20:50:11",
+  "reemplazos": [
+   {
+    "antes": "\"el torrente sanguíneo del cosmos\"",
+    "despues": "«el torrente sanguíneo del cosmos»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63017,
+  "titulo": "Una misteriosa Fuerza evolutiva",
+  "campo": "content",
+  "modified": "2026-03-10T12:10:24",
+  "reemplazos": []
+ },
+ {
+  "id": 63002,
+  "titulo": "Nadie Puede Cambiar por Vos | Claves Reales para la Transformación Personal, con Santiago Buompadre",
+  "campo": "content",
+  "modified": "2026-03-03T09:31:45",
+  "reemplazos": [
+   {
+    "antes": "“paciente” a “practicante”",
+    "despues": "«paciente» a «practicante»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 63002,
+  "titulo": "Nadie Puede Cambiar por Vos | Claves Reales para la Transformación Personal, con Santiago Buompadre",
+  "campo": "title",
+  "modified": "2026-03-03T09:31:45",
+  "reemplazos": [
+   {
+    "antes": "Nadie Puede Cambiar por Vos | Claves Reales para la Transformación Personal",
+    "despues": "Nadie puede cambiar por vos | Claves reales para la transformación personal",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 53952,
+  "titulo": "Cinco gestos para la paz",
+  "campo": "content",
+  "modified": "2026-05-22T08:33:41",
+  "reemplazos": [
+   {
+    "antes": "\"Son como piedritas",
+    "despues": "«Son como piedritas",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "cada vez más amplios\"",
+    "despues": "cada vez más amplios»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"No pienses",
+    "despues": "<em>«No pienses",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a tu dolor\"</em>",
+    "despues": "a tu dolor»</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "puede que sólo tengamos",
+    "despues": "puede que solo tengamos",
+    "motivo": "acento",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 26460,
+  "titulo": "¿Le tenemos miedo al silencio?",
+  "campo": "content",
+  "modified": "2026-02-24T09:28:45",
+  "reemplazos": [
+   {
+    "antes": "\"conectados\" puede",
+    "despues": "«conectados» puede",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "le dijo: “Es muy fácil",
+    "despues": "le dijo: «Es muy fácil",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en silencio”. La mujer",
+    "despues": "en silencio». La mujer",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "sinceridad: “Creo",
+    "despues": "sinceridad: «Creo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "hacer eso”.</h4>",
+    "despues": "hacer eso».</h4>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "estar “conectados”. En nuestros",
+    "despues": "estar «conectados». En nuestros",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "el hermano David Steindl-Rast en el monasterio",
+    "despues": "el Hermano David Steindl-Rast en el monasterio",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "para tí mismo",
+    "despues": "para ti mismo",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "haz clic aquí",
+    "despues": "hacé clic aquí",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62902,
+  "titulo": "Br. David habla del Yoga",
+  "campo": "content",
+  "modified": "2026-05-22T08:34:04",
+  "reemplazos": [
+   {
+    "antes": "decir: “¡Esto es lo que es!” Entre",
+    "despues": "decir: «¡Esto es lo que es!» Entre",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "nuestro “¡Esto es lo que es!” Nosotros",
+    "despues": "nuestro «¡Esto es lo que es!» Nosotros",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "palabras: “¡<strong>Esto</strong>",
+    "despues": "palabras: «¡<strong>Esto</strong>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "y <strong>esto</strong>!”.",
+    "despues": "y <strong>esto</strong>!».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "enfatizar: “¡Esto es <strong>lo que es</strong>!”.",
+    "despues": "enfatizar: «¡Esto es <strong>lo que es</strong>!».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "exclamando: “¡Esto <strong>es</strong> lo que es!”</h4>",
+    "despues": "exclamando: «¡Esto <strong>es</strong> lo que es!»</h4>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Sólo a través de ese accionar",
+    "despues": "Solo a través de ese accionar",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "dice sucintamente: “Yoga es entendimiento”.",
+    "despues": "dice sucintamente: «Yoga es entendimiento».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“dos bueyes bajo un yugo”",
+    "despues": "«dos bueyes bajo un yugo»",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "Sin embargo, sólo si llegan",
+    "despues": "Sin embargo, solo si llegan",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "cierto no sólo en el aula",
+    "despues": "cierto no solo en el aula",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "es sólo uno de estos",
+    "despues": "es solo uno de estos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Sólo si damos esa",
+    "despues": "Solo si damos esa",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Toda ayuda",
+    "despues": "<em>«Toda ayuda",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "propia experiencia”.</em>",
+    "despues": "propia experiencia».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "todo libro, sólo será",
+    "despues": "todo libro, solo será",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Puedes adquirirlo aquí",
+    "despues": "Podés adquirirlo aquí",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "haz clic aquí",
+    "despues": "hacé clic aquí",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "<h3>El Yoga</h3>",
+    "despues": "<h3>El yoga</h3>",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62902,
+  "titulo": "Br. David habla del Yoga",
+  "campo": "title",
+  "modified": "2026-05-22T08:34:04",
+  "reemplazos": [
+   {
+    "antes": "habla del Yoga",
+    "despues": "habla del yoga",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62750,
+  "titulo": "Aprender a fluir con la Vida",
+  "campo": "content",
+  "modified": "2026-02-05T11:13:56",
+  "reemplazos": [
+   {
+    "antes": "\"La fe es, en última",
+    "despues": "«La fe es, en última",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "insondable\", dice Br. David",
+    "despues": "insondable», dice Br. David",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "libro \"Orientación",
+    "despues": "libro «Orientación",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "una vida plena\".</em></h2>",
+    "despues": "una vida plena».</em></h2>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "no es “feer”, sino",
+    "despues": "no es «feer», sino",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "decimos “creo que mañana lloverá”",
+    "despues": "decimos «creo que mañana lloverá»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "si decimos “te creo”",
+    "despues": "si decimos «te creo»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "pregunta: “¿Crees en Dios?”. Quieren",
+    "despues": "pregunta: «¿Crees en Dios?». Quieren",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "preguntaran: “¿Crees en los fantasmas?” Implícitamente",
+    "despues": "preguntaran: «¿Crees en los fantasmas?» Implícitamente",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "preguntando es: “¿Existen realmente",
+    "despues": "preguntando es: «¿Existen realmente",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "persona inteligente?”. Pero",
+    "despues": "persona inteligente?». Pero",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "estas vivo",
+    "despues": "estás vivo",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "la pregunta “¿Crees en Dios?” solo",
+    "despues": "la pregunta «¿Crees en Dios?» solo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "como “¿Confías en la Vida?”</h4>",
+    "despues": "como «¿Confías en la Vida?»</h4>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "distinguir importante entre",
+    "despues": "distinguir entre",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "“angosto”, “estrecho”",
+    "despues": "«angosto», «estrecho»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "dice: “Esto también pasará”;",
+    "despues": "dice: «Esto también pasará»;",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Toda ayuda",
+    "despues": "<em>«Toda ayuda",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "propia experiencia”.</em>",
+    "despues": "propia experiencia».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "todo libro, sólo será",
+    "despues": "todo libro, solo será",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Puedes adquirirlo aquí",
+    "despues": "Podés adquirirlo aquí",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "co-autor",
+    "despues": "coautor",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "haz clic aquí",
+    "despues": "hacé clic aquí",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62726,
+  "titulo": "La educación y la dignidad humana",
+  "campo": "content",
+  "modified": "2026-05-26T09:00:38",
+  "reemplazos": [
+   {
+    "antes": "planteó que “el objetivo",
+    "despues": "planteó que «el objetivo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "persona humana”.</em>",
+    "despues": "persona humana».</em>",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62584,
+  "titulo": "El poder de los rituales",
+  "campo": "content",
+  "modified": "2026-01-27T11:40:36",
+  "reemplazos": [
+   {
+    "antes": "palabras del hermano David Steindl-Rast",
+    "despues": "palabras del Hermano David Steindl-Rast",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Todos los rituales",
+    "despues": "<em>«Todos los rituales",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "expresión de gratitud”.</em>",
+    "despues": "expresión de gratitud».</em>",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62565,
+  "titulo": "Somática, interocepción y sistema nervioso: el cuerpo como clave del bienestar con Gabriela Di Grazia",
+  "campo": "content",
+  "modified": "2026-01-20T12:26:13",
+  "reemplazos": [
+   {
+    "antes": "de co-regulación",
+    "despues": "de corregulación",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 39158,
+  "titulo": "&#8220;¡Yo tengo un sueño!&#8221;",
+  "campo": "content",
+  "modified": "2026-01-19T18:48:29",
+  "reemplazos": [
+   {
+    "antes": "\"¡Yo tengo un sueño!\"</em></h2>",
+    "despues": "«¡Yo tengo un sueño!»</em></h2>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "espiritual</em>: \"¡Por fin",
+    "despues": "espiritual</em>: «¡Por fin",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "¡Por fin somos libres!\"</h4>",
+    "despues": "¡Por fin somos libres!»</h4>",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 39158,
+  "titulo": "&#8220;¡Yo tengo un sueño!&#8221;",
+  "campo": "title",
+  "modified": "2026-01-19T18:48:29",
+  "reemplazos": [
+   {
+    "antes": "&#8220;¡Yo tengo un sueño!&#8221;",
+    "despues": "«¡Yo tengo un sueño!»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62536,
+  "titulo": "Recuperar la escucha",
+  "campo": "content",
+  "modified": "2026-01-16T18:48:01",
+  "reemplazos": [
+   {
+    "antes": "<blockquote>“La música",
+    "despues": "<blockquote>«La música",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "espiritualmente”.",
+    "despues": "espiritualmente».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "con los que con vivimos",
+    "despues": "con los que convivimos",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "“alguien” que oiga para volverse “escucha”",
+    "despues": "«alguien» que oiga para volverse «escucha»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "queremos “ver” más, queremos “tocar” todo lo que pudiera tocarse, “saborear” todo lo que pueda degustarse, incluso “oler” todo",
+    "despues": "queremos «ver» más, queremos «tocar» todo lo que pudiera tocarse, «saborear» todo lo que pueda degustarse, incluso «oler» todo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“un software olvidado”",
+    "despues": "«un software olvidado»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "presencia .",
+    "despues": "presencia.",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "novelas \"Gardelia\"",
+    "despues": "novelas «Gardelia»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“La laguna de Offer”",
+    "despues": "«La laguna de Offer»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62500,
+  "titulo": "Esperanza y sentido: abrirse al misterio y a lo sagrado en lo cotidiano, Mario Quintana",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2026-01-09T10:52:16"
+ },
+ {
+  "id": 62493,
+  "titulo": "Nuestro verdadero poder",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2026-01-08T09:22:00"
+ },
+ {
+  "id": 8614,
+  "titulo": "Para comprometernos a vivir agradecidos",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2026-04-22T09:53:43"
+ },
+ {
+  "id": 62377,
+  "titulo": "¿Cómo vivir con el corazón abierto? Reflexiones sobre gratitud, identidad y humanidad, con Boy Olmi",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Brother David",
+    "despues": "Br. David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Steindl-Rast. transformaron",
+    "despues": "Steindl-Rast transformaron",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2025-12-23T13:31:24"
+ },
+ {
+  "id": 62352,
+  "titulo": "Carta de Navidad de Br. David",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "el hermano David comparte",
+    "despues": "el Hermano David comparte",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "\"nos dé paz interior",
+    "despues": "«nos dé paz interior",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "paz de nuestro entorno\".</em>",
+    "despues": "paz de nuestro entorno».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Donquiera",
+    "despues": "Dondequiera",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Éste es mi ferviente",
+    "despues": "Este es mi ferviente",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2025-12-21T13:31:46"
+ },
+ {
+  "id": 31129,
+  "titulo": "Empieza de cerca",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "\"Empieza de cerca. No des",
+    "despues": "«Empieza de cerca. No des",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "llamar tuyo\".</em>",
+    "despues": "llamar tuyo».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "poema de David Whyte \"Empieza de cerca\":",
+    "despues": "poema de David Whyte «Empieza de cerca»:",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "con el hermano David Steindl",
+    "despues": "con el Hermano David Steindl",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "le dije al hermano David",
+    "despues": "le dije al Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Agradezco al hermano David",
+    "despues": "Agradezco al Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "palabras del hermano David",
+    "despues": "palabras del Hermano David",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "Puedes visitar su página",
+    "despues": "Podés visitar su página",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2025-12-15T10:05:52"
+ },
+ {
+  "id": 62333,
+  "titulo": "La compasión como alivio del malestar y la ansiedad: claves para cuidarte mejor, con Natalí Gumiy",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2025-12-06T10:18:37"
+ },
+ {
+  "id": 62318,
+  "titulo": "Bendiciones de Adviento",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "el hermano David envía",
+    "despues": "el Hermano David envía",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-12-03T12:05:41"
+ },
+ {
+  "id": 19786,
+  "titulo": "Bendecir la mesa, bendecir la vida",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2025-11-27T18:28:37"
+ },
+ {
+  "id": 62310,
+  "titulo": "Claves para fortalecer tu vínculo de pareja y construir un amor libre y auténtico, con Matias Muñoz",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Qué tipo de amor aprendiste",
+    "despues": "¿Qué tipo de amor aprendiste",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "familias?  ¿Qué",
+    "despues": "familias? ¿Qué",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ],
+  "modified": "2025-11-19T10:20:47"
+ },
+ {
+  "id": 62310,
+  "titulo": "Claves para fortalecer tu vínculo de pareja y construir un amor libre y auténtico, con Matias Muñoz",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "con Matias Muñoz",
+    "despues": "con Matías Muñoz",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-11-19T10:20:47"
+ },
+ {
+  "id": 62305,
+  "titulo": "La fe que nos une",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "el hermano David muestra",
+    "despues": "el Hermano David muestra",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-11-18T10:43:07"
+ },
+ {
+  "id": 62273,
+  "titulo": "Constructores de paz",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "<h4>Tu hermano David</h4>",
+    "despues": "<h4>Tu Hermano David</h4>",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-22T08:37:39"
+ },
+ {
+  "id": 62294,
+  "titulo": "Cómo la escritura puede transformarte: presencia, compasión y verdad con Florencia Cermesoni",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-11-11T17:04:49"
+ },
+ {
+  "id": 32909,
+  "titulo": "Conocer para amar",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "no sólo <strong>",
+    "despues": "no solo <strong>",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   }
+  ],
+  "modified": "2025-11-11T09:36:13"
+ },
+ {
+  "id": 62228,
+  "titulo": "Un nuevo reconocimiento a Br. David",
+  "campo": "content",
+  "modified": "2026-05-26T07:41:32",
+  "reemplazos": [
+   {
+    "antes": "el hermano David Steindl-Rast fue",
+    "despues": "el Hermano David Steindl-Rast fue",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "premio \"Trompeta de Jericó 2025\", en",
+    "despues": "premio «Trompeta de Jericó 2025», en",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "premio \"Trompeta de Jericó\" a quienes",
+    "despues": "premio «Trompeta de Jericó» a quienes",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"El vivir agradecidos",
+    "despues": "<em>«El vivir agradecidos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "haya paz?\"</em>",
+    "despues": "haya paz?»</em>",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62223,
+  "titulo": "¿Qué ocurre cuando morimos?",
+  "campo": "content",
+  "modified": "2025-10-16T12:37:42",
+  "reemplazos": []
+ },
+ {
+  "id": 62219,
+  "titulo": "¿Cómo encontrar paz y claridad mental con el Ayurveda? con María Ezcurra",
+  "campo": "content",
+  "modified": "2025-10-14T12:13:27",
+  "reemplazos": [
+   {
+    "antes": "Podemos encontrar paz interior en medio",
+    "despues": "¿Podemos encontrar paz interior en medio",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62215,
+  "titulo": "El Tarot como herramienta de autoconocimiento y conexión espiritual, con Jimena Outeiro",
+  "campo": "content",
+  "modified": "2025-10-14T12:10:59",
+  "reemplazos": []
+ },
+ {
+  "id": 62161,
+  "titulo": "¡Gracias, Jane Goodall!",
+  "campo": "content",
+  "modified": "2025-10-02T11:38:35",
+  "reemplazos": [
+   {
+    "antes": "tenían caracter y personalidad",
+    "despues": "tenían carácter y personalidad",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Haz clic aquí para saber",
+    "despues": "Hacé clic aquí para saber",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "<blockquote>\"Hay tanto",
+    "despues": "<blockquote>«Hay tanto",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "nuestra parte\".\r\n—Jane",
+    "despues": "nuestra parte».\r\n—Jane",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"Lo que hacemos",
+    "despues": "<em>«Lo que hacemos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "queremos hacer\".</em>",
+    "despues": "queremos hacer».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"Hay tanto",
+    "despues": "<em>«Hay tanto",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "nuestra parte\".</em>",
+    "despues": "nuestra parte».</em>",
+    "motivo": "forma",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62157,
+  "titulo": "Cáncer de mama: acompañamiento, comunidad y transformación, con Cynthia Casemajor de Enlazadas",
+  "campo": "content",
+  "modified": "2025-10-01T12:18:34",
+  "reemplazos": []
+ },
+ {
+  "id": 33345,
+  "titulo": "Esperanza: apertura a la sorpresa",
+  "campo": "content",
+  "modified": "2026-05-26T07:42:01",
+  "reemplazos": [
+   {
+    "antes": "libro \"La gratitud, corazón",
+    "despues": "libro «La gratitud, corazón",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "plegaria\",",
+    "despues": "plegaria»,",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "el hermano David propone",
+    "despues": "el Hermano David propone",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "ser sólo una instancia",
+    "despues": "ser solo una instancia",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "quedó sólo el dinero",
+    "despues": "quedó solo el dinero",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "El hermano David habla",
+    "despues": "El Hermano David habla",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62127,
+  "titulo": "¿Qué huella dejamos en el mundo y cómo podemos vivir en coherencia con quienes somos? con Dani Dini",
+  "campo": "content",
+  "modified": "2025-09-23T10:21:11",
+  "reemplazos": []
+ },
+ {
+  "id": 62122,
+  "titulo": "Cuando la Tierra duele: espiritualidad y crisis ecológica, con Juan Pablo Restrepo Tafur",
+  "campo": "content",
+  "modified": "2025-09-16T14:24:31",
+  "reemplazos": [
+   {
+    "antes": "desafiadno",
+    "despues": "desafiando",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62118,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (cuarta parte)",
+  "campo": "content",
+  "modified": "2025-09-16T09:13:32",
+  "reemplazos": []
+ },
+ {
+  "id": 62118,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (cuarta parte)",
+  "campo": "title",
+  "modified": "2025-09-16T09:13:32",
+  "reemplazos": [
+   {
+    "antes": "Esencia, experiencia",
+    "despues": "esencia, experiencia",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62111,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (tercera parte)",
+  "campo": "content",
+  "modified": "2025-09-16T09:12:58",
+  "reemplazos": []
+ },
+ {
+  "id": 62111,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (tercera parte)",
+  "campo": "title",
+  "modified": "2025-09-16T09:12:58",
+  "reemplazos": [
+   {
+    "antes": "Esencia, experiencia",
+    "despues": "esencia, experiencia",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62092,
+  "titulo": "Propósito: qué significa realmente y cómo vivir conectados con él, con Maite Moreno U.",
+  "campo": "content",
+  "modified": "2025-09-08T16:12:17",
+  "reemplazos": []
+ },
+ {
+  "id": 62034,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (segunda parte)",
+  "campo": "content",
+  "modified": "2025-09-08T11:59:51",
+  "reemplazos": []
+ },
+ {
+  "id": 62034,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (segunda parte)",
+  "campo": "title",
+  "modified": "2025-09-08T11:59:51",
+  "reemplazos": [
+   {
+    "antes": "Esencia, experiencia",
+    "despues": "esencia, experiencia",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ]
+ },
+ {
+  "id": 62088,
+  "titulo": "Romper el tabú del suicidio: mitos, silencios y lo que necesitamos conversar, con Tomás Olivieri",
+  "campo": "content",
+  "modified": "2025-09-08T15:56:41",
+  "reemplazos": []
+ },
+ {
+  "id": 62019,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (primera parte)",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-09-08T12:00:02"
+ },
+ {
+  "id": 62019,
+  "titulo": "Dios: Esencia, experiencia, consecuencias (primera parte)",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Dios: Esencia, experiencia",
+    "despues": "Dios: esencia, experiencia",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-09-08T12:00:02"
+ },
+ {
+  "id": 62082,
+  "titulo": "Cómo entrenar tu atención para volver a enamorarte de la vida, con Marina Lisenberg",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Consegui el libro",
+    "despues": "Conseguí el libro",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-09-08T15:53:14"
+ },
+ {
+  "id": 61979,
+  "titulo": "Una peregrinación de amor y perdón",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "el hermano David ofrece",
+    "despues": "el Hermano David ofrece",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T09:03:31"
+ },
+ {
+  "id": 61971,
+  "titulo": "Cómo aliviar el dolor según la ciencia: claves y estrategias accesibles con Lucía Macchia",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "alterntavas",
+    "despues": "alternativas",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "sobre que dice la ciencia de que empeora y que mejora",
+    "despues": "sobre qué dice la ciencia de qué empeora y qué mejora",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-08-05T14:29:43"
+ },
+ {
+  "id": 43702,
+  "titulo": "Levantar la mirada, ordenar la vida",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "que \"contemplación\" significa",
+    "despues": "que «contemplación» significa",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"Al aceptar el desafío",
+    "despues": "«Al aceptar el desafío",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "anhela\".</em>",
+    "despues": "anhela».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Ésta es la clave para",
+    "despues": "Esta es la clave para",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<strong>“temp”</strong> en nuestra “contemplación”",
+    "despues": "<strong>«temp»</strong> en nuestra «contemplación»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "sentido de “marca”",
+    "despues": "sentido de «marca»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<strong>“medida”</strong>",
+    "despues": "<strong>«medida»</strong>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Con sólo hacer",
+    "despues": "Con solo hacer",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<strong>“templo”</strong>",
+    "despues": "<strong>«templo»</strong>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "con el sentido de “medida”",
+    "despues": "con el sentido de «medida»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Sólo posteriormente",
+    "despues": "Solo posteriormente",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Sólo el corazón",
+    "despues": "Solo el corazón",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Sólo la vida",
+    "despues": "Solo la vida",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Ésta era la intención",
+    "despues": "Esta era la intención",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "prefijo “con-”",
+    "despues": "prefijo «con-»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "el sólo mirar",
+    "despues": "el solo mirar",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "a lo sumo “templación”",
+    "despues": "a lo sumo «templación»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "sólo la mitad",
+    "despues": "solo la mitad",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "partícula “con”,",
+    "despues": "partícula «con»,",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "contemplación sólo a los contemplativos",
+    "despues": "contemplación solo a los contemplativos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "palabra “contemplación” nos asuste",
+    "despues": "palabra «contemplación» nos asuste",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "del hermano David Steindl-Rast",
+    "despues": "del Hermano David Steindl-Rast",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<strong>La Gratitud, Corazón de la Plegaria</strong>",
+    "despues": "<strong>La gratitud, corazón de la plegaria</strong>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": ">La Gratitud, Corazón de la Plegaria</a>",
+    "despues": ">La gratitud, corazón de la plegaria</a>",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T07:42:52"
+ },
+ {
+  "id": 61954,
+  "titulo": "El legado de Melina Furman: cómo aprender a aprender nos cambia la vida",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Melina Forman",
+    "despues": "Melina Furman",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-29T11:19:37"
+ },
+ {
+  "id": 58975,
+  "titulo": "Momentos de meditación",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "unidas. \"Nos sentimos",
+    "despues": "unidas. «Nos sentimos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "nuestro interior\".</em>",
+    "despues": "nuestro interior».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "silencio exterior; sin embargo la naturaleza",
+    "despues": "silencio exterior; sin embargo, la naturaleza",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "cambio constante; sin embargo en nuestro",
+    "despues": "cambio constante; sin embargo, en nuestro",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-28T08:41:35"
+ },
+ {
+  "id": 61865,
+  "titulo": "Orientación sexual e identidad: respeto, diálogo y amor, con Santiago Miguens",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Cómo acompañar procesos de identidad",
+    "despues": "¿Cómo acompañar procesos de identidad",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-22T11:08:00"
+ },
+ {
+  "id": 61805,
+  "titulo": "Cómo acompañar la infancia vulnerada con cuidado y comunidad en hogares de niños, con Sofía Paz",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-15T19:00:18"
+ },
+ {
+  "id": 1045,
+  "titulo": "Un Buen Día",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "que éste es un día",
+    "despues": "que este es un día",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "y sólo para que",
+    "despues": "y solo para que",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Sólo pensamos en el clima",
+    "despues": "Solo pensamos en el clima",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "; sólo pensamos si",
+    "despues": "; solo pensamos si",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "No sólo sus",
+    "despues": "No solo sus",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "vivificante, sólo si",
+    "despues": "vivificante, solo si",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Éstos son sólo algunos",
+    "despues": "Estos son solo algunos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "por ti, sólo con tus",
+    "despues": "por ti, solo con tus",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-17T14:28:51"
+ },
+ {
+  "id": 1045,
+  "titulo": "Un Buen Día",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Un Buen Día",
+    "despues": "Un buen día",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-17T14:28:51"
+ },
+ {
+  "id": 61745,
+  "titulo": "Joanna Macy, la profeta del Gran Giro",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "<strong>“El mayor regalo",
+    "despues": "<strong>«El mayor regalo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "sin eso”.",
+    "despues": "sin eso».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<strong>“La esperanza activa",
+    "despues": "<strong>«La esperanza activa",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "nuestro papel”.",
+    "despues": "nuestro papel».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“Una disposición",
+    "despues": "<em>«Una disposición",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "sin riesgo”.",
+    "despues": "sin riesgo».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<blockquote>“En mi experiencia",
+    "despues": "<blockquote>«En mi experiencia",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "naturaleza”.\r\n—Joanna Macy",
+    "despues": "naturaleza».\r\n—Joanna Macy",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "aspiración: “El Gran Giro”",
+    "despues": "aspiración: «El Gran Giro»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“El Mundo como Amante, el Mundo como Yo”</em>",
+    "despues": "<em>«El mundo como amante, el mundo como yo»</em>",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<strong><em>“En mi experiencia",
+    "despues": "<strong><em>«En mi experiencia",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "iluminados”.",
+    "despues": "iluminados».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Estar viva",
+    "despues": "«Estar viva",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "indescriptible”",
+    "despues": "indescriptible»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Gran parte del oxígeno",
+    "despues": "«Gran parte del oxígeno",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "actual”, decía, “pero",
+    "despues": "actual», decía, «pero",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "hacia adelante”.",
+    "despues": "hacia adelante».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Haz clic aquí",
+    "despues": "Hacé clic aquí",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-17T14:26:45"
+ },
+ {
+  "id": 61801,
+  "titulo": "4 claves para la felicidad: Amor propio, excelencia y propósito de vida con Roberto Pérez (parte 2)",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-15T17:53:08"
+ },
+ {
+  "id": 61801,
+  "titulo": "4 claves para la felicidad: Amor propio, excelencia y propósito de vida con Roberto Pérez (parte 2)",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "felicidad: Amor propio",
+    "despues": "felicidad: amor propio",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-15T17:53:08"
+ },
+ {
+  "id": 61797,
+  "titulo": "4 claves para la felicidad: Amor propio, excelencia y propósito de vida con Roberto Pérez (parte 1)",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-15T17:49:06"
+ },
+ {
+  "id": 61797,
+  "titulo": "4 claves para la felicidad: Amor propio, excelencia y propósito de vida con Roberto Pérez (parte 1)",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "felicidad: Amor propio",
+    "despues": "felicidad: amor propio",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-15T17:49:06"
+ },
+ {
+  "id": 61792,
+  "titulo": "¿Cómo crear salud desde adentro con un enfoque integral? con Stella Maris Maruso",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Stella Marís Maruso",
+    "despues": "Stella Maris Maruso",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "curación física.Stella",
+    "despues": "curación física. Stella",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-15T17:44:21"
+ },
+ {
+  "id": 61789,
+  "titulo": "Habitar el Cuerpo: claves del Focusing para conectar con la Sabiduría Interna con Fernanda Acuña",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-15T17:35:15"
+ },
+ {
+  "id": 61789,
+  "titulo": "Habitar el Cuerpo: claves del Focusing para conectar con la Sabiduría Interna con Fernanda Acuña",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Habitar el Cuerpo:",
+    "despues": "Habitar el cuerpo:",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "la Sabiduría Interna con",
+    "despues": "la sabiduría interna con",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-15T17:35:15"
+ },
+ {
+  "id": 60963,
+  "titulo": "Sabiduría, conciencia y compasión",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "titulada \"La gratitud en la era digital\", brindada",
+    "despues": "titulada «La gratitud en la era digital», brindada",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "temática fue \"Sabiduría, Conciencia y Compasión\". Nos",
+    "despues": "temática fue «Sabiduría, conciencia y compasión». Nos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "puede ser sólo una sonrisa",
+    "despues": "puede ser solo una sonrisa",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T09:03:37"
+ },
+ {
+  "id": 60997,
+  "titulo": "Cómo el mindfulness transforma tus relaciones: aceptación, silencio y conexión con Delfina Achaval",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-07T20:02:25"
+ },
+ {
+  "id": 30557,
+  "titulo": "Despertar a la vida",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "por el hermano David Seindl-Rast tienen",
+    "despues": "por el Hermano David Steindl-Rast tienen",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "l hermano David compuso una serie",
+    "despues": "l Hermano David compuso una serie",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "oraciones “para el despertar”: una",
+    "despues": "oraciones «para el despertar»: una",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "(“música”, “colores”, “sufrimiento”, etc.)",
+    "despues": "(«música», «colores», «sufrimiento», etc.)",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "al “Misterio Último, Fuente de Vida”, invitando",
+    "despues": "al «Misterio Último, Fuente de Vida», invitando",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "como “Dios” o no",
+    "despues": "como «Dios» o no",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "corremos el riego de despertarnos",
+    "despues": "corremos el riesgo de despertarnos",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "Aquí tienes algunas de ellas",
+    "despues": "Aquí tenés algunas de ellas",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "aún sin poder ponerles nombre",
+    "despues": "aun sin poder ponerles nombre",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "¿Quieres adquirir el libro?",
+    "despues": "¿Querés adquirir el libro?",
+    "motivo": "voseo",
+    "todas": false
+   },
+   {
+    "antes": "<strong>Haz clic aquí</strong>",
+    "despues": "<strong>Hacé clic aquí</strong>",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:17:14"
+ },
+ {
+  "id": 61043,
+  "titulo": "Discapacidad, inclusión y ternura: cómo el amor y la comunidad transforman vidas con Lucre Wicht",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "papel vital de las ONGs y el",
+    "despues": "papel vital de las ONG y el",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-13T20:40:48"
+ },
+ {
+  "id": 61061,
+  "titulo": "Herramientas emocionales para criar con conciencia, empatía y firmeza con Maritchu Seitún",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Amalia Insua y Maritchu Seitun exploran",
+    "despues": "Amalia Insua y Maritchu Seitún exploran",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:08:26"
+ },
+ {
+  "id": 19448,
+  "titulo": "El precio de la paz",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "<em>El hermano David afirma",
+    "despues": "<em>El Hermano David afirma",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "existe el “nosotros” y “ellos”: todos",
+    "despues": "existe el «nosotros» y «ellos»: todos",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Aún si el hecho de que",
+    "despues": "Aun si el hecho de que",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "ello seria una victoria",
+    "despues": "ello sería una victoria",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "de que nos sangre a nariz",
+    "despues": "de que nos sangre la nariz",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T07:44:04"
+ },
+ {
+  "id": 22016,
+  "titulo": "El precio de la paz (continuación)",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "podemos al menos podemos indicar",
+    "despues": "al menos podemos indicar",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "conduce segundo aspecto",
+    "despues": "conduce al segundo aspecto",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "tocan muestro instrumento",
+    "despues": "tocan nuestro instrumento",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "El hermano David junto a Thich",
+    "despues": "El Hermano David junto a Thich",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "charla del hermano David durante",
+    "despues": "charla del Hermano David durante",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "\"El espíritu de la paz\" (Amsterdam",
+    "despues": "«El espíritu de la paz» (Amsterdam",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "En este libro, el hermano David propone",
+    "despues": "En este libro, el Hermano David propone",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "El hermano David y Thich Nhat Hanh dialogan",
+    "despues": "El Hermano David y Thich Nhat Hanh dialogan",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<a href=\"https://viviragradecidos.org/el-precio-de-la-paz-2/\"><img class=\"wp-image-22882",
+    "despues": "<a href=\"https://viviragradecidos.org/el-precio-de-la-plenitud/\"><img class=\"wp-image-22882",
+    "motivo": "link",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T07:44:14"
+ },
+ {
+  "id": 61066,
+  "titulo": "Habitar el Ser: una conversación sobre el cuidado, el silencio y la comunidad con Gustavo Rodio",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-07T19:08:54"
+ },
+ {
+  "id": 60558,
+  "titulo": "¡Socorro! ¡Socorro!",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Sólo se encontrará una solución",
+    "despues": "Solo se encontrará una solución",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T07:44:28"
+ },
+ {
+  "id": 60512,
+  "titulo": "Las “armas” de la paz",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "mensaje \"Urbi et Orbi\" por",
+    "despues": "mensaje «Urbi et Orbi» por",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "porque sólo Él puede hacer",
+    "despues": "porque solo Él puede hacer",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:37:27"
+ },
+ {
+  "id": 60512,
+  "titulo": "Las “armas” de la paz",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Las “armas” de la paz",
+    "despues": "Las «armas» de la paz",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:37:27"
+ },
+ {
+  "id": 61070,
+  "titulo": "¿Cómo pasar del auto odio al autoamor? con Virginia Gawel",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "reconocer el auto odio cuando",
+    "despues": "reconocer el autoodio cuando",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:09:06"
+ },
+ {
+  "id": 61070,
+  "titulo": "¿Cómo pasar del auto odio al autoamor? con Virginia Gawel",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "del auto odio al",
+    "despues": "del autoodio al",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:09:06"
+ },
+ {
+  "id": 61073,
+  "titulo": "Comunicación no violenta: conectar mejor, expresar lo que sentimos y hacer pedidos efectivos con Juan Catalano",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T18:30:49"
+ },
+ {
+  "id": 61078,
+  "titulo": "Amar al mundo, espiritualidad en acción y el poder de las emociones esenciales, con Fabiana Fondevila",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T18:38:26"
+ },
+ {
+  "id": 60368,
+  "titulo": "¡Adiós, Papa Francisco!",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-18T08:45:36"
+ },
+ {
+  "id": 61082,
+  "titulo": "Decir sí a la vida: el arte de sufrir con sentido, con Joan Garriga",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-07T19:09:21"
+ },
+ {
+  "id": 60423,
+  "titulo": "La gratitud, camino a la Presencia – Cuarta parte",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "si sólo existiera",
+    "despues": "si solo existiera",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "yo sólo sugiero",
+    "despues": "yo solo sugiero",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Podemos  abrirnos",
+    "despues": "Podemos abrirnos",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "\"¡gracias!\"",
+    "despues": "«¡gracias!»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"realmente está agradecido\"",
+    "despues": "«realmente está agradecido»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"gracias\", para ponerlo",
+    "despues": "«gracias», para ponerlo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"hay una temperatura agradable aquí, lo mantienen bien ventilado\"",
+    "despues": "«hay una temperatura agradable aquí, lo mantienen bien ventilado»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"¿cuál es la oportunidad en este momento?\"",
+    "despues": "«¿cuál es la oportunidad en este momento?»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T09:04:52"
+ },
+ {
+  "id": 60306,
+  "titulo": "Saludos de Pascuas de Br. David",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“¿Qué podemos hacer en esta situación?”",
+    "despues": "«¿Qué podemos hacer en esta situación?»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "sólo necesitamos estar despiertos",
+    "despues": "solo necesitamos estar despiertos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "como éste pueden",
+    "despues": "como este pueden",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<em>“¡Despierta",
+    "despues": "<em>«¡Despierta",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "los muertos!”</em>",
+    "despues": "los muertos!»</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“resurrección de entre los muertos”",
+    "despues": "«resurrección de entre los muertos»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T07:46:34"
+ },
+ {
+  "id": 61085,
+  "titulo": "¿Por qué la gratitud es clave para manejar el estrés y vivir mejor? con Joaquin Grehan",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-07T19:09:45"
+ },
+ {
+  "id": 61085,
+  "titulo": "¿Por qué la gratitud es clave para manejar el estrés y vivir mejor? con Joaquin Grehan",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "con Joaquin Grehan",
+    "despues": "con Joaquín Grehan",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:09:45"
+ },
+ {
+  "id": 60195,
+  "titulo": "La gratitud, camino a la Presencia – Tercera parte",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "\"red de redes\"",
+    "despues": "«red de redes»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"yo encogido\"",
+    "despues": "«yo encogido»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"redes\"",
+    "despues": "«redes»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:52:06"
+ },
+ {
+  "id": 60456,
+  "titulo": "Espiritualidad y vínculos",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "el hermano David Steindl-Rast define",
+    "despues": "el Hermano David Steindl-Rast define",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "“espíritu”",
+    "despues": "«espíritu»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>“una profunda",
+    "despues": "<em>«una profunda",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "estar vivos”",
+    "despues": "estar vivos»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "no sólo fortalecemos",
+    "despues": "no solo fortalecemos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Es Orientadora Familiar",
+    "despues": "Es Orientadora familiar",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<em>“S.O.S Padres",
+    "despues": "<em>«S.O.S Padres",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "adultos en crisis?”</em>",
+    "despues": "adultos en crisis?»</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Buenas Noches. Cómo",
+    "despues": "«Buenas noches. Cómo",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "mundo de los sueños.”</em>",
+    "despues": "mundo de los sueños.»</em>",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:53:21"
+ },
+ {
+  "id": 60110,
+  "titulo": "La gratitud, camino a la Presencia – Segunda parte",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "los \"yo\" individuales",
+    "despues": "los «yo» individuales",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "del \"estar juntos\".",
+    "despues": "del «estar juntos».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Ésa es una manera de señalar",
+    "despues": "Esa es una manera de señalar",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "San Agustín dice <em>\"el corazón habla al corazón\".</em>",
+    "despues": "San Agustín dice <em>«el corazón habla al corazón».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"soy, gracias a ti, tan yo mismo\".</em> Esta es",
+    "despues": "<em>«soy, gracias a ti, tan yo mismo».</em> Esta es",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "simplemente \"tan yo\", al punto que yo puedo decir \"yo\".",
+    "despues": "simplemente «tan yo», al punto que yo puedo decir «yo».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "el don del \"tú\".",
+    "despues": "el don del «tú».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"vivimos, nos movemos y existimos\" en este",
+    "despues": "«vivimos, nos movemos y existimos» en este",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "y \"el corazón habla al corazón\" allí también",
+    "despues": "y «el corazón habla al corazón» allí también",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "cuando digo \"soy, gracias a ti, tan yo mismo\", me refiero a ese",
+    "despues": "cuando digo «soy, gracias a ti, tan yo mismo», me refiero a ese",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "relaciones \"yo-tú\" humanas",
+    "despues": "relaciones «yo-tú» humanas",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "al decir \"soy, gracias a ti, tan yo mismo\" me refiero a todos los \"tú\" que",
+    "despues": "al decir «soy, gracias a ti, tan yo mismo» me refiero a todos los «tú» que",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"Ya sé cómo va a ser el cielo. Voy a llegar allí, y Dios me va a decir: '¡Henry, llegaste! ¡Muéstrame tus diapositivas!'\"</em>",
+    "despues": "<em>«Ya sé cómo va a ser el cielo. Voy a llegar allí, y Dios me va a decir: “¡Henry, llegaste! ¡Muéstrame tus diapositivas!”»</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "que decimos \"soy, gracias a ti, tan yo mismo\". Esto es lo que, en última",
+    "despues": "que decimos «soy, gracias a ti, tan yo mismo». Esto es lo que, en última",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<blockquote>San Agustín dice \"el corazón habla al corazón\".",
+    "despues": "<blockquote>San Agustín dice «el corazón habla al corazón».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Uno diría \"yo\", \"yo estoy presente\". Y cuando queremos enfatizarlo, decimos \"yo mismo\".",
+    "despues": "Uno diría «yo», «yo estoy presente». Y cuando queremos enfatizarlo, decimos «yo mismo».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "dos realidades, \"yo\", y \"yo mismo\".",
+    "despues": "dos realidades, «yo», y «yo mismo».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "otra dimensión en el \"yo\".",
+    "despues": "otra dimensión en el «yo».",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "puede ser divido",
+    "despues": "puede ser dividido",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "lo llama \"el doble reino\"",
+    "despues": "lo llama «el doble reino»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "tenemos que jugar difrentes roles",
+    "despues": "tenemos que jugar diferentes roles",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "\"voy a cumplir mi papel con confianza\"",
+    "despues": "«voy a cumplir mi papel con confianza»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:54:23"
+ },
+ {
+  "id": 61088,
+  "titulo": "Más allá del rol: liderazgo, inclusión y transformación, con Mercé Brey",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T18:49:21"
+ },
+ {
+  "id": 60073,
+  "titulo": "La gratitud, camino a la Presencia – Primera parte",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Así que sólo puedo decirles",
+    "despues": "Así que solo puedo decirles",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "<strong>\"¿Qué es la vida?\"</strong>",
+    "despues": "<strong>«¿Qué es la vida?»</strong>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a tí te da sabiduría",
+    "despues": "a ti te da sabiduría",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Ésas son las dos grandes opciones",
+    "despues": "Esas son las dos grandes opciones",
+    "motivo": "acento",
+    "todas": true
+   },
+   {
+    "antes": "preguntas como éstas:",
+    "despues": "preguntas como estas:",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "hacia adelante sólo vemos",
+    "despues": "hacia adelante solo vemos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Ésa es una manera de poner",
+    "despues": "Esa es una manera de poner",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-18T08:55:31"
+ },
+ {
+  "id": 61091,
+  "titulo": "Potenciar los vínculos familiares: el arte de aceptar, pertenecer y ser uno mismo, con Matías Muñoz",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-07T19:10:00"
+ },
+ {
+  "id": 61094,
+  "titulo": "Danzar la vida, con Claudia Dipaq Manani",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T18:54:45"
+ },
+ {
+  "id": 61094,
+  "titulo": "Danzar la vida, con Claudia Dipaq Manani",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Dipaq Manani",
+    "despues": "Dipaq Mamani",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-14T18:54:45"
+ },
+ {
+  "id": 59987,
+  "titulo": "Oir y escuchar",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Aún si hubiera alguien",
+    "despues": "Aun si hubiera alguien",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "“hacerse” algo",
+    "despues": "«hacerse» algo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "queremos “ver” más, queremos “tocar” todo lo que pudiera tocarse, “saborear” todo",
+    "despues": "queremos «ver» más, queremos «tocar» todo lo que pudiera tocarse, «saborear» todo",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Brother David tiene una frase",
+    "despues": "Br. David tiene una frase",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“Stop, look and go”",
+    "despues": "«Stop, look and go»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "ese “alguien” que",
+    "despues": "ese «alguien» que",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "en el conservatorio Manuel de Falla",
+    "despues": "en el Conservatorio Manuel de Falla",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "\"Gardelia\"",
+    "despues": "«Gardelia»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "“La laguna de Offer”",
+    "despues": "«La laguna de Offer»",
+    "motivo": "forma",
+    "todas": false
+   }
+  ],
+  "modified": "2026-01-16T18:03:44"
+ },
+ {
+  "id": 59987,
+  "titulo": "Oir y escuchar",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Oir y escuchar",
+    "despues": "Oír y escuchar",
+    "motivo": "acento",
+    "todas": false
+   }
+  ],
+  "modified": "2026-01-16T18:03:44"
+ },
+ {
+  "id": 61097,
+  "titulo": "Honrar la vida: del dolor a la gratitud, con Mónica Boysen",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T18:58:54"
+ },
+ {
+  "id": 61100,
+  "titulo": "Más humanidad: repensar el tiempo, el éxito y la vejez, con Carl Honoré",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T19:01:52"
+ },
+ {
+  "id": 59791,
+  "titulo": "El silencio&#8230; ¿será?",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "Era sólo un primer paso",
+    "despues": "Era solo un primer paso",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "gobernado sólo por",
+    "despues": "gobernado solo por",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "para sólo, brevemente",
+    "despues": "para solo, brevemente",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"ser esclavo de las palabras y dueño de lo no dicho\"",
+    "despues": "«ser esclavo de las palabras y dueño de lo no dicho»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"Por los frutos los conocerán\"",
+    "despues": "«Por los frutos los conocerán»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "\"Aquí estoy\"",
+    "despues": "«Aquí estoy»",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "formado en Teología tanto",
+    "despues": "formado en teología tanto",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"conducir nuestra vida",
+    "despues": "<em>«conducir nuestra vida",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a lo que ocurre\".</em>",
+    "despues": "a lo que ocurre».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Puedes adquirirlo aquí",
+    "despues": "Podés adquirirlo aquí",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-19T10:01:05"
+ },
+ {
+  "id": 61103,
+  "titulo": "Rituales, fraternidad y un nuevo contrato social, con Patricio Grehan",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T19:09:07"
+ },
+ {
+  "id": 3009,
+  "titulo": "¿Qué es el corazón?",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "“",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "\"Yoga Integral\", 1974.",
+    "despues": "«Yoga Integral», 1974.",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "lo haga, ¿Cómo puedo",
+    "despues": "lo haga, ¿cómo puedo",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "con cautela; sin embargo no es",
+    "despues": "con cautela; sin embargo, no es",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "aún una forma Yaqui",
+    "despues": "aun una forma Yaqui",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "aún antes de comenzar",
+    "despues": "aun antes de comenzar",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "Que la paz sea contigo!",
+    "despues": "¡Que la paz sea contigo!",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ],
+  "modified": "2026-05-26T07:46:50"
+ },
+ {
+  "id": 61106,
+  "titulo": "Autoconocimiento, Práctica y Crianza: Claves para Potenciar el Desarrollo Humano con Cristian Plebst (Parte 2)",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T19:13:05"
+ },
+ {
+  "id": 61106,
+  "titulo": "Autoconocimiento, Práctica y Crianza: Claves para Potenciar el Desarrollo Humano con Cristian Plebst (Parte 2)",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Autoconocimiento, Práctica y Crianza: Claves para Potenciar el Desarrollo Humano con Cristian Plebst (Parte 2)",
+    "despues": "Autoconocimiento, práctica y crianza: claves para potenciar el desarrollo humano, con Christian Plebst (parte 2)",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-14T19:13:05"
+ },
+ {
+  "id": 61109,
+  "titulo": "Un nuevo paradigma: neurociencia y espiritualidad, con Christian Plebst (Parte 1)",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "emocionante con, Christian Plebst que nos",
+    "despues": "emocionante con Christian Plebst, que nos",
+    "motivo": "puntuacion",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:10:18"
+ },
+ {
+  "id": 61109,
+  "titulo": "Un nuevo paradigma: neurociencia y espiritualidad, con Christian Plebst (Parte 1)",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "(Parte 1)",
+    "despues": "(parte 1)",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:10:18"
+ },
+ {
+  "id": 46371,
+  "titulo": "El sentido del tiempo",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "\"lo que nos llena de alegría profunda",
+    "despues": "«lo que nos llena de alegría profunda",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "presentes en el Ahora\".</em></h2>",
+    "despues": "presentes en el Ahora».</em></h2>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "‟",
+    "despues": "«",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "”",
+    "despues": "»",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "sólo",
+    "despues": "solo",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "Sólo",
+    "despues": "Solo",
+    "motivo": "forma",
+    "todas": true
+   },
+   {
+    "antes": "del hermano David Steindl-Rast",
+    "despues": "del Hermano David Steindl-Rast",
+    "motivo": "mayuscula",
+    "todas": false
+   },
+   {
+    "antes": "\"La música del silencio\", del",
+    "despues": "«La música del silencio», del",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "<em>\"conducir nuestra vida",
+    "despues": "<em>«conducir nuestra vida",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "a lo que ocurre\".</em>",
+    "despues": "a lo que ocurre».</em>",
+    "motivo": "forma",
+    "todas": false
+   },
+   {
+    "antes": "Puedes adquirirlo aquí",
+    "despues": "Podés adquirirlo aquí",
+    "motivo": "voseo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-19T10:06:48"
+ },
+ {
+  "id": 61113,
+  "titulo": "Incertidumbre, Creatividad y Presencia, con Diego Arrascaeta",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "panradoja",
+    "despues": "paradoja",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-14T19:50:06"
+ },
+ {
+  "id": 61113,
+  "titulo": "Incertidumbre, Creatividad y Presencia, con Diego Arrascaeta",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Incertidumbre, Creatividad y Presencia, con",
+    "despues": "Incertidumbre, creatividad y presencia, con",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-14T19:50:06"
+ },
+ {
+  "id": 59443,
+  "titulo": "Lo posible siempre está presente",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "especialiesta",
+    "despues": "especialista",
+    "motivo": "tipeo",
+    "todas": false
+   },
+   {
+    "antes": "y será.  Buscar",
+    "despues": "y será. Buscar",
+    "motivo": "puntuacion",
+    "todas": false
+   },
+   {
+    "antes": "actual Director General de",
+    "despues": "actual director general de",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-19T10:08:51"
+ },
+ {
+  "id": 61116,
+  "titulo": "¿Cómo Cultivar la Inteligencia Espiritual? con Andy Saporiti",
+  "campo": "content",
+  "reemplazos": [
+   {
+    "antes": "desafios",
+    "despues": "desafíos",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "tambien",
+    "despues": "también",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "alegria",
+    "despues": "alegría",
+    "motivo": "acento",
+    "todas": false
+   },
+   {
+    "antes": "autora de 2 dos libros",
+    "despues": "autora de dos libros",
+    "motivo": "tipeo",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-14T19:49:34"
+ },
+ {
+  "id": 61116,
+  "titulo": "¿Cómo Cultivar la Inteligencia Espiritual? con Andy Saporiti",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "¿Cómo Cultivar la Inteligencia Espiritual? con",
+    "despues": "¿Cómo cultivar la inteligencia espiritual?, con",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-06-14T19:49:34"
+ },
+ {
+  "id": 61119,
+  "titulo": "Paradigmas emergentes, activismo delicado y aprendizaje integral, con Delfina Terrado",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-06-14T19:52:40"
+ },
+ {
+  "id": 61122,
+  "titulo": "Sabiduría del Ermitaño: Espiritualidad y Símbolos con Ana María Llamazares",
+  "campo": "content",
+  "reemplazos": [],
+  "modified": "2025-07-07T19:10:57"
+ },
+ {
+  "id": 61122,
+  "titulo": "Sabiduría del Ermitaño: Espiritualidad y Símbolos con Ana María Llamazares",
+  "campo": "title",
+  "reemplazos": [
+   {
+    "antes": "Sabiduría del Ermitaño: Espiritualidad y Símbolos con",
+    "despues": "Sabiduría del ermitaño: espiritualidad y símbolos, con",
+    "motivo": "mayuscula",
+    "todas": false
+   }
+  ],
+  "modified": "2025-07-07T19:10:57"
+ }
+]

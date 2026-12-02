@@ -1,0 +1,38 @@
+{
+  "id": "d8QdvhcTgRk",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=d8QdvhcTgRk",
+  "titulo": "Brother David nos invita, ¿Nos vemos el sábado?",
+  "fecha": "2020-12-11",
+  "duracion_seg": 48,
+  "canal": "Vivir Agradecidos",
+  "vistas": 799,
+  "descripcion": "¿Todavía no reservaste tu lugar?\nLa Fundación Vivir Agradecidos invita a cerrar el año ofreciendo una jornada de reflexión compartida, música y prácticas para una vida agradecida.\nContaremos con la presencia online de Br. David, junto a destacados miembros de la Fundación.\nInscribite aquí: https://bit.ly/33keKBj",
+  "miniatura": "https://i.ytimg.com/vi_webp/d8QdvhcTgRk/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:44:23",
+  "idioma": "en",
+  "texto": "On the 12th of December, we are going to have a big event, a harvest, in which we harvest all the strong points, all the good things of this past very challenging year, and you are all most cordially invited to it. It's important that we celebrate life even in these challenging times, and that we see how much we have to be grateful for. So I hope I'll see you on the 12th on harvesting our strong points.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 8053,
+      "fin_ms": 25250,
+      "texto": "On the 12th of December, we are going to have a big event, a harvest, in which we harvest all the strong points, all the good things of this past very challenging year, and you are all most cordially invited to it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 25380,
+      "fin_ms": 35855,
+      "texto": "It's important that we celebrate life even in these challenging times, and that we see how much we have to be grateful for."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 36241,
+      "fin_ms": 42885,
+      "texto": "So I hope I'll see you on the 12th on harvesting our strong points."
+    }
+  ],
+  "transcript_id": "80dc6a0d-92c2-44d7-ba51-fda4503a7d7c"
+}

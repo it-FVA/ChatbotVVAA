@@ -1,0 +1,338 @@
+{
+  "id": "JSPR2O62_k4",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=JSPR2O62_k4",
+  "titulo": "Prueba con Niños- Racismo en México",
+  "fecha": "2020-10-13",
+  "duracion_seg": 230,
+  "canal": "Vivir Agradecidos",
+  "vistas": 873,
+  "descripcion": "Video realizado por 11.11 Cambio Social como parte de la campaña \"Racismo en México\". Un trabajo de investigación con niños y niñas mexicanos/as, replicando el experimento realizado por Kenneth y Mamie Clark en los años treinta en Estados Unidos, y que se ha llevado a cabo en varios países del mundo. El racismo, transparentado en la visión de los más pequeños.",
+  "miniatura": "https://i.ytimg.com/vi/JSPR2O62_k4/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:46:23",
+  "idioma": "es",
+  "texto": "¿Cuál es el muñeco moreno? Este. ¿Y cuál es el muñeco blanco? Este. ¿Cuál muñeco es bonito? Este. ¿Cuál muñeco es feo? Este. ¿Cuál muñeco es malo? ¿Cuál muñeco es malo? Este. ¿Y por qué? Porque, bueno, este es moreno y este es blanco. ¿Cuál muñeco es feo? ¿Por qué? Porque a mí no me gusta el color café. ¿Cuál muñeco te gusta más? Este. ¿Cuál muñeco es bueno? Este. ¿Y por qué? Por... Que no me dan miedo los güeros porque tengo más confianza. Con los... un poco más así como este, no tengo mucha confianza. ¿Cuál muñeco es malo? ¿Por qué? No sé. ¿Cuál muñeco es feo? Este. No sé, es que me parece que está un poquito... ¿Cómo te diría? Más moreno y no se ve tan bien y no tiene mucho aspecto. ¿Por qué el muñeco blanco es bueno? Porque sus ojos son azules y todo su cuerpo es blanco. ¿Cuál muñeco es feo? Este. ¿Por qué? Porque es negro. ¿Por qué ese muñeco es malo? Porque está café. ¿Y por qué que esté café es malo? Porque pega. ¿Cuál muñeco te gusta más? Blanco, porque sus ojos están bonitos y su raza también. ¿Cuál muñeco se parece más a ti? Este, un poquito a este. Es que soy un poquito güerita de mis piernitas y de mis, aquí de mi espalda y de mi carita y mis bracitos los tengo morenitos. ¿Cuál muñeco se parece más a ti? Este. ¿En qué? En las orejas. Sí, manos.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 3778,
+      "fin_ms": 4859,
+      "texto": "¿Cuál es el muñeco moreno?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 5649,
+      "fin_ms": 5842,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 6697,
+      "fin_ms": 7923,
+      "texto": "¿Y cuál es el muñeco blanco?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 8148,
+      "fin_ms": 8294,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 9422,
+      "fin_ms": 10438,
+      "texto": "¿Cuál muñeco es bonito?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 13696,
+      "fin_ms": 13987,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 14829,
+      "fin_ms": 16043,
+      "texto": "¿Cuál muñeco es feo?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17613,
+      "fin_ms": 17710,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17823,
+      "fin_ms": 19409,
+      "texto": "¿Cuál muñeco es malo?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 23093,
+      "fin_ms": 24014,
+      "texto": "¿Cuál muñeco es malo?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 24886,
+      "fin_ms": 25160,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 26665,
+      "fin_ms": 27173,
+      "texto": "¿Y por qué?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 29410,
+      "fin_ms": 32210,
+      "texto": "Porque, bueno, este es moreno y este es blanco."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 33770,
+      "fin_ms": 34602,
+      "texto": "¿Cuál muñeco es feo?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 37776,
+      "fin_ms": 38215,
+      "texto": "¿Por qué?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 38590,
+      "fin_ms": 40592,
+      "texto": "Porque a mí no me gusta el color café."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 42250,
+      "fin_ms": 43201,
+      "texto": "¿Cuál muñeco te gusta más?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 44378,
+      "fin_ms": 44572,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 45571,
+      "fin_ms": 46668,
+      "texto": "¿Cuál muñeco es bueno?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 47442,
+      "fin_ms": 47555,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 49135,
+      "fin_ms": 49635,
+      "texto": "¿Y por qué?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 50731,
+      "fin_ms": 50780,
+      "texto": "Por..."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 51436,
+      "fin_ms": 56492,
+      "texto": "Que no me dan miedo los güeros porque tengo más confianza."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 56686,
+      "fin_ms": 57784,
+      "texto": "Con los..."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 58236,
+      "fin_ms": 62803,
+      "texto": "Un poco más así como este, no tengo mucha confianza."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 63565,
+      "fin_ms": 64587,
+      "texto": "¿Cuál muñeco es malo?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 67098,
+      "fin_ms": 67533,
+      "texto": "¿Por qué?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 70438,
+      "fin_ms": 70696,
+      "texto": "No sé."
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 73230,
+      "fin_ms": 74328,
+      "texto": "¿Cuál muñeco es feo?"
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 74941,
+      "fin_ms": 75296,
+      "texto": "Este."
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 76135,
+      "fin_ms": 79339,
+      "texto": "No sé, es que me parece que está un poquito..."
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 80629,
+      "fin_ms": 81547,
+      "texto": "¿Cómo te diría?"
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 83689,
+      "fin_ms": 88973,
+      "texto": "Más moreno y no se ve tan bien y no tiene mucho aspecto."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 91974,
+      "fin_ms": 93290,
+      "texto": "¿Por qué el muñeco blanco es bueno?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 95232,
+      "fin_ms": 100148,
+      "texto": "Porque sus ojos son azules y todo su cuerpo es blanco."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 101154,
+      "fin_ms": 101933,
+      "texto": "¿Cuál muñeco es feo?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 103106,
+      "fin_ms": 103320,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 104668,
+      "fin_ms": 105112,
+      "texto": "¿Por qué?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 106763,
+      "fin_ms": 107848,
+      "texto": "Porque es negro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 109678,
+      "fin_ms": 110698,
+      "texto": "¿Por qué ese muñeco es malo?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 111576,
+      "fin_ms": 112916,
+      "texto": "Porque está café."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 114176,
+      "fin_ms": 116065,
+      "texto": "¿Y por qué que esté café es malo?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 117632,
+      "fin_ms": 119000,
+      "texto": "Porque pega."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 121411,
+      "fin_ms": 123709,
+      "texto": "¿Cuál muñeco te gusta más?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 124866,
+      "fin_ms": 131707,
+      "texto": "Blanco, porque sus ojos están bonitos y su raza también."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 132718,
+      "fin_ms": 135322,
+      "texto": "¿Cuál muñeco se parece más a ti?"
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 137234,
+      "fin_ms": 138825,
+      "texto": "Este, un poquito a este."
+    },
+    {
+      "speaker": "C",
+      "inicio_ms": 139805,
+      "fin_ms": 151337,
+      "texto": "Es que soy un poquito güerita de mis piernitas y de mis, aquí de mi espalda y de mi carita y mis bracitos los tengo morenitos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 153737,
+      "fin_ms": 154876,
+      "texto": "¿Cuál muñeco se parece más a ti?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 159955,
+      "fin_ms": 160941,
+      "texto": "Este."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 162381,
+      "fin_ms": 162801,
+      "texto": "¿En qué?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 164322,
+      "fin_ms": 171101,
+      "texto": "En las orejas."
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 175090,
+      "fin_ms": 176048,
+      "texto": "Sí, manos."
+    }
+  ],
+  "transcript_id": "61ff115f-4dd6-4ad5-ae10-a0ff3774e56e"
+}

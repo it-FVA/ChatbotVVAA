@@ -1,0 +1,56 @@
+{
+  "id": "JOgmyKdezRA",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=JOgmyKdezRA",
+  "titulo": "Tomás Luis de Victoria - Duo Seraphim (Riga Chamber Choir, Latvia)",
+  "fecha": "2020-08-24",
+  "duracion_seg": 236,
+  "canal": "Vivir Agradecidos",
+  "vistas": 415,
+  "descripcion": "En la vida hay experiencias que trascienden nuestro “yo” limitado y finito; por un momento sentimos nuestro Ser más profundo e imperecedero. El hermano David Steindl-Rast narra una de estas experiencias.\n\nhttps://www.viviragradecidos.org/sentir-el-ahora-eterno/",
+  "miniatura": "https://i.ytimg.com/vi_webp/JOgmyKdezRA/maxresdefault.webp",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T11:50:09",
+  "idioma": "la",
+  "texto": "ទំទំ a miúdo, a míúdo, a miúdo su papá. Lina, lina, lina. Lina, lina, lina. Olía, olía, olía. Olía, olía, olía Tres son y tres se unirán y se unirán en el eterno festejo ὑπὸ τῆς ὑμῶν ὑπᾶς ἐπὶ ὑπῆς ῥοῦσθον, ἐπὸ ὑπής ῥᾶς. gauza, gauza, gauria, gauria, gauria de Deus, gauria de Deus, gauria de Deus.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 20011,
+      "fin_ms": 65213,
+      "texto": "ទំទំ a miúdo, a míúdo, a miúdo su papá."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 66213,
+      "fin_ms": 71773,
+      "texto": "Lina, lina, lina."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 73053,
+      "fin_ms": 73893,
+      "texto": "Lina, lina, lina."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 75293,
+      "fin_ms": 76593,
+      "texto": "Olía, olía, olía."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 77173,
+      "fin_ms": 146206,
+      "texto": "Olía, olía, olía Tres son y tres se unirán y se unirán en el eterno festejo ὑπὸ τῆς ὑμῶν ὑπᾶς ἐπὶ ὑπῆς ῥοῦσθον, ἐπὸ ὑπής ῥᾶς."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 186365,
+      "fin_ms": 224927,
+      "texto": "Gauza, gauza, gauria, gauria, gauria de Deus, gauria de Deus, gauria de Deus."
+    }
+  ],
+  "transcript_id": "fe69cde2-3b15-4d52-9b92-bb5f07e8bd30"
+}

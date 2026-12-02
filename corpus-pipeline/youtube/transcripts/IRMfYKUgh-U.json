@@ -1,0 +1,158 @@
+{
+  "id": "IRMfYKUgh-U",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=IRMfYKUgh-U",
+  "titulo": "Práctica para trabajar con plantas medicinales",
+  "fecha": "2020-05-05",
+  "duracion_seg": 171,
+  "canal": "Vivir Agradecidos",
+  "vistas": 1488,
+  "descripcion": "Fabiana Fondevila comparte prácticas para aprender a secar plantas medicinales y a preparar infusiones.",
+  "miniatura": "https://i.ytimg.com/vi/IRMfYKUgh-U/hqdefault.jpg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:05:36",
+  "idioma": "es",
+  "texto": "¡Hola! Hoy quería proponerte una práctica muy sencilla para hacer con plantas, para fomentar el contacto con el mundo vegetal, que también nos hace con la naturaleza más cercana y accesible. Alcanza con que tengas algunas plantas en tu balcón, sobre todo aromáticas, o en alguna maceta, o por supuesto si tienes jardín. La práctica básicamente es aprender a secar bien las plantas para poder usarlas para tenerte durante el invierno, o para hacer algunos preparados un poco más elaborados, que también voy a contarte cómo hacer en futuros vídeos. Y también para hacer sahumerio. Entonces te voy a mostrar algunas de las que corté yo para que veas algunos de los usos posibles. Acá tenemos cedrón, el cedrón es un gran sedante y también digestivo, es un gran aliado del sistema digestivo y funciona muy bien para estados de nervios o de insomnio. La salvia es excelente para la garganta, para estados de afonía o dolores de garganta. La menta, que huele maravilloso, es un gran tónico de todo el sistema, pero sobre todo funciona muy bien para los dolores de cabeza o estados de embotamiento. La melisa, así su nombre aludía, los antiguos griegos la llamaban melisa porque las abejas la prefieren por su dulzura, pero es una maravillosa tónica del corazón y de los estados de melancolía y tristeza. Y finalmente el jeraño dulce, una planta menos conocida. Algunos le dicen citronela, pero en realidad es jeraño dulce, con un aroma muy suave, muy hermoso. Es sedante, es antirrefrío, digamos, ayuda a combatir los resfríos. También es digestiva y tiene unos cuantos usos más. Cualquiera de estas plantas las podemos secar siempre a la sombra, nunca al sol. Las podemos colgar como hacían las abuelas, atadas con un cordoncito a la sombra, de a una o combinando. Haciendo un ramillete con varias, o simplemente poniéndolas en una bolsa de papel madera abierta, dejarlas ahí adentro sin que estén demasiado encimadas para que no haya humedad, y las dejamos semiabiertas hasta que se empiezan a poner crujientes, y en ese caso ya las distribuimos cada una en su bolsita y la identificamos. La otra práctica que es muy linda para hacer por esta época es unir las plantas así como están frescas y rodearlas, envolverlas con una lana o con un piolín hasta arriba y dejarlas secar así para que se conviertan en un sahumo. Un sahumo sirve para, como el nombre lo indica, para sahumar la casa llenándola de ricos aromas y también limpiar ambientes. Así que estas son solo dos prácticas sencillas. Importante es que te acuerdes de secar siempre a la sombra, que no les dé el sol para que no pierdan sus propiedades, y esperar un tiempo a que estén bien secas para empezar a usarlas. Ojalá que te sirva y sobre todo que disfrutes de la sensualidad de esta práctica que tanto nos conecta con nuestra Madre Naturaleza. Hasta la próxima.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1740,
+      "fin_ms": 2440,
+      "texto": "¡Hola!"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 2440,
+      "fin_ms": 12180,
+      "texto": "Hoy quería proponerte una práctica muy sencilla para hacer con plantas, para fomentar el contacto con el mundo vegetal, que también nos hace con la naturaleza más cercana y accesible."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 12580,
+      "fin_ms": 19740,
+      "texto": "Alcanza con que tengas algunas plantas en tu balcón, sobre todo aromáticas, o en alguna maceta, o por supuesto si tienes jardín."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 20040,
+      "fin_ms": 30020,
+      "texto": "La práctica básicamente es aprender a secar bien las plantas para poder usarlas para tenerte durante el invierno, o para hacer algunos preparados un poco más elaborados, que también voy a contarte cómo hacer en futuros vídeos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 31568,
+      "fin_ms": 32653,
+      "texto": "Y también para hacer sahumerio."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 32945,
+      "fin_ms": 36621,
+      "texto": "Entonces te voy a mostrar algunas de las que corté yo para que veas algunos de los usos posibles."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 38006,
+      "fin_ms": 48692,
+      "texto": "Acá tenemos cedrón, el cedrón es un gran sedante y también digestivo, es un gran aliado del sistema digestivo y funciona muy bien para estados de nervios o de insomnio."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 50590,
+      "fin_ms": 55452,
+      "texto": "La salvia es excelente para la garganta, para estados de afonía o dolores de garganta."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 57087,
+      "fin_ms": 66754,
+      "texto": "La menta, que huele maravilloso, es un gran tónico de todo el sistema, pero sobre todo funciona muy bien para los dolores de cabeza o estados de embotamiento."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 68790,
+      "fin_ms": 82950,
+      "texto": "La melisa, así su nombre aludía, los antiguos griegos la llamaban melisa porque las abejas la prefieren por su dulzura, pero es una maravillosa tónica del corazón y de los estados de melancolía y tristeza."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 83970,
+      "fin_ms": 87710,
+      "texto": "Y finalmente el jeraño dulce, una planta menos conocida."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 87710,
+      "fin_ms": 92890,
+      "texto": "Algunos le dicen citronela, pero en realidad es jeraño dulce, con un aroma muy suave, muy hermoso."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 92890,
+      "fin_ms": 96710,
+      "texto": "Es sedante, es antirrefrío, digamos, ayuda a combatir los resfríos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 97370,
+      "fin_ms": 101080,
+      "texto": "También es digestiva y tiene unos cuantos usos más."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 101170,
+      "fin_ms": 105690,
+      "texto": "Cualquiera de estas plantas las podemos secar siempre a la sombra, nunca al sol."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 105690,
+      "fin_ms": 111640,
+      "texto": "Las podemos colgar como hacían las abuelas, atadas con un cordoncito a la sombra, de a una o combinando."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 112020,
+      "fin_ms": 128380,
+      "texto": "Haciendo un ramillete con varias, o simplemente poniéndolas en una bolsa de papel madera abierta, dejarlas ahí adentro sin que estén demasiado encimadas para que no haya humedad, y las dejamos semiabiertas hasta que se empiezan a poner crujientes, y en ese caso ya las distribuimos cada una en su bolsita y la identificamos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 129320,
+      "fin_ms": 144579,
+      "texto": "La otra práctica que es muy linda para hacer por esta época es unir las plantas así como están frescas y rodearlas, envolverlas con una lana o con un piolín hasta arriba y dejarlas secar así para que se conviertan en un sahumo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 144579,
+      "fin_ms": 150680,
+      "texto": "Un sahumo sirve para, como el nombre lo indica, para sahumar la casa llenándola de ricos aromas y también limpiar ambientes."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 151000,
+      "fin_ms": 152730,
+      "texto": "Así que estas son solo dos prácticas sencillas."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 153580,
+      "fin_ms": 161450,
+      "texto": "Importante es que te acuerdes de secar siempre a la sombra, que no les dé el sol para que no pierdan sus propiedades, y esperar un tiempo a que estén bien secas para empezar a usarlas."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 161600,
+      "fin_ms": 168850,
+      "texto": "Ojalá que te sirva y sobre todo que disfrutes de la sensualidad de esta práctica que tanto nos conecta con nuestra Madre Naturaleza."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 169160,
+      "fin_ms": 170060,
+      "texto": "Hasta la próxima."
+    }
+  ],
+  "transcript_id": "c6dc74c3-437d-43b5-b57a-c589cace6ebe"
+}

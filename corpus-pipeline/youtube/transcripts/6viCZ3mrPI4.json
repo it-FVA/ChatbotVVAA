@@ -1,0 +1,110 @@
+{
+  "id": "6viCZ3mrPI4",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=6viCZ3mrPI4",
+  "idioma": "en",
+  "titulo": "Br. David: Recuerdos de la guerra y vocación monástica (extracto)",
+  "fecha": "2026-06-17",
+  "duracion_seg": 91,
+  "canal": "Vivir Agradecidos",
+  "vistas": 70,
+  "descripcion": "En este video filmado en la Patagonia argentina en 2014, Br. David recuerda los años de su juventud durante la Segunda Guerra Mundial y cómo decidió hacerse monje.",
+  "miniatura": "https://i.ytimg.com/vi/6viCZ3mrPI4/maxresdefault.jpg",
+  "texto": "I was born in Austria and I grew up there. I had a very happy childhood. I also had a very happy youth, although it was very difficult times because when I was 12, Hitler invaded Austria. So all my teen years I lived under Nazi occupation of Austria. We had war and we had bombs and, and All our friends sooner or later were drafted into the army and died, and we were surrounded by death. But we lived fully and very happily, really joyfully in the midst of it all. Then the war was suddenly over and I was alive, and that was an incredible surprise. I never thought I'd be alive. I never thought that— I had life ahead of me. And that's when I got the idea that probably in order to live as joyfully as I had been living as a young person, I would have to become a monk. Then I heard about this monastery that had just been founded, and I went to check it out, and I was there less than 24 hours, and I knew this was it. And I joined. And I would do it again. This was more than 60 years ago, and I would do it again if I were in the same situation. I'm very grateful that I did it.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 502,
+      "fin_ms": 4183,
+      "texto": "I was born in Austria and I grew up there."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 5123,
+      "fin_ms": 6728,
+      "texto": "I had a very happy childhood."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 7900,
+      "fin_ms": 16852,
+      "texto": "I also had a very happy youth, although it was very difficult times because when I was 12, Hitler invaded Austria."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 17110,
+      "fin_ms": 21315,
+      "texto": "So all my teen years I lived under Nazi occupation of Austria."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 21720,
+      "fin_ms": 35220,
+      "texto": "We had war and we had bombs and, and All our friends sooner or later were drafted into the army and died, and we were surrounded by death."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 35573,
+      "fin_ms": 40865,
+      "texto": "But we lived fully and very happily, really joyfully in the midst of it all."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 41266,
+      "fin_ms": 48451,
+      "texto": "Then the war was suddenly over and I was alive, and that was an incredible surprise."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 48724,
+      "fin_ms": 50937,
+      "texto": "I never thought I'd be alive."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 51049,
+      "fin_ms": 53887,
+      "texto": "I never thought that— I had life ahead of me."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 54560,
+      "fin_ms": 68507,
+      "texto": "And that's when I got the idea that probably in order to live as joyfully as I had been living as a young person, I would have to become a monk."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 68748,
+      "fin_ms": 77917,
+      "texto": "Then I heard about this monastery that had just been founded, and I went to check it out, and I was there less than 24 hours, and I knew this was it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 78046,
+      "fin_ms": 78803,
+      "texto": "And I joined."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 79351,
+      "fin_ms": 80752,
+      "texto": "And I would do it again."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 81348,
+      "fin_ms": 88855,
+      "texto": "This was more than 60 years ago, and I would do it again if I were in the same situation."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 88920,
+      "fin_ms": 90499,
+      "texto": "I'm very grateful that I did it."
+    }
+  ],
+  "transcript_id": "d070e287-bdbf-4a04-a55d-c38ef43302e1",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-11T18:44:00"
+}

@@ -1,0 +1,185 @@
+﻿id;nombre;creada;activos;totales;bajados;solo_en_esta;en_otras;familia;propuesta;criterio
+358;todos los contactos;2023-11-15;20059;24450;24450;2;24448;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+369;todos los contactos 1-12;2023-12-01;19070;23138;23138;0;23138;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+346;Todos los contactos 29/09;2023-09-29;18671;22501;22501;0;22501;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+522;Contactos sin actividad;2026-06-10;14988;14988;14988;0;14988;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+521;Contactos inutilizables;2026-06-10;14544;14544;14544;0;14544;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+371;todos los contactos 1-12 p02;2023-12-01;9598;11629;11629;0;11629;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+360;todos los contactos p02;2023-11-15;9492;11544;11544;0;11544;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+370;todos los contactos 1-12 p01;2023-12-01;9472;11509;11509;0;11509;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+359;todos los contactos p01;2023-11-15;9488;11474;11474;0;11474;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+357;Todos los contactos 29/09 p02;2023-11-15;9343;11256;11256;0;11256;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+356;Todos los contactos 29/09 p01;2023-11-15;9328;11245;11245;0;11245;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+352;listas presencia unificadas 11/2023;2023-11-02;5413;7364;7364;0;7364;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+375;Total Presencia PPE-PVC-Facilitadores-Sos Vos;2023-12-29;4200;6278;6278;0;6278;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+517;Contactos con actividad;2026-06-10;6246;6246;6246;0;6246;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+354;total presencia BBDD vaovao;2023-11-07;4115;6150;6150;0;6150;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+384;PPE - FEB 2024;2024-02-16;3861;5826;5826;0;5826;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+362;Sólo PPE sin PVC;2023-11-15;3856;5821;5821;0;5821;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+63;Campaña Confiar;2021-05-13;4312;4897;4897;0;4897;campaña de donación;fusionar en «Total»;donantes partidos por mes o monto (viejos): ya existe DONANTES OCT/2026
+32;Compradores de WooCommerce;2020-09-24;3605;4705;4705;553;4152;producto o tienda;conservar;lista de la integración de Tiendanube
+400;Aperturas 08/04;2024-04-15;3777;4554;4554;1;4553;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+442;Lectores de mails;2024-08-05;3862;4371;4371;0;4371;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+24;Listado Mails;2020-06-29;3483;4009;4009;0;4009;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+183;Docentes Presencia 2020-2022;2022-10-05;2473;3751;3751;0;3751;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+23;Boletin;2020-06-29;2719;3095;3095;66;3029;newsletter;fusionar en «Total»;destinatarios del newsletter: van a la maestra Total
+322;Educación;2023-09-08;2362;2745;2745;0;2745;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+518;Contactos con actividad - interacción alta;2026-06-10;2740;2740;2740;0;2740;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+401;Aperturas 08/04 Interacción alta;2024-04-15;2010;2375;2375;0;2375;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+7;Frases del Dia-activos;2020-05-08;2210;2262;2262;6;2256;frase del día;conservar;"maestra «Frase del día» (la activa: Frases del Dia-activos; las demás, fusionar en esa)"
+30;Lista CCK;2020-08-24;1859;2144;2144;0;2144;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+443;Activos 9/2023-2024;2024-08-05;1898;2132;2132;0;2132;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+520;Contactos con actividad - interacción baja;2026-06-10;2035;2035;2035;0;2035;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+519;Contactos con actividad - interacción media;2026-06-10;1471;1471;1471;0;1471;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+421;Mes de la Gratitud 2024;2024-06-19;1202;1382;1382;47;1335;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+402;Aperturas 08/04, interacción media;2024-04-15;1049;1279;1279;0;1279;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+111;Comunidad PP;2022-03-31;871;1272;1272;0;1272;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+532;MES DE LA GRATITUD 2026 - ACTIVOS;2026-07-28;1007;1029;1029;0;1029;otra;conservar;evento vigente (2026): revisar al terminar
+95;Certificados Jujuy Camada 2 y 3;2022-03-07;573;880;880;0;880;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+378;Listado caba escuelas privadas;2024-01-17;639;821;821;0;821;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+403;Aperturas 08/04, interaccion baja;2024-04-15;658;816;816;0;816;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+545;TIENDA NUBE - compradores históricos OCT/2026;2026-10-26;762;769;769;0;769;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+457;Contactos de Tienda Nube;2024-09-19;734;743;743;1;742;producto o tienda;conservar;lista de la integración de Tiendanube
+496;Compradores de Libros;2025-09-12;633;728;728;11;717;producto o tienda;fusionar en «Total»;compradores: van a la maestra Total (si se quiere segmentar, un interés, no una lista)
+525;Mes de la gratitud -2024 ACTIVOS;2026-06-19;702;722;722;0;722;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+544;RETIROS históricos interesados OCT/2026;2026-10-26;672;674;674;1;673;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+388;Cultivar la Fuerza Vital;2024-02-20;523;661;661;32;629;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+458;Compradores de Tienda Nube;2024-09-19;650;651;651;0;651;producto o tienda;conservar;lista de la integración de Tiendanube
+199;Email Educacion;2022-12-22;528;588;588;0;588;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+149;Corrientes Indagacion;2022-06-08;419;544;544;0;544;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+381;Vientos de Renovación;2024-01-24;399;522;522;2;520;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+86;Campaña Detenernos;2021-09-14;457;500;500;0;500;campaña de donación;fusionar en «Total»;donantes partidos por mes o monto (viejos): ya existe DONANTES OCT/2026
+203;Certificados (CABA/ Corrientes / Mendoza) 2022;2023-02-02;343;494;494;0;494;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+551;TALLERES ONLINE - Histórico NOV/2026;2026-11-02;466;466;466;0;466;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+204;Certificados Jujuy 2022;2023-02-02;281;445;445;0;445;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+89;Campaña Responder;2021-12-15;374;421;421;0;421;campaña de donación;fusionar en «Total»;donantes partidos por mes o monto (viejos): ya existe DONANTES OCT/2026
+531;Noche de la Gratitud 2026, Noche de la Gratitud -;2026-07-28;384;414;414;0;414;otra;conservar;evento vigente (2026): revisar al terminar
+514;Mes de la Gratitud;2026-06-05;380;385;385;1;384;otra;conservar;evento vigente (2026): revisar al terminar
+547;JOAQUIN GREHAN - Histórico OCT/2026;2026-10-26;358;360;360;0;360;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+399;Pausa de los Viernes;2024-04-03;312;344;344;15;329;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+41;Evento Cosecha;2020-12-12;309;340;340;0;340;evento o retiro pasado;fusionar en «Total»;evento pasado (2020): sus contactos van a Total y la lista se archiva
+386;PVC - FEB 2024;2024-02-16;240;306;306;0;306;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+361;Sólo PVC sin PPE;2023-11-15;236;303;303;0;303;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+505;Yoga con Pilar;2026-01-30;292;301;301;4;297;otra;conservar;evento vigente (2026): revisar al terminar
+383;Certificados Corrientes 2023;2024-02-08;220;298;298;0;298;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+526;Noche de la Gratitud 2026;2026-06-26;267;293;293;0;293;otra;conservar;evento vigente (2026): revisar al terminar
+321;zoom presencia;2023-09-07;216;254;254;0;254;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+463;Ecos - Podcast;2024-11-28;236;249;249;5;244;newsletter;fusionar en «Total»;destinatarios del newsletter: van a la maestra Total
+165;Invitación Yuimaaru pago agosto;2022-08-03;218;248;248;0;248;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+550;CLUB DE LECTURA - históricos NOV/2026;2026-11-02;235;237;237;2;235;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+207;Certificados Jujuy 2020;2023-02-02;176;231;231;0;231;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+515;Noche de la Gratitud - Streaming 2026;2026-06-09;213;219;219;0;219;otra;conservar;evento vigente (2026): revisar al terminar
+523;Contactos nuevos;2026-06-10;210;210;210;0;210;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+332;A_6/6_Corrientes;2023-09-14;132;193;193;0;193;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+333;A_6/6_Mendoza;2023-09-14;102;190;190;0;190;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+328;B_2/10_Mendoza;2023-09-14;114;190;190;0;190;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+329;B_2/10_Corrientes;2023-09-14;125;188;188;0;188;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+553;Interesados en MARITCHU SEITÚN NOV2026 (talleres);2026-11-18;176;183;183;0;183;otra;conservar;evento vigente (2026): revisar al terminar
+182;Link a zoom Ver al otro;2022-09-29;148;176;176;0;176;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+267;Sos Vos Mza y San Rafael;2023-05-23;118;169;169;0;169;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+475;Danzar la Vida 2025;2025-03-06;148;157;157;9;148;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+355;Maitri;2023-11-14;120;141;141;0;141;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+266;Compradores - 8. Por Perder;2023-05-22;128;137;137;5;132;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+350;Link a paretesis en newsletter;2023-10-24;129;136;136;0;136;newsletter;fusionar en «Total»;destinatarios del newsletter: van a la maestra Total
+486;DMR;2025-08-22;104;129;129;0;129;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+528;interesados del Programa;2026-07-18;126;126;126;0;126;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+546;CONSTELACIONES - Histórico OCT/2026;2026-10-26;116;116;116;1;115;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+255;Sos Vos Mendoza Capital;2023-05-12;84;111;111;0;111;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+499;Evento por la Paz 2025;2025-11-13;99;110;110;11;99;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+416;PRUEBA PERFIT;2024-06-12;86;110;110;0;110;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+414;Rebotados Newsletter Junio;2024-06-11;86;110;110;0;110;newsletter;fusionar en «Total»;destinatarios del newsletter: van a la maestra Total
+158;Yuimaaru gratuito 7 de julio - Link al zoom;2022-06-30;99;105;105;0;105;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+387;SOS VOS - FEB 2024;2024-02-16;62;101;101;0;101;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+365;Intersección de Compradores de WooCommerce-PPE;2023-11-15;75;97;97;0;97;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+156;Yuimaaru - Mail confirmación;2022-06-21;72;93;93;0;93;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+412;Entretejernos 2024;2024-05-21;69;89;89;18;71;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+265;Compradores - 7. En riesgo;2023-05-22;83;84;84;1;83;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+157;Yuimaaru - Quedaron afuera;2022-06-21;73;81;81;0;81;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+304;Cuando no encajamos en el mundo total;2023-07-03;65;78;78;0;78;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+184;Link al zoom Mis ancestros;2022-10-20;64;73;73;0;73;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+275;Total Ser Hermanos;2023-05-29;70;72;72;0;72;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+477;Mirar a un Hijo;2025-03-13;70;71;71;0;71;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+481;Programa de Anfitriones;2025-06-30;68;71;71;2;69;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+195;Link al zoom Diálogo sagrado;2022-11-11;58;68;68;0;68;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+382;Listado Certificados Mendoza 2023;2024-02-08;39;66;66;0;66;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+201;Certificados Mendoza Camada 2 (2021);2023-02-02;53;65;65;0;65;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+409;Del lugar en mi familia, a mi lugar en el mundo;2024-05-10;63;63;63;0;63;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+348;Roles y pactos de la pareja;2023-10-12;53;60;60;0;60;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+283;Total Adolescentes 1;2023-05-31;49;60;60;0;60;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+439;Campaña Navidad 2023;2024-07-26;55;58;58;0;58;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+462;Dejar Tu Huella en el Mundo;2024-11-21;50;55;55;0;55;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+379;BBDD FACILITADORES 23/1/24;2024-01-23;45;54;54;0;54;otra;conservar;lista interna del equipo: unificar en una sola
+385;Facilitadores - FEB 2024;2024-02-16;45;54;54;0;54;otra;conservar;lista interna del equipo: unificar en una sola
+336;Certificados OEI 2022(Esp);2023-09-15;41;52;52;0;52;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+554;Bitácora - NOV/2026 (interesados-tienen el libro);2026-11-18;51;51;51;0;51;producto o tienda;fusionar en «Total»;compradores: van a la maestra Total (si se quiere segmentar, un interés, no una lista)
+335;Certificados PPE_Particular 2023;2023-09-15;39;51;51;0;51;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+172;Follow up Intensamente 30 agosto;2022-08-30;39;47;47;0;47;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+552;LA ESPIRAL DE LA VIDA asistentes;2026-11-06;47;47;47;0;47;otra;conservar;evento vigente (2026): revisar al terminar
+274;Inscriptos Adolescentes;2023-05-24;36;46;46;0;46;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+44;Profesionales de salud;2020-12-22;40;46;46;0;46;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+263;Compradores - 5. Necesitan incentivo;2023-05-22;44;45;45;0;45;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+170;Link al zoom Intensamente 27 agosto;2022-08-26;37;43;43;0;43;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+303;Estres y bienestar total;2023-06-29;31;42;42;0;42;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+202;Certificados CABA 2021;2023-02-02;33;41;41;0;41;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+206;Certificados Mendoza Camada 1(2020);2023-02-02;27;41;41;0;41;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+555;GUSTAVO BERZOSA - interesados (talleres) NOV2026;2026-11-18;37;41;41;0;41;otra;conservar;evento vigente (2026): revisar al terminar
+343;Mi trabajo y yo;2023-09-22;35;41;41;0;41;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+241;suscriptores 100% 2023;2023-04-28;31;41;41;0;41;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+258;Sos Vos San Rafael 19-05;2023-05-19;25;37;37;0;37;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+46;Colaboradores  VA;2020-12-23;32;35;35;0;35;otra;conservar;lista interna del equipo: unificar en una sola
+317;el tesoro de la pertenencia;2023-08-23;30;33;33;0;33;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+48;Formación CRC Aletea;2021-01-26;29;33;33;0;33;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+397;Jugar en Grande;2024-03-19;33;33;33;0;33;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+465;No Pagaron - Dejar tu huella;2024-11-29;31;33;33;0;33;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+301;Cuando no encajamos en el mundo;2023-06-29;25;32;32;0;32;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+419;La sabiduría de la simplicidad;2024-06-14;32;32;32;0;32;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+299;Escuelas experimentales Sos Vos;2023-06-23;25;31;31;0;31;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+446;Equipo Interno;2024-08-13;30;30;30;1;29;otra;conservar;lista interna del equipo: unificar en una sola
+487;Gratitud, Corazón de la Plegaría;2025-08-22;26;30;30;0;30;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+376;STD fundación y presencia;2024-01-10;27;30;30;0;30;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+300;Estres y Bienestar;2023-06-26;20;28;28;0;28;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+236;Inscriptos Como educarnos;2023-03-17;23;28;28;0;28;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+513;DONANTES activos OCT/2026;2026-04-13;22;26;26;0;26;campaña de donación;conservar;depuración de Julián (2026): segmento vivo de donantes
+77;Base Facilitadores camada 2;2021-06-07;21;24;24;0;24;otra;conservar;lista interna del equipo: unificar en una sola
+349;Brujula totales;2023-10-24;17;24;24;0;24;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+334;Certificados PPE_Madre Teresa;2023-09-15;18;24;24;0;24;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+351;Parentesis;2023-10-27;19;24;24;0;24;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+293;totales la ciencia y el arte;2023-06-13;21;24;24;0;24;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+132;Vida Cotidiana 2;2022-06-01;19;24;24;0;24;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+43;Equipo Presencia;2020-12-22;21;23;23;0;23;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+318;erratas proteico;2023-08-24;21;22;22;0;22;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+177;Follow up Brújula pago;2022-09-07;15;21;21;0;21;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+484;Noche de la Gratitud ES;2025-07-25;18;21;21;0;21;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+257;SUSCRIPTORES SIN APERTURA;2023-05-15;18;21;21;0;21;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+312;padres de adolescentes 1 y 2;2023-08-11;20;20;20;0;20;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+308;ronda de hermanos 2 total;2023-07-19;19;20;20;0;20;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+291;Inscriptos la ciencia y el arte;2023-06-07;16;19;19;0;19;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+261;Compradores - 3. Recientes;2023-05-22;18;18;18;0;18;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+53;Contactos de WooCommerce;2021-03-17;13;18;18;0;18;producto o tienda;conservar;lista de la integración de Tiendanube
+168;Intensamente 27 agosto;2022-08-17;16;18;18;0;18;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+363;Intersección de Boletin-PPE;2023-11-15;15;17;17;0;17;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+324;padres de adolescentes 3 y 4;2023-09-11;17;17;17;0;17;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+374;Mails institucionales de Somos Presencia;2023-12-28;6;16;16;0;16;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+464;Pagaron - Dejar Tu Huella en el Mundo;2024-11-29;15;16;16;0;16;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+305;ronda 2;2023-07-10;15;16;16;0;16;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+248;Follow up Volver a Ser Bosque;2023-05-08;15;15;15;0;15;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+194;Follow up Yuimaaru noviembre 11;2022-11-11;12;15;15;0;15;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+196;Link al zoom Diálogo sagrado 2do envío;2022-11-14;15;15;15;0;15;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+166;Link al zoom Yuimaaru 11 agosto;2022-08-09;11;14;14;0;14;evento o retiro pasado;fusionar en «Total»;evento pasado (2022): sus contactos van a Total y la lista se archiva
+461;El arte de gestionar - Jack Smart;2024-10-28;11;13;13;0;13;otra;revisar;no se pudo clasificar por el nombre: preguntar a Adri
+245;inscriptos Ser Bosque;2023-05-02;12;12;12;0;12;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+454;Interesados PVC OCT 2024;2024-09-10;12;12;12;0;12;docentes/Presencia;archivar;otro programa que comparte la cuenta: decidir con Beto si Presencia sigue en Perfit
+364;Intersección de Frases del Dia-PPE;2023-11-15;11;11;11;0;11;frase del día;conservar;"maestra «Frase del día» (la activa: Frases del Dia-activos; las demás, fusionar en esa)"
+543;Facilitadores 2026;2026-10-20;9;9;9;0;9;otra;conservar;lista interna del equipo: unificar en una sola
+353;lista prueba de campaña;2023-11-03;9;9;9;0;9;histórico/copia completa;fusionar en «Total»;"copia o segmento viejo: sus contactos ya están en la base; después archivar"
+485;Noche de la Gratitud US;2025-07-25;6;9;9;0;9;evento o retiro pasado;fusionar en «Total»;evento pasado (2025): sus contactos van a Total y la lista se archiva
+474;"Quienes compraron libro ""Música del Silencio""";2025-02-27;9;9;9;0;9;producto o tienda;fusionar en «Total»;compradores: van a la maestra Total (si se quiere segmentar, un interés, no una lista)
+296;ronda de hermanos;2023-06-17;7;9;9;0;9;evento o retiro pasado;fusionar en «Total»;evento pasado (2023): sus contactos van a Total y la lista se archiva
+228;Equipo Vivir Agradecidos;2023-03-01;6;8;8;0;8;otra;conservar;lista interna del equipo: unificar en una sola
+542;DONANTES bajas OCT/2026;2026-10-20;4;7;7;0;7;campaña de donación;conservar;depuración de Julián (2026): segmento vivo de donantes
+447;Voluntarias retiro 09/2024;2024-08-13;3;4;4;0;4;evento o retiro pasado;fusionar en «Total»;evento pasado (2024): sus contactos van a Total y la lista se archiva
+264;Compradores - 6. No se pueden perder;2023-05-22;2;2;2;0;2;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+260;Compradores - 2. Leales;2023-05-22;1;1;1;0;1;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+259;Compradores - 1. Campeones;2023-05-22;0;0;0;0;0;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+262;Compradores - 4. Alto potencial;2023-05-22;0;0;0;0;0;otra;conservar;segmento automático: lo mantiene Perfit, no se puede borrar
+541;Contactos CustomTriggers;2026-08-13;0;0;0;0;0;producto o tienda;archivar;0 contacto(s): no hace falta una lista

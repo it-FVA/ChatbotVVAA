@@ -1,0 +1,92 @@
+{
+  "id": "rVnn4t858co",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=rVnn4t858co",
+  "titulo": "¿Cómo transformar la sociedad? Jiddu Krishnamurti",
+  "fecha": "2016-05-13",
+  "duracion_seg": 76,
+  "canal": "Vivir Agradecidos",
+  "vistas": 2146,
+  "descripcion": "",
+  "miniatura": "https://i.ytimg.com/vi/rVnn4t858co/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHeA4AC6AKKAgwIABABGFUgZShiMA8=&rs=AOn4CLBeWe5WT4lUqlQUhrEYiE4gEFvTyg",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:44:49",
+  "idioma": "en",
+  "texto": "K: Can I live in this monstrous society, immoral, corrupt and all the rest of it, with complete honesty about myself? Of course you can. So you have to ask, what is society? Right? Is society different from me? Or I am society? I am society, I have created the awful thing, I am part of it. Society is not different from me. Right? So I don't reform the outer circle— social reform, you know, all the political game that is going on. First I put my house in order, my house, deeply my house in order, and then there will be order out there. If you and I, and all of us who are listening, put our house first in order, we have created a new society.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 1331,
+      "fin_ms": 10360,
+      "texto": "K: Can I live in this monstrous society, immoral, corrupt and all the rest of it, with complete honesty about myself?"
+    },
+    {
+      "speaker": "B",
+      "inicio_ms": 11804,
+      "fin_ms": 12971,
+      "texto": "Of course you can."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 16155,
+      "fin_ms": 17977,
+      "texto": "So you have to ask, what is society?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 19041,
+      "fin_ms": 19347,
+      "texto": "Right?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 19943,
+      "fin_ms": 21716,
+      "texto": "Is society different from me?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 24250,
+      "fin_ms": 25405,
+      "texto": "Or I am society?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 27548,
+      "fin_ms": 31980,
+      "texto": "I am society, I have created the awful thing, I am part of it."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 33549,
+      "fin_ms": 35314,
+      "texto": "Society is not different from me."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 38050,
+      "fin_ms": 38323,
+      "texto": "Right?"
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 39383,
+      "fin_ms": 48585,
+      "texto": "So I don't reform the outer circle— social reform, you know, all the political game that is going on."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 50600,
+      "fin_ms": 59016,
+      "texto": "First I put my house in order, my house, deeply my house in order, and then there will be order out there."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 59433,
+      "fin_ms": 66946,
+      "texto": "If you and I, and all of us who are listening, put our house first in order, we have created a new society."
+    }
+  ],
+  "transcript_id": "dd1cac24-d392-4aa9-818d-73976c9bfbd8"
+}

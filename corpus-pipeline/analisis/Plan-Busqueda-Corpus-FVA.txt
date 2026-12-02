@@ -1,0 +1,97 @@
+FUNDACIÓN VIVIR AGRADECIDOS
+Plan de Mejora del Sistema de Búsqueda del Corpus
+Dos equipos, un objetivo · 12 semanas
+El corpus ya existe: 1.400 artículos, 8 libros y el archivo de video, transcriptos y diarizados, con unas 24.000 piezas vectorizadas y un chatbot funcionando. Este plan es sobre lo que sigue: que el sistema no solo encuentre contenido relacionado, sino que encuentre el contenido correcto, con el espíritu del mensaje de Br. David.
+
+EquipoIntegrantes y responsabilidadContenidosAmalia + panel de expertos. Definen qué es una respuesta correcta y con qué categorías se lee el material. No escriben código.TécnicaFranco. Construye e instrumenta. No decide criterios de contenido.
+
+1. El principio de separación
+Este plan tiene un solo riesgo grande, y conviene nombrarlo antes que nada: que cada equipo intente hacer el trabajo del otro.
+Contenidos define QUÉ es correcto. Técnica construye CÓMO se encuentra.Si Franco decide por su cuenta qué distinciones del pensamiento de Br. David importan, el sistema va a ser técnicamente impecable y conceptualmente equivocado. Si el panel de expertos opina sobre modelos de embeddings, se pierde tiempo y no se decide nada.
+La única moneda de cambio entre los dos equipos son artefactos concretos: planillas, listas, definiciones. No conversaciones. Cada punto de sincronización de este plan es la entrega de un archivo, no una reunión de intercambio de ideas.
+Una consecuencia práctica: los dos equipos pueden trabajar en paralelo casi todo el tiempo. Franco no espera a que el panel termine para empezar, y el panel no espera a que Franco tenga nada listo.
+2. Los cuatro objetivos
+#ObjetivoCómo se sabe que se logróO1Poder medir si el sistema mejora o empeoraCada cambio se decide con un número, no con una impresiónO2Encontrar más del material que existeSube el recall: deja de haber contenido invisibleO3Ordenar mejor lo que se encuentraSube el MRR: lo mejor aparece primeroO4Componer piezas, no solo responder preguntasEl sistema devuelve borradores estructurados, no listas
+O4 es el objetivo real. Los tres primeros son condiciones para que sea posible. El chatbot es un subproducto; lo que la Fundación necesita es una máquina que ayude a producir comunicación fiel al mensaje con dos personas.
+
+3. Equipo de Contenidos
+Amalia + panel de expertos
+Este equipo produce cinco artefactos. Ninguno requiere conocimiento técnico. Todos son planillas o documentos.
+C1 · Conjunto dorado de evaluación
+Semanas 1 a 3. Responsable: Amalia, con 2 expertos.
+De 80 a 120 consultas reales, y para cada una, los 3 a 5 pasajes que serían la respuesta correcta.
+• Mitad tipo pregunta ("qué dice Br. David sobre la gratitud en el duelo")
+• Mitad tipo pedido de material ("material para armar un posteo sobre la sorpresa")
+• Incluir consultas difíciles a propósito: distinciones finas, términos ambiguos, nombres propios
+Sin este artefacto no se puede empezar nada. Es la referencia contra la que se mide todo lo demás.
+C2 · Ontología conceptual
+Semanas 2 a 6. Responsable: panel completo, coordinado por Amalia.
+De 40 a 60 conceptos nucleares del pensamiento de Br. David. Para cada uno:
+• Nombre canónico y variantes de uso
+• Definición breve, escrita por el panel
+• Pasajes de referencia donde el concepto aparece con claridad
+• Relaciones con otros conceptos: implica, es prerrequisito de, y sobre todo se distingue de
+La relación "se distingue de" es la pieza más valiosa de todo el plan. Gratefulness y gratitude, esperanza y expectativa, gratitud y pensamiento positivo: para un sistema vectorial esos pares son casi el mismo punto, porque comparten vocabulario. Br. David dedicó buena parte de su obra a separarlos. Si no se explicitan, el sistema los va a confundir siempre.C3 · Vocabulario controlado de metadatos
+Semanas 3 a 5. Responsable: Amalia + 2 expertos.
+Las etiquetas con las que se va a clasificar cada una de las 24.000 piezas. El panel define los valores posibles de cada campo:
+CampoValores a definir por el panelFunción retóricadefinición · relato · práctica · objeción respondida · paradoja · imagen poéticaMomento del arcoStop · Look · Go (el marco propio de Br. David, hoy sin usar)Registroconversacional · contemplativo · teológico · pastoralProfundidadpuerta de entrada · desarrollo · avanzadoProcedenciapalabra directa de Br. David · cita suya dentro de un texto ajeno · comentario de un tercero
+Procedencia es un campo de seguridad, no de organización. Si el sistema devuelve la paráfrasis de un colaborador con el mismo peso que un párrafo del libro, la Fundación termina difundiendo con la firma implícita de Br. David algo que él no dijo. Este campo debe estar siempre visible en la salida y pesar en el ordenamiento.C4 · Calibración y validación de muestras
+Semanas 5 a 9. Responsable: panel completo.
+• Etiquetar a mano unas 300 piezas, que sirven de patrón para la clasificación automática del resto
+• Revisar muestras de lo que clasifique el sistema y corregir criterios
+• Validar los resúmenes de contexto que se generen automáticamente (ver T4)
+Riesgo a atender temprano: si seis expertos etiquetan con criterios distintos, el resultado es ruido con apariencia de dato. Antes de repartir el trabajo, que tres personas etiqueten las mismas 30 piezas por separado y se comparen. Donde no coincidan, el problema es la definición, no la persona: se corrige el vocabulario y recién ahí se escala.C5 · Plantillas de piezas de comunicación
+Semanas 8 a 11. Responsable: Amalia.
+Para cada formato que produce la Fundación —frase del día, carrusel, clip, sección de newsletter— definir qué necesita: un anzuelo, un desarrollo, una imagen, una práctica, un cierre. Esto es lo que le dice al sistema qué buscar en el modo composición.
+
+
+4. Equipo Técnico
+Franco
+T1 · Banco de pruebas
+Semanas 1 a 3. Depende de: C1.
+Un script que corre las consultas del conjunto dorado contra el sistema y reporta recall@10, recall@20 y MRR. Debe poder correrse en un comando y guardar el histórico de cada configuración probada.
+Primera tarea: medir el sistema actual. Ese número es la línea de base contra la que se compara todo.
+T2 · Búsqueda híbrida
+Semanas 3 a 5. No depende de Contenidos.
+• BM25 sobre el mismo corpus (full-text de Postgres con configuración en español, o el motor que ya esté en uso)
+• Fusión con el ranking vectorial mediante RRF
+• Medir contra la línea de base
+Rescata el vocabulario propio de Br. David, que la búsqueda vectorial difumina por diseño.
+T3 · Reranker cross-encoder
+Semanas 4 a 6. No depende de Contenidos.
+Recuperar 50 candidatos y reordenarlos con un modelo que lee consulta y pasaje juntos. Evaluar BGE-reranker-v2-m3 (abierto, multilingüe, corre en infraestructura propia) contra alternativas por API.
+Es la mejora de mayor retorno por hora de trabajo y no requiere re-vectorizar nada.
+T4 · Contextual retrieval y re-indexado
+Semanas 6 a 9. Validación por C4.
+• Generar en batch, para cada pieza, dos o tres líneas de contexto que la sitúen en su obra y su argumento
+• Vectorizar el contexto junto con el fragmento; conservar el fragmento original intacto para mostrarlo
+• Implementar recuperación padre-hijo: indexar fragmentos chicos, devolver la sección completa
+• Benchmarquear modelos de embeddings multilingües contra el conjunto dorado antes de decidir un cambio
+Es la fase más pesada: implica reprocesar las 24.000 piezas.
+T5 · Metadatos y ontología en el sistema
+Semanas 7 a 10. Depende de: C2 y C3.
+• Clasificar automáticamente las 24.000 piezas con el vocabulario de C3, usando las 300 muestras de C4 como referencia
+• Vincular piezas a los conceptos de la ontología
+• Filtros por campo y ponderación por procedencia en el ordenamiento
+• Que la relación "se distingue de" penalice activamente los resultados del concepto contrastado
+T6 · Modo composición
+Semanas 10 a 12. Depende de: C5.
+Una interfaz distinta de la del chatbot. Amalia elige una plantilla y un concepto; el sistema dispara varias recuperaciones con filtros distintos —una buscando relato, otra definición, otra práctica— aplica MMR para forzar diversidad, y devuelve un borrador estructurado con las fuentes y la procedencia en su lugar.
+
+
+5. Puntos de sincronización
+Son los únicos momentos en que los dos equipos se necesitan. Cada uno es la entrega de un artefacto.
+SemanaArtefactoHabilita3Conjunto dorado (C1)Franco mide la línea de base y puede evaluar todo lo que siga5Vocabulario de metadatos (C3)Franco prepara el esquema de datos y la clasificación6Ontología (C2)Franco implementa filtros conceptuales y penalización por contraste7300 piezas etiquetadas (C4)Franco lanza la clasificación automática del corpus completo9Validación de contexto (C4)Se confirma o corrige el re-indexado antes de darlo por bueno11Plantillas de piezas (C5)Franco construye el modo composición
+Reunión conjunta: 45 minutos cada 15 días. Un solo punto de agenda: qué se entregó, qué se midió, qué está bloqueado. Todo lo demás se resuelve dentro de cada equipo.6. Cómo sabemos que funcionó
+1. La línea de base está medida (semana 3). Sin esto no hay proyecto, solo intuiciones.
+2. Recall@20 por encima de 0,85 en el conjunto dorado: prácticamente todo el material relevante aparece.
+3. MRR en subida sostenida después de T2 y T3: lo mejor aparece primero.
+4. Cero confusiones en las distinciones clave. Prueba concreta: consultar "esperanza" no debe devolver pasajes sobre expectativa entre los primeros resultados. Esto se verifica a mano.
+5. Amalia produce una pieza en menos tiempo del que le lleva hoy, y el panel la reconoce como fiel al mensaje. Esta es la prueba final y es cualitativa.
+7. Decisiones abiertas
+1. ¿Quiénes integran el panel y con cuánta dedicación? Sugerido: 4 a 6 personas, con 3 a 5 horas semanales durante las primeras 9 semanas. Es un compromiso real y conviene acordarlo antes de empezar, no sobre la marcha.
+2. ¿Quién coordina el panel? Alguien tiene que resolver desacuerdos de criterio y sostener el calendario. Por defecto, Amalia; pero suma a su carga.
+3. ¿Cuál es la dedicación de Franco? El plan asume trabajo sostenido durante 12 semanas.
+4. ¿Se documenta la ontología en algún lugar público? Tiene valor por sí misma, más allá del buscador.
+
+Una observación final. La ontología conceptual es, en sí misma, un aporte a la obra de Br. David: el mapa explícito de sus distinciones, escrito por gente que lo conoce bien. Aunque el buscador nunca se terminara, ese documento valdría el trabajo.

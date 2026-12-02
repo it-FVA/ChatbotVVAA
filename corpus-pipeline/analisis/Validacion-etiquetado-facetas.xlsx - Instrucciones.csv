@@ -1,0 +1,11 @@
+,Validación del etiquetado automático por faceta
+,
+,Qué es
+,"El sistema vinculó cada fragmento del corpus a una faceta de la taxonomía. Acá tenés, por cada faceta, los 3 fragmentos que el sistema le asignó con más confianza. El trabajo del panel es MIRAR y confirmar: ¿ese fragmento pertenece realmente a esa faceta?"
+,
+,Cómo validar
+,"• En la columna '¿Bien?' marcá: sí / no / dudoso, para cada fragmento."
+,"• Si ves un patrón (una faceta con varios 'no'), anotalo en Comentario: nos dice que hay que ajustar esa faceta o el umbral."
+,• No hace falta revisar las 83 de una: se puede repartir entre el panel o hacer de a tandas.
+,
+,Con esto medimos qué tan bien quedó el etiquetado y dónde corregir. Es el paso de validación (C4) del plan.

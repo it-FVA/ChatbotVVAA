@@ -1,0 +1,488 @@
+{
+  "corpus": "fragmentos_con_taxonomia.jsonl",
+  "fragmentos": 24074,
+  "documentos": 1976,
+  "cobertura": [
+    {
+      "campo": "1. Nombre del archivo / id",
+      "clase": "corpus",
+      "referencia": "documento_id",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "2. Presencia de titulo",
+      "clase": "corpus",
+      "referencia": "titulo",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "3. Titulo (original o propuesto)",
+      "clase": "corpus",
+      "referencia": "titulo",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "4. Estado de publicacion",
+      "clase": "externo",
+      "referencia": "requiere cotejo bibliografico; la metodologia prohibe inferirlo por ausencia",
+      "cubiertos": 0,
+      "total": 1976,
+      "pct": 0.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 0,
+          "total": 1388,
+          "pct": 0.0
+        },
+        "youtube": {
+          "cubiertos": 0,
+          "total": 580,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "campo": "5. Datos bibliograficos",
+      "clase": "externo",
+      "referencia": "solo si figuran explicitos en el documento",
+      "cubiertos": 0,
+      "total": 1976,
+      "pct": 0.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 0,
+          "total": 1388,
+          "pct": 0.0
+        },
+        "youtube": {
+          "cubiertos": 0,
+          "total": 580,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "campo": "6. Cantidad de palabras",
+      "clase": "derivado",
+      "referencia": "palabras",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "7. Genero / tipologia documental",
+      "clase": "corpus",
+      "referencia": "tipo",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "8. Temas / conceptos principales",
+      "clase": "corpus",
+      "referencia": "tema",
+      "cubiertos": 1968,
+      "total": 1976,
+      "pct": 99.6,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1383,
+          "total": 1388,
+          "pct": 99.6
+        },
+        "youtube": {
+          "cubiertos": 577,
+          "total": 580,
+          "pct": 99.5
+        }
+      }
+    },
+    {
+      "campo": "9. Palabras clave",
+      "clase": "humano",
+      "referencia": "la metodologia pide relevancia, no frecuencia",
+      "cubiertos": 0,
+      "total": 1976,
+      "pct": 0.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 0,
+          "total": 1388,
+          "pct": 0.0
+        },
+        "youtube": {
+          "cubiertos": 0,
+          "total": 580,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "campo": "10. Descripcion breve",
+      "clase": "humano",
+      "referencia": "redaccion descriptiva por documento",
+      "cubiertos": 0,
+      "total": 1976,
+      "pct": 0.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 0,
+          "total": 1388,
+          "pct": 0.0
+        },
+        "youtube": {
+          "cubiertos": 0,
+          "total": 580,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "campo": "11. Comentario interpretativo",
+      "clase": "humano",
+      "referencia": "hermeneutico por definicion",
+      "cubiertos": 0,
+      "total": 1976,
+      "pct": 0.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 0,
+          "total": 1388,
+          "pct": 0.0
+        },
+        "youtube": {
+          "cubiertos": 0,
+          "total": 580,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "campo": "12. Fecha de creacion",
+      "clase": "corpus",
+      "referencia": "fecha",
+      "cubiertos": 1968,
+      "total": 1976,
+      "pct": 99.6,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "13. Autores / participantes",
+      "clase": "corpus",
+      "referencia": "autor",
+      "cubiertos": 1004,
+      "total": 1976,
+      "pct": 50.8,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 581,
+          "total": 1388,
+          "pct": 41.9
+        },
+        "youtube": {
+          "cubiertos": 415,
+          "total": 580,
+          "pct": 71.6
+        }
+      }
+    },
+    {
+      "campo": "14. Idioma",
+      "clase": "corpus",
+      "referencia": "idioma",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    },
+    {
+      "campo": "15. Estado del texto",
+      "clase": "externo",
+      "referencia": "completo/borrador/fragmento: se juzga sobre el archivo original, no sobre el fragmento",
+      "cubiertos": 0,
+      "total": 1976,
+      "pct": 0.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 0,
+          "total": 8,
+          "pct": 0.0
+        },
+        "web": {
+          "cubiertos": 0,
+          "total": 1388,
+          "pct": 0.0
+        },
+        "youtube": {
+          "cubiertos": 0,
+          "total": 580,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "campo": "+ Duplicados / versiones",
+      "clase": "derivado",
+      "referencia": "hash",
+      "cubiertos": 1976,
+      "total": 1976,
+      "pct": 100.0,
+      "por_fuente": {
+        "libro": {
+          "cubiertos": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "web": {
+          "cubiertos": 1388,
+          "total": 1388,
+          "pct": 100.0
+        },
+        "youtube": {
+          "cubiertos": 580,
+          "total": 580,
+          "pct": 100.0
+        }
+      }
+    }
+  ],
+  "sin_autor": {
+    "libro": 0,
+    "web": 807,
+    "youtube": 165
+  },
+  "idioma_no_coincide": [
+    {
+      "documento_id": "AmcWq_v9XEM",
+      "fuente": "youtube",
+      "titulo": "El momento presente",
+      "declarado": "en",
+      "detectado": "es",
+      "margen": 0.0911
+    },
+    {
+      "documento_id": "BbAr0_oD_ts",
+      "fuente": "youtube",
+      "titulo": "Vivir agradecidos  Entrevista al Hermano David Steindl Rast",
+      "declarado": "es",
+      "detectado": "en",
+      "margen": 0.2373
+    },
+    {
+      "documento_id": "FLCwSI3K1rM",
+      "fuente": "youtube",
+      "titulo": "Celebración de La Noche de la Gratitud con Brother David Steindl-Rast ",
+      "declarado": "en",
+      "detectado": "es",
+      "margen": 0.2867
+    },
+    {
+      "documento_id": "UlEYfGM0YOE",
+      "fuente": "youtube",
+      "titulo": "Las tres preguntas existenciales",
+      "declarado": "es",
+      "detectado": "en",
+      "margen": 0.0945
+    },
+    {
+      "documento_id": "ZS44QCFs0qU",
+      "fuente": "youtube",
+      "titulo": "Claves para un mundo mejor entrevista a Br. David",
+      "declarado": "es",
+      "detectado": "en",
+      "margen": 0.2381
+    },
+    {
+      "documento_id": "kSVEuagVDy4",
+      "fuente": "youtube",
+      "titulo": "Pertenecemos aquí",
+      "declarado": "es",
+      "detectado": "en",
+      "margen": 0.3491
+    },
+    {
+      "documento_id": "shcAKN1RGnE",
+      "fuente": "youtube",
+      "titulo": "Dios y el problema del mal",
+      "declarado": "es",
+      "detectado": "en",
+      "margen": 0.1127
+    },
+    {
+      "documento_id": "33559",
+      "fuente": "web",
+      "titulo": "Digitalito",
+      "declarado": "es",
+      "detectado": "en",
+      "margen": 0.0309
+    }
+  ],
+  "duplicados_exactos": [
+    [
+      "youtube:3wyugFb_ews",
+      "youtube:5dnsKjk8ykU"
+    ],
+    [
+      "web:37939",
+      "web:35631"
+    ]
+  ]
+}

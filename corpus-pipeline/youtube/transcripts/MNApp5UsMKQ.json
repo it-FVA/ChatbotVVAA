@@ -1,0 +1,128 @@
+{
+  "id": "MNApp5UsMKQ",
+  "tipo": "video",
+  "fuente": "youtube",
+  "url": "https://www.youtube.com/watch?v=MNApp5UsMKQ",
+  "titulo": "Poema \"Esperanza\", de Alexis Valdés",
+  "fecha": "2020-05-20",
+  "duracion_seg": 126,
+  "canal": "Vivir Agradecidos",
+  "vistas": 6561,
+  "descripcion": "A veces atribuido por error a Mario Benedetti, el poema pertenece al autor cubano Alexis Valdés. Escrito hace unos años, hoy cobra vigencia más que nunca. Alimentemos la esperanza de salir de esta crisis transformados en mejores personas.",
+  "miniatura": "https://i.ytimg.com/vi/MNApp5UsMKQ/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AGaAoAC6AKKAgwIABABGGUgUShJMA8=&rs=AOn4CLAbbQB0zzEEPuzqOjA0zKcPiADTBw",
+  "modelo": "universal-3-pro",
+  "fecha_procesado": "2026-08-20T12:00:18",
+  "idioma": "es",
+  "texto": "Cuando la tormenta pase y se amansen los caminos y seamos sobrevivientes de un naufragio colectivo, con el corazón lloroso y el destino bendecido, nos sentiremos dichosos. Tan solo por estar vivos. Y le daremos un abrazo al primer desconocido y alabaremos la suerte de conservar un amigo. Entonces recordaremos todo aquello que perdimos. De una vez aprenderemos todo lo que no aprendimos. Y no tendremos envidia, pues todos habrán sufrido. Y no tendremos desidia, seremos más compasivos. Valdrá más lo que es de todos que lo jamás conseguido. Seremos más generosos y mucho más comprometidos. Entenderemos lo frágil que significa estar vivos. Sudaremos empatía por quien está y quien se ha ido. Extrañaremos al viejo que pedía un peso en el mercado, que no supimos su nombre y siempre estuvo a tu lado. Y quizás el viejo pobre era tu Dios disfrazado. Nunca preguntaste el nombre porque estabas apurado. Y todo será un milagro. Y todo será un legado. Y se respetará la vida, la vida que hemos ganado. Cuando la tormenta pase, te pido, Dios, apenado, que nos devuelvas mejores, como nos habías soñado.",
+  "segmentos": [
+    {
+      "speaker": "A",
+      "inicio_ms": 13656,
+      "fin_ms": 26442,
+      "texto": "Cuando la tormenta pase y se amansen los caminos y seamos sobrevivientes de un naufragio colectivo, con el corazón lloroso y el destino bendecido, nos sentiremos dichosos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 26566,
+      "fin_ms": 28509,
+      "texto": "Tan solo por estar vivos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 28927,
+      "fin_ms": 35850,
+      "texto": "Y le daremos un abrazo al primer desconocido y alabaremos la suerte de conservar un amigo."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 36299,
+      "fin_ms": 39753,
+      "texto": "Entonces recordaremos todo aquello que perdimos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 40058,
+      "fin_ms": 43399,
+      "texto": "De una vez aprenderemos todo lo que no aprendimos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 44009,
+      "fin_ms": 47848,
+      "texto": "Y no tendremos envidia, pues todos habrán sufrido."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 48266,
+      "fin_ms": 51093,
+      "texto": "Y no tendremos desidia, seremos más compasivos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 51542,
+      "fin_ms": 54626,
+      "texto": "Valdrá más lo que es de todos que lo jamás conseguido."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 55077,
+      "fin_ms": 58243,
+      "texto": "Seremos más generosos y mucho más comprometidos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 58727,
+      "fin_ms": 63363,
+      "texto": "Entenderemos lo frágil que significa estar vivos."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 63476,
+      "fin_ms": 68188,
+      "texto": "Sudaremos empatía por quien está y quien se ha ido."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 69059,
+      "fin_ms": 75865,
+      "texto": "Extrañaremos al viejo que pedía un peso en el mercado, que no supimos su nombre y siempre estuvo a tu lado."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 76496,
+      "fin_ms": 79201,
+      "texto": "Y quizás el viejo pobre era tu Dios disfrazado."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 80140,
+      "fin_ms": 82721,
+      "texto": "Nunca preguntaste el nombre porque estabas apurado."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 83476,
+      "fin_ms": 85215,
+      "texto": "Y todo será un milagro."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 85344,
+      "fin_ms": 86891,
+      "texto": "Y todo será un legado."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 87277,
+      "fin_ms": 90531,
+      "texto": "Y se respetará la vida, la vida que hemos ganado."
+    },
+    {
+      "speaker": "A",
+      "inicio_ms": 91316,
+      "fin_ms": 99991,
+      "texto": "Cuando la tormenta pase, te pido, Dios, apenado, que nos devuelvas mejores, como nos habías soñado."
+    }
+  ],
+  "transcript_id": "0e1f20e7-cf27-4b2f-8ddb-edb46f068f27"
+}
