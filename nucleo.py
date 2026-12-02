@@ -768,20 +768,23 @@ def _rerank(consulta, candidatos, n):
     return orden[:n]
 
 
-def buscar(consulta, n=6, excluir=None, fuente=None, autor=None, max_seg=None, rerank=True, idioma=None, solo_david=False):
+def buscar(consulta, n=6, excluir=None, fuente=None, autor=None, max_seg=None, rerank=True, idioma=None, solo_david=False, autores=None):
     """idioma (7/10): 'en' o 'es' trae PRIMERO los fragmentos en ese idioma; si no alcanzan para n,
     completa con el resto. No es un filtro duro: una persona de habla inglesa que pregunta por un tema
     que solo está en español igual recibe material (el system message le avisa el idioma).
     solo_david (13/11): filtro duro por procedencia, solo palabra de Br. David (directa, coautoría, cita o mixta);
-    deja afuera a los facilitadores y los comentarios de terceros firmados como Br. David."""
+    deja afuera a los facilitadores y los comentarios de terceros firmados como Br. David.
+    autores (2/12, Franco; preferencia «popes» del panel del chat): lista de nombres; pasa un fragmento si es palabra de
+    Br. David (siempre entra) o su autor coincide con alguno (_coincide_autor). Vacío o None = sin filtro."""
+    autores = [a for a in (autores or []) if (a or "").strip()] or None
     if idioma:
-        pref = _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david)
+        pref = _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david, autores)
         if len(pref) >= n:
             return pref
         vistos = {r["doc"] for r in pref}
-        resto = [r for r in _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david) if r["doc"] not in vistos]
+        resto = [r for r in _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david, autores) if r["doc"] not in vistos]
         return (pref + resto)[:n]
-    return _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david)
+    return _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david, autores)
 
 
 def _agrupar_por_documento(orden, FRS):
@@ -815,7 +818,7 @@ def _agrupar_por_documento(orden, FRS):
     return list(cabeza) + list(cola)
 
 
-def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david=False):
+def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david=False, autores=None):
     FRS, EMB = cargar()
     excluir = set(excluir or [])
     textos = [consulta]                    # las consultas que entran al embedding, fusionadas por máximo
@@ -880,6 +883,8 @@ def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_d
             continue
         if solo_david and not _es_de_david(f):
             continue
+        if autores and not (_es_de_david(f) or any(_coincide_autor(f.get("autor"), a) for a in autores)):
+            continue                        # (2/12) popes elegidos en el panel: Br. David siempre entra
         if max_seg and f.get("fuente") == "youtube":
             dur = ((f.get("fin_ms") or 0) - (f.get("inicio_ms") or 0)) / 1000
             if dur > max_seg + 5:
@@ -1446,8 +1451,10 @@ def _ejecutar_tool(nombre, args, usuario=None):
                   "articulo": "web", "artículo": "web", "web": "web"}.get(tipo)
         idioma = (args.get("idioma") or "").lower()
         idioma = idioma if idioma in ("es", "en") else None
+        autores = args.get("autores")       # (2/12) lo inyecta api/chat.py desde las preferencias de la persona (popes)
         res = buscar(consulta, n, fuente=fuente, autor=(args.get("autor") or None), max_seg=args.get("max_seg"),
-                     idioma=idioma, solo_david=bool(args.get("solo_david")))
+                     idioma=idioma, solo_david=bool(args.get("solo_david")),
+                     autores=[str(a) for a in autores] if isinstance(autores, (list, tuple)) else None)
         return contexto(res), res
     if nombre == "proponer_publicacion":
         import datetime

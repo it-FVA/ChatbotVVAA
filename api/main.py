@@ -9,12 +9,13 @@ analisis/plan-interfaz-propia-2026-10.md, ahora en docs/analisis/). (La app de S
 """
 import os, json, logging
 from contextlib import asynccontextmanager
+from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel
 
-from . import config, auth, roles as _roles, chat as _chat, campana as _campana
+from . import config, auth, roles as _roles, chat as _chat, campana as _campana, preferencias as _prefs
 
 log = logging.getLogger("api")
 config.cargar()                      # variables de entorno (y secrets.toml en local) ANTES de importar nucleo/db
@@ -117,7 +118,8 @@ class LoginGoogle(BaseModel):
 class Mensaje(BaseModel):
     texto: str
     stream: bool = False
-    solo_david: bool = False      # (13/11) filtro «solo Br. David»: la búsqueda trae solo su palabra
+    solo_david: Optional[bool] = None   # (13/11) filtro «solo Br. David». (2/12) Ahora vive en las preferencias de la persona
+                                        # (GET/PUT /chat/preferencias); si viene acá, pisa la guardada solo para este mensaje.
 
 
 # ---------------- Salud: GET /salud, /salud/servicios y /salud/historial viven en api/salud.py (22/10) ----------------
@@ -230,6 +232,9 @@ def mensaje(cid: str, datos: Mensaje, request: Request, usuario=Depends(auth.usu
         mensajes.append({"role": "user", "content": texto})
     historial = _chat.historial_de(mensajes)
     nota = idioma if idioma != "es" else None
+    prefs = _prefs.de(usuario)                 # (2/12, Franco) las preferencias del panel, aplicadas en cada mensaje
+    if datos.solo_david is not None:
+        prefs["solo_david"] = bool(datos.solo_david)
 
     def _cerrar(fin):
         m = {"role": "assistant", "content": fin["texto"], "mats": fin["mats"], "pieza": fin["pieza"]}
@@ -246,12 +251,12 @@ def mensaje(cid: str, datos: Mensaje, request: Request, usuario=Depends(auth.usu
 
     quiere_sse = datos.stream or "text/event-stream" in (request.headers.get("accept") or "")
     if not quiere_sse:
-        return _cerrar(_chat.responder(historial, nota, usuario, datos.solo_david))
+        return _cerrar(_chat.responder(historial, nota, usuario, prefs=prefs))
 
     def _eventos():
         yield _sse("inicio", {"conversacion_id": conv_id, "titulo": titulo})
         try:
-            for nombre, d in _chat.generar(historial, nota, usuario, datos.solo_david):
+            for nombre, d in _chat.generar(historial, nota, usuario, prefs=prefs):
                 if nombre == "fin":
                     yield _sse("fin", _cerrar(d))
                 else:

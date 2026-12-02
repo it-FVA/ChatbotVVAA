@@ -21,6 +21,7 @@ import json, re, logging
 import nucleo
 import db
 from . import campana as _campana   # (8/11, Beto) modo campaña: Proyecto + un borrador por canal
+from . import preferencias as _prefs   # (2/12, Franco) preferencias del panel del chat, aplicadas en cada mensaje
 
 log = logging.getLogger("api")
 
@@ -126,14 +127,23 @@ def historial_de(mensajes):
             for m in (mensajes or [])]
 
 
-def generar(historial, idioma=None, usuario="", solo_david=False):
+def generar(historial, idioma=None, usuario="", solo_david=False, prefs=None):
     """Generador de eventos (nombre, datos). Réplica de nucleo.responder_con_pieza con la segunda llamada en streaming.
     idioma: 'en'/'de' agrega la nota de cuenta; None o 'es' no.
-    solo_david (13/11): filtro «solo Br. David» prendido por la persona."""
+    solo_david (13/11): filtro «solo Br. David» prendido por la persona (compatibilidad: True pisa la preferencia guardada).
+    prefs (2/12, Franco): las preferencias del panel (api/preferencias.py, ya normalizadas o parciales): un system adicional con lo
+    que no es default, el filtro solo_david / autores (popes) en buscar_material, el canal por defecto y «hashtags nunca» en las piezas."""
+    prefs = _prefs.normalizar(prefs)
+    if solo_david:
+        prefs["solo_david"] = True
+    solo_david = prefs["solo_david"]
     mensajes = [{"role": "system", "content": nucleo.system_msg()}] + [
         {"role": m["role"], "content": m["content"]} for m in historial]
     if idioma in nucleo._NOTA_IDIOMA:
         mensajes.insert(1, {"role": "system", "content": nucleo._NOTA_IDIOMA[idioma]})
+    nota_prefs = _prefs.nota_para_el_modelo(prefs)
+    if nota_prefs:
+        mensajes.insert(1, {"role": "system", "content": nota_prefs})
     if solo_david:
         mensajes.insert(1, {"role": "system", "content": "La persona activó el filtro «solo Br. David»: todo el material que recibas es palabra de Br. David (directa, en coautoría, citada o mezclada con un tercero). No busques facilitadores y, si no hay material, decilo."})
     prev_mats = None
@@ -195,6 +205,17 @@ def generar(historial, idioma=None, usuario="", solo_david=False):
                 args["max_seg"] = dur_hint
             if solo_david:
                 args["solo_david"] = True
+            elif prefs["autores"]:
+                args["autores"] = list(prefs["autores"])     # (2/12) popes elegidos: nucleo.buscar deja pasar a Br. David y a esos
+        elif tc.function.name == "proponer_publicacion":
+            if not (args.get("canal") or "").strip() and prefs["canal_defecto"]:
+                args["canal"] = prefs["canal_defecto"]      # (2/12) la persona no dijo canal: el de su panel
+            if prefs["hashtags"] == "nunca":
+                args["hashtags"] = ""
+        elif tc.function.name == "proponer_campana" and prefs["hashtags"] == "nunca":
+            for p in (args.get("piezas") or []):
+                if isinstance(p, dict):
+                    p["hashtags"] = ""
         yield "estado", {"texto": "buscando" if tc.function.name in ("buscar_material", "analizar_corpus") else "trabajando",
                          "herramienta": tc.function.name}
         with nucleo.como(usuario):      # sin candado: cada persona ejecuta sus herramientas en su propio hilo
@@ -229,10 +250,10 @@ def generar(historial, idioma=None, usuario="", solo_david=False):
     yield "fin", {"texto": texto, "mats": mostrar, "pieza": pieza, "campana": campana, "query": query}
 
 
-def responder(historial, idioma=None, usuario="", solo_david=False):
+def responder(historial, idioma=None, usuario="", solo_david=False, prefs=None):
     """Sin streaming: consume el generador y devuelve lo mismo que nucleo.responder_con_pieza + los eventos."""
     fin = None
-    for nombre, datos in generar(historial, idioma, usuario, solo_david):
+    for nombre, datos in generar(historial, idioma, usuario, solo_david, prefs=prefs):
         if nombre == "fin":
             fin = datos
     return fin or {"texto": "", "mats": [], "pieza": None, "campana": None, "query": ""}

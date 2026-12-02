@@ -14,6 +14,8 @@ Rutas (todas con sesión; la conversación tiene que ser de la persona):
   GET    /publicaciones/modos                      el modo de cada canal y si se puede mandar a aprobación
   POST   /publicaciones/borrador                   = «💾 Guardar borrador» (db.guardar_borrador)
   POST   /publicaciones/a-aprobar                  = «📨 Enviar a aprobación» (db.proponer_publicacion(aprobacion=True))
+  GET    /chat/preferencias                        (2/12, Franco) las preferencias del panel del chat de la persona + las opciones del modal
+  PUT    /chat/preferencias                        dict parcial: valida (400), mezcla con lo guardado, guarda en usuarios.preferencias
 """
 import os, re, logging, unicodedata
 from urllib.parse import quote
@@ -22,7 +24,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 
-from . import auth, roles as _roles
+from . import auth, roles as _roles, preferencias as _prefs
 from .pieza import Pieza, con_hashtags, ZONA_HORARIA     # (3/11) el modelo único de la pieza (también lo usa publicar_rutas)
 import db            # noqa: E402  (api/__init__ pone la raíz del repo en sys.path)
 import publicar      # noqa: E402
@@ -55,6 +57,56 @@ class PedidoRecorte(BaseModel):
     fin_ms: int
     formato: str = "horizontal"     # 'horizontal' | 'vertical'
     titulo: Optional[str] = None
+
+
+# (2/12, Franco) Preferencias del chat: el contrato con la web (claves y valores) está en api/preferencias.py.
+class PreferenciasChat(BaseModel):
+    """Las 10 claves completas, como las devuelve GET y como quedan después de un PUT."""
+    solo_david: bool = False
+    autores: list[str] = []
+    citas: str = "textuales"
+    idioma_citas: str = "original"
+    canal_defecto: str = ""
+    largo: str = "normal"
+    fuentes: str = "siempre"
+    pregunta_final: bool = False
+    hashtags: str = "proponer"
+    modo_campana: bool = False
+
+
+class PreferenciasParciales(BaseModel):
+    """El cuerpo del PUT: cualquiera de las 10 claves; lo que no viene queda como estaba."""
+    solo_david: Optional[bool] = None
+    autores: Optional[list[str]] = None
+    citas: Optional[str] = None
+    idioma_citas: Optional[str] = None
+    canal_defecto: Optional[str] = None
+    largo: Optional[str] = None
+    fuentes: Optional[str] = None
+    pregunta_final: Optional[bool] = None
+    hashtags: Optional[str] = None
+    modo_campana: Optional[bool] = None
+
+
+class Pope(BaseModel):
+    nombre: str
+    fragmentos: int
+
+
+class OpcionesPreferencias(BaseModel):
+    autores: list[Pope]
+    canales: list[str]
+    idiomas_citas: list[str]
+    largos: list[str]
+    citas: list[str]
+    fuentes: list[str]
+    hashtags: list[str]
+    explicaciones: dict[str, str]
+
+
+class RespuestaPreferencias(BaseModel):
+    preferencias: PreferenciasChat
+    opciones: OpcionesPreferencias
 
 
 # ---------------- Helpers ----------------
@@ -245,6 +297,51 @@ def pedir_recorte(datos: PedidoRecorte, usuario=Depends(auth.usuario_actual)):
         raise HTTPException(503, "No pude registrar el pedido.")
     return {"ok": True, "ya": False, "id": r, "estado": "pedido", "url": None,
             "mensaje": "Pedido. En unos minutos aparece «Ver el recorte» en esta tarjeta."}
+
+
+# ---------------- Preferencias del chat (2/12, Franco) ----------------
+def _respuesta_preferencias(guardadas):
+    popes = _prefs.nombres_popes()
+    prefs = _prefs.normalizar(guardadas, autores_validos=popes)      # un pope que ya no llega a 100 fragmentos se descarta sin error
+    return {"preferencias": prefs, "opciones": _prefs.opciones()}
+
+
+@router.get("/chat/preferencias", response_model=RespuestaPreferencias)
+def preferencias(usuario=Depends(auth.usuario_actual)):
+    """Las preferencias de la persona (las 10 claves, completas con los defaults) y las opciones para el panel: popes del corpus,
+    canales, valores permitidos y una explicación por clave. Sin base: los defaults."""
+    try:
+        guardadas = db.preferencias_de(usuario)
+    except Exception as e:
+        log.warning("preferencias de %s: %s", usuario, e)
+        guardadas = {}
+    try:
+        return _respuesta_preferencias(guardadas)
+    except ValueError:        # algo guardado a mano que ya no vale: se muestran los defaults, el próximo PUT lo pisa
+        return _respuesta_preferencias({})
+
+
+@router.put("/chat/preferencias", response_model=RespuestaPreferencias)
+def guardar_preferencias(datos: PreferenciasParciales, usuario=Depends(auth.usuario_actual)):
+    """Dict parcial con cualquiera de las 10 claves: valida (400 con el motivo; «autores» solo nombres de la lista de popes),
+    mezcla con lo guardado, guarda en usuarios.preferencias y devuelve lo mismo que GET."""
+    nuevos = datos.model_dump(exclude_unset=True)
+    try:
+        guardadas = db.preferencias_de(usuario)
+    except Exception as e:
+        raise HTTPException(503, f"No pude leer tus preferencias: {e}")
+    try:
+        _prefs.normalizar(nuevos, autores_validos=_prefs.nombres_popes(), estricto=True)     # valida solo lo que vino
+        prefs = _prefs.normalizar(dict(guardadas, **nuevos), autores_validos=_prefs.nombres_popes())
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    try:
+        fila = db.guardar_preferencias(usuario, prefs)
+    except Exception as e:
+        raise HTTPException(503, f"No pude guardar tus preferencias: {e}")
+    if not fila:
+        raise HTTPException(503, "No pude guardar tus preferencias: tu cuenta no está en la tabla de usuarios (o falta la base de datos).")
+    return {"preferencias": prefs, "opciones": _prefs.opciones()}
 
 
 # ---------------- Pieza propuesta: banco de fotos, borrador, aprobación ----------------

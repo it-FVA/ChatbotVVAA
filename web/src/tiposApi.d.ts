@@ -746,6 +746,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/chat/preferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Preferencias
+         * @description Las preferencias de la persona (las 10 claves, completas con los defaults) y las opciones para el panel: popes del corpus,
+         *     canales, valores permitidos y una explicación por clave. Sin base: los defaults.
+         */
+        get: operations["preferencias_chat_preferencias_get"];
+        /**
+         * Guardar Preferencias
+         * @description Dict parcial con cualquiera de las 10 claves: valida (400 con el motivo; «autores» solo nombres de la lista de popes),
+         *     mezcla con lo guardado, guarda en usuarios.preferencias y devuelve lo mismo que GET.
+         */
+        put: operations["guardar_preferencias_chat_preferencias_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/compartidos-conmigo": {
         parameters: {
             query?: never;
@@ -3088,6 +3114,27 @@ export interface components {
             /** Usuario */
             usuario: string;
         };
+        /** OpcionesPreferencias */
+        OpcionesPreferencias: {
+            /** Autores */
+            autores: components["schemas"]["Pope"][];
+            /** Canales */
+            canales: string[];
+            /** Citas */
+            citas: string[];
+            /** Explicaciones */
+            explicaciones: {
+                [key: string]: string;
+            };
+            /** Fuentes */
+            fuentes: string[];
+            /** Hashtags */
+            hashtags: string[];
+            /** Idiomas Citas */
+            idiomas_citas: string[];
+            /** Largos */
+            largos: string[];
+        };
         /** PedidoRecorte */
         PedidoRecorte: {
             /** Fin Ms */
@@ -3301,6 +3348,95 @@ export interface components {
             /** Ver Url */
             ver_url?: string | null;
         };
+        /** Pope */
+        Pope: {
+            /** Fragmentos */
+            fragmentos: number;
+            /** Nombre */
+            nombre: string;
+        };
+        /**
+         * PreferenciasChat
+         * @description Las 10 claves completas, como las devuelve GET y como quedan después de un PUT.
+         */
+        PreferenciasChat: {
+            /**
+             * Autores
+             * @default []
+             */
+            autores: string[];
+            /**
+             * Canal Defecto
+             * @default
+             */
+            canal_defecto: string;
+            /**
+             * Citas
+             * @default textuales
+             */
+            citas: string;
+            /**
+             * Fuentes
+             * @default siempre
+             */
+            fuentes: string;
+            /**
+             * Hashtags
+             * @default proponer
+             */
+            hashtags: string;
+            /**
+             * Idioma Citas
+             * @default original
+             */
+            idioma_citas: string;
+            /**
+             * Largo
+             * @default normal
+             */
+            largo: string;
+            /**
+             * Modo Campana
+             * @default false
+             */
+            modo_campana: boolean;
+            /**
+             * Pregunta Final
+             * @default false
+             */
+            pregunta_final: boolean;
+            /**
+             * Solo David
+             * @default false
+             */
+            solo_david: boolean;
+        };
+        /**
+         * PreferenciasParciales
+         * @description El cuerpo del PUT: cualquiera de las 10 claves; lo que no viene queda como estaba.
+         */
+        PreferenciasParciales: {
+            /** Autores */
+            autores?: string[] | null;
+            /** Canal Defecto */
+            canal_defecto?: string | null;
+            /** Citas */
+            citas?: string | null;
+            /** Fuentes */
+            fuentes?: string | null;
+            /** Hashtags */
+            hashtags?: string | null;
+            /** Idioma Citas */
+            idioma_citas?: string | null;
+            /** Largo */
+            largo?: string | null;
+            /** Modo Campana */
+            modo_campana?: boolean | null;
+            /** Pregunta Final */
+            pregunta_final?: boolean | null;
+            /** Solo David */
+            solo_david?: boolean | null;
+        };
         /** PrimeraVez */
         PrimeraVez: {
             /** Clave */
@@ -3399,6 +3535,11 @@ export interface components {
         Resolver: {
             /** Respuesta */
             respuesta?: string | null;
+        };
+        /** RespuestaPreferencias */
+        RespuestaPreferencias: {
+            opciones: components["schemas"]["OpcionesPreferencias"];
+            preferencias: components["schemas"]["PreferenciasChat"];
         };
         /** ResultadoCanal */
         ResultadoCanal: {
@@ -3581,11 +3722,8 @@ export interface components {
         };
         /** Mensaje */
         api__main__Mensaje: {
-            /**
-             * Solo David
-             * @default false
-             */
-            solo_david: boolean;
+            /** Solo David */
+            solo_david?: boolean | null;
             /**
              * Stream
              * @default false
@@ -4813,6 +4951,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preferencias_chat_preferencias_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RespuestaPreferencias"];
+                };
+            };
+        };
+    };
+    guardar_preferencias_chat_preferencias_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferenciasParciales"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RespuestaPreferencias"];
                 };
             };
             /** @description Validation Error */

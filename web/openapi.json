@@ -1994,6 +1994,78 @@
     "title": "NuevoUsuario",
     "type": "object"
    },
+   "OpcionesPreferencias": {
+    "properties": {
+     "autores": {
+      "items": {
+       "$ref": "#/components/schemas/Pope"
+      },
+      "title": "Autores",
+      "type": "array"
+     },
+     "canales": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Canales",
+      "type": "array"
+     },
+     "citas": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Citas",
+      "type": "array"
+     },
+     "explicaciones": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Explicaciones",
+      "type": "object"
+     },
+     "fuentes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fuentes",
+      "type": "array"
+     },
+     "hashtags": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Hashtags",
+      "type": "array"
+     },
+     "idiomas_citas": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Idiomas Citas",
+      "type": "array"
+     },
+     "largos": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Largos",
+      "type": "array"
+     }
+    },
+    "required": [
+     "autores",
+     "canales",
+     "idiomas_citas",
+     "largos",
+     "citas",
+     "fuentes",
+     "hashtags",
+     "explicaciones"
+    ],
+    "title": "OpcionesPreferencias",
+    "type": "object"
+   },
    "PedidoRecorte": {
     "properties": {
      "fin_ms": {
@@ -2857,6 +2929,204 @@
     "title": "PiezaCanal",
     "type": "object"
    },
+   "Pope": {
+    "properties": {
+     "fragmentos": {
+      "title": "Fragmentos",
+      "type": "integer"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nombre",
+     "fragmentos"
+    ],
+    "title": "Pope",
+    "type": "object"
+   },
+   "PreferenciasChat": {
+    "description": "Las 10 claves completas, como las devuelve GET y como quedan después de un PUT.",
+    "properties": {
+     "autores": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Autores",
+      "type": "array"
+     },
+     "canal_defecto": {
+      "default": "",
+      "title": "Canal Defecto",
+      "type": "string"
+     },
+     "citas": {
+      "default": "textuales",
+      "title": "Citas",
+      "type": "string"
+     },
+     "fuentes": {
+      "default": "siempre",
+      "title": "Fuentes",
+      "type": "string"
+     },
+     "hashtags": {
+      "default": "proponer",
+      "title": "Hashtags",
+      "type": "string"
+     },
+     "idioma_citas": {
+      "default": "original",
+      "title": "Idioma Citas",
+      "type": "string"
+     },
+     "largo": {
+      "default": "normal",
+      "title": "Largo",
+      "type": "string"
+     },
+     "modo_campana": {
+      "default": false,
+      "title": "Modo Campana",
+      "type": "boolean"
+     },
+     "pregunta_final": {
+      "default": false,
+      "title": "Pregunta Final",
+      "type": "boolean"
+     },
+     "solo_david": {
+      "default": false,
+      "title": "Solo David",
+      "type": "boolean"
+     }
+    },
+    "title": "PreferenciasChat",
+    "type": "object"
+   },
+   "PreferenciasParciales": {
+    "description": "El cuerpo del PUT: cualquiera de las 10 claves; lo que no viene queda como estaba.",
+    "properties": {
+     "autores": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Autores"
+     },
+     "canal_defecto": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canal Defecto"
+     },
+     "citas": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Citas"
+     },
+     "fuentes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fuentes"
+     },
+     "hashtags": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hashtags"
+     },
+     "idioma_citas": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idioma Citas"
+     },
+     "largo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Largo"
+     },
+     "modo_campana": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modo Campana"
+     },
+     "pregunta_final": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pregunta Final"
+     },
+     "solo_david": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Solo David"
+     }
+    },
+    "title": "PreferenciasParciales",
+    "type": "object"
+   },
    "PrimeraVez": {
     "properties": {
      "clave": {
@@ -3133,6 +3403,22 @@
      }
     },
     "title": "Resolver",
+    "type": "object"
+   },
+   "RespuestaPreferencias": {
+    "properties": {
+     "opciones": {
+      "$ref": "#/components/schemas/OpcionesPreferencias"
+     },
+     "preferencias": {
+      "$ref": "#/components/schemas/PreferenciasChat"
+     }
+    },
+    "required": [
+     "preferencias",
+     "opciones"
+    ],
+    "title": "RespuestaPreferencias",
     "type": "object"
    },
    "ResultadoCanal": {
@@ -3687,9 +3973,15 @@
    "api__main__Mensaje": {
     "properties": {
      "solo_david": {
-      "default": false,
-      "title": "Solo David",
-      "type": "boolean"
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Solo David"
      },
      "stream": {
       "default": false,
@@ -5392,6 +5684,68 @@
     "summary": "Subir Al Banco",
     "tags": [
      "publicar"
+    ]
+   }
+  },
+  "/chat/preferencias": {
+   "get": {
+    "description": "Las preferencias de la persona (las 10 claves, completas con los defaults) y las opciones para el panel: popes del corpus,\ncanales, valores permitidos y una explicación por clave. Sin base: los defaults.",
+    "operationId": "preferencias_chat_preferencias_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RespuestaPreferencias"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Preferencias",
+    "tags": [
+     "chat"
+    ]
+   },
+   "put": {
+    "description": "Dict parcial con cualquiera de las 10 claves: valida (400 con el motivo; «autores» solo nombres de la lista de popes),\nmezcla con lo guardado, guarda en usuarios.preferencias y devuelve lo mismo que GET.",
+    "operationId": "guardar_preferencias_chat_preferencias_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreferenciasParciales"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RespuestaPreferencias"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Guardar Preferencias",
+    "tags": [
+     "chat"
     ]
    }
   },

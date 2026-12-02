@@ -51,7 +51,7 @@ def quitar_autorizado(email):
 
 # ---------------- Usuarios (22/10): tabla `usuarios` + registro `usuarios_cambios` (migración usuarios_y_lista_blanca) ----------------
 # Contraseñas: solo el hash (bcrypt, api/cuentas.py). Mientras alguien no esté acá, la API cae en [usuarios] de secrets.
-_USUARIO_COLS = "id,usuario,email,nombre,rol,clave_hash,clave_temporal,activo,creado,actualizado,ultimo_login,creado_por"
+_USUARIO_COLS = "id,usuario,email,nombre,rol,clave_hash,clave_temporal,activo,creado,actualizado,ultimo_login,creado_por,preferencias"
 
 
 def _qu(v):
@@ -103,6 +103,24 @@ def actualizar_usuario(uid, campos):
 
 def borrar_usuario(uid):
     return _db._req("DELETE", f"?id=eq.{urllib.parse.quote(str(uid))}", tabla="usuarios")
+
+
+# ---------------- Preferencias del chat (2/12, Franco): columna jsonb `preferencias`, migración 20261202_1714_preferencias_chat ----------------
+def preferencias_de(usuario):
+    """El jsonb parcial guardado para esa persona ({} si no hay fila, no hay base o nunca guardó). Las claves y los defaults
+    los conoce api/preferencias.py (normalizar); acá se devuelve tal cual está."""
+    fila = _db.usuario_por_nombre(usuario)
+    p = (fila or {}).get("preferencias")
+    return dict(p) if isinstance(p, dict) else {}
+
+
+def guardar_preferencias(usuario, preferencias):
+    """Reemplaza el jsonb entero (la ruta ya mezcló lo nuevo con lo guardado). Devuelve la fila nueva, o None si la persona
+    no está en la tabla (cuenta de Google sin fila) o no hay base."""
+    fila = _db.usuario_por_nombre(usuario)
+    if not fila:
+        return None
+    return _db.actualizar_usuario(fila["id"], {"preferencias": dict(preferencias or {})})
 
 
 def marcar_login(uid):
