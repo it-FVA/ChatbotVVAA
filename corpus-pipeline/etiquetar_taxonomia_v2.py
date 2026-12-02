@@ -15,7 +15,7 @@ Sirve para: (a) ver cuánto material cae en cada tema/faceta -> validar la taxon
 (b) habilitar filtros por tema/faceta en el buscador; (c) base para la ponderación
 por procedencia y las distinciones (paso siguiente).
 
-Correr (una vez), desde la carpeta fva-transcripcion:
+Correr (una vez), desde la carpeta corpus-pipeline:
     (poné tu OPENAI_API_KEY en clave.env, o en el entorno)
     python etiquetar_taxonomia_v2.py
 Para solo verificar que lee bien la taxonomía, sin usar la API:

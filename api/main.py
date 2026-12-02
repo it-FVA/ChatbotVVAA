@@ -5,7 +5,7 @@ Documentación interactiva:                  http://127.0.0.1:8000/docs
 
 Fase 0: login, sesión, chat con streaming y lecturas. Fase 1 (21/10, noche; api/recortes.py): «Mis recortes» con el editor
 visual (editar, borrar, estilo por defecto). No publica ni aprueba todavía (fases 2 y 3 del plan
-analisis/plan-interfaz-propia-2026-10.md, repo fva-transcripcion). (La app de Streamlit se dio de baja el 2/11.)
+analisis/plan-interfaz-propia-2026-10.md, ahora en docs/analisis/). (La app de Streamlit se dio de baja el 2/11.)
 """
 import os, json, logging
 from contextlib import asynccontextmanager

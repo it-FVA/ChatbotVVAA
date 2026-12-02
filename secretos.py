@@ -15,7 +15,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 CARPETA_SECRETOS = os.path.join(os.path.expanduser("~"), ".fva")
 _RUTA_HISTORICA = os.path.join(RAIZ, ".streamlit", "secrets.toml")
 RUTA_DEFECTO = os.path.join(CARPETA_SECRETOS, "secrets.toml") if os.path.exists(os.path.join(CARPETA_SECRETOS, "secrets.toml")) else _RUTA_HISTORICA
-_CLAVE_ENV_HISTORICA = os.path.join(RAIZ, "..", "fva-transcripcion", "clave.env")      # resto del uso desde la terminal (opcional)
+_CLAVE_ENV_HISTORICA = os.path.join(RAIZ, "corpus-pipeline", "clave.env")      # resto del uso desde la terminal (opcional)
 CLAVE_ENV = os.path.join(CARPETA_SECRETOS, "clave.env") if os.path.exists(os.path.join(CARPETA_SECRETOS, "clave.env")) else _CLAVE_ENV_HISTORICA
 
 
@@ -25,7 +25,7 @@ def ruta():
 
 def cargar_al_entorno(avisar=True, clave_env=False):
     """Pone en os.environ los valores simples del archivo de secretos (sin pisar lo ya definido). Devuelve las tablas
-    ([usuarios], [idiomas]…) como dict, y {} si no cargó nada. Con clave_env=True también lee ../fva-transcripcion/clave.env."""
+    ([usuarios], [idiomas]…) como dict, y {} si no cargó nada. Con clave_env=True también lee corpus-pipeline/clave.env."""
     r = ruta()
     tablas = {}
     if r == "-":

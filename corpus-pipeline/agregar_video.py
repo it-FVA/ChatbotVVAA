@@ -198,7 +198,7 @@ def main(argv=None):
     print(f"Costo estimado de embeddings: ≈ {tokens:,} tokens ≈ US${usd:.4f} (estimación; la transcripción con AssemblyAI no se estima)")
     print(f"Backups: corpus/*.backup-{stamp}.*")
     print("\nPasos siguientes:\n"
-          "  1. Copiar corpus/fragmentos.jsonl y corpus/fragmentos_openai.npy a la raíz de ChatbotVVAA.\n"
+          "  1. Copiar corpus/fragmentos.jsonl y corpus/fragmentos_openai.npy a la raíz de ChatbotVVAA (la carpeta de arriba, ..).\n"
           "  2. Allí: python subir_embeddings.py  y después commit + push.")
     return 0 if n_now == n_npy else 1
 

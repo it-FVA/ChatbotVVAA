@@ -1,3 +1,5 @@
+> **Mudanza (2/12/2026):** esto era el repo `fva-transcripcion`. Ahora vive acá, dentro de ChatbotVVAA, con todo su historial. El diario (`HANDOFF.md`) y los análisis (`analisis/`) pasaron a `../docs/`. Los crudos de YouTube (`youtube/crudos/`, 658 MB) y los embeddings siguen fuera de git, en esta carpeta y espejados en Drive.
+
 # FVA — Corpus y archivo (Vivir Agradecidos)
 
 Desde el 5/11/2026 este repo es el **corpus y archivo** de la plataforma. La plataforma (API, web, cola de publicación, chat)

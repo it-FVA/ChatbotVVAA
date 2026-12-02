@@ -1,7 +1,7 @@
 # Métricas (Gestión → «Métricas»): contrato API ↔ web
 
 Pedido de Beto (8/11): «que la app sea el centro de métricas de evolución de campañas». Decisión de Franco (8/11): alternativa E del
-análisis `fva-transcripcion/analisis/analiticas-por-api-2026-11.md`: un panel único con una tarjeta por canal (números por API donde
+análisis `docs/analisis/analiticas-por-api-2026-11.md`: un panel único con una tarjeta por canal (números por API donde
 hay, enlace directo y carga a mano donde no) y un botón «¿Cómo le fue a esta campaña?» que resume con IA. Vive en
 `/aprobacion/metricas` (8/11, Franco: se mudó de Administración a Gestión; `/administracion/metricas` redirige, conservando `?wordpress=…`). La ven los del rol de aprobación y los admins (`yo.rol.aprueba`). **El ítem del menú queda OCULTO** (constante `MOSTRAR_METRICAS = false` en `Aprobacion.tsx`) hasta que
 Franco pida destaparlo; la ruta directa funciona igual.

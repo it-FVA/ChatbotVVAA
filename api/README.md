@@ -7,8 +7,8 @@ Publicar / Mis publicaciones / Aprobación, la Frase del día, el Newsletter, pr
 Administración (Dashboard, Servicios y costos, Salud). La cola de publicación (`procesar_cola.py`) corre aparte en GitHub Actions
 (`.github/workflows/cola.yml`) con los mismos módulos. La app de Streamlit se dio de baja el 2/11/2026.
 
-Plan original de la interfaz propia: `fva-transcripcion/analisis/plan-interfaz-propia-2026-10.md`. Cómo se hizo cada cosa y cuándo:
-`fva-transcripcion/HANDOFF.md`.
+Plan original de la interfaz propia: `docs/analisis/plan-interfaz-propia-2026-10.md`. Cómo se hizo cada cosa y cuándo:
+`docs/HANDOFF.md`.
 
 ## Qué hay
 
@@ -198,7 +198,7 @@ provisorio hasta la herramienta de email nueva. Módulos: `perfit.py` (API de co
 anterior a la hora `frase_mail_inicio`, o ese mismo día de madrugada si esa hora es antes que `frase_hora`: `programar_frases.inicio_mail`) y en `procesar_cola.py`; rutas `GET /frases/mail/estado` y `POST /frases/mail/prueba`.
 Variables (secretas, las pega Franco en Render, en los secrets de GitHub Actions y en local): `PUBLICAR_MAIL`
 (apagado | simulado | real), `PERFIT_API_KEY`, `PERFIT_CUENTA`, `PERFIT_TRIGGER_URL`, `PERFIT_LISTA_FRASE`. Paso a paso,
-incluida la automation que hay que crear en Perfit: `fva-transcripcion/analisis/perfit-frase-del-dia-setup.md`.
+incluida la automation que hay que crear en Perfit: `docs/analisis/perfit-frase-del-dia-setup.md`.
 
 ## Desplegar en Render (API) + Vercel (web) — plan gratuito para probar (21/10)
 

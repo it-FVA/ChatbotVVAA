@@ -22,3 +22,6 @@ clip_url.txt
 api.env
 api.faltantes.env
 pruebas-carrusel/
+
+# análisis con mails (depuración de Perfit): nunca al repo
+docs/analisis/perfit-depuracion-*.csv

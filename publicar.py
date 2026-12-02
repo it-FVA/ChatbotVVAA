@@ -98,8 +98,8 @@ class Config:
         self.yt_token_json = g("YOUTUBE_TOKEN_JSON")
         if not self.yt_token_json:
             for p in (os.path.join(BASE, "youtube_token.json"),
-                      os.path.join(BASE, "fva-transcripcion", "youtube_token.json"),
-                      os.path.join(os.path.dirname(BASE), "fva-transcripcion", "youtube_token.json")):
+                      os.path.join(BASE, "corpus-pipeline", "youtube_token.json"),
+                      os.path.join(os.path.dirname(BASE), "fva-transcripcion", "youtube_token.json")):  # la última es la ubicación histórica
                 if os.path.exists(p):
                     self.yt_token_json = open(p, encoding="utf-8").read()
                     break

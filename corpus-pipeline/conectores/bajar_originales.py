@@ -7,7 +7,7 @@ recortar_clip.py en GitHub Actions.
 Orden: primero Br. David, después el resto por autor. Salta los que ya están. Reintenta una vez con un
 formato más bajo si el primero da 403 (YouTube bloquea algunas variantes). Pausa entre videos.
 
-Uso (desde fva-transcripcion):
+Uso (desde corpus-pipeline):
     python conectores/bajar_originales.py                 # todo lo que falte
     python conectores/bajar_originales.py --max 20        # de a tandas
 Deja un registro en analisis/originales-bajada.log.

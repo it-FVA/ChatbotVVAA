@@ -22,7 +22,7 @@ Frase del día y circuito de aprobación. Desde el 2/11/2026 es **solo la web + 
 ## Correr en local
 1. `pip install -r requirements.txt` (una sola vez) y en `web/`: `npm install`.
 2. Las claves van en `.streamlit/secrets.toml` (nombre histórico; es solo el archivo local de secretos, no se sube) o en
-   `../fva-transcripcion/clave.env`. `api/config.py` y `procesar_cola.py` las cargan al entorno.
+   `corpus-pipeline/clave.env`. `api/config.py` y `procesar_cola.py` las cargan al entorno.
 3. API: `uvicorn api.main:app --reload --port 8000`. Web: `npm run dev` en `web/` (apunta a la API local).
 4. Pruebas (las mismas que corre el CI en cada push): `python -m pytest api/tests -q` desde la raíz; en `web/`: `npx tsc --noEmit -p .`,
    `npm test` (Vitest + Testing Library, la API simulada está en `web/src/pruebas/apiSimulada.ts`) y `npm run build`.
@@ -104,8 +104,8 @@ ni listas de roles en secrets ni en el entorno.
 - Si algún día venciera igual: generar un token nuevo en Meta for Developers, pegarlo en `META_IG_TOKEN` y borrar la clave `meta_ig_token` de `config` (o forzar la renovación).
 
 ## Actualizar el corpus
-El corpus se genera en el proyecto **fva-transcripcion** (transcripción + embeddings). Cuando cambie, copiar
+El corpus se genera en la carpeta **corpus-pipeline/** (hasta el 2/12/2026 era el repo aparte fva-transcripcion) (transcripción + embeddings). Cuando cambie, copiar
 `corpus/fragmentos.jsonl` y `corpus/fragmentos_openai.npy` a este repo → commit + push (Render reconstruye la imagen).
-Para sumar un video nuevo de YouTube: en fva-transcripcion, `python agregar_video.py <id o URL>` (transcribe, corta, embebe y agrega al corpus con backup; `--probar` no escribe). Después copiar los dos archivos, correr acá `python subir_embeddings.py` y pushear.
+Para sumar un video nuevo de YouTube: en corpus-pipeline, `python agregar_video.py <id o URL>` (transcribe, corta, embebe y agrega al corpus con backup; `--probar` no escribe). Después copiar los dos archivos, correr acá `python subir_embeddings.py` y pushear.
 
-El diario de trabajo (decisiones, incidentes, qué se probó) está en `../fva-transcripcion/HANDOFF.md`.
+El diario de trabajo (decisiones, incidentes, qué se probó) está en `docs/HANDOFF.md`.

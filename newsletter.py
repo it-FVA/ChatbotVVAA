@@ -2,7 +2,7 @@
 newsletter.py — Canal Newsletter (15/10). Plantillas del newsletter real de la Fundación, el HTML del
 email (600 px, colores de la marca) y la redacción de los bloques con el bot a partir del corpus.
 
-Formato leído de dos newsletters reales que mandó Julián (fva-transcripcion/analisis/newsletter-formato.md):
+Formato leído de dos newsletters reales que mandó Julián (docs/analisis/newsletter-formato.md):
   - "mensual": cabecera con el mes · reflexión del mes (voz de Br. David) · 3 preguntas · un encuentro
     destacado con botón · agenda del mes (tarjetas) · recursos para profundizar · cierre.
   - "revivi": encuadre de un tema · tres episodios de Ecos (foto, título, presentación, link) · cierre.

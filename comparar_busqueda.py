@@ -103,7 +103,7 @@ def _norm(s):
 
 
 def consultas_dificiles():
-    """Las consultas marcadas 'difícil' en el set dorado del repo fva-transcripcion."""
+    """Las consultas marcadas 'difícil' en el set dorado de la carpeta corpus-pipeline."""
     p = os.path.join(HERE, "herramientas", "set-dorado.csv")
     if not os.path.exists(p):
         print("No encuentro el set dorado; uso las consultas por defecto.")
