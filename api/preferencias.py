@@ -131,7 +131,7 @@ def popes():
         if nucleo._es_de_david(f):
             continue
         a = " ".join((f.get("autor") or "").split())
-        if not a or a == "—":
+        if not a or a == "—" or "institucional" in a.lower():   # (2/12) la voz institucional no es un pope: no se ofrece
             continue
         conteo[a] = conteo.get(a, 0) + 1
     lista = [{"nombre": a, "fragmentos": n} for a, n in conteo.items() if n >= MIN_FRAGMENTOS_POPE]
