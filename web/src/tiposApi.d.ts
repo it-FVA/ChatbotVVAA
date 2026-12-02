@@ -2741,6 +2741,8 @@ export interface components {
             firma?: string | null;
             /** Formato */
             formato?: string | null;
+            /** Hashtags */
+            hashtags?: string | null;
             /** Hora */
             hora?: string | null;
             /** Imagen Busqueda */
@@ -3124,6 +3126,8 @@ export interface components {
             firma?: string | null;
             /** Formato */
             formato?: string | null;
+            /** Hashtags */
+            hashtags?: string | null;
             /** Hora */
             hora?: string | null;
             /** Imagen Busqueda */
@@ -3184,6 +3188,8 @@ export interface components {
             firma?: string | null;
             /** Formato */
             formato?: string | null;
+            /** Hashtags */
+            hashtags?: string | null;
             /** Hora */
             hora?: string | null;
             /** Imagen Busqueda */

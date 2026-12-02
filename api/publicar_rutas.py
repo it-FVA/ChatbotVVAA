@@ -549,7 +549,7 @@ def enviar_a_aprobacion(p: PiezaCompleta, request: Request):
         raise HTTPException(400, f"{CANAL_TXT[canal]} está en modo {r.get(canal, 'apagado')}: no hay a dónde mandar la pieza cuando la aprueben. Guardala como borrador.")
     fecha_iso = _fecha_iso(p.fecha, p.hora)
     nombre = CANALES[canal]
-    texto = p.texto if canal == "wordpress" else cr._texto_plano(p.texto)
+    texto = cr._texto_canal(p, canal)     # (2/12, Julián) en Instagram y Facebook, texto plano + hashtags al final
     avisos = []
     imagen_url = (p.imagen_url or "").strip() or None
     compuesta, diseno = _compuesta_de(p, canal, avisos)
@@ -616,7 +616,7 @@ def enviar(p: Envio, request: Request):
     if modo == "apagado":
         raise HTTPException(400, f"{CANAL_TXT[canal]} está apagado. No se puede hacer nada por este canal.")
     fecha_iso = _fecha_iso(p.fecha, p.hora)
-    texto = p.texto if canal == "wordpress" else cr._texto_plano(p.texto)
+    texto = cr._texto_canal(p, canal)     # (2/12, Julián) en Instagram y Facebook, texto plano + hashtags al final
     titulo = (p.titulo or "").strip()
     avisos = []
     imagen_url = (p.imagen_url or "").strip() or None

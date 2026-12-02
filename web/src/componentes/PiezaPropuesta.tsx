@@ -41,6 +41,7 @@ export default function PiezaPropuesta({ pieza, abierto }: { pieza: Pieza; abier
         texto_imagen: pieza.texto_imagen || null,
         firma: pieza.firma || null,
         imagen_busqueda: pieza.imagen_busqueda || null,
+        hashtags: pieza.hashtags || null, // (2/12, Julián)
       });
       setHecho(r);
       avisar("Borrador guardado.");
@@ -111,6 +112,12 @@ export default function PiezaPropuesta({ pieza, abierto }: { pieza: Pieza; abier
                 <dd>
                   «{pieza.texto_imagen}»{pieza.firma ? ` ${pieza.firma}` : ""}
                 </dd>
+              </div>
+            )}
+            {pieza.hashtags && (canal === "instagram" || canal === "facebook" || !canal) && (
+              <div>
+                <dt>Hashtags</dt>
+                <dd className="suave">{pieza.hashtags}</dd>
               </div>
             )}
             {pieza.imagen_busqueda && (

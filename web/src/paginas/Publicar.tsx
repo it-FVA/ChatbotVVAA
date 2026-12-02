@@ -15,7 +15,7 @@ import { apiChat } from "../apiChat";
 import { apiPublicar } from "../apiPublicar";
 import type { FotoBanco, Pieza } from "../tiposChat";
 import { NOMBRE_TIPO_INSTAGRAM, tipoInstagram, tipoInstagramValido, type FotoDiseno, type OpcionesPublicar, type PiezaForm, type RespuestaAprobacion, type RespuestaEnvio, type TipoInstagram } from "../tiposPublicar";
-import { aviso as textoAviso, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio } from "../util/publicar";
+import { aviso as textoAviso, conHashtags, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio } from "../util/publicar";
 import VistaPrevia, { type DatosPrevia } from "../componentes/VistaPrevia";
 import { Icono } from "../componentes/Iconos";
 import { AvisoBanco, Hueso } from "../componentes/Comunes";
@@ -68,7 +68,7 @@ definirAyuda("disenar", {
   pasos: [
     { id: "canal", texto: "El canal se elige en la barra.", titulo: "Canal" },
     { id: "presencia", texto: "Acá ves si otra persona mira o edita esta pieza.", titulo: "Quién más está acá" },
-    { id: "texto", texto: "Cargá título y texto." },
+    { id: "texto", texto: "Título, texto y hashtags." },
     { id: "foto", texto: "Elegí foto (banco, compu o link), varias fotos (carrusel) o video (recorte o propio)." },
     { id: "cuando", texto: "Elegí cuándo sale y «Enviar a aprobación», o «Guardar borrador» para seguir luego." },
     { id: "previa", texto: "Mirá la vista previa." },
@@ -264,6 +264,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const info = canal ? op.canales[canal] : null;
   const modo = info?.modo ?? "apagado";
   const esRed = canal === "instagram" || canal === "facebook";
+  // (2/12, Julián) el campo Hashtags se ve en redes (o sin canal elegido) y nunca en una historia (no lleva caption)
+  const llevaHashtags = (esRed || !canal) && !esHistoria;
+  const largoCaption = esRed ? conHashtags(f.texto, f.hashtags, canal).length : f.texto.length;
   const conVideo = !!f.video_url;
   // (5/11, Franco) carrusel: solo en posteo de Instagram y en Facebook. Mientras se arma, `imagenes` es la lista y `imagen_url` la portada.
   const permiteCarrusel = canal === "facebook" || tipoIG === "posteo";
@@ -476,6 +479,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       canal,
       titulo: f.titulo,
       texto: f.texto,
+      hashtags: esRed ? f.hashtags : null, // (2/12, Julián)
       imagenSrc: conVideo ? null : enVarias ? fotoVista(0) ?? null : seCompone && compuesta ? compuesta : f.imagen_url,
       videoUrl: f.video_url,
       imagenes: enVarias && nFotos >= MIN_FOTOS ? lista.map((_, k) => fotoVista(k)) : null,
@@ -702,9 +706,17 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
               Texto de la pieza <span className="suave">{esRed ? "(el caption)" : canal === "youtube" ? "(la descripción del video)" : canal === "wordpress" ? "(el cuerpo; se puede usar HTML simple o markdown)" : ""}</span>
               <textarea value={f.texto} onChange={(e) => set("texto", e.target.value)} rows={9} placeholder="Escribí la pieza o pedísela al bot en el chat." />
               <span className="suave chico pub-contador">
-                {f.texto.length} caracteres{esRed && f.texto.length > 2200 ? " · Instagram corta el caption en 2200" : ""}
+                {largoCaption} caracteres{esRed && f.hashtags.trim() ? " (texto + hashtags)" : ""}{esRed && largoCaption > 2200 ? " · Instagram corta el caption en 2200" : ""}
               </span>
             </label>
+            )}
+            {/* (2/12, pedido de Julián) Hashtags aparte: la API los pone al final del caption en Instagram y Facebook. No en WordPress ni WhatsApp. */}
+            {llevaHashtags && (
+              <label>
+                Hashtags <span className="suave">(opcional)</span>
+                <input value={f.hashtags} onChange={(e) => set("hashtags", e.target.value)} maxLength={300} placeholder="#Gratitud #VivirAgradecidos" />
+                <span className="suave chico">Van al final del texto en Instagram y Facebook, en un párrafo aparte. Si falta el #, se agrega solo.</span>
+              </label>
             )}
             <div className="acciones">
               <button type="button" className="boton primario" onClick={() => setPaso(2)} disabled={!canal}>

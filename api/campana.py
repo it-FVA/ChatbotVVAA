@@ -41,7 +41,8 @@ def _formato_foto(canal, formato):
 def _pieza_normal(canal, p):
     """(titulo, texto, dict `pieza` del borrador) de una pieza de Instagram, Facebook, YouTube o blogpost."""
     pieza = Pieza(canal=canal, titulo=p["titulo"], texto=p["texto"], texto_imagen=p.get("texto_imagen") or None,
-                  firma=p.get("firma") or None, formato=_formato_foto(canal, p.get("formato")))
+                  firma=p.get("firma") or None, formato=_formato_foto(canal, p.get("formato")),
+                  hashtags=(p.get("hashtags") or None) if canal in ("instagram", "facebook") else None)     # (2/12, Julián)
     return p["titulo"], p["texto"], pieza.a_borrador(canal, None)
 
 

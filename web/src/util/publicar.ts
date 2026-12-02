@@ -16,18 +16,44 @@ export function aviso(info: CanalOpcion, fechaIso: string | null): string {
   return (fechaIso ? info.aviso_con_fecha : info.aviso_sin_fecha).replace("{cuando}", cuando);
 }
 
-/** Texto plano: para redes, saca markdown y links (la API lo vuelve a aplicar al enviar). */
+/** Texto plano: para redes, saca markdown y links (la API lo vuelve a aplicar al enviar: api/chat_rutas._texto_plano, misma regla).
+ *  (2/12, Julián) Un título markdown exige un espacio después de los #: «#Gratitud» al inicio de un renglón es un hashtag y queda;
+ *  las itálicas con _ no tocan un hashtag con guion bajo («#frase_del_dia»). */
 export function textoPlano(t: string): string {
   return (t || "")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1")
     .replace(/https?:\/\/\S+/g, "")
-    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
     .replace(/^\s*>\s?/gm, "")
     .replace(/\*\*(.+?)\*\*/g, "$1")
-    .replace(/(^|[^\w])[_*](.+?)[_*](?!\w)/g, "$1$2")
+    .replace(/(^|[^\w#])[_*](.+?)[_*](?!\w)/g, "$1$2")
     .replace(/^\s*[-*]\s+/gm, "• ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+/** (2/12, Julián) Los hashtags como los guarda la API: cada palabra con # delante, separadas por un espacio, sin repetidas ni vacías. */
+export function hashtagsNormales(hashtags: string | null | undefined): string[] {
+  const vistos = new Set<string>();
+  const salida: string[] = [];
+  for (const palabra of (hashtags || "").split(/[\s,]+/)) {
+    const p = palabra.replace(/^#+/, "");
+    if (!p || vistos.has(p.toLowerCase())) continue;
+    vistos.add(p.toLowerCase());
+    salida.push("#" + p);
+  }
+  return salida;
+}
+
+/** (2/12, Julián) El caption como sale en Instagram y Facebook: el texto y los hashtags al final, en un párrafo aparte (= api/pieza.con_hashtags).
+ *  Si el texto ya termina con esos mismos hashtags (una fila guardada ya unida) no se repiten. En los demás canales, solo el texto. */
+export function conHashtags(texto: string, hashtags: string | null | undefined, canal: string): string {
+  const t = (texto || "").trimEnd();
+  const tags = hashtagsNormales(hashtags);
+  if (!tags.length || (canal !== "instagram" && canal !== "facebook")) return t;
+  const ultimas = t ? t.split(/\s+/).slice(-tags.length) : [];
+  if (ultimas.length === tags.length && ultimas.every((p) => p.startsWith("#")) && hashtagsNormales(ultimas.join(" ")).join(" ").toLowerCase() === tags.join(" ").toLowerCase()) return t;
+  return t ? t + "\n\n" + tags.join(" ") : tags.join(" ");
 }
 
 export function formularioVacio(op?: OpcionesPublicar | null): PiezaForm {
@@ -35,6 +61,7 @@ export function formularioVacio(op?: OpcionesPublicar | null): PiezaForm {
     canal: "",
     titulo: "",
     texto: "",
+    hashtags: "",
     imagen_url: null,
     imagenes: null,
     imagenes_diseno: null,
@@ -73,6 +100,7 @@ export function desdeGuardada(g: PiezaGuardada, op: OpcionesPublicar | null): Pi
     canal,
     titulo: g.titulo || "",
     texto: g.texto || "",
+    hashtags: g.hashtags || "",
     imagen_url: g.imagen_url || null,
     imagenes: g.imagenes?.length ? g.imagenes : null,
     imagenes_diseno: g.imagenes?.length && g.imagenes_diseno?.length ? g.imagenes_diseno.map((d) => ({ url: d.url ?? "", texto: d.texto ?? null, compuesta: d.compuesta ?? true, firma: d.firma ?? null, logo: d.logo ?? null })) : null,
@@ -106,6 +134,7 @@ export function desdePropuesta(p: Pieza, op: OpcionesPublicar | null): PiezaForm
     canal,
     titulo: p.titulo || "",
     texto: p.texto || "",
+    hashtags: p.hashtags || "",
     imagen_busqueda: p.imagen_busqueda || "",
     texto_imagen: p.texto_imagen || "",
     firma: p.firma || base.firma,

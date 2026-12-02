@@ -58,6 +58,7 @@ export interface PiezaForm {
   canal: string; // clave del canal ('' = sin elegir); los válidos son los de OpcionesPublicar.canales
   titulo: string;
   texto: string;
+  hashtags: string; // (2/12, Julián) «#Gratitud #Vivir»: van al final del texto en Instagram y Facebook (la API los une al mandar)
   imagen_url: string | null;
   imagenes: string[] | null; // (5/11, Franco) carrusel: de 2 a 10 URLs https en orden; imagen_url es la primera (portada)
   imagenes_diseno: FotoDiseno[] | null; // (18/11, Franco) por foto del carrusel: frase propia / sin frase / tal cual (emparejado por url)

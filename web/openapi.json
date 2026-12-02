@@ -911,6 +911,17 @@
       ],
       "title": "Formato"
      },
+     "hashtags": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hashtags"
+     },
      "hora": {
       "anyOf": [
        {
@@ -2096,6 +2107,17 @@
       ],
       "title": "Formato"
      },
+     "hashtags": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hashtags"
+     },
      "hora": {
       "anyOf": [
        {
@@ -2349,6 +2371,17 @@
        }
       ],
       "title": "Formato"
+     },
+     "hashtags": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hashtags"
      },
      "hora": {
       "anyOf": [

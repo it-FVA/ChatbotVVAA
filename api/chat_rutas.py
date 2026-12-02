@@ -23,7 +23,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 
 from . import auth, roles as _roles
-from .pieza import Pieza, ZONA_HORARIA     # (3/11) el modelo único de la pieza (también lo usa publicar_rutas)
+from .pieza import Pieza, con_hashtags, ZONA_HORARIA     # (3/11) el modelo único de la pieza (también lo usa publicar_rutas)
 import db            # noqa: E402  (api/__init__ pone la raíz del repo en sys.path)
 import publicar      # noqa: E402
 import documentos    # noqa: E402
@@ -68,16 +68,26 @@ def _conversacion(cid, usuario):
 
 
 def _texto_plano(t):
-    """Copia: para redes, saca markdown y links, deja texto pegable."""
+    """Copia: para redes, saca markdown y links, deja texto pegable. Misma regla que `textoPlano` en web/src/util/publicar.ts.
+    (2/12, Julián) Un título markdown exige un espacio después de los #: un renglón que empieza con «#Gratitud» es un hashtag y queda;
+    las itálicas con _ no tocan un hashtag con guion bajo («#frase_del_dia»)."""
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1", t or "")
     t = re.sub(r"https?://\S+", "", t)
-    t = re.sub(r"^\s{0,3}#{1,6}\s*", "", t, flags=re.M)
+    t = re.sub(r"^\s{0,3}#{1,6}\s+", "", t, flags=re.M)
     t = re.sub(r"^\s*>\s?", "", t, flags=re.M)
     t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
-    t = re.sub(r"(?<!\w)[_*](.+?)[_*](?!\w)", r"\1", t)
+    t = re.sub(r"(?<![\w#])[_*](.+?)[_*](?!\w)", r"\1", t)
     t = re.sub(r"^\s*[-*]\s+", "• ", t, flags=re.M)
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t.strip()
+
+
+def _texto_canal(p: Pieza, canal):
+    """(2/12, Julián) El texto que se guarda para la cola: WordPress tal cual (markdown/HTML); redes en texto plano y, en Instagram
+    y Facebook, con los hashtags de la pieza al final (pieza.con_hashtags, que no los repite si ya estaban)."""
+    if canal == "wordpress":
+        return p.texto
+    return con_hashtags(_texto_plano(p.texto), p.hashtags, canal)
 
 
 def _fecha_iso(p: Pieza):
@@ -320,7 +330,7 @@ def enviar_a_aprobacion(p: Pieza, s=Depends(auth.sesion)):
             raise HTTPException(400, f"YouTube está en modo {r.get('youtube', 'apagado')}: no hay a dónde mandar el video cuando lo aprueben. Guardalo como borrador.")
         raise HTTPException(400, f"{CANALES[canal]} está en modo {r.get(canal, 'apagado')}: no hay a dónde mandar la pieza cuando la aprueben. Guardala como borrador.")
     fecha_iso = _fecha_iso(p)
-    texto = p.texto if canal == "wordpress" else _texto_plano(p.texto)
+    texto = _texto_canal(p, canal)     # (2/12, Julián) en redes, texto plano + hashtags al final
     imagen_url = (p.imagen_url or "").strip() or None
     try:
         pid = db.proponer_publicacion(usuario, canal, r.get(canal), p.titulo or "", texto, imagen_url,

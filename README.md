@@ -54,6 +54,8 @@ Instagram en el menú son tres entradas (Posteo, Reel, Historia): `?canal=instag
 2. `python api/generar_openapi.py` y `npm run tipos` en `web/` (los tipos TS salen del OpenAPI; `apiPublicar.cuerpo()` deja de compilar
    hasta que el formulario lo mande).
 3. El control en `web/src/paginas/Publicar.tsx` (y `PiezaForm` en `tiposPublicar.ts`) y, si se ve, `componentes/VistaPrevia.tsx`.
+   (Hecho así el 2/12 con `hashtags`, pedido de Julián: se normalizan en `Pieza` y `api/chat_rutas._texto_canal` los suma al final del
+   texto que va a la cola solo en Instagram y Facebook; en la web `util/publicar.conHashtags` hace lo mismo para la vista previa y «Copiar el texto».)
 
 **Una solapa en el detalle del día de Frase del día**:
 1. `web/src/paginas/frase/solapas/<Nombre>.tsx`: un componente con `PropsSolapa` (la frase, el día, `correr`, `ocupado`).
