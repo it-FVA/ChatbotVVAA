@@ -5,8 +5,8 @@ Sirve para correr la app en la nube (Streamlit) sin el modelo local pesado.
 - NO toca tu archivo actual (fragmentos_vectores.npy queda igual).
 - Crea uno nuevo: corpus/fragmentos_openai.npy
 
-Cómo correrlo (una sola vez):
-    cd C:\\Users\\Franco\\Downloads\\fva-transcripcion
+CÃ³mo correrlo (una sola vez):
+    cd C:\\Users\\Franco\\Documents\\GitHub\\ChatbotVVAA\\corpus-pipeline
     python reembed_openai.py
 
 La API key la lee sola de app/clave.env (o de la variable OPENAI_API_KEY).
@@ -17,7 +17,7 @@ import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
-# --- leer la API key de app/clave.env si no está en el entorno ---
+# --- leer la API key de app/clave.env si no estÃ¡ en el entorno ---
 def _cargar_env(path):
     if os.path.exists(path):
         for ln in open(path, encoding="utf-8"):
@@ -66,6 +66,6 @@ for i in range(0, len(textos), B):
     print(f"  {min(i + B, len(textos))}/{len(textos)}")
 
 arr = np.array(vecs, dtype="float32")
-arr = arr / (np.linalg.norm(arr, axis=1, keepdims=True) + 1e-9)   # normalizado para búsqueda por coseno
+arr = arr / (np.linalg.norm(arr, axis=1, keepdims=True) + 1e-9)   # normalizado para bÃºsqueda por coseno
 np.save(OUT, arr)
 print(f"\nListo: {arr.shape} guardado en {OUT}")
