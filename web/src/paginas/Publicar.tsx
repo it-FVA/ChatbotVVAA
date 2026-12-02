@@ -42,7 +42,7 @@ const AYUDA_INSTAGRAM: Record<TipoInstagram, string> = {
 
 /** El `?tipo=` del menú se traduce a lo que ya existe en la pieza (formato, vfmt y si hay video): `tipo` no es un campo nuevo. */
 function aplicarTipo(x: PiezaForm, t: TipoInstagram): PiezaForm {
-  if (t === "posteo") return { ...x, video_url: null, video_formato: null, vfmt: "reel", formato: x.formato === "vertical" ? "vertical" : "cuadrado" };
+  if (t === "posteo") return { ...x, video_url: null, video_formato: null, vfmt: "reel", formato: x.formato === "vertical" || x.formato === "retrato" ? x.formato : "cuadrado" };
   if (t === "reel") return { ...x, formato: "vertical", vfmt: "reel" };
   return x.video_url ? { ...x, vfmt: "historia", formato: "historia" } : { ...x, formato: "historia", vfmt: "reel" };
 }
@@ -917,9 +917,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                           <label>
                             Formato
                             <select value={f.formato} onChange={(e) => set("formato", e.target.value)}>
-                              {Object.entries(op.formatos).filter(([k]) => (canal !== "instagram" && !enVarias) || k === "cuadrado" || k === "vertical").map(([k, [w, h]]) => (
+                              {Object.entries(op.formatos).filter(([k]) => (canal !== "instagram" && !enVarias) || k === "cuadrado" || k === "vertical" || k === "retrato").map(([k, [w, h]]) => (
                                 <option key={k} value={k}>
-                                  {k} ({w}×{h})
+                                  {k} ({w}×{h}){k === "retrato" ? ", nuevo posteo de Instagram" : ""}
                                 </option>
                               ))}
                             </select>

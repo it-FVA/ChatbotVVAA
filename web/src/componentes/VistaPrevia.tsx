@@ -88,7 +88,7 @@ function Caption({ texto, cuenta, limite = 125 }: { texto: string; cuenta?: stri
 }
 
 function Instagram({ d }: { d: DatosPrevia }) {
-  const ratio = d.videoUrl ? (d.videoFormato === "vertical" ? "9 / 16" : "16 / 9") : d.formato === "vertical" ? "4 / 5" : "1 / 1";
+  const ratio = d.videoUrl ? (d.videoFormato === "vertical" ? "9 / 16" : "16 / 9") : d.formato === "vertical" ? "4 / 5" : d.formato === "retrato" ? "3 / 4" : "1 / 1";
   return (
     <div className="ig">
       <div className="ig-cabecera">
@@ -130,7 +130,7 @@ function Historia({ d }: { d: DatosPrevia }) {
 }
 
 function Facebook({ d }: { d: DatosPrevia }) {
-  const ratio = d.videoUrl ? (d.videoFormato === "vertical" ? "9 / 16" : "16 / 9") : d.formato === "vertical" ? "4 / 5" : d.formato === "historia" ? "9 / 16" : "1 / 1";
+  const ratio = d.videoUrl ? (d.videoFormato === "vertical" ? "9 / 16" : "16 / 9") : d.formato === "vertical" ? "4 / 5" : d.formato === "retrato" ? "3 / 4" : d.formato === "historia" ? "9 / 16" : "1 / 1";
   return (
     <div className="fb">
       <div className="fb-cabecera">

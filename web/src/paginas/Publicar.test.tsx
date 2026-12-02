@@ -46,7 +46,7 @@ const OPCIONES: OpcionesPublicar = {
   pesos: ["Normal"],
   posiciones: ["Centro"],
   alineaciones: ["Centro"],
-  formatos: { cuadrado: [1080, 1080], vertical: [1080, 1350], historia: [1080, 1920] },
+  formatos: { cuadrado: [1080, 1080], vertical: [1080, 1350], retrato: [1080, 1440], historia: [1080, 1920] },
   formato_por_canal: { facebook: "cuadrado", instagram: "cuadrado" },
   firma_defecto: "Vivir Agradecidos",
   zona: "America/Argentina/Buenos_Aires",

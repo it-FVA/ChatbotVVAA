@@ -10,7 +10,7 @@ Uso:
     jpg_bytes = componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado")
 
 `foto` puede ser bytes, una ruta o una URL http(s). `formato`: "cuadrado" (1080×1080, IG/FB),
-"vertical" (1080×1350, feed IG) o "historia" (1080×1920). Devuelve bytes JPEG.
+"vertical" (1080×1350, feed IG), "retrato" (1080×1440, 3:4, el nuevo del feed) o "historia" (1080×1920). Devuelve bytes JPEG.
 
 Cómo compone: recorta la foto para cubrir el lienzo (sin deformar), oscurece con un degradado suave
 para que el texto blanco se lea sobre cualquier fondo, elige el tamaño de letra más grande con el
@@ -32,6 +32,7 @@ FUENTES = os.path.join(AQUI, "fuentes")
 FORMATOS = {
     "cuadrado": (1080, 1080),
     "vertical": (1080, 1350),
+    "retrato": (1080, 1440),     # (2/12, pedido de Julián) 3:4, el formato nuevo de posteo de Instagram
     "historia": (1080, 1920),
 }
 # nombre visible → (archivo de la cita, archivo de la firma en cursiva)
@@ -218,7 +219,7 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         img.save(salida, format="JPEG", quality=calidad, optimize=True)
         return salida.getvalue()
     f_cita, lineas, inter = _ajustar(texto, draw, ancho_caja, alto_caja, f_cita_nombre, peso=wght)
-    f_firma = _fuente(f_firma_nombre, max(int(f_cita.size * 0.55), 26), 400)
+    f_firma = _fuente(f_firma_nombre, max(int(f_cita.size * 0.72), 34), 400)   # (2/12, Julián) firma más grande: era 0.55 / 26
 
     alto_texto = inter * len(lineas)
     sep_firma = int(inter * 0.9) if firma else 0

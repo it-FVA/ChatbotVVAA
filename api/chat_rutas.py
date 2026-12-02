@@ -246,7 +246,7 @@ def banco(consulta: str = "", formato: str = "", n: int = 6, usuario=Depends(aut
     banco-fva) y, si no hay nada para la consulta, devuelve las últimas del banco, nunca la biblioteca entera."""
     n = max(1, min(int(n or 6), 12))
     consulta = (consulta or "").strip()
-    formato = formato if formato in ("cuadrado", "vertical", "historia") else None
+    formato = formato if formato in ("cuadrado", "vertical", "retrato", "historia") else None
     try:
         cfg = publicar.Config(os.environ)
         try:   # (5/11) «Buscar solo en el banco» (Configuración → Banco de imágenes): solo lo que subió banco.py desde Drive
@@ -254,7 +254,7 @@ def banco(consulta: str = "", formato: str = "", n: int = 6, usuario=Depends(aut
         except Exception:
             solo_banco = False
         if solo_banco:
-            fmt = {"historia": "vertical"}.get(formato, formato)       # el banco usa cuadrado / vertical / horizontal
+            fmt = {"historia": "vertical", "retrato": "vertical"}.get(formato, formato)       # el banco usa cuadrado / vertical / horizontal
             res = publicar.buscar_imagenes_banco(cfg, consulta, n=n, solo_banco=True, formato=fmt) if consulta else []
             if not res and fmt:    # sin nada para la consulta: las últimas del banco de ese formato, y si no, las últimas del banco
                 res = publicar.buscar_imagenes_banco(cfg, "", n=n, solo_banco=True, formato=fmt)

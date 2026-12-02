@@ -143,7 +143,7 @@ export default function PiezaVer() {
       </Cabecera>
 
       <div className="pieza-ver-grilla">
-        <div className={"pieza-ver-medio" + (p.formato === "historia" || p.formato === "vertical" || p.formato === "reel" ? " vertical" : "")}>
+        <div className={"pieza-ver-medio" + (p.formato === "historia" || p.formato === "vertical" || p.formato === "retrato" || p.formato === "reel" ? " vertical" : "")}>
           {p.video_url ? (
             <video src={p.video_url} controls playsInline preload="metadata" />
           ) : (p.imagenes?.length ?? 0) >= 2 ? (

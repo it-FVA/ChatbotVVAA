@@ -89,7 +89,7 @@ class Pieza(BaseModel):
             raise HTTPException(400, "Las fotos del carrusel tienen que ser direcciones https.")
         self.imagenes = lista
         self.imagen_url = lista[0]
-        if self.formato not in ("cuadrado", "vertical"):
+        if self.formato not in ("cuadrado", "vertical", "retrato"):
             self.formato = None          # el default del canal (publicar_rutas.FORMATO_POR_CANAL); Instagram recorta todas al de la primera
         por_url = {d.url: d for d in (self.imagenes_diseno or []) if d.url}
         previos = list(self.imagenes_diseno or [])
