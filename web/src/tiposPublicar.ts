@@ -47,6 +47,7 @@ export interface FotoDiseno {
   texto: string | null;
   compuesta: boolean;
   firma: string | null; // (26/11, Julián) null = la firma de la pieza, "" = sin firma, otra = la firma propia de esta foto
+  logo: string | null; // (2/12, Julián) null = el logo de la pieza, "Sin logo" = esta foto sin logo
 }
 
 /** El estado del formulario de Publicar (= los campos de PiezaApi, con strings en vez de null para los controles).

@@ -1298,6 +1298,17 @@
       ],
       "title": "Firma"
      },
+     "logo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo"
+     },
      "texto": {
       "anyOf": [
        {

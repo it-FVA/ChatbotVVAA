@@ -278,7 +278,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const seCompone = esRed && !conVideo && !enVarias && !!f.imagen_url && (conFrase || conLogo) && f.usar_compuesta;
   // (18/11, Franco) carrusel con composición: la misma frase, firma y logo para todas las fotos, y por foto se puede cambiar la frase,
   // sacarla (queda el logo) o dejar la foto tal cual. Cada foto se compone en la API (POST /publicar/componer), de a una.
-  const disenoDe = (url: string): FotoDiseno => f.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null };
+  const disenoDe = (url: string): FotoDiseno => f.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null };
+  // (2/12, Julián) logo por foto: null = el de la pieza (si la pieza lleva logo), "Sin logo" = esta placa sin logo
+  const logoDe = (url: string): string | null => (disenoDe(url).logo === "Sin logo" ? null : conLogo ? f.logo : null);
   // (26/11, Julián) firma por foto: null = la de la pieza (tres citas de tres autores llevan tres firmas)
   const firmaDe = (url: string) => {
     const s = disenoDe(url).firma;
@@ -287,19 +289,19 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const setDiseno = (url: string, cambios: Partial<FotoDiseno>) =>
     setF((x) => {
       const resto = (x.imagenes_diseno ?? []).filter((d) => d.url !== url);
-      const actual = x.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null };
+      const actual = x.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null };
       return { ...x, imagenes_diseno: [...resto, { ...actual, ...cambios }] };
     });
   const textoDe = (url: string) => {
     const t = disenoDe(url).texto;
     return (t === null ? f.texto_imagen : t).trim();
   };
-  const seComponeFoto = (url: string) => esRed && enVarias && f.usar_compuesta && disenoDe(url).compuesta && (!!textoDe(url) || conLogo);
+  const seComponeFoto = (url: string) => esRed && enVarias && f.usar_compuesta && disenoDe(url).compuesta && (!!textoDe(url) || !!logoDe(url));
   const seComponeVarias = enVarias && lista.some(seComponeFoto);
   const [compuestas, setCompuestas] = useState<(string | null)[]>([]);
   const [componiendoVarias, setComponiendoVarias] = useState(false);
   const cacheCompuestas = useRef(new Map<string, string>());
-  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, conLogo ? f.logo : null, f.posicion_logo]);
+  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo]);
   const clavesVarias = enVarias ? lista.map((u) => (seComponeFoto(u) ? claveFoto(u) : "")).join("\n") : "";
   useEffect(() => {
     if (!seComponeVarias) {
@@ -780,6 +782,11 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                                   <option value="sin">{conLogo ? (conFrase ? "Sin frase, con logo" : "Solo el logo") : "Sin frase"}</option>
                                   <option value="tal-cual">Tal cual, sin nada</option>
                                 </select>
+                                {disenoDe(url).compuesta && conLogo && (
+                                  <label className="casilla chica">
+                                    <input type="checkbox" aria-label={`Logo en la foto ${k + 1}`} checked={disenoDe(url).logo !== "Sin logo"} onChange={(e) => setDiseno(url, { logo: e.target.checked ? null : "Sin logo" })} /> Logo
+                                  </label>
+                                )}
                                 {disenoDe(url).compuesta && disenoDe(url).texto !== null && disenoDe(url).texto !== "" && (
                                   <>
                                     <input aria-label={`Frase de la foto ${k + 1}`} value={disenoDe(url).texto!.trimStart() === "" ? "" : disenoDe(url).texto!} maxLength={400} placeholder="La frase de esta foto" onChange={(e) => setDiseno(url, { texto: e.target.value || " " })} />

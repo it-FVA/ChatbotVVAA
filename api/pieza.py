@@ -30,6 +30,7 @@ class FotoDiseno(BaseModel):
     texto: Optional[str] = None
     compuesta: bool = True
     firma: Optional[str] = None
+    logo: Optional[str] = None      # (2/12, Julián) None = el logo de la pieza, "Sin logo" = esta foto sin logo (para que no se repita en todas las placas)
 
 
 class Pieza(BaseModel):
@@ -99,6 +100,7 @@ class Pieza(BaseModel):
             d.url = u
             d.texto = d.texto.strip() if isinstance(d.texto, str) and d.texto.strip() else ("" if d.texto is not None else None)
             d.firma = d.firma.strip() if isinstance(d.firma, str) and d.firma.strip() else ("" if d.firma is not None else None)
+            d.logo = d.logo.strip() if isinstance(d.logo, str) and d.logo.strip() else None
         return lista
 
     def diseno_foto(self, i):
@@ -106,6 +108,13 @@ class Pieza(BaseModel):
         d = self.imagenes_diseno[i] if self.imagenes_diseno and i < len(self.imagenes_diseno) else FotoDiseno()
         texto = (self.texto_imagen or "").strip() if d.texto is None else d.texto
         return texto, bool(d.compuesta)
+
+    def logo_foto(self, i, logo_pieza):
+        """(2/12) El logo de la foto i del carrusel: None si la foto dice «Sin logo»; si no, el de la pieza (ya resuelto: None = sin logo)."""
+        d = self.imagenes_diseno[i] if self.imagenes_diseno and i < len(self.imagenes_diseno) else FotoDiseno()
+        if d.logo == "Sin logo":
+            return None
+        return d.logo or logo_pieza
 
     def firma_foto(self, i, defecto=""):
         """(26/11) La firma de la foto i del carrusel: la propia si la tiene, si no la de la pieza (o `defecto` si la pieza no trae)."""

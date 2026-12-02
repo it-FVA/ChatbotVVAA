@@ -240,7 +240,8 @@ def _compuestas_carrusel(p: PiezaCompleta, canal, avisos):
     for i, url in enumerate(p.imagenes):
         texto, compuesta = p.diseno_foto(i)
         con_frase = bool(texto)
-        if not compuesta or not (con_frase or d["con_logo"]):
+        logo_i = p.logo_foto(i, d["logo"] if d["con_logo"] else None)   # (2/12) logo por foto: la pieza o «Sin logo» en esta
+        if not compuesta or not (con_frase or logo_i):
             salida.append(None)
             continue
         firma = p.firma_foto(i, FIRMA_DEFECTO) if con_frase else ""     # (26/11) firma propia de la foto, si la tiene
@@ -250,7 +251,7 @@ def _compuestas_carrusel(p: PiezaCompleta, canal, avisos):
         alineacion = p.alineacion if p.alineacion in imagen.ALINEACIONES else "centro"
         try:
             salida.append(_componer_cacheado(url, _sin_firma_repetida(texto, firma) if con_frase else "", firma, d["formato"],
-                                             tipografia, posicion, alineacion, d["logo"] if d["con_logo"] else None, d["posicion_logo"], peso))
+                                             tipografia, posicion, alineacion, logo_i, d["posicion_logo"], peso))
         except Exception as e:
             avisos.append(f"No pude componer la foto {i + 1}: {e}. Esa foto sigue sola.")
             salida.append(None)

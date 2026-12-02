@@ -2836,6 +2836,8 @@ export interface components {
             compuesta: boolean;
             /** Firma */
             firma?: string | null;
+            /** Logo */
+            logo?: string | null;
             /** Texto */
             texto?: string | null;
             /**

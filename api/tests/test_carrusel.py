@@ -189,7 +189,7 @@ def test_aplicar_carrusel_conserva_diseno_y_alinea_por_url():
     assert Pieza(canal="facebook", texto="x", imagenes=FOTOS[:2], texto_imagen="C").diseno_foto(1) == ("C", True)
     # el dict guardado y la vuelta (retomar) conservan el diseño por foto
     g = p.a_borrador("facebook")
-    assert g["imagenes_diseno"][0] == {"url": FOTOS[0], "texto": "", "compuesta": True, "firma": None}
+    assert g["imagenes_diseno"][0] == {"url": FOTOS[0], "texto": "", "compuesta": True, "firma": None, "logo": None}
     # (26/11) firma por foto: None = la de la pieza, "" = sin firma, otra = propia; se normaliza como el texto
     p = Pieza(canal="facebook", texto="x", imagenes=FOTOS, texto_imagen="Común", firma="— Pieza",
               imagenes_diseno=[{"url": FOTOS[0], "texto": "Una", "firma": "  — León XIV "}, {"url": FOTOS[1], "firma": "  "}, {"url": FOTOS[2]}])
@@ -232,6 +232,14 @@ def test_a_aprobar_carrusel_compone_sube_y_guarda_originales(logueado, rutas, mo
     assert r.status_code == 200, r.text
     assert [(v[1], v[2]) for v in visto] == [("Uno", "— León XIV"), ("Dos", ""), ("La gratitud", "— Br. David")]
     assert rutas["extra"]["pieza"]["imagenes_diseno"][0]["firma"] == "— León XIV"
+    # (2/12, Julián) logo en una sola placa: «Sin logo» en las fotos 1 y 2, el de la pieza en la 3; una foto sin frase y sin logo no se compone
+    visto.clear(); subidas.clear()
+    r = logueado.post("/publicar/a-aprobar", json={"canal": "instagram", "titulo": "Tres", "texto": "Hola", "imagenes": FOTOS, "texto_imagen": "La gratitud",
+                                                   "logo": "Amarillo", "formato": "cuadrado",
+                                                   "imagenes_diseno": [{"url": FOTOS[0], "logo": "Sin logo"}, {"url": FOTOS[1], "texto": "", "logo": "Sin logo"}, {"url": FOTOS[2]}]})
+    assert r.status_code == 200, r.text
+    assert [(v[0], v[3]) for v in visto] == [(FOTOS[0], None), (FOTOS[2], "Amarillo")]
+    assert rutas["extra"]["imagenes"][1] == FOTOS[1] and rutas["extra"]["pieza"]["imagenes_diseno"][0]["logo"] == "Sin logo"
     # «Publicar así» destildado: nada se compone ni se sube, van las originales
     visto.clear(); subidas.clear()
     logueado.post("/publicar/a-aprobar", json={"canal": "facebook", "texto": "x", "imagenes": FOTOS, "texto_imagen": "f", "usar_compuesta": False})

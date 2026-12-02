@@ -464,7 +464,7 @@ describe("Diseñar", () => {
       await waitFor(() => expect(api.de("POST", "/publicar/a-aprobar")).toHaveLength(1));
       expect(api.de("POST", "/publicar/a-aprobar")[0].cuerpo).toMatchObject({
         canal: "facebook", imagenes: [F3.url, F1.url], imagen_url: F3.url, video_url: null, texto_imagen: null, usar_compuesta: true,
-        imagenes_diseno: [{ url: F3.url, texto: null, compuesta: true, firma: null }, { url: F1.url, texto: null, compuesta: true, firma: null }],
+        imagenes_diseno: [{ url: F3.url, texto: null, compuesta: true, firma: null, logo: null }, { url: F1.url, texto: null, compuesta: true, firma: null, logo: null }],
       });
     });
 
@@ -517,7 +517,7 @@ describe("Diseñar", () => {
       await waitFor(() => expect(api.de("POST", "/publicar/a-aprobar")).toHaveLength(1));
       expect(api.de("POST", "/publicar/a-aprobar")[0].cuerpo).toMatchObject({
         canal: "instagram", imagenes: [F1.url, F2.url, F3.url], texto_imagen: "La gratitud", usar_compuesta: true, formato: "cuadrado",
-        imagenes_diseno: [{ url: F1.url, texto: "Gracias", compuesta: true, firma: "— León XIV" }, { url: F2.url, texto: "", compuesta: true, firma: null }, { url: F3.url, texto: null, compuesta: false, firma: null }],
+        imagenes_diseno: [{ url: F1.url, texto: "Gracias", compuesta: true, firma: "— León XIV", logo: null }, { url: F2.url, texto: "", compuesta: true, firma: null, logo: null }, { url: F3.url, texto: null, compuesta: false, firma: null, logo: null }],
       });
     });
 
