@@ -11,7 +11,7 @@ interface Props {
   textoDetener: string;
   onEnviar: (texto: string) => void;
   onDetener: () => void;
-  izquierda?: ReactNode; // (26/11, Franco) algo a la izquierda del cuadro, dentro de la caja: el interruptor «Solo Br. David»
+  izquierda?: ReactNode; // (26/11, Franco) algo a la izquierda del cuadro, dentro de la caja; desde el 2/12, el engranaje de «Cómo responde el asistente»
 }
 
 export interface EntradaRef {

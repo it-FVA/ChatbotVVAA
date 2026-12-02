@@ -13,19 +13,22 @@ interface Props {
   tarjetas: Tarjeta[];
   idioma: Idioma;
   abierto: boolean;
+  /** (2/12, Franco) Preferencia «fuentes: a pedido»: arranca cerrado y el resumen dice «Ver fuentes». */
+  aPedido?: boolean;
   /** null = el mensaje se está generando: todavía no se puede pedir recortes. */
   onPedirRecorte: ((t: Tarjeta, formato: "horizontal" | "vertical") => Promise<void>) | null;
 }
 
-export default function Fuentes({ tarjetas, idioma, abierto, onPedirRecorte }: Props) {
+export default function Fuentes({ tarjetas, idioma, abierto, aPedido = false, onPedirRecorte }: Props) {
   const t = textos(idioma);
   const citadas = tarjetas.filter((x) => x.citada).length;
+  const [desplegado, setDesplegado] = useState(abierto && !aPedido);
   return (
-    <details className="fuentes" open={abierto} data-ayuda="chat.fuentes">
+    <details className={"fuentes" + (aPedido ? " a-pedido" : "")} open={abierto && !aPedido} data-ayuda="chat.fuentes" onToggle={(e) => setDesplegado((e.currentTarget as HTMLDetailsElement).open)}>
       <summary>
         <Icono nombre="chevron" tam={16} />
         <span>
-          {t("fuentes")} ({tarjetas.length}){citadas > 0 && <span className="suave"> · {t("citada")(citadas)}</span>}
+          {aPedido && !desplegado ? t("verFuentes") : t("fuentes")} ({tarjetas.length}){citadas > 0 && <span className="suave"> · {t("citada")(citadas)}</span>}
         </span>
       </summary>
       <div className="fuentes-lista">
