@@ -173,6 +173,7 @@ export interface Publicacion {
   propio?: boolean; // false en «Del equipo»
   puede_compartir?: boolean;
   retomable: boolean;
+  retirable?: boolean; // (2/12, Julián) espera aprobación o está aprobada en cola y quien mira es la dueña o aprueba: «Retirar» la pasa a cancelada
   // solo en /aprobacion/para-aprobar
   fecha_sugerida?: string;
   hora_sugerida?: string;

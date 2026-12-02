@@ -4,8 +4,11 @@ programar_frases.py — Encola la «Frase del día» como posteo de Instagram (1
 Corre en la misma pasada que la cola (procesar_cola.py lo llama al final; también se puede correr solo).
 Qué hace, en orden:
   1. Cierra el circuito: las frases que ya tienen una fila en la cola (publicacion_id) toman su estado:
-     cola 'publicada' → frase 'publicada'; cola 'simulada' → frase 'simulada'; cola 'cancelada'/'error' → la frase
-     vuelve a quedar sin fila (se puede volver a encolar o mover).
+     cola 'publicada' → frase 'publicada'; cola 'simulada' → frase 'simulada'; cola 'error' → la frase vuelve a quedar
+     sin fila (se puede volver a encolar o mover). (2/12, Julián) Todas las piezas 'cancelada' (alguien la bajó de la cola desde
+     Aprobación o la retiró desde Mis publicaciones) → la frase queda 'saltada' (ese día no sale nada) y sin fila: el paso 2 no
+     la vuelve a encolar. Antes quedaba 'programada' sin fila y la pasada siguiente la re-encolaba sola. Para que vuelva a salir,
+     se la programa de nuevo desde el día (PATCH /frases/{id} estado=programada) o con «Volver a encolar» en la tarjeta Mañana.
   2. Si el interruptor `frase_activa` (tabla config) está prendido: para HOY y MAÑANA (hora Argentina), si hay frase
      asignada, en estado 'programada' y sin fila en la cola, arma la imagen (foto de fondo + frase + autor + logo,
      formato cuadrado, con imagen.componer_imagen, el mismo estilo que usa el formulario de publicar), la sube a la
@@ -249,7 +252,8 @@ def asignar_siguiente(db, fecha):
 
 def cerrar_circuito(db):
     """Frases con piezas en la cola: toman el estado de la cola. Publicada de verdad por algún canal → 'publicada' (+ ultima_publicada,
-    veces_publicada); todas simuladas → 'simulada'; todas canceladas/error → la frase queda libre para volver a encolarse.
+    veces_publicada); todas simuladas → 'simulada'; todas canceladas → 'saltada' (2/12: no se re-encola); error/borradas → la frase
+    queda libre para volver a encolarse.
     (26/10) Una pieza 'mail' en 'enviando' (tandas en curso) no cierra nada: la frase sigue 'programada' hasta que termine.
     Devuelve cuántas cambiaron."""
     n = 0
@@ -270,6 +274,9 @@ def cerrar_circuito(db):
                                           "veces_publicada": int(f.get("veces_publicada") or 0) + 1}); n += 1
         elif vals <= {"simulada", "cancelada", "error", "borrada"} and "simulada" in vals:
             db.actualizar_frase(f["id"], {"estado": "simulada"}); n += 1
+        elif vals <= {"cancelada", "borrada"} and "cancelada" in vals:
+            # (2/12, Julián) la cancelaron a conciencia: ese día no sale nada, y main no la vuelve a tomar
+            db.actualizar_frase(f["id"], {"estado": "saltada", "publicacion_id": None, "piezas": None}); n += 1
         elif vals <= {"cancelada", "error", "borrada"}:
             db.actualizar_frase(f["id"], {"publicacion_id": None, "piezas": None}); n += 1
     return n

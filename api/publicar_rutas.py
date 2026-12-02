@@ -349,7 +349,14 @@ def decorar(p):
     # (18/11, Franco) y una cancelada (estaba aprobada y alguien la bajó de la cola): se retoma en la misma fila, vuelve a borrador
     p["retomable"] = est in ("borrador", "prueba", "rechazada", "cancelada")
     p["corregible"] = est in ("rechazada", "cancelada")
+    # (2/12, Julián) se retira antes de salir: lo que espera aprobación o ya está aprobado y en cola. Vale para la dueña y para un
+    # aprobador; las vistas de otras personas (Del equipo, permiso «ver»/«editar» por proyecto) lo apagan.
+    p["retirable"] = est in RETIRABLES
     return p
+
+
+# (2/12, Julián) estados desde los que se retira una pieza (POST /publicaciones/{pid}/retirar): esperando aprobación o aprobada en cola.
+RETIRABLES = ("a_aprobar", "pendiente")
 
 
 def permiso_pieza(p, usuario, rol):
@@ -698,7 +705,47 @@ def una_publicacion(pid: str, request: Request):
         p["retomable"] = False
     if not propia:                       # borrar sigue siendo solo de la dueña
         p["eliminable"] = False
+    if not (propia or rol.get("aprueba")):   # (2/12) retirar: la dueña o un aprobador
+        p["retirable"] = False
     return p
+
+
+def _cerrar_frase_si_es_de_la_frase(p):
+    """(2/12) Una pieza de la Frase del día que se cancela: la frase toma el estado en el momento (programar_frases.cerrar_circuito la deja
+    'saltada', así la pasada siguiente de la cola no la vuelve a encolar). Para las demás piezas no hace nada."""
+    if p.get("usuario") != "frase_del_dia":
+        return
+    import programar_frases as _pf
+    try:
+        _pf.cerrar_circuito(db)
+    except Exception:
+        log.exception("cerrar_circuito tras cancelar una pieza de la frase")
+
+
+@router.post("/publicaciones/{pid}/retirar")
+def retirar_publicacion(pid: str, request: Request):
+    """= «Retirar» en Mis publicaciones (2/12, Julián: volver atrás una pieza aprobada y programada antes de que salga, sin pasar por
+    Aprobación). La dueña o un aprobador. Desde 'a_aprobar' (todavía espera aprobación) o 'pendiente' (aprobada, en cola): queda
+    'cancelada' con quién la retiró, igual que «Cancelar» de la cola; desde ahí se edita (vuelve a borrador) o se elimina.
+    Si la retira otra persona que no es la dueña, se le avisa como en una cancelación."""
+    usuario, rol = _rol(request)
+    p = _fila(pid)
+    propia = p.get("usuario") == usuario
+    if not (propia or rol.get("aprueba")):
+        raise HTTPException(403, "Esa pieza es de otra persona: solo la retira quien la hizo o quien aprueba.")
+    est = p.get("estado")
+    if est == "procesando":
+        raise HTTPException(409, "Esa pieza ya está saliendo: no se puede retirar.")
+    if est not in RETIRABLES:
+        raise HTTPException(409, "Esa pieza ya estaba retirada." if est == "cancelada" else "Solo se retira una pieza que espera aprobación o que está aprobada y en cola.")
+    db.cancelar_publicacion(pid, usuario, p.get("resultado"))
+    if not propia:
+        import avisos as _avisos
+        _avisos.pieza_cancelada(db, p, usuario)
+    _cerrar_frase_si_es_de_la_frase(p)
+    nueva = decorar(_fila(pid))
+    nueva["propia"], nueva["propio"] = propia, propia
+    return nueva
 
 
 @router.delete("/publicaciones/{pid}")
@@ -805,6 +852,7 @@ def cancelar(pid: str, usuario=Depends(auth.aprobador)):
     db.cancelar_publicacion(pid, usuario, p.get("resultado"))
     import avisos as _avisos
     _avisos.pieza_cancelada(db, p, usuario)      # (18/11, Franco) aviso a quien la hizo, como al aprobar o rechazar
+    _cerrar_frase_si_es_de_la_frase(p)           # (2/12) una pieza de la frase: la frase queda saltada, no se re-encola
     return {"ok": True, "estado": "cancelada"}
 
 

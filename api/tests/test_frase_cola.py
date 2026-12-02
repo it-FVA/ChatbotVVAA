@@ -45,7 +45,7 @@ class DbFalsa:
         return pid
     def obtener_publicacion(self, pid): return dict(self.pubs[pid]) if pid in self.pubs else None
     def actualizar_publicacion(self, pid, campos): self.pubs[pid].update(campos)
-    def cancelar_publicacion(self, pid, usuario): self.pubs[pid].update(estado="cancelada", resultado={"cancelada_por": usuario})
+    def cancelar_publicacion(self, pid, usuario, resultado=None): self.pubs[pid].update(estado="cancelada", resultado=dict(resultado or {}, cancelada_por=usuario))
     def reclamar_publicacion(self, pid, resultado=None):
         if self.pubs[pid]["estado"] != "pendiente":
             return False
@@ -165,6 +165,7 @@ def test_frenar_y_volver_a_encolar(logueado, rutas, monkeypatch):
     assert r.status_code == 200 and r.json()["canceladas"] == 2, r.text
     assert all(base.pubs[p]["estado"] == "cancelada" for p in piezas.values())
     assert base.frases["f1"]["piezas"] is None and base.frases["f1"]["publicacion_id"] is None
+    assert base.frases["f1"]["estado"] == "saltada" and "salteada" in r.json()["mensaje"]     # (2/12) así la cola no la re-encola sola
     assert logueado.post("/frases/manana/frenar").status_code == 409        # ya no hay nada en la cola
     # volver a encolar: entra por los canales prendidos que falten, con el mismo camino que la cola
     llamadas = []
@@ -172,6 +173,7 @@ def test_frenar_y_volver_a_encolar(logueado, rutas, monkeypatch):
     r = logueado.post("/frases/manana/encolar")
     assert r.status_code == 200 and r.json()["canales"] == ["historia", "mail"], r.text
     assert llamadas == [(MAN, "franco", ["historia", "mail"])]
+    assert base.frases["f1"]["estado"] == "programada"                        # volver a encolar la saca de saltada
     # apagada: no se encola
     base.config["frase_activa"] = False
     assert logueado.post("/frases/manana/encolar").status_code == 409
@@ -190,6 +192,53 @@ def test_encolar_solo_lo_que_falta_y_frenar_respeta_el_mail_en_curso(logueado, r
     r = logueado.post("/frases/manana/frenar")
     assert r.status_code == 200 and r.json()["canceladas"] == 1 and "sigue" in r.json()["mensaje"]
     assert base.frases["f1"]["piezas"] == {"mail": piezas["mail"]} and base.frases["f1"]["publicacion_id"] == piezas["mail"]
+
+
+# ---------------- una pieza cancelada no vuelve a la cola (2/12, Julián: retirar desde Mis publicaciones) ----------------
+def _main_sin_encolar(monkeypatch):
+    """programar_frases.main con encolar_frase espiado: devuelve la lista de días que intentó encolar."""
+    llamadas = []
+    monkeypatch.setattr(pf, "encolar_frase", lambda f, d, cfg, _db, pub, hora=None, quien=None, canales=None: llamadas.append(d) or ({}, "no"))
+    monkeypatch.setattr(procesar_cola, "_cargar_config_local", lambda: None)
+    return llamadas
+
+
+def test_frase_de_hoy_con_pieza_cancelada_no_se_reencola(base, monkeypatch):
+    """Frase de hoy en la cola; alguien cancela la pieza (Aprobación → Cancelar, o Retirar en Mis publicaciones). cerrar_circuito la deja
+    'saltada' (ese día no sale nada) y la próxima pasada de main NO la vuelve a encolar. Antes quedaba 'programada' sin piezas y se re-encolaba sola."""
+    base.frases["f1"]["fecha"] = HOY.isoformat()
+    piezas, _ = pf.encolar_frase(base.frases["f1"], HOY, _cfg(), db, publicar, canales=["instagram", "historia"])
+    db.cancelar_publicacion(piezas["instagram"], "franco")
+    db.cancelar_publicacion(piezas["historia"], "franco")
+    assert pf.cerrar_circuito(db) == 1
+    f = base.frases["f1"]
+    assert f["estado"] == "saltada" and f["piezas"] is None and f["publicacion_id"] is None
+    # una pieza cancelada y otra viva: la frase sigue programada con las dos (la viva sale igual), no se la salta
+    base.frases["f2"] = dict(base.frases["f1"], id="f2", texto="Otra frase.", fecha=MAN.isoformat(), estado="programada", piezas=None, publicacion_id=None)
+    piezas2, _ = pf.encolar_frase(base.frases["f2"], MAN, _cfg(), db, publicar, canales=["instagram", "historia"])
+    db.cancelar_publicacion(piezas2["historia"], "franco")
+    assert pf.cerrar_circuito(db) == 0 and base.frases["f2"]["estado"] == "programada" and base.frases["f2"]["piezas"] == piezas2
+    # la pasada de la cola: hoy no se re-encola (saltada), mañana ya está
+    llamadas = _main_sin_encolar(monkeypatch)
+    assert pf.main([]) == 0
+    assert llamadas == []
+
+
+def test_retirar_pieza_de_la_frase_la_salta(logueado, rutas, monkeypatch):
+    """POST /publicaciones/{pid}/retirar sobre una pieza de frase_del_dia: la pieza se cancela y la frase queda 'saltada' en el momento
+    (sin esperar a la pasada de la cola)."""
+    base = rutas
+    base.frases["f1"]["fecha"] = HOY.isoformat()
+    piezas, _ = pf.encolar_frase(base.frases["f1"], HOY, _cfg(), db, publicar, canales=["historia"])
+    avisados = []
+    monkeypatch.setattr("avisos.pieza_cancelada", lambda d, p, por, sincrono=False: avisados.append((p["id"], por)))
+    r = logueado.post(f"/publicaciones/{piezas['historia']}/retirar")
+    assert r.status_code == 200 and r.json()["estado"] == "cancelada", r.text
+    assert base.pubs[piezas["historia"]]["estado"] == "cancelada" and base.pubs[piezas["historia"]]["resultado"]["cancelada_por"] == "franco"
+    assert base.frases["f1"]["estado"] == "saltada" and base.frases["f1"]["piezas"] is None
+    assert avisados == [(piezas["historia"], "franco")]          # la dueña es frase_del_dia: avisa como una cancelación ajena
+    llamadas = _main_sin_encolar(monkeypatch)
+    assert pf.main([]) == 0 and HOY not in llamadas
 
 
 # ---------------- el mail en tandas con perfit simulado ----------------

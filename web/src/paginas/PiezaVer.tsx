@@ -4,6 +4,8 @@
 // imagen o «Usar como base», que abre Diseñar con una copia (la original no cambia). Si es propia, además «Retomar».
 // (4/11) Con permiso «editar» (carpeta compartida para editar, o aprobador) aparece «Editar»: retoma la misma pieza, que sigue
 // siendo de su dueña.
+// (2/12, Julián) «Retirar» (la dueña o quien aprueba) baja una pieza a aprobar o aprobada en cola antes de que salga: queda cancelada
+// y en la misma pantalla aparecen «Editar» y «Eliminar» como con una rechazada (eliminar sigue en Mis publicaciones).
 import Carrusel from "../componentes/Carrusel";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -20,7 +22,7 @@ import { useToast } from "../componentes/Toasts";
 import Presencia from "../componentes/Presencia";
 import { usePresencia } from "../util/usePresencia";
 import { etiqueta, useProyectos } from "../componentes/proyectos/ProyectosContexto";
-import { descargarHtml } from "./Publicaciones";
+import { descargarHtml, ModalRetirar } from "./Publicaciones";
 import "../publicar.css";
 import "../proyectos.css";
 
@@ -49,6 +51,8 @@ export default function PiezaVer() {
   const [p, setP] = useState<Publicacion | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sinImagen, setSinImagen] = useState(false); // la URL de la imagen no carga (sacada del banco, por ejemplo)
+  const [aRetirar, setARetirar] = useState(false); // (2/12, Julián) confirmación de «Retirar»
+  const [retirando, setRetirando] = useState(false);
   const presentes = usePresencia("pieza", id, "mira"); // (5/11) quién más la está mirando o editando
 
   useEffect(() => {
@@ -109,6 +113,21 @@ export default function PiezaVer() {
   const autor = p.propuesta_por || p.usuario || "otra persona";
   const icono = (canales.find((c) => c.clave === p.canal)?.icono as NombreIcono) || "megafono";
 
+  // (2/12, Julián) retirar: la pieza queda cancelada; la API devuelve la pieza decorada y la pantalla se refresca con ella
+  async function retirar() {
+    if (!p) return;
+    setRetirando(true);
+    try {
+      const nueva = await apiPublicar.retirar(p.id);
+      setP({ ...p, ...nueva });
+      setARetirar(false);
+      avisar("Pieza retirada: ya no va a salir. Está en Mis publicaciones → Rechazadas; desde acá la podés editar.");
+    } catch (e) {
+      avisar(e instanceof ErrorApi ? e.message : "No pude retirar la pieza.", "error");
+    } finally {
+      setRetirando(false);
+    }
+  }
   async function copiarTexto() {
     try {
       await navigator.clipboard.writeText(p!.texto || "");
@@ -259,12 +278,18 @@ export default function PiezaVer() {
                 <Icono nombre="externo" /> Ver {p.canal === "wordpress" ? "la entrada" : "el posteo"}
               </a>
             )}
+            {p.retirable && (
+              <button type="button" className="boton peligro sutil" onClick={() => setARetirar(true)} title={(p.estado === "a_aprobar" ? "Deja de esperar aprobación. " : "Deja de estar programada: no va a salir. ") + "Vuelve a Rechazadas, desde ahí la podés editar o eliminar"}>
+                <Icono nombre="deshacer" /> Retirar
+              </button>
+            )}
             <Link className="boton sutil" to={volver}>
               <Icono nombre="flechaIzq" /> Volver
             </Link>
           </div>
         </div>
       </div>
+      {aRetirar && <ModalRetirar p={p} ocupado={retirando} onCerrar={() => setARetirar(false)} onConfirmar={retirar} />}
     </div>
   );
 }

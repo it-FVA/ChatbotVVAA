@@ -61,8 +61,12 @@ def manana_encolar(quien=Depends(auth.aprobador)):
     if not db.obtener_config("frase_activa", False):
         raise HTTPException(409, "La Frase del día está apagada: prendela primero (lo hace un admin) y después encolá.")
     d, f = _manana()
+    if f.get("estado") == "saltada" and f.get("fecha"):
+        # (2/12) «Frenar mañana» la deja saltada para que la cola no la re-encole sola; encolarla a mano la vuelve a programar
+        db.actualizar_frase(f["id"], {"estado": "programada"})
+        f = db.obtener_frase(f["id"])
     if f.get("estado") != "programada":
-        raise HTTPException(409, "La frase de mañana está salteada: volvé a programarla desde el día.")
+        raise HTTPException(409, "La frase de mañana ya salió o está cerrada: no se encola desde acá.")
     vivas = _piezas_vivas(f)
     canales = [c for c in (db.obtener_config("frase_canales") or pf.CANALES_DEFECTO) if c in pf.CANALES_POSIBLES]
     faltan = [c for c in canales if c not in vivas]
@@ -82,7 +86,9 @@ def manana_encolar(quien=Depends(auth.aprobador)):
 @router.post("/manana/frenar")
 def manana_frenar(quien=Depends(auth.aprobador)):
     """(2/11, Franco) «Frenar mañana»: cancela las piezas pendientes de la frase de mañana. La frase queda en el día y se puede
-    volver a encolar. Un mail que ya está enviándose no se frena desde acá (Aprobación → En cola)."""
+    volver a encolar. Un mail que ya está enviándose no se frena desde acá (Aprobación → En cola).
+    (2/12, Julián) Si no queda ninguna pieza viva, la frase pasa a 'saltada': antes quedaba 'programada' sin piezas y la pasada
+    siguiente de la cola la volvía a encolar sola (frenar no servía de nada). «Volver a encolar» la vuelve a programada."""
     c._con_db()
     d, f = _manana()
     n = 0
@@ -98,5 +104,9 @@ def manana_frenar(quien=Depends(auth.aprobador)):
             quedan[k] = pid
     if not n and not quedan:
         raise HTTPException(409, "Mañana no tiene piezas en la cola.")
-    db.actualizar_frase(f["id"], {"piezas": quedan or None, "publicacion_id": list(quedan.values())[0] if quedan else None})
-    return {"ok": True, "canceladas": n, "mensaje": f"Frenada: {n} pieza{'s' if n != 1 else ''} de mañana cancelada{'s' if n != 1 else ''}." + (" El mail ya se estaba enviando y sigue." if quedan else "")}
+    cambios = {"piezas": quedan or None, "publicacion_id": list(quedan.values())[0] if quedan else None}
+    if not quedan:
+        cambios["estado"] = "saltada"
+    db.actualizar_frase(f["id"], cambios)
+    return {"ok": True, "canceladas": n, "mensaje": f"Frenada: {n} pieza{'s' if n != 1 else ''} de mañana cancelada{'s' if n != 1 else ''}."
+            + (" El mail ya se estaba enviando y sigue." if quedan else " Mañana queda salteada: con «Volver a encolar» sale igual.")}

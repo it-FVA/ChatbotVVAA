@@ -434,6 +434,52 @@ def test_cola_registro_papelera(logueado, lizzie, base, monkeypatch):
         assert lizzie.get(ruta).status_code == 403
 
 
+def test_retirar_desde_mis_publicaciones(logueado, lizzie, base, monkeypatch):
+    """(2/12, Julián) POST /publicaciones/{pid}/retirar: la dueña o un aprobador bajan una pieza que espera aprobación o que ya está
+    aprobada y en cola. Queda cancelada (editable y eliminable, en Rechazadas); si la retira otra persona se avisa a la dueña;
+    una que ya está saliendo (procesando) no se retira."""
+    cancel, avisados = [], []
+    def _cancelar(pid, u, resultado=None):
+        cancel.append((pid, u))
+        base["filas"][pid].update(estado="cancelada", resultado=dict(resultado or {}, cancelada_por=u))
+    monkeypatch.setattr(db, "cancelar_publicacion", _cancelar)
+    monkeypatch.setattr("avisos.pieza_cancelada", lambda d, p, por, sincrono=False: avisados.append((p["id"], por)))
+    base["filas"]["r1"] = {"id": "r1", "usuario": "lizzie", "canal": "instagram", "estado": "a_aprobar", "resultado": {"pieza": {"texto": "x"}, "propuesta_por": "lizzie"}}
+    base["filas"]["r2"] = {"id": "r2", "usuario": "lizzie", "canal": "instagram", "estado": "pendiente", "fecha_programada": "2026-12-05T09:00:00-03:00", "resultado": {"pieza": {"texto": "y"}}}
+    base["filas"]["r3"] = {"id": "r3", "usuario": "lizzie", "canal": "instagram", "estado": "procesando", "resultado": {}}
+    base["filas"]["r4"] = {"id": "r4", "usuario": "franco", "canal": "facebook", "estado": "pendiente", "resultado": {}}
+    # la bandera en la pieza: solo a_aprobar y pendiente
+    una = lizzie.get("/publicaciones/r1").json()
+    assert una["retirable"] is True and una["retomable"] is False and una["eliminable"] is False
+    assert lizzie.get("/publicaciones/r2").json()["retirable"] is True
+    assert lizzie.get("/publicaciones/r3").json()["retirable"] is False
+    # la dueña retira la que espera aprobación: cancelada, sin aviso (se la bajó ella misma), y ya se puede editar o eliminar
+    r = lizzie.post("/publicaciones/r1/retirar")
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert d["estado"] == "cancelada" and d["retomable"] and d["corregible"] and d["eliminable"] and d["retirable"] is False and d["cancelada_por"] == "lizzie"
+    assert d["propia"] is True and d["resultado"]["pieza"] == {"texto": "x"}      # conserva el formulario para retomarla
+    assert cancel == [("r1", "lizzie")] and avisados == []
+    # un aprobador retira la aprobada de otra persona: aviso a la dueña, como en «Cancelar» de la cola
+    r = logueado.post("/publicaciones/r2/retirar")
+    assert r.status_code == 200 and r.json()["estado"] == "cancelada" and r.json()["propia"] is False
+    assert cancel[-1] == ("r2", "franco") and avisados == [("r2", "franco")]
+    # ya está saliendo: no
+    r = lizzie.post("/publicaciones/r3/retirar")
+    assert r.status_code == 409 and "ya está saliendo" in r.json()["detail"]
+    # ya retirada: 409; de otra persona sin ser aprobador: 403
+    assert lizzie.post("/publicaciones/r1/retirar").status_code == 409
+    assert lizzie.post("/publicaciones/r4/retirar").status_code == 403
+    assert lizzie.get("/publicaciones/r4").json()["retirable"] is False       # la ve (VISIBLES_EQUIPO) pero no la retira
+    assert len(cancel) == 2
+    # el aprobador que mira la pieza de otra persona la ve retirable; cualquiera que no es dueña ni aprueba, no
+    base["filas"]["r5"] = {"id": "r5", "usuario": "lizzie", "canal": "instagram", "estado": "pendiente", "resultado": {}, "compartido": True}
+    assert logueado.get("/publicaciones/r5").json()["retirable"] is True
+    monkeypatch.setattr("api.proyectos.permiso_por_proyectos", lambda *a, **k: "ver")
+    base["filas"]["r6"] = {"id": "r6", "usuario": "franco", "canal": "instagram", "estado": "pendiente", "resultado": {}}
+    assert lizzie.get("/publicaciones/r6").json()["retirable"] is False
+
+
 def test_sin_sesion(cliente):
     assert cliente.get("/publicar/opciones").status_code == 401
     assert cliente.post("/publicar/enviar", json={"canal": "instagram", "texto": "x"}).status_code == 401

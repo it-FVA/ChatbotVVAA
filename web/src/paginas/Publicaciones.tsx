@@ -1,6 +1,8 @@
 // Mis publicaciones (22/10, fase 3) : solapas por estado con conteos, tarjetas con canal, estado,
 // fechas, miniatura, quién aprobó/rechazó y la nota, y las acciones Retomar (borradores), Eliminar (lo eliminable), Ver resultado
 // (el posteo, la entrada o el borrador de WordPress) y Descargar HTML (newsletter).
+// (2/12, Julián) «Retirar»: una pieza que espera aprobación o ya está aprobada y programada se baja antes de que salga, sin pasar por
+// Aprobación. Queda cancelada (solapa Rechazadas) y desde ahí se edita o se elimina con los botones de siempre.
 import Carrusel from "../componentes/Carrusel";
 import Cabecera from "../componentes/Cabecera";
 import ChipEstado, { textoEstado } from "../componentes/ChipEstado";
@@ -44,7 +46,7 @@ definirAyuda("publicaciones", {
   pasos: [
     { id: "solapas", texto: "Elegí la solapa del estado." },
     { id: "retomar", texto: "Con un borrador, «Retomar» para seguir. Si la rechazaron, leé la nota y tocá «Editar»: corregila y volvé a mandarla a aprobación." },
-    { id: "eliminar", texto: "«Eliminar» borra lo que ya no sirve." },
+    { id: "eliminar", texto: "«Eliminar» borra lo que ya no sirve. Si una pieza a aprobar o ya aprobada no tiene que salir, «Retirar» la baja: vuelve a Rechazadas y desde ahí la podés editar o eliminar." },
     { id: "nueva", texto: "«Diseñar una pieza» arma una nueva." },
   ],
 });
@@ -58,6 +60,8 @@ export default function Publicaciones() {
   const [tipo, setTipo] = useState("");
   const [equipo, setEquipo] = useState<MisPublicaciones | null>(null);
   const [aEliminar, setAEliminar] = useState<Publicacion | null>(null);
+  const [aRetirar, setARetirar] = useState<Publicacion | null>(null); // (2/12, Julián) confirmación de «Retirar»
+  const [retirando, setRetirando] = useState(false);
 
   const cargar = useCallback(async () => {
     try {
@@ -88,6 +92,21 @@ export default function Publicaciones() {
       cargar();
     } catch (e) {
       avisar(e instanceof ErrorApi ? e.message : "No pude eliminar la pieza.", "error");
+    }
+  }
+
+  // (2/12, Julián) retirar: la pieza queda cancelada y pasa a Rechazadas, donde aparecen «Editar» y «Eliminar»
+  async function retirar(p: Publicacion) {
+    setRetirando(true);
+    try {
+      await apiPublicar.retirar(p.id);
+      avisar("Pieza retirada: ya no va a salir. La encontrás en Rechazadas para editarla o eliminarla.");
+      setARetirar(null);
+      cargar();
+    } catch (e) {
+      avisar(e instanceof ErrorApi ? e.message : "No pude retirar la pieza.", "error");
+    } finally {
+      setRetirando(false);
     }
   }
 
@@ -155,7 +174,8 @@ export default function Publicaciones() {
           }
         />
       )}
-      <div className="lista">{piezas?.map((p) => <TarjetaPublicacion key={p.id} p={p} mostrarUsuario={solapa === "Del equipo"} onEliminar={() => setAEliminar(p)} onCambio={cargar} />)}</div>
+      <div className="lista">{piezas?.map((p) => <TarjetaPublicacion key={p.id} p={p} mostrarUsuario={solapa === "Del equipo"} onEliminar={() => setAEliminar(p)} onRetirar={() => setARetirar(p)} onCambio={cargar} />)}</div>
+      {aRetirar && <ModalRetirar p={aRetirar} ocupado={retirando} onCerrar={() => setARetirar(null)} onConfirmar={() => retirar(aRetirar)} />}
       {aEliminar && (
         <Modal titulo="¿Eliminar esta pieza?" onCerrar={() => setAEliminar(null)} peligro>
           <p>
@@ -180,6 +200,31 @@ export default function Publicaciones() {
   );
 }
 
+/** (2/12, Julián) Confirmación de «Retirar»: la pieza deja de estar programada o a aprobar y pasa a cancelada (Rechazadas). */
+export function ModalRetirar({ p, ocupado, onCerrar, onConfirmar }: { p: Publicacion; ocupado: boolean; onCerrar: () => void; onConfirmar: () => void }) {
+  return (
+    <Modal titulo="¿Retirar esta pieza?" onCerrar={onCerrar}>
+      <p>
+        <strong>{p.titulo || (p.texto || "").slice(0, 80) || p.canal_texto}</strong>
+        <br />
+        <span className="suave">
+          {etiquetaCanal(p)} · {textoEstado(p.estado, p.estado_texto)}
+          {p.fecha_programada ? ` · salía el ${fechaLegible(p.fecha_programada)}` : ""}
+        </span>
+      </p>
+      <p className="suave">{p.estado === "a_aprobar" ? "Deja de esperar aprobación." : "Deja de estar programada: no va a salir."} Vuelve a Rechazadas, desde ahí la podés editar o eliminar.</p>
+      <div className="acciones" style={{ justifyContent: "flex-end" }}>
+        <button type="button" className="boton" onClick={onCerrar} disabled={ocupado}>
+          Cancelar
+        </button>
+        <button type="button" className="boton peligro" onClick={onConfirmar} disabled={ocupado}>
+          <Icono nombre="deshacer" /> {ocupado ? "Retirando…" : "Sí, retirar"}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
 export function descargarHtml(p: Publicacion) {
   const blob = new Blob([p.texto || ""], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -193,7 +238,7 @@ export function descargarHtml(p: Publicacion) {
 }
 
 /** Una pieza del registro, con o sin quién la hizo y con las acciones que se le pasen. */
-export function TarjetaPublicacion({ p, mostrarUsuario = false, onEliminar, onCambio, acciones }: { p: Publicacion; mostrarUsuario?: boolean; onEliminar?: () => void; onCambio?: () => void; acciones?: React.ReactNode }) {
+export function TarjetaPublicacion({ p, mostrarUsuario = false, onEliminar, onRetirar, onCambio, acciones }: { p: Publicacion; mostrarUsuario?: boolean; onEliminar?: () => void; onRetirar?: () => void; onCambio?: () => void; acciones?: React.ReactNode }) {
   const esNewsletter = p.canal === "newsletter";
   // (2/11, Franco) «Compartir» como en Mis recortes: la dueña la muestra en «Del equipo» de las demás
   const [compartiendo, setCompartiendo] = useState(false);
@@ -302,6 +347,11 @@ export function TarjetaPublicacion({ p, mostrarUsuario = false, onEliminar, onCa
           <button type="button" className="boton sutil" onClick={() => setAProyecto(true)} title={carpeta ? `Está en «${etiqueta(carpeta)}»; mover a otra carpeta` : "Guardar esta pieza en un proyecto"}>
             <Icono nombre="carpeta" /> {carpeta ? etiqueta(carpeta) : "Proyecto"}
           </button>
+          {p.retirable && onRetirar && (
+            <button type="button" className="boton peligro sutil" onClick={onRetirar} title={(p.estado === "a_aprobar" ? "Deja de esperar aprobación. " : "Deja de estar programada: no va a salir. ") + "Vuelve a Rechazadas, desde ahí la podés editar o eliminar"}>
+              <Icono nombre="deshacer" /> Retirar
+            </button>
+          )}
           {p.eliminable && onEliminar && (
             <button type="button" className="boton peligro sutil" data-ayuda="publicaciones.eliminar" onClick={onEliminar}>
               <Icono nombre="tacho" /> Eliminar

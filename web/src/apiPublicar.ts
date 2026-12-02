@@ -61,6 +61,8 @@ export const apiPublicar = {
   compartir: (id: string, compartido: boolean) => pedir<{ ok: boolean; compartido: boolean }>(`/publicaciones/${encodeURIComponent(id)}/compartir`, { method: "POST", body: JSON.stringify({ compartido }) }),
   una: (id: string) => pedir<Publicacion>(`/publicaciones/${encodeURIComponent(id)}`),
   eliminar: (id: string) => pedir<{ ok: boolean }>(`/publicaciones/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  // (2/12, Julián) «Retirar» desde Mis publicaciones: una pieza a aprobar o aprobada en cola pasa a cancelada (vuelve la pieza decorada)
+  retirar: (id: string) => pedir<Publicacion>(`/publicaciones/${encodeURIComponent(id)}/retirar`, { method: "POST" }),
 
   paraAprobar: () => pedir<ParaAprobar>("/aprobacion/para-aprobar"),
   aprobar: (id: string, fecha: string, hora: string) => pedir<{ ok: boolean; estado: string; mensaje: string }>(`/aprobacion/${id}/aprobar`, { method: "POST", body: JSON.stringify({ fecha, hora }) }),

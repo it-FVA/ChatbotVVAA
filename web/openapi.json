@@ -6300,7 +6300,7 @@
   },
   "/frases/manana/frenar": {
    "post": {
-    "description": "(2/11, Franco) «Frenar mañana»: cancela las piezas pendientes de la frase de mañana. La frase queda en el día y se puede\nvolver a encolar. Un mail que ya está enviándose no se frena desde acá (Aprobación → En cola).",
+    "description": "(2/11, Franco) «Frenar mañana»: cancela las piezas pendientes de la frase de mañana. La frase queda en el día y se puede\nvolver a encolar. Un mail que ya está enviándose no se frena desde acá (Aprobación → En cola).\n(2/12, Julián) Si no queda ninguna pieza viva, la frase pasa a 'saltada': antes quedaba 'programada' sin piezas y la pasada\nsiguiente de la cola la volvía a encolar sola (frenar no servía de nada). «Volver a encolar» la vuelve a programada.",
     "operationId": "manana_frenar_frases_manana_frenar_post",
     "responses": {
      "200": {
@@ -8040,6 +8040,47 @@
      }
     },
     "summary": "Compartir Publicacion",
+    "tags": [
+     "publicar"
+    ]
+   }
+  },
+  "/publicaciones/{pid}/retirar": {
+   "post": {
+    "description": "= «Retirar» en Mis publicaciones (2/12, Julián: volver atrás una pieza aprobada y programada antes de que salga, sin pasar por\nAprobación). La dueña o un aprobador. Desde 'a_aprobar' (todavía espera aprobación) o 'pendiente' (aprobada, en cola): queda\n'cancelada' con quién la retiró, igual que «Cancelar» de la cola; desde ahí se edita (vuelve a borrador) o se elimina.\nSi la retira otra persona que no es la dueña, se le avisa como en una cancelación.",
+    "operationId": "retirar_publicacion_publicaciones__pid__retirar_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pid",
+      "required": true,
+      "schema": {
+       "title": "Pid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Retirar Publicacion",
     "tags": [
      "publicar"
     ]

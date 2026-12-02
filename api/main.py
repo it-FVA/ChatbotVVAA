@@ -285,7 +285,7 @@ def publicaciones(request: Request, todos: bool = False, equipo: bool = False, u
         otras = []
         for p in db.listar_del_equipo(usuario):
             p = _pub.decorar(p)
-            p["propio"], p["retomable"], p["eliminable"], p["puede_compartir"] = False, False, False, False
+            p["propio"], p["retomable"], p["eliminable"], p["puede_compartir"], p["retirable"] = False, False, False, False, False
             otras.append(p)
         return {"piezas": otras, "grupos": GRUPOS, "solapas": {"Todas": [p["id"] for p in otras]}, "eliminables": []}
     # (22/10) sin subidas; (18/11, Franco) sin las pruebas que ya tienen su pieza real (resultado.reemplazada_por): una sola fila por pieza

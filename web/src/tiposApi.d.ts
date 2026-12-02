@@ -1209,6 +1209,8 @@ export interface paths {
          * Manana Frenar
          * @description (2/11, Franco) «Frenar mañana»: cancela las piezas pendientes de la frase de mañana. La frase queda en el día y se puede
          *     volver a encolar. Un mail que ya está enviándose no se frena desde acá (Aprobación → En cola).
+         *     (2/12, Julián) Si no queda ninguna pieza viva, la frase pasa a 'saltada': antes quedaba 'programada' sin piezas y la pasada
+         *     siguiente de la cola la volvía a encolar sola (frenar no servía de nada). «Volver a encolar» la vuelve a programada.
          */
         post: operations["manana_frenar_frases_manana_frenar_post"];
         delete?: never;
@@ -1928,6 +1930,29 @@ export interface paths {
          *     o deja de mostrarla. Solo la dueña.
          */
         post: operations["compartir_publicacion_publicaciones__pid__compartir_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/publicaciones/{pid}/retirar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Retirar Publicacion
+         * @description = «Retirar» en Mis publicaciones (2/12, Julián: volver atrás una pieza aprobada y programada antes de que salga, sin pasar por
+         *     Aprobación). La dueña o un aprobador. Desde 'a_aprobar' (todavía espera aprobación) o 'pendiente' (aprobada, en cola): queda
+         *     'cancelada' con quién la retiró, igual que «Cancelar» de la cola; desde ahí se edita (vuelve a borrador) o se elimina.
+         *     Si la retira otra persona que no es la dueña, se le avisa como en una cancelación.
+         */
+        post: operations["retirar_publicacion_publicaciones__pid__retirar_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6899,6 +6924,37 @@ export interface operations {
                 "application/json": components["schemas"]["CompartirPieza"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retirar_publicacion_publicaciones__pid__retirar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
