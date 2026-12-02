@@ -48,6 +48,7 @@ class Pieza(BaseModel):
     formato: Optional[str] = None               # cuadrado | vertical | historia
     tipografia: Optional[str] = None
     peso: Optional[str] = None                  # normal | fina | negrita
+    color: Optional[str] = None                 # (2/12) blanco | azul Fundación | negro (imagen.COLORES)
     posicion: Optional[str] = None              # centro | arriba | abajo
     alineacion: Optional[str] = None            # centro | izquierda
     logo: Optional[str] = None                  # nombre de imagen.LOGOS ('Sin logo' = ninguno)

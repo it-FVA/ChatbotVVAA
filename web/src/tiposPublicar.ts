@@ -34,6 +34,8 @@ export interface OpcionesPublicar {
   pesos: string[];
   posiciones: string[];
   alineaciones: string[];
+  colores: string[]; // (2/12, Julián) color del texto: blanco | azul Fundación | negro
+  color_defecto: string;
   formatos: Record<string, [number, number]>;
   formato_por_canal: Record<string, string>;
   firma_defecto: string;
@@ -67,6 +69,7 @@ export interface PiezaForm {
   formato: string; // cuadrado | vertical | historia
   tipografia: string;
   peso: string;
+  color: string; // (2/12) color del texto
   posicion: string;
   alineacion: string;
   logo: string;

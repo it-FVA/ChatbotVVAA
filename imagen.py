@@ -29,6 +29,14 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTES = os.path.join(AQUI, "fuentes")
 
+# (2/12, pedido de Julián) color del texto: para fondos muy claros, tipografía oscura. nombre → (cita, firma, sombra, aclarar el fondo)
+COLORES = {
+    "blanco": ((255, 255, 255), (235, 235, 235), (0, 0, 0), False),
+    "azul Fundación": ((0, 50, 63), (0, 50, 63), (255, 255, 255), True),     # #00323F
+    "negro": ((20, 20, 20), (40, 40, 40), (255, 255, 255), True),
+}
+COLOR_DEFAULT = "blanco"
+
 FORMATOS = {
     "cuadrado": (1080, 1080),
     "vertical": (1080, 1350),
@@ -180,9 +188,10 @@ def _ajustar(texto, draw, ancho_max, alto_max, fuente_nombre, tam_max=64, tam_mi
 
 def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscurecer=0.45, calidad=90,
                     tipografia=None, posicion="centro", alineacion="centro", logo=None, posicion_logo="abajo derecha",
-                    peso="normal"):
-    """Devuelve bytes JPEG: la foto recortada al formato, oscurecida, con el texto y la firma."""
+                    peso="normal", color=None):
+    """Devuelve bytes JPEG: la foto recortada al formato, oscurecida (o aclarada si el texto es oscuro), con el texto y la firma."""
     tipografia = tipografia or TIPOGRAFIA_DEFAULT
+    fill_cita, fill_firma, sombra, aclarar = COLORES.get(color or COLOR_DEFAULT, COLORES[COLOR_DEFAULT])
     wght = PESOS.get(peso, 400)
     ancho, alto = FORMATOS.get(formato, FORMATOS["cuadrado"])
     f_cita_nombre, f_firma_nombre = TIPOGRAFIAS.get(tipografia, TIPOGRAFIAS[TIPOGRAFIA_DEFAULT])
@@ -202,7 +211,7 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         peso = oscurecer * (0.55 + 0.45 * min(t / 0.35, 1.0))
         velo.putpixel((0, y), int(255 * peso))
     velo = velo.resize((ancho, alto))
-    negro = Image.new("RGB", (ancho, alto), (0, 0, 0))
+    negro = Image.new("RGB", (ancho, alto), (255, 255, 255) if aclarar else (0, 0, 0))   # (2/12) texto oscuro: se aclara el fondo
     img = Image.composite(negro, img, velo)
 
     img, logo_arriba, logo_abajo = _pegar_logo(img, logo, posicion_logo, formato)
@@ -235,12 +244,11 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
     def _x(w):
         return margen if alineacion == "izquierda" else (ancho - w) / 2
 
-    sombra = (0, 0, 0)
     for linea in lineas:
         w = draw.textlength(linea, font=f_cita)
         x = _x(w)
         draw.text((x + 2, y + 2), linea, font=f_cita, fill=sombra)
-        draw.text((x, y), linea, font=f_cita, fill=(255, 255, 255))
+        draw.text((x, y), linea, font=f_cita, fill=fill_cita)
         y += inter
 
     if firma:
@@ -248,7 +256,7 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         w = draw.textlength(firma, font=f_firma)
         x = _x(w)
         draw.text((x + 1, y + 1), firma, font=f_firma, fill=sombra)
-        draw.text((x, y), firma, font=f_firma, fill=(235, 235, 235))
+        draw.text((x, y), firma, font=f_firma, fill=fill_firma)
 
     salida = io.BytesIO()
     img.save(salida, format="JPEG", quality=calidad, optimize=True)

@@ -301,7 +301,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const [compuestas, setCompuestas] = useState<(string | null)[]>([]);
   const [componiendoVarias, setComponiendoVarias] = useState(false);
   const cacheCompuestas = useRef(new Map<string, string>());
-  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo]);
+  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo, f.color]);
   const clavesVarias = enVarias ? lista.map((u) => (seComponeFoto(u) ? claveFoto(u) : "")).join("\n") : "";
   useEffect(() => {
     if (!seComponeVarias) {
@@ -318,9 +318,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       setCompuestas([...salida]);
       for (let k = 0; k < claves.length; k++) {
         if (!claves[k] || salida[k] || ctl.signal.aborted) continue;
-        const [url, texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo] = JSON.parse(claves[k]) as [string, string, string, string, string, string, string, string, string | null, string];
+        const [url, texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color] = JSON.parse(claves[k]) as [string, string, string, string, string, string, string, string, string | null, string, string];
         try {
-          const blob = await apiPublicar.componer({ imagen_url: url, texto_imagen: texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo }, ctl.signal);
+          const blob = await apiPublicar.componer({ imagen_url: url, texto_imagen: texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color }, ctl.signal);
           if (ctl.signal.aborted) {
             URL.revokeObjectURL(blob);
             return;
@@ -404,7 +404,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       setErrorCompuesta(null);
       try {
         const url = await apiPublicar.componer(
-          { imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo },
+          { imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo, color: f.color },
           ctl.signal,
         );
         setCompuesta((u) => {
@@ -422,7 +422,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       ctl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seCompone, f.imagen_url, f.texto_imagen, f.firma, f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, f.logo, f.posicion_logo]);
+  }, [seCompone, f.imagen_url, f.texto_imagen, f.firma, f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, f.logo, f.posicion_logo, f.color]);
 
   // ---- carrusel (5/11, Franco): cada foto elegida se agrega a la lista; la primera es la portada y viaja también como imagen_url
   const conLista = (x: PiezaForm, l: string[]): PiezaForm => ({ ...x, imagenes: l, imagen_url: l[0] ?? null });
@@ -967,6 +967,14 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                               Peso
                               <select value={f.peso} onChange={(e) => set("peso", e.target.value)}>
                                 {op.pesos.map((l) => (
+                                  <option key={l}>{l}</option>
+                                ))}
+                              </select>
+                            </label>
+                            <label title="Para fotos con fondo muy claro: el texto oscuro y el fondo se aclara detrás de la frase">
+                              Color del texto
+                              <select value={f.color} onChange={(e) => set("color", e.target.value)}>
+                                {(op.colores ?? ["blanco"]).map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
                               </select>

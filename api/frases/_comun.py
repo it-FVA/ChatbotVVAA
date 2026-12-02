@@ -145,4 +145,5 @@ def _estilo_opciones():
     """(2/11 noche) Las listas de imagen.py para la solapa «Diseño» del día (las mismas de Diseñar)."""
     import imagen
     return {"logos": list(imagen.LOGOS), "posiciones_logo": list(imagen.POSICIONES_LOGO), "tipografias": list(imagen.TIPOGRAFIAS),
-            "pesos": list(imagen.PESOS), "posiciones": list(imagen.POSICIONES), "alineaciones": list(imagen.ALINEACIONES)}
+            "pesos": list(imagen.PESOS), "posiciones": list(imagen.POSICIONES), "alineaciones": list(imagen.ALINEACIONES),
+            "colores": list(imagen.COLORES)}

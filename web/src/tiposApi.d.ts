@@ -2621,6 +2621,8 @@ export interface components {
              * @default centro
              */
             alineacion: string;
+            /** Color */
+            color?: string | null;
             /**
              * Firma
              * @default — Br. David
@@ -2706,6 +2708,8 @@ export interface components {
             borrador_id?: string | null;
             /** Canal */
             canal: string;
+            /** Color */
+            color?: string | null;
             /** Fecha */
             fecha?: string | null;
             /** Firma */
@@ -3087,6 +3091,8 @@ export interface components {
             borrador_id?: string | null;
             /** Canal */
             canal: string;
+            /** Color */
+            color?: string | null;
             /** Fecha */
             fecha?: string | null;
             /** Firma */
@@ -3145,6 +3151,8 @@ export interface components {
             borrador_id?: string | null;
             /** Canal */
             canal: string;
+            /** Color */
+            color?: string | null;
             /** Fecha */
             fecha?: string | null;
             /** Firma */

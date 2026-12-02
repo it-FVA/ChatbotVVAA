@@ -650,6 +650,17 @@
       "title": "Alineacion",
       "type": "string"
      },
+     "color": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Color"
+     },
      "firma": {
       "anyOf": [
        {
@@ -855,6 +866,17 @@
      "canal": {
       "title": "Canal",
       "type": "string"
+     },
+     "color": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Color"
      },
      "fecha": {
       "anyOf": [
@@ -2030,6 +2052,17 @@
       "title": "Canal",
       "type": "string"
      },
+     "color": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Color"
+     },
      "fecha": {
       "anyOf": [
        {
@@ -2272,6 +2305,17 @@
      "canal": {
       "title": "Canal",
       "type": "string"
+     },
+     "color": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Color"
      },
      "fecha": {
       "anyOf": [

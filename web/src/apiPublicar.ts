@@ -20,6 +20,7 @@ export function cuerpo(p: PiezaForm): PiezaApi {
     formato: p.formato,
     tipografia: p.tipografia,
     peso: p.peso,
+    color: p.color,
     posicion: p.posicion,
     alineacion: p.alineacion,
     logo: p.logo,

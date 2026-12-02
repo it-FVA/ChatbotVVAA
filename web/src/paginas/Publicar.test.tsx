@@ -43,7 +43,7 @@ const OPCIONES: OpcionesPublicar = {
   posiciones_logo: ["Abajo a la derecha"],
   tipografias: ["Raleway"],
   tipografia_defecto: "Raleway",
-  pesos: ["Normal"],
+  pesos: ["Normal"], colores: ["blanco", "azul Fundación", "negro"], color_defecto: "blanco",
   posiciones: ["Centro"],
   alineaciones: ["Centro"],
   formatos: { cuadrado: [1080, 1080], vertical: [1080, 1350], retrato: [1080, 1440], historia: [1080, 1920] },

@@ -71,7 +71,7 @@ function canal(nombre: string) {
 }
 const OPCIONES_PUBLICAR = {
   canales: { facebook: canal("Facebook") }, publica: true, aprueba: true, rol: "admin", aprobadores: ["ana"], usuario: "ana", logos: ["Ninguno"], logos_url: {}, posiciones_logo: ["Abajo a la derecha"],
-  tipografias: ["Raleway"], tipografia_defecto: "Raleway", pesos: ["Normal"], posiciones: ["Centro"], alineaciones: ["Centro"], formatos: { cuadrado: [1080, 1080] }, formato_por_canal: { facebook: "cuadrado" },
+  tipografias: ["Raleway"], tipografia_defecto: "Raleway", pesos: ["Normal"], colores: ["blanco", "azul Fundación", "negro"], color_defecto: "blanco", posiciones: ["Centro"], alineaciones: ["Centro"], formatos: { cuadrado: [1080, 1080] }, formato_por_canal: { facebook: "cuadrado" },
   firma_defecto: "Vivir Agradecidos", zona: "America/Argentina/Buenos_Aires",
 };
 
