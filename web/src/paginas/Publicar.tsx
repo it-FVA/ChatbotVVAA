@@ -281,7 +281,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const seCompone = esRed && !conVideo && !enVarias && !!f.imagen_url && (conFrase || conLogo) && f.usar_compuesta;
   // (18/11, Franco) carrusel con composición: la misma frase, firma y logo para todas las fotos, y por foto se puede cambiar la frase,
   // sacarla (queda el logo) o dejar la foto tal cual. Cada foto se compone en la API (POST /publicar/componer), de a una.
-  const disenoDe = (url: string): FotoDiseno => f.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null };
+  const disenoDe = (url: string): FotoDiseno => f.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null, subtitulo: null };
+  // (2/12, Julián) texto debajo del título, por placa: no hay uno común a todo el carrusel (una carátula es una sola placa)
+  const subtituloDe = (url: string) => (disenoDe(url).subtitulo ?? "").trim();
   // (2/12, Julián) logo por foto: null = el de la pieza (si la pieza lleva logo), "Sin logo" = esta placa sin logo
   const logoDe = (url: string): string | null => (disenoDe(url).logo === "Sin logo" ? null : conLogo ? f.logo : null);
   // (26/11, Julián) firma por foto: null = la de la pieza (tres citas de tres autores llevan tres firmas)
@@ -292,7 +294,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const setDiseno = (url: string, cambios: Partial<FotoDiseno>) =>
     setF((x) => {
       const resto = (x.imagenes_diseno ?? []).filter((d) => d.url !== url);
-      const actual = x.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null };
+      const actual = x.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null, subtitulo: null };
       return { ...x, imagenes_diseno: [...resto, { ...actual, ...cambios }] };
     });
   const textoDe = (url: string) => {
@@ -304,7 +306,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const [compuestas, setCompuestas] = useState<(string | null)[]>([]);
   const [componiendoVarias, setComponiendoVarias] = useState(false);
   const cacheCompuestas = useRef(new Map<string, string>());
-  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo, f.color]);
+  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo, f.color, f.tamano, subtituloDe(url)]);
   const clavesVarias = enVarias ? lista.map((u) => (seComponeFoto(u) ? claveFoto(u) : "")).join("\n") : "";
   useEffect(() => {
     if (!seComponeVarias) {
@@ -321,9 +323,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       setCompuestas([...salida]);
       for (let k = 0; k < claves.length; k++) {
         if (!claves[k] || salida[k] || ctl.signal.aborted) continue;
-        const [url, texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color] = JSON.parse(claves[k]) as [string, string, string, string, string, string, string, string, string | null, string, string];
+        const [url, texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color, tamano, subtitulo] = JSON.parse(claves[k]) as [string, string, string, string, string, string, string, string, string | null, string, string, string, string];
         try {
-          const blob = await apiPublicar.componer({ imagen_url: url, texto_imagen: texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color }, ctl.signal);
+          const blob = await apiPublicar.componer({ imagen_url: url, texto_imagen: texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color, tamano, subtitulo }, ctl.signal);
           if (ctl.signal.aborted) {
             URL.revokeObjectURL(blob);
             return;
@@ -407,7 +409,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       setErrorCompuesta(null);
       try {
         const url = await apiPublicar.componer(
-          { imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo, color: f.color },
+          { imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo, color: f.color, tamano: f.tamano, subtitulo: f.subtitulo.trim() },
           ctl.signal,
         );
         setCompuesta((u) => {
@@ -425,7 +427,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       ctl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seCompone, f.imagen_url, f.texto_imagen, f.firma, f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, f.logo, f.posicion_logo, f.color]);
+  }, [seCompone, f.imagen_url, f.texto_imagen, f.firma, f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, f.logo, f.posicion_logo, f.color, f.tamano, f.subtitulo]);
 
   // ---- carrusel (5/11, Franco): cada foto elegida se agrega a la lista; la primera es la portada y viaja también como imagen_url
   const conLista = (x: PiezaForm, l: string[]): PiezaForm => ({ ...x, imagenes: l, imagen_url: l[0] ?? null });
@@ -805,6 +807,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                                     <input aria-label={`Firma de la foto ${k + 1}`} value={disenoDe(url).firma ?? ""} maxLength={60} placeholder={f.firma ? `Firma (si no, ${f.firma})` : "Firma de esta foto"} onChange={(e) => setDiseno(url, { firma: e.target.value || null })} />
                                   </>
                                 )}
+                                {disenoDe(url).compuesta && !!textoDe(url) && (
+                                  <input aria-label={`Texto debajo (foto ${k + 1})`} value={disenoDe(url).subtitulo ?? ""} maxLength={200} placeholder="Texto debajo del título (carátula)" title="Para placas tipo carátula; vacío = sin texto" onChange={(e) => setDiseno(url, { subtitulo: e.target.value || null })} />
+                                )}
                               </div>
                             )}
                             <div className="pub-carrusel-botones">
@@ -929,6 +934,12 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                       Texto sobre la imagen <span className="suave chico">(va encima de {enVarias ? "cada foto" : "la foto"}, no es el caption)</span>
                       <input value={f.texto_imagen} onChange={(e) => set("texto_imagen", e.target.value)} maxLength={400} placeholder="ej. La gratitud es la llave de la alegría" />
                     </label>
+                    {!enVarias && conFrase && (
+                      <label>
+                        Texto debajo del título <span className="suave chico">(para placas tipo carátula; vacío = sin texto)</span>
+                        <input value={f.subtitulo} onChange={(e) => set("subtitulo", e.target.value)} maxLength={200} placeholder="ej. Tres pasos para empezar el día" />
+                      </label>
+                    )}
                     {f.imagen_url && (
                       <>
                         <div className="pub-fila">
@@ -979,6 +990,14 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                               Peso
                               <select value={f.peso} onChange={(e) => set("peso", e.target.value)}>
                                 {op.pesos.map((l) => (
+                                  <option key={l}>{l}</option>
+                                ))}
+                              </select>
+                            </label>
+                            <label title="Automático: el más grande con el que entra la frase. Un tamaño fijo igual se achica si el texto no entra">
+                              Tamaño del título
+                              <select value={f.tamano} onChange={(e) => set("tamano", e.target.value)}>
+                                {(op.tamanos ?? ["automático"]).map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
                               </select>

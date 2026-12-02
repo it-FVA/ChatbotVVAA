@@ -36,6 +36,8 @@ export interface OpcionesPublicar {
   alineaciones: string[];
   colores: string[]; // (2/12, Julián) color del texto: blanco | azul Fundación | negro
   color_defecto: string;
+  tamanos: string[]; // (2/12, Julián) tamaño del título: automático | chico | mediano | grande
+  tamano_defecto: string;
   formatos: Record<string, [number, number]>;
   formato_por_canal: Record<string, string>;
   firma_defecto: string;
@@ -50,6 +52,7 @@ export interface FotoDiseno {
   compuesta: boolean;
   firma: string | null; // (26/11, Julián) null = la firma de la pieza, "" = sin firma, otra = la firma propia de esta foto
   logo: string | null; // (2/12, Julián) null = el logo de la pieza, "Sin logo" = esta foto sin logo
+  subtitulo: string | null; // (2/12, Julián) texto aparte debajo del título de esta placa; null = sin texto (no hereda el de la pieza)
 }
 
 /** El estado del formulario de Publicar (= los campos de PiezaApi, con strings en vez de null para los controles).
@@ -66,10 +69,12 @@ export interface PiezaForm {
   fecha: string | null; // 'YYYY-MM-DD' o null = sin programar
   hora: string | null;
   texto_imagen: string;
+  subtitulo: string; // (2/12, Julián) placas tipo carátula: texto aparte debajo del título ('' = sin texto)
   firma: string;
   formato: string; // cuadrado | vertical | historia
   tipografia: string;
   peso: string;
+  tamano: string; // (2/12, Julián) tamaño del título: automático | chico | mediano | grande
   color: string; // (2/12) color del texto
   posicion: string;
   alineacion: string;

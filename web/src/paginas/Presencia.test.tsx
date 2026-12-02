@@ -12,7 +12,7 @@ import Publicar from "./Publicar";
 const OPCIONES = {
   canales: { facebook: { nombre: "Facebook", texto_canal: "Facebook", detalle: "Posteo en Facebook", modo_real: "simulado", modo: "simulado", texto: "simulado", a_aprobar: true, acepta_aprobacion: true, requiere_titulo: false, formato: "cuadrado", va_a_la_cola: true, configurado: true, aviso_sin_fecha: "Se arma.", aviso_con_fecha: "Se programa para {cuando}." } },
   publica: true, aprueba: true, rol: "admin", aprobadores: ["ana"], usuario: "ana", logos: ["Ninguno"], logos_url: {}, posiciones_logo: ["Abajo a la derecha"],
-  tipografias: ["Raleway"], tipografia_defecto: "Raleway", pesos: ["Normal"], colores: ["blanco", "azul Fundación", "negro"], color_defecto: "blanco", posiciones: ["Centro"], alineaciones: ["Centro"], formatos: { cuadrado: [1080, 1080] },
+  tipografias: ["Raleway"], tipografia_defecto: "Raleway", pesos: ["Normal"], colores: ["blanco", "azul Fundación", "negro"], color_defecto: "blanco", tamanos: ["automático", "chico", "mediano", "grande"], tamano_defecto: "automático", posiciones: ["Centro"], alineaciones: ["Centro"], formatos: { cuadrado: [1080, 1080] },
   formato_por_canal: { facebook: "cuadrado" }, firma_defecto: "Vivir Agradecidos", zona: "America/Argentina/Buenos_Aires",
 } as unknown as OpcionesPublicar;
 

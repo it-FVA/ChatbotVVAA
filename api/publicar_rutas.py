@@ -81,6 +81,8 @@ class Componer(BaseModel):
     logo: Optional[str] = None
     posicion_logo: str = "abajo derecha"
     color: Optional[str] = None     # (2/12) color del texto, imagen.COLORES
+    tamano: Optional[str] = None    # (2/12, Julián) tamaño del título, imagen.TAMANOS
+    subtitulo: Optional[str] = None # (2/12, Julián) texto aparte debajo del título (placas tipo carátula)
 
 
 class Aprobar(BaseModel):
@@ -189,22 +191,28 @@ def _normalizar_diseno(p: PiezaCompleta, canal):
         posicion = p.posicion if p.posicion in imagen.POSICIONES else "centro"
         alineacion = p.alineacion if p.alineacion in imagen.ALINEACIONES else "centro"
         color = p.color if p.color in imagen.COLORES else imagen.COLOR_DEFAULT
+        tamano = p.tamano if p.tamano in imagen.TAMANOS else imagen.TAMANO_DEFAULT
+        subtitulo = (p.subtitulo or "").strip()
     else:
         tipografia, peso, posicion, alineacion, color = imagen.TIPOGRAFIA_DEFAULT, "normal", "centro", "centro", imagen.COLOR_DEFAULT
+        tamano, subtitulo = imagen.TAMANO_DEFAULT, ""
     return {"con_frase": con_frase, "logo": logo, "con_logo": logo != "Sin logo", "formato": formato, "tipografia": tipografia,
-            "peso": peso, "posicion": posicion, "alineacion": alineacion, "color": color,
+            "peso": peso, "posicion": posicion, "alineacion": alineacion, "color": color, "tamano": tamano, "subtitulo": subtitulo,
             "posicion_logo": p.posicion_logo if p.posicion_logo in imagen.POSICIONES_LOGO else "abajo derecha",
             "firma": (p.firma if p.firma is not None else FIRMA_DEFECTO).strip() if con_frase else ""}
 
 
-def _componer_cacheado(fuente_url, texto_imagen, firma, formato, tipografia, posicion, alineacion, logo, posicion_logo, peso, color=None):
-    clave = "|".join(str(x) for x in (fuente_url, texto_imagen, firma, formato, tipografia, posicion, alineacion, logo, posicion_logo, peso, color))
+def _componer_cacheado(fuente_url, texto_imagen, firma, formato, tipografia, posicion, alineacion, logo, posicion_logo, peso, color=None,
+                       tamano=None, subtitulo=""):
+    clave = "|".join(str(x) for x in (fuente_url, texto_imagen, firma, formato, tipografia, posicion, alineacion, logo, posicion_logo, peso, color,
+                                      tamano, subtitulo))
     with _candado:
         if clave in _CACHE_COMPUESTAS:
             _CACHE_COMPUESTAS.move_to_end(clave)
             return _CACHE_COMPUESTAS[clave]
     datos = imagen.componer_imagen(fuente_url, texto_imagen, firma=firma, formato=formato, tipografia=tipografia, posicion=posicion,
-                                   alineacion=alineacion, peso=peso, logo=logo, posicion_logo=posicion_logo, color=color)
+                                   alineacion=alineacion, peso=peso, logo=logo, posicion_logo=posicion_logo, color=color,
+                                   tamano=tamano, subtitulo=subtitulo or "")
     with _candado:
         _CACHE_COMPUESTAS[clave] = datos
         while len(_CACHE_COMPUESTAS) > _CACHE_MAX:
@@ -222,7 +230,7 @@ def _compuesta_de(p: PiezaCompleta, canal, avisos):
     try:
         datos = _componer_cacheado((p.imagen_url or "").strip(), _sin_firma_repetida((p.texto_imagen or "").strip(), d["firma"]) if d["con_frase"] else "",
                                    d["firma"], d["formato"], d["tipografia"], d["posicion"], d["alineacion"],
-                                   d["logo"] if d["con_logo"] else None, d["posicion_logo"], d["peso"], d["color"])
+                                   d["logo"] if d["con_logo"] else None, d["posicion_logo"], d["peso"], d["color"], d["tamano"], d["subtitulo"])
         return datos, d
     except Exception as e:
         avisos.append(f"No pude componer la imagen: {e}. Se sigue con la foto sola.")
@@ -253,7 +261,8 @@ def _compuestas_carrusel(p: PiezaCompleta, canal, avisos):
         alineacion = p.alineacion if p.alineacion in imagen.ALINEACIONES else "centro"
         try:
             salida.append(_componer_cacheado(url, _sin_firma_repetida(texto, firma) if con_frase else "", firma, d["formato"],
-                                             tipografia, posicion, alineacion, logo_i, d["posicion_logo"], peso, d["color"]))
+                                             tipografia, posicion, alineacion, logo_i, d["posicion_logo"], peso, d["color"],
+                                             d["tamano"], p.subtitulo_foto(i) if con_frase else ""))   # (2/12) texto debajo, por placa
         except Exception as e:
             avisos.append(f"No pude componer la foto {i + 1}: {e}. Esa foto sigue sola.")
             salida.append(None)
@@ -422,6 +431,7 @@ def opciones(request: Request):
             "posiciones_logo": list(imagen.POSICIONES_LOGO), "tipografias": list(imagen.TIPOGRAFIAS), "tipografia_defecto": imagen.TIPOGRAFIA_DEFAULT,
             "pesos": list(imagen.PESOS), "posiciones": list(imagen.POSICIONES), "alineaciones": list(imagen.ALINEACIONES),
             "colores": list(imagen.COLORES), "color_defecto": imagen.COLOR_DEFAULT,
+            "tamanos": list(imagen.TAMANOS), "tamano_defecto": imagen.TAMANO_DEFAULT,
             "formatos": {k: list(v) for k, v in imagen.FORMATOS.items()}, "formato_por_canal": FORMATO_POR_CANAL,
             "firma_defecto": FIRMA_DEFECTO, "zona": ZONA_HORARIA}
 
@@ -465,7 +475,9 @@ def componer(datos: Componer, usuario=Depends(auth.usuario_actual)):
                                  datos.alineacion if datos.alineacion in imagen.ALINEACIONES else "centro",
                                  logo, datos.posicion_logo if datos.posicion_logo in imagen.POSICIONES_LOGO else "abajo derecha",
                                  datos.peso if datos.peso in imagen.PESOS else "normal",
-                                 datos.color if datos.color in imagen.COLORES else imagen.COLOR_DEFAULT)
+                                 datos.color if datos.color in imagen.COLORES else imagen.COLOR_DEFAULT,
+                                 datos.tamano if datos.tamano in imagen.TAMANOS else imagen.TAMANO_DEFAULT,
+                                 (datos.subtitulo or "").strip() if texto else "")
     except Exception as e:
         raise HTTPException(502, f"No pude componer la imagen: {e}")
     return Response(jpg, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=600"})

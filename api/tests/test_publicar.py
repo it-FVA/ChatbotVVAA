@@ -95,7 +95,14 @@ def test_componer(logueado, base, monkeypatch):
     foto, texto, k = visto[0]
     assert foto == "https://wp/f.jpg" and texto == "La gratitud"            # la firma repetida al final del texto no se duplica
     assert k == {"firma": "— Br. David", "formato": "historia", "tipografia": "Lora", "posicion": "abajo", "alineacion": "izquierda",
-                 "peso": "negrita", "logo": "Flor amarilla", "posicion_logo": "arriba centro", "color": "blanco"}
+                 "peso": "negrita", "logo": "Flor amarilla", "posicion_logo": "arriba centro", "color": "blanco",
+                 "tamano": "automático", "subtitulo": ""}
+    # (2/12, Julián) carátula: tamaño del título y texto debajo; un tamaño desconocido cae al automático
+    logueado.post("/publicar/componer", json={"imagen_url": "https://wp/g.jpg", "texto_imagen": "Pará · Mirá · Respondé", "tamano": "grande", "subtitulo": " Tres pasos "})
+    logueado.post("/publicar/componer", json={"imagen_url": "https://wp/g.jpg", "texto_imagen": "Respondé", "tamano": "enorme"})
+    assert visto[1][2]["tamano"] == "grande" and visto[1][2]["subtitulo"] == "Tres pasos"
+    assert visto[2][2]["tamano"] == "automático" and visto[2][2]["subtitulo"] == ""
+    del visto[1:]
     # (2/12) color del texto: uno de imagen.COLORES llega tal cual, uno desconocido cae al default
     logueado.post("/publicar/componer", json={"imagen_url": "https://wp/g.jpg", "texto_imagen": "Hola", "color": "azul Fundación"})
     logueado.post("/publicar/componer", json={"imagen_url": "https://wp/g.jpg", "texto_imagen": "Hola", "color": "violeta"})

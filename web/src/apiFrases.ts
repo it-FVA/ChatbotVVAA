@@ -43,7 +43,7 @@ export interface Resumen {
   hora?: string;
   canales?: string[];
   canales_posibles?: Record<string, string>; // (2/11) clave → nombre, para el checklist de la cabecera
-  estilo_opciones?: { logos: string[]; posiciones_logo: string[]; tipografias: string[]; pesos: string[]; posiciones: string[]; alineaciones: string[]; colores?: string[] };
+  estilo_opciones?: { logos: string[]; posiciones_logo: string[]; tipografias: string[]; pesos: string[]; posiciones: string[]; alineaciones: string[]; colores?: string[]; tamanos?: string[] };
   estilo_global?: Record<string, string | null>; // el de Configuración → Estilo, ya con los defaults
   foto_defecto?: string | null;
   frases_nuevas_hasta?: string | null;

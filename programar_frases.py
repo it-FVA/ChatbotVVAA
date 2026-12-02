@@ -50,7 +50,7 @@ CANALES_POSIBLES = {k: s["nombre"] for k, s in _canales.SALIDAS_FRASE.items()}
 MAIL_INICIO_DEFECTO = "15:00"
 PIE_DEFECTO = "#FraseDelDía #VivirAgradecidos #Gratitud"
 ESTILO_DEFECTO = {"logo": "Amarillo", "posicion_logo": "abajo derecha", "tipografia": None, "posicion": "centro",
-                  "alineacion": "centro", "peso": "normal", "color": "blanco", "formato": "cuadrado"}
+                  "alineacion": "centro", "peso": "normal", "color": "blanco", "tamano": "automático", "formato": "cuadrado"}
 ZONA = datetime.timezone(datetime.timedelta(hours=-3))
 
 
@@ -92,7 +92,7 @@ def foto_de_fondo(frase, cfg, db, publicar):
     return None, "no hay foto: ni elegida para la frase, ni por defecto (Panel admin → Frase del día → Cómo sale cada día), ni en el banco etiquetada «cuadrado»"
 
 
-CLAVES_ESTILO = ("logo", "posicion_logo", "tipografia", "peso", "posicion", "alineacion", "color")
+CLAVES_ESTILO = ("logo", "posicion_logo", "tipografia", "peso", "posicion", "alineacion", "color", "tamano")
 
 
 def estilo_de(frase, db):
@@ -113,6 +113,7 @@ def componer(frase, foto, estilo=None, formato=None):
     return imagen.componer_imagen(foto, frase.get("texto") or "", firma=firma_de(frase), formato=e.get("formato") or "cuadrado",
                                   tipografia=e.get("tipografia"), posicion=e.get("posicion") or "centro",
                                   alineacion=e.get("alineacion") or "centro", peso=e.get("peso") or "normal", color=e.get("color") or "blanco",
+                                  tamano=e.get("tamano") or "automático",     # (2/12) la frase del día no lleva subtítulo
                                   logo=e.get("logo") if e.get("logo") != "Sin logo" else None,
                                   posicion_logo=e.get("posicion_logo") or "abajo derecha")
 
