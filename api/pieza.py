@@ -9,9 +9,38 @@ import re
 from typing import Optional
 
 from fastapi import HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 ZONA_HORARIA = "-03:00"            # las fechas del formulario son hora de Argentina
+CANALES_CON_HASHTAGS = ("instagram", "facebook")     # (2/12, Julián) los hashtags van al final del copy solo en estos canales
+
+
+def normalizar_hashtags(s):
+    """(2/12, pedido de Julián) El campo «Hashtags» como se guarda: cada palabra con # delante (si no lo traía), separadas por un
+    espacio, sin repetidas (sin distinguir mayúsculas) y sin vacíos. Acepta comas y saltos de línea como separadores. Vacío → None."""
+    vistos, salida = set(), []
+    for palabra in re.split(r"[\s,]+", s or ""):
+        palabra = palabra.strip().lstrip("#")
+        if not palabra:
+            continue
+        if palabra.lower() in vistos:
+            continue
+        vistos.add(palabra.lower())
+        salida.append("#" + palabra)
+    return " ".join(salida) or None
+
+
+def con_hashtags(texto, hashtags, canal):
+    """(2/12, Julián) El texto que va a la cola: el copy y, en Instagram y Facebook, los hashtags al final en un párrafo aparte.
+    Si el texto ya termina con esos mismos hashtags (una fila guardada ya unida, o la persona los escribió en el copy) no se repiten."""
+    texto = (texto or "").rstrip()
+    hashtags = normalizar_hashtags(hashtags)
+    if not hashtags or (canal or "").strip().lower() not in CANALES_CON_HASHTAGS:
+        return texto
+    ultimas = texto.split()[-len(hashtags.split()):] if texto else []
+    if ultimas and all(p.startswith("#") for p in ultimas) and (normalizar_hashtags(" ".join(ultimas)) or "").lower() == hashtags.lower():
+        return texto
+    return (texto + "\n\n" + hashtags) if texto else hashtags
 
 # Campo del modelo → clave corta con la que se guarda en publicaciones.resultado.pieza (borradores y pruebas, desde el 22/10).
 # Los campos que no están acá se guardan con su nombre.
@@ -38,6 +67,9 @@ class Pieza(BaseModel):
     canal: str                                  # wordpress | instagram | facebook | youtube (canales.de_disenar())
     titulo: str = ""
     texto: str = ""
+    # (2/12, pedido de Julián) Hashtags aparte del copy («#Gratitud #VivirAgradecidos»): van al final del texto en Instagram y Facebook
+    # (con_hashtags, al mandar a aprobación o enviar). WordPress y WhatsApp no los llevan. Se guardan normalizados (normalizar_hashtags).
+    hashtags: Optional[str] = None
     imagen_url: Optional[str] = None            # foto del banco, URL pegada o la subida con POST /banco/subir
     imagen_busqueda: Optional[str] = None
     fecha: Optional[str] = None                 # 'YYYY-MM-DD'
@@ -64,6 +96,12 @@ class Pieza(BaseModel):
     # (18/11, Franco) Carrusel con composición: por foto, si va compuesta y con qué frase (alineada a `imagenes`; se empareja por url).
     # Sin esta lista, todas las fotos llevan la frase común (texto_imagen), la firma y el logo de la pieza, como la foto única.
     imagenes_diseno: Optional[list[FotoDiseno]] = None
+
+    @field_validator("hashtags", mode="before")
+    @classmethod
+    def _normalizar_hashtags(cls, v):
+        """(2/12, Julián) Se guardan ya normalizados: «gratitud, #Vivir  #vivir» → «#gratitud #Vivir»; vacío → None."""
+        return normalizar_hashtags(v if isinstance(v, str) else "") if v is not None else None
 
     def aplicar_carrusel(self, canal, estricto=True):
         """(5/11, Franco) Valida y normaliza un carrusel. Sin `imagenes` no hace nada y devuelve None. Con `imagenes` devuelve la

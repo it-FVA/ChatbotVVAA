@@ -9,6 +9,7 @@ export function cuerpo(p: PiezaForm): PiezaApi {
     canal: p.canal,
     titulo: p.titulo.trim(),
     texto: p.texto,
+    hashtags: p.hashtags.trim() || null, // (2/12, Julián) la API los normaliza (# delante, sin repetidos)
     imagen_url: p.imagen_url || null,
     imagenes: p.imagenes?.length ? p.imagenes : null,
     imagenes_diseno: p.imagenes?.length && p.imagenes_diseno?.length ? p.imagenes_diseno.filter((d) => p.imagenes!.includes(d.url)) : null,

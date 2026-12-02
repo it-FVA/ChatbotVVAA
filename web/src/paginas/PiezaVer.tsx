@@ -12,6 +12,7 @@ import { apiPublicar } from "../apiPublicar";
 import { etiquetaCanal, tipoInstagram, type Publicacion } from "../tiposPublicar";
 import { useSesion } from "../App";
 import { fechaCreacion, fechaLegible } from "../util/fechas";
+import { conHashtags } from "../util/publicar";
 import { Icono, type NombreIcono } from "../componentes/Iconos";
 import { Hueso, Migas } from "../componentes/Comunes";
 import Cabecera from "../componentes/Cabecera";
@@ -109,9 +110,14 @@ export default function PiezaVer() {
   const autor = p.propuesta_por || p.usuario || "otra persona";
   const icono = (canales.find((c) => c.clave === p.canal)?.icono as NombreIcono) || "megafono";
 
+  // (2/12, Julián) el texto como sale: con los hashtags de la pieza al final en Instagram y Facebook. Una pieza ya mandada los trae
+  // unidos en `texto` (no se repiten); un borrador los tiene aparte en `pieza.hashtags`.
+  const textoCompleto = conHashtags(p.texto || "", p.pieza?.hashtags, p.canal);
+  const soloHashtags = textoCompleto.length > (p.texto || "").trimEnd().length ? textoCompleto.slice((p.texto || "").trimEnd().length).trimStart() : "";
+
   async function copiarTexto() {
     try {
-      await navigator.clipboard.writeText(p!.texto || "");
+      await navigator.clipboard.writeText(textoCompleto);
       avisar("Texto copiado.");
     } catch {
       avisar("No pude copiar: seleccioná el texto y copialo a mano.", "error");
@@ -164,7 +170,12 @@ export default function PiezaVer() {
           {esNewsletter ? (
             <p className="suave">Newsletter · plantilla {p.plantilla || "mensual"}. El contenido se baja como HTML.</p>
           ) : (
-            p.texto && <div className="pieza-ver-texto">{p.texto}</div>
+            textoCompleto && (
+              <div className="pieza-ver-texto">
+                {p.texto}
+                {soloHashtags && <span className="suave">{(p.texto ? "\n\n" : "") + soloHashtags}</span>}
+              </div>
+            )
           )}
           {p.texto_imagen && (
             <p className="suave chico">
@@ -244,7 +255,7 @@ export default function PiezaVer() {
                 <Icono nombre="descargar" /> Descargar HTML
               </button>
             )}
-            {!esNewsletter && p.texto && (
+            {!esNewsletter && textoCompleto && (
               <button type="button" className="boton" onClick={copiarTexto}>
                 <Icono nombre="check" /> Copiar el texto
               </button>

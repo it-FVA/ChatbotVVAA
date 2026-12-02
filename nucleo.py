@@ -556,13 +556,14 @@ _REGLA_PUBLICAR = """
 Tenés la herramienta proponer_publicacion: prepara, debajo de tu respuesta, un recuadro con la pieza cargada para que la persona la ajuste y la publique o programe sin salir del chat.
 - Cuando entregás un borrador TERMINADO de una pieza (posteo, frase, carrusel, entrada, copy), cerrá con una sola pregunta: "¿Lo dejamos así y lo publicamos, o lo seguimos ajustando?". No llames la herramienta todavía.
 - Llamá proponer_publicacion SOLO cuando la persona da el ok o pide publicar/programar ("dale, así", "me gusta", "publicalo", "programalo para el sábado", "mandalo a Instagram"). Pasale el texto que se publica (para redes: texto plano, sin markdown, sin rótulos, sin links; la cita entre comillas con autor y nombre de la fuente), aparte el texto que va sobre la imagen si lo hay, el título aparte, el canal solo si lo dijo, la fecha si la dijo, y 2-4 palabras para buscar la imagen.
+- Los hashtags (3 a 6) van en el campo hashtags, solo para Instagram y Facebook; nunca dentro de texto (desde el 2/12, pedido de Julián).
 - Nunca la llames mientras se piensa, se elige material o se corrige; nunca con una lista de fragmentos.
 - Después de llamarla, respondé en una o dos líneas ("Abajo tenés el recuadro para ajustar y publicar"); no repitas la pieza.
 
 ═══ MODO CAMPAÑA (desde el 8/11, pedido de Beto) ═══
 Tenés la herramienta proponer_campana: crea el Proyecto de la campaña y deja una pieza borrador por canal, listas para abrir en Diseñar.
 - Llamala SOLO cuando la persona pide armar o guardar la campaña ("armá la campaña", "dejame las piezas", "guardalo como campaña"). Nunca mientras se piensa o se elige el plan: ahí conversá y recomendá formatos.
-- Una pieza por canal del plan (de 2 a 6), con el texto listo para publicar (mismas reglas que proponer_publicacion), la fuente textual del material YA ENCONTRADO (título y autor; no inventes citas) y en una línea por qué ese formato.
+- Una pieza por canal del plan (de 2 a 6), con el texto listo para publicar (mismas reglas que proponer_publicacion), la fuente textual del material YA ENCONTRADO (título y autor; no inventes citas), los hashtags aparte en su campo (solo Instagram y Facebook, nunca dentro de texto) y en una línea por qué ese formato.
 - Después de llamarla, respondé en una o dos líneas ("Armé la campaña con N piezas, abajo las abrís en Diseñar"); no repitas las piezas.
 
 ═══ QUÉ FUNCIONÓ (Métricas) ═══
@@ -1300,7 +1301,8 @@ TOOLS = [
                       "description": "Canal SOLO si la persona lo dijo (blogpost/entrada/blog/artículo en la web → wordpress; newsletter/mail a la comunidad → newsletter, y entonces texto = la reflexión principal; video/clip para YouTube → youtube, y entonces texto = la descripción del video). Si no lo dijo, dejalo vacío: el recuadro se lo pide."},
             "fecha": {"type": "string", "description": "YYYY-MM-DD si la persona pidió un día ('el sábado', 'mañana', '15/11'); vacío si no."},
             "hora": {"type": "string", "description": "HH:MM si la persona pidió una hora; vacío si no."},
-            "imagen_busqueda": {"type": "string", "description": "2 a 4 palabras en español con el tema visual para buscar una imagen en el banco (ej. 'amanecer montaña calma')."}},
+            "imagen_busqueda": {"type": "string", "description": "2 a 4 palabras en español con el tema visual para buscar una imagen en el banco (ej. 'amanecer montaña calma')."},
+            "hashtags": {"type": "string", "description": "(2/12, Julián) 3 a 6 hashtags separados por espacio (ej. '#Gratitud #VivirAgradecidos #BrDavid'), solo para Instagram y Facebook: van al final del caption, aparte. NUNCA los pongas dentro de `texto`. Vacío para WordPress, newsletter o YouTube."}},
             "required": ["texto", "titulo", "canal", "imagen_busqueda"]}}},
     {"type": "function", "function": {
         "name": "proponer_campana",
@@ -1321,7 +1323,8 @@ TOOLS = [
                            "texto_imagen": {"type": "string", "description": "Texto que va SOBRE la imagen, sin la firma. Vacío si no aplica."},
                            "firma": {"type": "string", "description": "Quién dice la frase de la imagen ('— Br. David' por defecto)."},
                            "fuente": {"type": "string", "description": "Título y autor del material de donde sale, TEXTUAL, tal cual figura en MATERIAL YA ENCONTRADO."},
-                           "porque": {"type": "string", "description": "Una línea: por qué ese formato en ese canal, según la guía de canales."}},
+                           "porque": {"type": "string", "description": "Una línea: por qué ese formato en ese canal, según la guía de canales."},
+                           "hashtags": {"type": "string", "description": "(2/12, Julián) 3 a 6 hashtags separados por espacio, solo para Instagram y Facebook (van al final del caption, aparte; NUNCA dentro de `texto`). Vacío en los demás canales."}},
                            "required": ["canal", "titulo", "texto", "fuente", "porque"]}}},
             "required": ["nombre", "descripcion", "piezas"]}}},
     {"type": "function", "function": {
@@ -1370,7 +1373,8 @@ def _campana_de_args(args):
         piezas.append({"canal": canal, "formato": formato if formato in ("historia", "cuadrado", "reel", "carrusel") else "",
                        "titulo": (p.get("titulo") or "").strip()[:150], "texto": texto,
                        "texto_imagen": (p.get("texto_imagen") or "").strip()[:400], "firma": (p.get("firma") or "").strip()[:60],
-                       "fuente": (p.get("fuente") or "").strip()[:300], "porque": (p.get("porque") or "").strip()[:300]})
+                       "fuente": (p.get("fuente") or "").strip()[:300], "porque": (p.get("porque") or "").strip()[:300],
+                       "hashtags": " ".join((p.get("hashtags") or "").split())[:300]})     # (2/12, Julián)
     nombre = " ".join((args.get("nombre") or "").split())[:80]
     if not nombre or len(piezas) < 2:
         return ("No se armó la campaña: hacen falta el nombre y entre 2 y 6 piezas con su canal y su texto. "
@@ -1457,7 +1461,8 @@ def _ejecutar_tool(nombre, args, usuario=None):
                  "texto": (args.get("texto") or "").strip(),
                  "texto_imagen": (args.get("texto_imagen") or "").strip()[:400],
                  "firma": (args.get("firma") or "").strip()[:60],
-                 "imagen_busqueda": (args.get("imagen_busqueda") or "").strip()[:60]}
+                 "imagen_busqueda": (args.get("imagen_busqueda") or "").strip()[:60],
+                 "hashtags": " ".join((args.get("hashtags") or "").split())[:300]}     # (2/12, Julián) la API los normaliza al guardar
         if not pieza["texto"]:
             return "No se preparó el recuadro: faltó el texto de la pieza.", []
         aviso = ("Recuadro 'Publicar esta pieza' preparado debajo de tu respuesta, con el texto, el título"

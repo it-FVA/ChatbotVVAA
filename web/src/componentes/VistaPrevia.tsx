@@ -5,7 +5,7 @@ import { fechaLegible } from "../util/fechas";
 import { useState } from "react";
 import { aHtml } from "../util/markdown";
 import { useSesion } from "../App";
-import { nombreCanal, textoPlano } from "../util/publicar";
+import { conHashtags, nombreCanal, textoPlano } from "../util/publicar";
 import { Icono } from "./Iconos";
 import Carrusel from "./Carrusel";
 
@@ -13,6 +13,7 @@ export interface DatosPrevia {
   canal: string;
   titulo: string;
   texto: string;
+  hashtags?: string | null; // (2/12, Julián) van al final del caption en Instagram y Facebook, en un tono más suave
   imagenSrc: string | null; // la compuesta (blob) o la URL de la foto
   videoUrl: string | null;
   imagenes?: string[] | null; // (5/11, Franco) carrusel: con 2 o más se ve como carrusel (la portada es imagenSrc)
@@ -69,20 +70,24 @@ function Medio({ d, ratio }: { d: DatosPrevia; ratio: string }) {
   );
 }
 
-function Caption({ texto, cuenta, limite = 125 }: { texto: string; cuenta?: string; limite?: number }) {
+function Caption({ texto, hashtags, canal, cuenta, limite = 125 }: { texto: string; hashtags?: string | null; canal: string; cuenta?: string; limite?: number }) {
   const [todo, setTodo] = useState(false);
   const plano = textoPlano(texto);
-  const corto = !todo && plano.length > limite;
+  // (2/12, Julián) los hashtags que la API va a sumar al final (vacío si ya están escritos al final del texto)
+  const completo = conHashtags(plano, hashtags, canal);
+  const tags = completo.length > plano.length ? completo.slice(plano.length).trimStart() : "";
+  const corto = !todo && completo.length > limite;
   return (
     <p className="previa-caption">
       {cuenta && <strong>{cuenta} </strong>}
-      <span className="previa-caption-texto">{corto ? plano.slice(0, limite).trimEnd() : plano}</span>
+      <span className="previa-caption-texto">{corto ? completo.slice(0, limite).trimEnd() : plano}</span>
+      {!corto && tags && <span className="previa-hashtags suave">{(plano ? "\n\n" : "") + tags}</span>}
       {corto && (
         <button type="button" className="previa-mas suave" onClick={() => setTodo(true)}>
           … más
         </button>
       )}
-      {!plano && <span className="suave">(sin texto)</span>}
+      {!completo && <span className="suave">(sin texto)</span>}
     </p>
   );
 }
@@ -106,7 +111,7 @@ function Instagram({ d }: { d: DatosPrevia }) {
         <span>➤</span>
         <span className="derecha">⌑</span>
       </div>
-      <Caption texto={d.texto} cuenta={CUENTA} />
+      <Caption texto={d.texto} hashtags={d.hashtags} canal={d.canal} cuenta={CUENTA} />
       {d.fechaIso && <p className="suave chico previa-fecha">Programado: {fechaLegible(d.fechaIso)}</p>}
     </div>
   );
@@ -141,7 +146,7 @@ function Facebook({ d }: { d: DatosPrevia }) {
           <span className="suave chico">{d.fechaIso ? "Programado · " + fechaLegible(d.fechaIso) : "Ahora"} · 🌐</span>
         </span>
       </div>
-      <Caption texto={d.texto} limite={400} />
+      <Caption texto={d.texto} hashtags={d.hashtags} canal={d.canal} limite={400} />
       {(d.imagenSrc || d.videoUrl || enCarrusel(d)) && <Medio d={d} ratio={ratio} />}
       <div className="fb-reacciones suave chico" aria-hidden="true">
         <span>👍 ❤️ Me gusta</span>

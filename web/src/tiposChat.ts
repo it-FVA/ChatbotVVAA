@@ -45,6 +45,7 @@ export interface Pieza {
   texto_imagen: string;
   firma: string;
   imagen_busqueda: string;
+  hashtags?: string; // (2/12, Julián) «#Gratitud #Vivir», solo Instagram y Facebook; van al final del caption
 }
 
 /** (8/11, Beto) La campaña que guardó el chat con proponer_campana (api/campana.py): el Proyecto y un borrador por pieza. */
@@ -150,6 +151,7 @@ export interface PiezaEnviada {
   texto_imagen: string | null;
   firma: string | null;
   imagen_busqueda: string | null;
+  hashtags?: string | null; // (2/12, Julián)
 }
 
 export interface RespuestaPieza {
