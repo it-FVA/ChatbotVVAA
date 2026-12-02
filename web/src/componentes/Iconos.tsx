@@ -55,6 +55,7 @@ const TRAZOS: Record<string, string> = {
   casa: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
   sobre: "M3 6h18v12H3zM3 7l9 6 9-6",
   grafico: "M4 20V10M10 20V4M16 20v-7M22 20H2", // (8/11, Franco) Métricas en Gestión
+  engranaje: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1", // (2/12, Franco) «Cómo responde el asistente», en el chat
 };
 
 export type NombreIcono = keyof typeof TRAZOS;

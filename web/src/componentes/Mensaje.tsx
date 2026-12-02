@@ -23,9 +23,11 @@ interface Props {
   ultimo: boolean;
   generando: boolean; // este mensaje se está escribiendo ahora
   onPedirRecorte: (t: Tarjeta, formato: "horizontal" | "vertical") => Promise<void>;
+  /** (2/12, Franco) Preferencia «fuentes: solo si las pido»: las fuentes arrancan cerradas con «Ver fuentes». */
+  fuentesAPedido?: boolean;
 }
 
-function MensajeBase({ m, n, convId, idioma, ultimo, generando, onPedirRecorte }: Props) {
+function MensajeBase({ m, n, convId, idioma, ultimo, generando, onPedirRecorte, fuentesAPedido = false }: Props) {
   const html = useMemo(() => aHtml(m.content), [m.content]);
 
   if (m.role === "user") {
@@ -58,7 +60,7 @@ function MensajeBase({ m, n, convId, idioma, ultimo, generando, onPedirRecorte }
         {!generando && m.pieza && idioma === "es" && <PiezaPropuesta pieza={m.pieza} abierto={ultimo} />}
         {!generando && m.campana && idioma === "es" && <CampanaPropuesta campana={m.campana} />}
         {!generando && convId && m.content.length >= LARGO_MINIMO_WORD && <Descargas convId={convId} n={n} conTablas={tieneTablas(m.content)} idioma={idioma} />}
-        {m.tarjetas && m.tarjetas.length > 0 && <Fuentes tarjetas={m.tarjetas} idioma={idioma} abierto={!conPieza} onPedirRecorte={generando ? null : onPedirRecorte} />}
+        {m.tarjetas && m.tarjetas.length > 0 && <Fuentes tarjetas={m.tarjetas} idioma={idioma} abierto={!conPieza} aPedido={fuentesAPedido} onPedirRecorte={generando ? null : onPedirRecorte} />}
       </div>
     </div>
   );

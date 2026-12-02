@@ -7,7 +7,7 @@ import { definirAyuda } from "../ayuda/registro";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ErrorApi } from "../api";
-import { apiChat, enviarMensaje, esperarApi, type EventoChat } from "../apiChat";
+import { apiChat, cuantasDistintas, enviarMensaje, esperarApi, PREFERENCIAS_DEFECTO, type EventoChat, type OpcionesPreferencias, type Preferencias, type RespuestaPreferencias } from "../apiChat";
 import { useSesion } from "../App";
 import type { Clip, Conversacion, ConversacionResumen, MensajeChat, Tarjeta } from "../tiposChat";
 import { textos } from "../textos";
@@ -15,6 +15,7 @@ import type { Idioma } from "../util/fechas";
 import ListaConversaciones from "../componentes/ListaConversaciones";
 import Mensaje from "../componentes/Mensaje";
 import Entrada, { type EntradaRef } from "../componentes/Entrada";
+import PreferenciasChat from "../componentes/PreferenciasChat";
 import { Icono } from "../componentes/Iconos";
 import { Hueso } from "../componentes/Comunes";
 import { useToast } from "../componentes/Toasts";
@@ -64,13 +65,13 @@ export default function Chat() {
   const [aMover, setAMover] = useState<ConversacionResumen | null>(null);
   const [compartiendo, setCompartiendo] = useState(false);
   const [abajo, setAbajo] = useState(true);
-  const [soloDavid, setSoloDavid] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem("chat.soloDavid") === "1";
-    } catch {
-      return false;
-    }
-  });
+  // (2/12, Franco) «Cómo responde el asistente»: las preferencias del chat, por usuario, guardadas en la API. Se leen una vez al
+  // entrar; si la lectura falla, se muestra lo de siempre y el modal avisa. Reemplaza al interruptor «Solo Br. David» del 26/11.
+  const [prefs, setPrefs] = useState<Preferencias>(PREFERENCIAS_DEFECTO);
+  const [opcionesPrefs, setOpcionesPrefs] = useState<OpcionesPreferencias | null>(null);
+  const [prefsAbiertas, setPrefsAbiertas] = useState(false);
+  const cerrarPrefs = useCallback(() => setPrefsAbiertas(false), []);
+  const prefsLeidas = useRef(false);
   const abortar = useRef<AbortController | null>(null);
   const saltarCarga = useRef<string | null>(null); // el id al que navegamos nosotros al terminar una respuesta: ya está en pantalla
   const entrada = useRef<EntradaRef>(null);
@@ -89,6 +90,43 @@ export default function Chat() {
   useEffect(() => {
     cargarLista();
   }, [cargarLista]);
+
+  // ---------- preferencias: una lectura al entrar, con la migración del interruptor viejo ----------
+  const aplicarPrefs = useCallback((r: RespuestaPreferencias) => {
+    setPrefs({ ...PREFERENCIAS_DEFECTO, ...r.preferencias });
+    setOpcionesPrefs(r.opciones);
+  }, []);
+  useEffect(() => {
+    if (prefsLeidas.current) return; // en modo estricto React monta dos veces: la migración tiene que correr una sola
+    prefsLeidas.current = true;
+    let vivo = true;
+    // Migración de lo viejo (26/11): si el interruptor «Solo Br. David» había quedado prendido en este navegador, pasa a la API
+    // una sola vez y la clave se borra. El PUT devuelve lo mismo que el GET, así que sirve como lectura.
+    let viejo: string | null = null;
+    try {
+      viejo = localStorage.getItem("chat.soloDavid");
+    } catch {
+      viejo = null;
+    }
+    const pedido = viejo === "1" ? apiChat.guardarPreferencias({ solo_david: true }) : apiChat.preferencias();
+    pedido
+      .then((r) => {
+        if (viejo !== null) {
+          try {
+            localStorage.removeItem("chat.soloDavid");
+          } catch {
+            /* sin almacenamiento: no hay nada que borrar */
+          }
+        }
+        if (vivo) aplicarPrefs(r);
+      })
+      .catch(() => {
+        /* sin preferencias (API vieja o caída): queda lo de siempre y el modal avisa */
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [aplicarPrefs]);
 
   // ---------- abrir una conversación (o la vacía) ----------
   useEffect(() => {
@@ -195,7 +233,7 @@ export default function Chat() {
         return;
       }
       actualizarUltimo((m) => ({ ...m, estado: t("pensando") }));
-      await enviarMensaje(convId, texto, (e) => alEvento(e, convId), ctl.signal, soloDavid);
+      await enviarMensaje(convId, texto, (e) => alEvento(e, convId), ctl.signal);
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") {
         actualizarUltimo((m) => ({ ...m, estado: null, error: t("detenido") }));
@@ -347,6 +385,7 @@ export default function Chat() {
   const titulo = conv.titulo || (conv.id ? t("conversacion") : t("titulo"));
   const soloLectura = conv.compartida?.permiso === "ver";
   const carpetaActual = conv.id ? proyectos.carpetaDe("conversacion", conv.id) : null;
+  const prefsDistintas = cuantasDistintas(prefs);
   return (
     <div className={"chat" + (cajon ? " con-cajon" : "")} ref={raiz}>
       <aside className="chat-lateral" aria-hidden={!cajon && window.matchMedia("(max-width: 760px)").matches ? true : undefined}>
@@ -435,7 +474,7 @@ export default function Chat() {
               <p className="suave chico">{t("sub")}</p>
             </div>
           )}
-          {!cargando && conv.mensajes.map((m, i) => <Mensaje key={i} m={m} n={i} convId={conv.id || null} idioma={idioma} ultimo={i === conv.mensajes.length - 1} generando={generando && i === conv.mensajes.length - 1} onPedirRecorte={pedirRecorte} />)}
+          {!cargando && conv.mensajes.map((m, i) => <Mensaje key={i} m={m} n={i} convId={conv.id || null} idioma={idioma} ultimo={i === conv.mensajes.length - 1} generando={generando && i === conv.mensajes.length - 1} onPedirRecorte={pedirRecorte} fuentesAPedido={prefs.fuentes === "a_pedido"} />)}
         </div>
 
         {!abajo && conv.mensajes.length > 0 && (
@@ -470,28 +509,22 @@ export default function Chat() {
               onEnviar={enviar}
               onDetener={detener}
               izquierda={
-                // (26/11, Franco) «Solo Br. David» como interruptor a la izquierda del cuadro, no como casilla arriba
+                // (2/12, Franco) el engranaje abre «Cómo responde el asistente»; el numerito dice cuántos ajustes se apartan de lo de siempre
                 <button
                   type="button"
-                  role="switch"
-                  aria-checked={soloDavid}
-                  aria-label={t("soloDavid")}
-                  className={"interruptor" + (soloDavid ? " encendido" : "")}
-                  title={t("soloDavidAyuda")}
-                  onClick={() => {
-                    const v = !soloDavid;
-                    setSoloDavid(v);
-                    try {
-                      localStorage.setItem("chat.soloDavid", v ? "1" : "0");
-                    } catch {
-                      /* sin almacenamiento: queda solo en esta sesión */
-                    }
-                  }}
+                  className={"boton sutil icono-solo chat-prefs" + (prefsDistintas > 0 ? " con-ajustes" : "")}
+                  aria-label={t("prefsTitulo") + (prefsDistintas > 0 ? ` · ${t("prefsActivas")(prefsDistintas)}` : "")}
+                  title={t("prefsTitulo")}
+                  aria-haspopup="dialog"
+                  aria-expanded={prefsAbiertas}
+                  onClick={() => setPrefsAbiertas(true)}
                 >
-                  <span className="interruptor-pista" aria-hidden="true">
-                    <span className="interruptor-perilla" />
-                  </span>
-                  <span className="interruptor-texto">{t("soloDavid")}</span>
+                  <Icono nombre="engranaje" tam={18} />
+                  {prefsDistintas > 0 && (
+                    <span className="chat-prefs-marca" aria-hidden="true">
+                      {prefsDistintas}
+                    </span>
+                  )}
                 </button>
               }
             />
@@ -518,6 +551,7 @@ export default function Chat() {
           }}
         />
       )}
+      {prefsAbiertas && <PreferenciasChat prefs={prefs} opciones={opcionesPrefs} idioma={idioma} canales={yo?.canales} onGuardado={aplicarPrefs} onCerrar={cerrarPrefs} />}
       {compartiendo && conv.id && <CompartirModal tipo="conversacion" itemId={conv.id} nombre={titulo} onCerrar={() => setCompartiendo(false)} />}
     </div>
   );

@@ -53,6 +53,9 @@ export const apiChat = {
     return pedir<FotoBanco[]>("/banco?" + q.toString());
   },
   modos: () => pedir<Modos>("/publicaciones/modos"),
+  // (2/12, Franco) Cómo responde el asistente: las preferencias del chat, por usuario, guardadas en la API.
+  preferencias: () => pedir<RespuestaPreferencias>("/chat/preferencias"),
+  guardarPreferencias: (parcial: Partial<Preferencias>) => pedir<RespuestaPreferencias>("/chat/preferencias", { method: "PUT", body: JSON.stringify(parcial) }),
   guardarBorrador: (p: PiezaEnviada) => pedir<RespuestaPieza>("/publicaciones/borrador", { method: "POST", body: JSON.stringify(p) }),
   enviarAAprobacion: (p: PiezaEnviada) => pedir<RespuestaPieza>("/publicaciones/a-aprobar", { method: "POST", body: JSON.stringify(p) }),
 
@@ -72,6 +75,67 @@ export const apiChat = {
   },
 };
 
+// ---------- preferencias del chat (2/12, Franco): «Cómo responde el asistente», por usuario ----------
+export interface Preferencias {
+  /** Solo palabra de Br. David, sin los popes. */
+  solo_david: boolean;
+  /** Popes permitidos; [] = todos. Se ignora si solo_david. */
+  autores: string[];
+  citas: "textuales" | "adaptadas";
+  idioma_citas: "original" | "es" | "en" | "de";
+  /** "" = que pregunte; si no, una clave de opciones.canales. */
+  canal_defecto: string;
+  largo: "corto" | "normal" | "largo";
+  fuentes: "siempre" | "a_pedido";
+  pregunta_final: boolean;
+  hashtags: "proponer" | "nunca";
+  modo_campana: boolean;
+}
+
+export interface OpcionesPreferencias {
+  autores: { nombre: string; fragmentos: number }[];
+  canales: string[];
+  idiomas_citas: string[];
+  largos: string[];
+  citas: string[];
+  fuentes: string[];
+  hashtags: string[];
+  /** Una explicación corta por clave de Preferencias, en castellano. */
+  explicaciones: Record<string, string>;
+}
+
+export interface RespuestaPreferencias {
+  preferencias: Preferencias;
+  opciones: OpcionesPreferencias;
+}
+
+/** Lo de siempre: lo que usa el asistente si la persona no tocó nada. Tiene que coincidir con la API. */
+export const PREFERENCIAS_DEFECTO: Preferencias = {
+  solo_david: false,
+  autores: [],
+  citas: "textuales",
+  idioma_citas: "original",
+  canal_defecto: "",
+  largo: "normal",
+  fuentes: "siempre",
+  pregunta_final: false,
+  hashtags: "proponer",
+  modo_campana: false,
+};
+
+export const CLAVES_PREFERENCIAS = Object.keys(PREFERENCIAS_DEFECTO) as (keyof Preferencias)[];
+
+/** ¿Esta preferencia está en lo de siempre? (autores: la lista vacía es «todos»). */
+export function esDefecto<K extends keyof Preferencias>(clave: K, valor: Preferencias[K]): boolean {
+  if (clave === "autores") return (valor as string[]).length === 0;
+  return valor === PREFERENCIAS_DEFECTO[clave];
+}
+
+/** Cuántas preferencias se apartan de lo de siempre (para el puntito del engranaje). */
+export function cuantasDistintas(p: Preferencias): number {
+  return CLAVES_PREFERENCIAS.filter((k) => !esDefecto(k, p[k])).length;
+}
+
 // ---------- el mensaje en streaming ----------
 export type EventoChat =
   | { nombre: "inicio"; datos: { conversacion_id: string | null; titulo: string | null } }
@@ -83,12 +147,13 @@ export type EventoChat =
   | { nombre: "fin"; datos: FinChat }
   | { nombre: "error"; datos: { detalle: string } };
 
-/** POST /conversaciones/{id|nueva}/mensajes con Accept: text/event-stream; llama a onEvento por cada evento. */
-export async function enviarMensaje(id: string | null, texto: string, onEvento: (e: EventoChat) => void, signal?: AbortSignal, soloDavid = false): Promise<void> {
+/** POST /conversaciones/{id|nueva}/mensajes con Accept: text/event-stream; llama a onEvento por cada evento.
+ *  (2/12, Franco) Ya no manda solo_david: la API lo toma de las preferencias de la persona (GET /chat/preferencias). */
+export async function enviarMensaje(id: string | null, texto: string, onEvento: (e: EventoChat) => void, signal?: AbortSignal): Promise<void> {
   const r = await pedirCrudo(`/conversaciones/${id || "nueva"}/mensajes`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-    body: JSON.stringify({ texto, stream: true, solo_david: soloDavid }),
+    body: JSON.stringify({ texto, stream: true }),
     signal,
   });
   if (!r.body) throw new ErrorApi(0, "El navegador no pudo leer la respuesta en streaming.");

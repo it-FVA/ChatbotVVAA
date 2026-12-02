@@ -190,7 +190,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* (26/11, Franco) «Solo Br. David»: interruptor a la izquierda del cuadro de escribir, dentro de la caja */
+/* (26/11, Franco) El interruptor: nació como «Solo Br. David» a la izquierda del cuadro de escribir; desde el 2/12 vive en el modal
+   «Cómo responde el asistente» (PreferenciasChat.tsx), uno por cada opción de sí/no */
 .interruptor {
   flex: none;
   align-self: center;

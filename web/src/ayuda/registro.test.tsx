@@ -96,7 +96,11 @@ const RUTAS_FRASE = {
   "GET /frases/solicitudes": { aprueba: false, pendientes: [], resueltas: [] },
 };
 
-const PROYECTOS_VACIOS = { "GET /proyectos": { proyectos: [], ubicaciones: {} }, "GET /conversaciones": [] };
+const PREFERENCIAS = {
+  preferencias: { solo_david: false, autores: [], citas: "textuales", idioma_citas: "original", canal_defecto: "", largo: "normal", fuentes: "siempre", pregunta_final: false, hashtags: "proponer", modo_campana: false },
+  opciones: { autores: [], canales: ["facebook"], idiomas_citas: ["original", "es", "en", "de"], largos: ["corto", "normal", "largo"], citas: ["textuales", "adaptadas"], fuentes: ["siempre", "a_pedido"], hashtags: ["proponer", "nunca"], explicaciones: {} },
+};
+const PROYECTOS_VACIOS = { "GET /proyectos": { proyectos: [], ubicaciones: {} }, "GET /conversaciones": [], "GET /chat/preferencias": PREFERENCIAS };
 
 const ESCENARIOS: Escenario[] = [
   { pantalla: "chat", ruta: "/chat", rutaDeLaPantalla: "/chat", rutas: PROYECTOS_VACIOS, elemento: <Chat />, listo: () => screen.findByRole("textbox") },
