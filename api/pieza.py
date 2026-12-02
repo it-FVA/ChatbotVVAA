@@ -25,11 +25,14 @@ class FotoDiseno(BaseModel):
     """(18/11, Franco) Qué lleva encima una foto del carrusel. `texto`: None = la frase común de la pieza (texto_imagen), "" = esta foto sin
     frase (solo el logo), otra cosa = una frase propia. `compuesta`: False = esta foto sale tal cual, sin frase ni logo.
     (26/11, pedido de Julián) `firma`: None = la firma común de la pieza, "" = esta foto sin firma, otra cosa = una firma propia
-    (un carrusel con tres citas de tres autores lleva tres firmas)."""
+    (un carrusel con tres citas de tres autores lleva tres firmas).
+    (2/12, pedido de Julián) `subtitulo`: el texto aparte debajo del título de ESTA placa; None = sin subtítulo (no hereda el de la pieza:
+    una carátula es una sola placa)."""
     url: str = ""
     texto: Optional[str] = None
     compuesta: bool = True
     firma: Optional[str] = None
+    subtitulo: Optional[str] = None
     logo: Optional[str] = None      # (2/12, Julián) None = el logo de la pieza, "Sin logo" = esta foto sin logo (para que no se repita en todas las placas)
 
 
@@ -44,6 +47,8 @@ class Pieza(BaseModel):
     hora: Optional[str] = None                  # 'HH:MM'
     # Diseño de la foto (Instagram / Facebook)
     texto_imagen: Optional[str] = None
+    subtitulo: Optional[str] = None             # (2/12, Julián) placas tipo carátula: texto aparte debajo del título
+    tamano: Optional[str] = None                # (2/12, Julián) tamaño del título: automático | chico | mediano | grande (imagen.TAMANOS)
     firma: Optional[str] = None
     formato: Optional[str] = None               # cuadrado | vertical | historia
     tipografia: Optional[str] = None
@@ -101,6 +106,7 @@ class Pieza(BaseModel):
             d.url = u
             d.texto = d.texto.strip() if isinstance(d.texto, str) and d.texto.strip() else ("" if d.texto is not None else None)
             d.firma = d.firma.strip() if isinstance(d.firma, str) and d.firma.strip() else ("" if d.firma is not None else None)
+            d.subtitulo = d.subtitulo.strip() if isinstance(d.subtitulo, str) and d.subtitulo.strip() else None
             d.logo = d.logo.strip() if isinstance(d.logo, str) and d.logo.strip() else None
         return lista
 
@@ -123,6 +129,11 @@ class Pieza(BaseModel):
         if d.firma is not None:
             return d.firma.strip()
         return (self.firma if self.firma is not None else defecto).strip()
+
+    def subtitulo_foto(self, i):
+        """(2/12) El texto debajo del título de la foto i del carrusel, o "" si no tiene (cada placa trae el suyo; no hay uno común)."""
+        d = self.imagenes_diseno[i] if self.imagenes_diseno and i < len(self.imagenes_diseno) else FotoDiseno()
+        return (d.subtitulo or "").strip()
 
     def canal_clave(self):
         return (self.canal or "").strip().lower()

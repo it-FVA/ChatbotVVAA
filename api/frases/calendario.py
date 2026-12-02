@@ -167,7 +167,8 @@ def editar(fid: str, datos: Edicion, usuario=Depends(auth.aprobador)):
     elif datos.estilo is not None:
         import imagen
         validos = {"logo": imagen.LOGOS, "posicion_logo": imagen.POSICIONES_LOGO, "tipografia": imagen.TIPOGRAFIAS,
-                   "peso": imagen.PESOS, "posicion": imagen.POSICIONES, "alineacion": imagen.ALINEACIONES}
+                   "peso": imagen.PESOS, "posicion": imagen.POSICIONES, "alineacion": imagen.ALINEACIONES,
+                   "color": imagen.COLORES, "tamano": imagen.TAMANOS}      # (2/12) color del texto y tamaño del título
         limpio = {}
         for k, v in datos.estilo.items():
             if k not in validos:

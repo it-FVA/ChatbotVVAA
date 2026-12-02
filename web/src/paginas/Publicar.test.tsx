@@ -43,7 +43,7 @@ const OPCIONES: OpcionesPublicar = {
   posiciones_logo: ["Abajo a la derecha"],
   tipografias: ["Raleway"],
   tipografia_defecto: "Raleway",
-  pesos: ["Normal"], colores: ["blanco", "azul Fundación", "negro"], color_defecto: "blanco",
+  pesos: ["Normal"], colores: ["blanco", "azul Fundación", "negro"], color_defecto: "blanco", tamanos: ["automático", "chico", "mediano", "grande"], tamano_defecto: "automático",
   posiciones: ["Centro"],
   alineaciones: ["Centro"],
   formatos: { cuadrado: [1080, 1080], vertical: [1080, 1350], retrato: [1080, 1440], historia: [1080, 1920] },
@@ -225,6 +225,32 @@ describe("Diseñar", () => {
       expect(await screen.findByLabelText(/Texto sobre la imagen/)).toBeInTheDocument();
       expect(screen.queryByText(/O usá un video vertical/)).not.toBeInTheDocument();
       expect(screen.queryByText(/Usar este/)).not.toBeInTheDocument();
+    });
+
+    // (2/12, Julián) placas tipo carátula: título con tamaño fijo y un texto aparte debajo; viajan a la vista previa y a la pieza
+    it("carátula: el texto debajo del título y el tamaño van a la vista previa y a la pieza", async () => {
+      const u = userEvent.setup();
+      const compuestas: Record<string, unknown>[] = [];
+      const api = instalarApi({
+        "GET /publicar/opciones": OPCIONES,
+        "GET /banco": [FOTO],
+        "GET /recortes": [RECORTE],
+        "POST /publicar/componer": (c: unknown) => (compuestas.push(c as Record<string, unknown>), new Blob(["jpg"], { type: "image/jpeg" })),
+        "POST /publicar/a-aprobar": { ok: true, id: "p1", estado: "a_aprobar", modo: "aprobacion", imagen_url: null, avisos: [], mensaje: "Quedó pendiente." },
+      });
+      montar("/publicar?canal=instagram&tipo=posteo");
+      await u.type(await screen.findByLabelText(/Texto de la pieza/), "Hoy agradezco el día.");
+      await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+      await elegirFoto(u);
+      expect(screen.queryByLabelText(/Texto debajo del título/)).not.toBeInTheDocument(); // sin título no hay texto debajo
+      await u.type(screen.getByLabelText(/Texto sobre la imagen/), "Pará · Mirá · Respondé");
+      await u.type(screen.getByLabelText(/Texto debajo del título/), "Tres pasos para empezar el día");
+      await u.selectOptions(screen.getByLabelText(/Tamaño del título/), "grande");
+      await waitFor(() => expect(compuestas[compuestas.length - 1]).toMatchObject({ texto_imagen: "Pará · Mirá · Respondé", subtitulo: "Tres pasos para empezar el día", tamano: "grande" }), { timeout: 3000 });
+      await u.click(screen.getByRole("button", { name: /Siguiente: cuándo y enviar/ }));
+      await u.click(await screen.findByRole("button", { name: /Enviar a aprobación/ }));
+      await waitFor(() => expect(api.de("POST", "/publicar/a-aprobar")).toHaveLength(1));
+      expect(api.de("POST", "/publicar/a-aprobar")[0].cuerpo).toMatchObject({ texto_imagen: "Pará · Mirá · Respondé", subtitulo: "Tres pasos para empezar el día", tamano: "grande" });
     });
 
     it("reel: sin video no deja enviar; con un recorte, sí, y manda formato vertical", async () => {
@@ -511,15 +537,18 @@ describe("Diseñar", () => {
       // (26/11, Julián) y su propia firma: la composición de esa foto la usa en vez de la de la pieza
       await u.type(screen.getByLabelText("Firma de la foto 1"), "— León XIV");
       await waitFor(() => expect((compuestas[compuestas.length - 1] as { firma: string }).firma).toBe("— León XIV"), { timeout: 3000 });
+      // (2/12, Julián) y un texto debajo del título, solo en esta placa (carátula)
+      await u.type(screen.getByLabelText("Texto debajo (foto 1)"), "Tres pasos");
+      await waitFor(() => expect((compuestas[compuestas.length - 1] as { subtitulo: string }).subtitulo).toBe("Tres pasos"), { timeout: 3000 });
       await u.click(screen.getByRole("button", { name: /Siguiente: cuándo y enviar/ }));
       expect(screen.getByRole("button", { name: /Qué va en la pieza/ })).toHaveTextContent("Carrusel de 3 fotos, con la frase");
       await u.click(await screen.findByRole("button", { name: /Enviar a aprobación/ }));
       await waitFor(() => expect(api.de("POST", "/publicar/a-aprobar")).toHaveLength(1));
       expect(api.de("POST", "/publicar/a-aprobar")[0].cuerpo).toMatchObject({
         canal: "instagram", imagenes: [F1.url, F2.url, F3.url], texto_imagen: "La gratitud", usar_compuesta: true, formato: "cuadrado",
-        imagenes_diseno: [{ url: F1.url, texto: "Gracias", compuesta: true, firma: "— León XIV", logo: null }, { url: F2.url, texto: "", compuesta: true, firma: null, logo: null }, { url: F3.url, texto: null, compuesta: false, firma: null, logo: null }],
+        imagenes_diseno: [{ url: F1.url, texto: "Gracias", compuesta: true, firma: "— León XIV", logo: null, subtitulo: "Tres pasos" }, { url: F2.url, texto: "", compuesta: true, firma: null, logo: null }, { url: F3.url, texto: null, compuesta: false, firma: null, logo: null }],
       });
-    });
+    }, 10000); // (2/12) con la firma y el texto debajo por foto, el test tarda más que los 5 s por defecto
 
     it("cambiar a Foto conserva la portada y vacía la lista; cambiar a Video vacía todo", async () => {
       const u = userEvent.setup();

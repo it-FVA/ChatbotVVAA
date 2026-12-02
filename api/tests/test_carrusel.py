@@ -189,7 +189,7 @@ def test_aplicar_carrusel_conserva_diseno_y_alinea_por_url():
     assert Pieza(canal="facebook", texto="x", imagenes=FOTOS[:2], texto_imagen="C").diseno_foto(1) == ("C", True)
     # el dict guardado y la vuelta (retomar) conservan el diseño por foto
     g = p.a_borrador("facebook")
-    assert g["imagenes_diseno"][0] == {"url": FOTOS[0], "texto": "", "compuesta": True, "firma": None, "logo": None}
+    assert g["imagenes_diseno"][0] == {"url": FOTOS[0], "texto": "", "compuesta": True, "firma": None, "logo": None, "subtitulo": None}
     # (26/11) firma por foto: None = la de la pieza, "" = sin firma, otra = propia; se normaliza como el texto
     p = Pieza(canal="facebook", texto="x", imagenes=FOTOS, texto_imagen="Común", firma="— Pieza",
               imagenes_diseno=[{"url": FOTOS[0], "texto": "Una", "firma": "  — León XIV "}, {"url": FOTOS[1], "firma": "  "}, {"url": FOTOS[2]}])
@@ -240,6 +240,15 @@ def test_a_aprobar_carrusel_compone_sube_y_guarda_originales(logueado, rutas, mo
     assert r.status_code == 200, r.text
     assert [(v[0], v[3]) for v in visto] == [(FOTOS[0], None), (FOTOS[2], "Amarillo")]
     assert rutas["extra"]["imagenes"][1] == FOTOS[1] and rutas["extra"]["pieza"]["imagenes_diseno"][0]["logo"] == "Sin logo"
+    # (2/12, Julián) carátula: el texto debajo del título va por placa (la portada lo lleva, las demás no); el tamaño es de la pieza
+    visto.clear(); subidas.clear()
+    monkeypatch.setattr(imagen, "componer_imagen", lambda foto, texto, **k: visto.append((foto, texto, k["subtitulo"], k["tamano"])) or b"JPG" + foto.encode())
+    r = logueado.post("/publicar/a-aprobar", json={"canal": "instagram", "titulo": "Tres", "texto": "Hola", "imagenes": FOTOS, "texto_imagen": "La gratitud",
+                                                   "subtitulo": "no viaja a las placas", "tamano": "grande", "formato": "cuadrado",
+                                                   "imagenes_diseno": [{"url": FOTOS[0], "texto": "Pará · Mirá · Respondé", "subtitulo": " Tres pasos "}, {"url": FOTOS[1]}, {"url": FOTOS[2], "subtitulo": "  "}]})
+    assert r.status_code == 200, r.text
+    assert visto == [(FOTOS[0], "Pará · Mirá · Respondé", "Tres pasos", "grande"), (FOTOS[1], "La gratitud", "", "grande"), (FOTOS[2], "La gratitud", "", "grande")]
+    assert rutas["extra"]["pieza"]["imagenes_diseno"][0]["subtitulo"] == "Tres pasos" and rutas["extra"]["pieza"]["imagenes_diseno"][2]["subtitulo"] is None
     # «Publicar así» destildado: nada se compone ni se sube, van las originales
     visto.clear(); subidas.clear()
     logueado.post("/publicar/a-aprobar", json={"canal": "facebook", "texto": "x", "imagenes": FOTOS, "texto_imagen": "f", "usar_compuesta": False})

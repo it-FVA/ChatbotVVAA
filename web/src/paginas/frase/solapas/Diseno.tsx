@@ -5,11 +5,11 @@ import type { PropsSolapa } from "./index";
 
 /** (2/11 noche, Franco) La solapa «Diseño» del día: las mismas herramientas de imagen de Diseñar, guardadas por frase. Cada cambio se
  *  guarda y la vista previa se vuelve a armar. «Volver al estilo general» borra lo propio de la frase. */
-export const ETIQUETA_ESTILO: Record<string, string> = { logo: "Logo", posicion_logo: "Posición del logo", tipografia: "Tipografía", peso: "Peso", color: "Color del texto", posicion: "Posición del texto", alineacion: "Alineación" };
+export const ETIQUETA_ESTILO: Record<string, string> = { logo: "Logo", posicion_logo: "Posición del logo", tipografia: "Tipografía", peso: "Peso", tamano: "Tamaño del título", color: "Color del texto", posicion: "Posición del texto", alineacion: "Alineación" };
 
 export function DisenoFrase({ f, opciones, global, ocupado, correr }: { f: Frase; opciones?: Resumen["estilo_opciones"]; global?: Resumen["estilo_global"]; ocupado: boolean; correr: (a: () => Promise<string | void>) => Promise<void> }) {
   if (!opciones) return <p className="suave chico">Cargando las opciones de diseño…</p>;
-  const listas: Record<string, string[]> = { logo: opciones.logos, posicion_logo: opciones.posiciones_logo, tipografia: opciones.tipografias, peso: opciones.pesos, color: opciones.colores ?? ["blanco"], posicion: opciones.posiciones, alineacion: opciones.alineaciones };
+  const listas: Record<string, string[]> = { logo: opciones.logos, posicion_logo: opciones.posiciones_logo, tipografia: opciones.tipografias, peso: opciones.pesos, tamano: opciones.tamanos ?? ["automático"], color: opciones.colores ?? ["blanco"], posicion: opciones.posiciones, alineacion: opciones.alineaciones };
   const propio = f.estilo ?? {};
   const valor = (k: string) => propio[k] ?? global?.[k] ?? listas[k][0];
   const conLogo = valor("logo") !== "Sin logo";

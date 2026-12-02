@@ -19,6 +19,7 @@ Tipografías en `fuentes/` (licencia OFL). `tipografia`: "Lora" (serif, la de si
 (sans); para sumar otra, poner el .ttf en `fuentes/` y agregarla a TIPOGRAFIAS. `posicion`: "centro"
 (como siempre), "arriba" o "abajo"; el degradado oscuro acompaña a la posición. `alineacion`:
 "centro" o "izquierda". (8/10, pedido de Julián tras la primera prueba real.)
+(2/12, pedido de Julián) placas tipo carátula: `tamano` (tamaño del título, TAMANOS) y `subtitulo` (texto aparte debajo del título).
 """
 import io
 import os
@@ -51,8 +52,12 @@ TIPOGRAFIAS = {
     "Lora": ("Lora-Variable.ttf", "Lato-Italic.ttf"),
     "Lato": ("Lato-Regular.ttf", "Lato-Italic.ttf"),
 }
-PESOS = {"normal": 400, "fina": 300, "negrita": 700}   # eje wght de las fuentes variables; Lato (fija) lo ignora
+PESOS = {"normal": 400, "fina": 300, "negrita": 700}   # eje wght de las fuentes variables; Lato (fija): la negrita se simula con un trazo (2/12)
 TIPOGRAFIA_DEFAULT = "Raleway (Fundación)"
+# (2/12, pedido de Julián) placas tipo carátula: tamaño del título. nombre → tamaño máximo en px (None = el ajuste automático de siempre,
+# 64 → 34). Con un tamaño fijo igual se achica si el texto no entra en la caja.
+TAMANOS = {"automático": None, "chico": 48, "mediano": 72, "grande": 96}
+TAMANO_DEFAULT = "automático"
 POSICIONES = ("centro", "arriba", "abajo")
 ALINEACIONES = ("centro", "izquierda")
 # (13/10) Logos que Julián subió a la biblioteca de WordPress (reunión 13/10: "qué logo querés" +
@@ -119,6 +124,19 @@ def _fuente(nombre, tam, peso=400):
     return f
 
 
+def _trazo_negrita(f, peso):
+    """(2/12) Grosor del trazo con el que se simula la negrita en una fuente fija (Lato no tiene Lato-Bold.ttf): 0 si la fuente es
+    variable (el peso ya lo da el eje wght) o si no se pidió negrita."""
+    if peso < 700:
+        return 0
+    try:
+        if f.get_variation_axes():
+            return 0
+    except Exception:       # fuente fija: OSError en Pillow
+        pass
+    return max(1, round(f.size / 30))
+
+
 # (18/11) Tope de memoria al abrir fotos: el 17/11 la API de Render (512 MB) se quedó sin memoria con una foto externa grande
 # (Trello 7qfaoRhG). Una foto se baja hasta MAX_BYTES, se rechaza si tiene más de MAX_PIXELES (antes de decodificarla) y se reduce
 # al decodificar a MAX_LADO por lado (los JPEG se decodifican ya chicos con `draft`; el lienzo final es de 1080 px, no se pierde nada).
@@ -167,7 +185,15 @@ def _partir(texto, fuente, ancho_max, draw):
                 lineas.append(cabeza)
                 linea = cola
             lineas.append(linea)
+    # (2/12) un separador suelto al final de una línea («Pará · Mirá ·» / «Respondé») se saca: el corte de línea ya separa
+    for i in range(len(lineas) - 1):
+        partes = lineas[i].rsplit(" ", 1)
+        if len(partes) == 2 and partes[1] in _SEPARADORES and lineas[i + 1]:
+            lineas[i] = partes[0]
     return lineas
+
+
+_SEPARADORES = ("·", "•", "-", "–", "—", "|", "/")
 
 
 def _ajustar(texto, draw, ancho_max, alto_max, fuente_nombre, tam_max=64, tam_min=34, max_lineas=9, peso=400):
@@ -188,9 +214,14 @@ def _ajustar(texto, draw, ancho_max, alto_max, fuente_nombre, tam_max=64, tam_mi
 
 def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscurecer=0.45, calidad=90,
                     tipografia=None, posicion="centro", alineacion="centro", logo=None, posicion_logo="abajo derecha",
-                    peso="normal", color=None):
-    """Devuelve bytes JPEG: la foto recortada al formato, oscurecida (o aclarada si el texto es oscuro), con el texto y la firma."""
+                    peso="normal", color=None, tamano=None, subtitulo=None):
+    """Devuelve bytes JPEG: la foto recortada al formato, oscurecida (o aclarada si el texto es oscuro), con el texto y la firma.
+    (2/12, pedido de Julián) placas tipo carátula: `tamano` (TAMANOS: automático | chico | mediano | grande) fija el tamaño máximo del
+    título y `subtitulo` es un texto aparte debajo del título (misma tipografía sin cursiva, peso normal, 0,6× el título, mínimo 30 px);
+    la firma, si hay, va debajo del subtítulo. Sin los dos, la placa sale igual que siempre."""
     tipografia = tipografia or TIPOGRAFIA_DEFAULT
+    tam_max = TAMANOS.get(tamano or TAMANO_DEFAULT, None) or 64
+    subtitulo = (subtitulo or "").strip()
     fill_cita, fill_firma, sombra, aclarar = COLORES.get(color or COLOR_DEFAULT, COLORES[COLOR_DEFAULT])
     wght = PESOS.get(peso, 400)
     ancho, alto = FORMATOS.get(formato, FORMATOS["cuadrado"])
@@ -227,13 +258,30 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         salida = io.BytesIO()
         img.save(salida, format="JPEG", quality=calidad, optimize=True)
         return salida.getvalue()
-    f_cita, lineas, inter = _ajustar(texto, draw, ancho_caja, alto_caja, f_cita_nombre, peso=wght)
-    f_firma = _fuente(f_firma_nombre, max(int(f_cita.size * 0.72), 34), 400)   # (2/12, Julián) firma más grande: era 0.55 / 26
+    # (2/12) con subtítulo, el título se ajusta en lo que queda de la caja después del subtítulo y la firma (dos o tres pasadas:
+    # el tamaño del subtítulo depende del del título). Sin subtítulo, el ajuste es el de siempre.
+    reservado = 0
+    for _ in range(3):
+        f_cita, lineas, inter = _ajustar(texto, draw, ancho_caja, max(alto_caja - reservado, int(alto * 0.15)), f_cita_nombre, tam_max=tam_max, peso=wght)
+        f_firma = _fuente(f_firma_nombre, max(int(f_cita.size * 0.72), 34), 400)   # (2/12, Julián) firma más grande: era 0.55 / 26
+        alto_firma = int(f_firma.size * 1.3) if firma else 0
+        if subtitulo:
+            f_sub = _fuente(f_cita_nombre, max(int(f_cita.size * 0.6), 30), 400)
+            lineas_sub = _partir(subtitulo, f_sub, ancho_caja, draw)[:4]
+            inter_sub = int(f_sub.size * 1.32)
+            sep_sub = int(inter * 1.1)
+            alto_sub = inter_sub * len(lineas_sub)
+        else:
+            f_sub, lineas_sub, inter_sub, sep_sub, alto_sub = None, [], 0, 0, 0
+        sep_firma = int((inter_sub or inter) * 0.9) if firma else 0
+        necesario = sep_sub + alto_sub + (sep_firma + alto_firma if subtitulo else 0)
+        if not subtitulo or inter * len(lineas) + necesario <= alto_caja or necesario == reservado:
+            break
+        reservado = necesario
+    trazo = _trazo_negrita(f_cita, wght)
 
     alto_texto = inter * len(lineas)
-    sep_firma = int(inter * 0.9) if firma else 0
-    alto_firma = int(f_firma.size * 1.3) if firma else 0
-    bloque = alto_texto + sep_firma + alto_firma
+    bloque = alto_texto + sep_sub + alto_sub + sep_firma + alto_firma
     if posicion == "arriba":
         y = max(int(alto * 0.10), logo_arriba + int(alto * 0.03))
     elif posicion == "abajo":
@@ -247,9 +295,18 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
     for linea in lineas:
         w = draw.textlength(linea, font=f_cita)
         x = _x(w)
-        draw.text((x + 2, y + 2), linea, font=f_cita, fill=sombra)
-        draw.text((x, y), linea, font=f_cita, fill=fill_cita)
+        draw.text((x + 2, y + 2), linea, font=f_cita, fill=sombra, stroke_width=trazo, stroke_fill=sombra)
+        draw.text((x, y), linea, font=f_cita, fill=fill_cita, stroke_width=trazo, stroke_fill=fill_cita)
         y += inter
+
+    if subtitulo:
+        y += sep_sub
+        for linea in lineas_sub:
+            w = draw.textlength(linea, font=f_sub)
+            x = _x(w)
+            draw.text((x + 2, y + 2), linea, font=f_sub, fill=sombra)
+            draw.text((x, y), linea, font=f_sub, fill=fill_cita)
+            y += inter_sub
 
     if firma:
         y += sep_firma

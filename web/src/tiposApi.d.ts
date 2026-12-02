@@ -2652,6 +2652,10 @@ export interface components {
              * @default abajo derecha
              */
             posicion_logo: string;
+            /** Subtitulo */
+            subtitulo?: string | null;
+            /** Tamano */
+            tamano?: string | null;
             /**
              * Texto Imagen
              * @default
@@ -2739,6 +2743,10 @@ export interface components {
             posicion?: string | null;
             /** Posicion Logo */
             posicion_logo?: string | null;
+            /** Subtitulo */
+            subtitulo?: string | null;
+            /** Tamano */
+            tamano?: string | null;
             /**
              * Texto
              * @default
@@ -2831,6 +2839,8 @@ export interface components {
          *     frase (solo el logo), otra cosa = una frase propia. `compuesta`: False = esta foto sale tal cual, sin frase ni logo.
          *     (26/11, pedido de Julián) `firma`: None = la firma común de la pieza, "" = esta foto sin firma, otra cosa = una firma propia
          *     (un carrusel con tres citas de tres autores lleva tres firmas).
+         *     (2/12, pedido de Julián) `subtitulo`: el texto aparte debajo del título de ESTA placa; None = sin subtítulo (no hereda el de la pieza:
+         *     una carátula es una sola placa).
          */
         FotoDiseno: {
             /**
@@ -2842,6 +2852,8 @@ export interface components {
             firma?: string | null;
             /** Logo */
             logo?: string | null;
+            /** Subtitulo */
+            subtitulo?: string | null;
             /** Texto */
             texto?: string | null;
             /**
@@ -3117,6 +3129,10 @@ export interface components {
             posicion?: string | null;
             /** Posicion Logo */
             posicion_logo?: string | null;
+            /** Subtitulo */
+            subtitulo?: string | null;
+            /** Tamano */
+            tamano?: string | null;
             /**
              * Texto
              * @default
@@ -3177,6 +3193,10 @@ export interface components {
             posicion?: string | null;
             /** Posicion Logo */
             posicion_logo?: string | null;
+            /** Subtitulo */
+            subtitulo?: string | null;
+            /** Tamano */
+            tamano?: string | null;
             /**
              * Texto
              * @default

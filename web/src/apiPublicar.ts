@@ -16,6 +16,8 @@ export function cuerpo(p: PiezaForm): PiezaApi {
     fecha: p.fecha,
     hora: p.fecha ? p.hora || "09:00" : null,
     texto_imagen: p.texto_imagen.trim() || null,
+    subtitulo: p.subtitulo.trim() || null,
+    tamano: p.tamano,
     firma: p.firma,
     formato: p.formato,
     tipografia: p.tipografia,

@@ -708,6 +708,28 @@
       "title": "Posicion Logo",
       "type": "string"
      },
+     "subtitulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subtitulo"
+     },
+     "tamano": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tamano"
+     },
      "texto_imagen": {
       "default": "",
       "title": "Texto Imagen",
@@ -1021,6 +1043,28 @@
       ],
       "title": "Posicion Logo"
      },
+     "subtitulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subtitulo"
+     },
+     "tamano": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tamano"
+     },
      "texto": {
       "default": "",
       "title": "Texto",
@@ -1302,7 +1346,7 @@
     "type": "object"
    },
    "FotoDiseno": {
-    "description": "(18/11, Franco) Qué lleva encima una foto del carrusel. `texto`: None = la frase común de la pieza (texto_imagen), \"\" = esta foto sin\nfrase (solo el logo), otra cosa = una frase propia. `compuesta`: False = esta foto sale tal cual, sin frase ni logo.\n(26/11, pedido de Julián) `firma`: None = la firma común de la pieza, \"\" = esta foto sin firma, otra cosa = una firma propia\n(un carrusel con tres citas de tres autores lleva tres firmas).",
+    "description": "(18/11, Franco) Qué lleva encima una foto del carrusel. `texto`: None = la frase común de la pieza (texto_imagen), \"\" = esta foto sin\nfrase (solo el logo), otra cosa = una frase propia. `compuesta`: False = esta foto sale tal cual, sin frase ni logo.\n(26/11, pedido de Julián) `firma`: None = la firma común de la pieza, \"\" = esta foto sin firma, otra cosa = una firma propia\n(un carrusel con tres citas de tres autores lleva tres firmas).\n(2/12, pedido de Julián) `subtitulo`: el texto aparte debajo del título de ESTA placa; None = sin subtítulo (no hereda el de la pieza:\nuna carátula es una sola placa).",
     "properties": {
      "compuesta": {
       "default": true,
@@ -1330,6 +1374,17 @@
        }
       ],
       "title": "Logo"
+     },
+     "subtitulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subtitulo"
      },
      "texto": {
       "anyOf": [
@@ -2201,6 +2256,28 @@
       ],
       "title": "Posicion Logo"
      },
+     "subtitulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subtitulo"
+     },
+     "tamano": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tamano"
+     },
      "texto": {
       "default": "",
       "title": "Texto",
@@ -2454,6 +2531,28 @@
        }
       ],
       "title": "Posicion Logo"
+     },
+     "subtitulo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subtitulo"
+     },
+     "tamano": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tamano"
      },
      "texto": {
       "default": "",
