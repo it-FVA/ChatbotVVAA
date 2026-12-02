@@ -28,8 +28,8 @@ const T = {
   titulo: { es: "Asistente de contenido", en: "Content assistant", de: "Content-Assistent" },
   sub: {
     es: "Búsqueda y armado fundados solo en el material real de la Fundación. Los borradores son para revisión del equipo.",
-    en: "Search and drafting grounded only in the Foundation's real material (Br. David and facilitators). Drafts are for the team's review. Quotes are shown in their original language.",
-    de: "Suche und Entwürfe gründen ausschließlich auf dem echten Material der Stiftung (Br. David und Begleiter). Entwürfe sind zur Durchsicht. Zitate erscheinen in ihrer Originalsprache.",
+    en: "Search and drafting grounded only in the Foundation's real material (Br. David and the popes). Drafts are for the team's review. Quotes are shown in their original language.",
+    de: "Suche und Entwürfe gründen ausschließlich auf dem echten Material der Stiftung (Br. David und die Popes). Entwürfe sind zur Durchsicht. Zitate erscheinen in ihrer Originalsprache.",
   },
   placeholder: {
     es: "Escribí acá… (ej: ¿qué dice Br. David sobre el miedo?)",
@@ -52,9 +52,9 @@ const T = {
   noLista: { es: "No pude leer tus conversaciones.", en: "I could not read your conversations.", de: "Ich konnte deine Gespräche nicht lesen." },
   vacioTitulo: { es: "¿Por dónde arrancamos?", en: "Where do we start?", de: "Womit fangen wir an?" },
   vacioTexto: {
-    es: "Preguntale al asistente por el material de Br. David y los facilitadores: busca en artículos, libros y videos, arma piezas y te muestra las fuentes.",
-    en: "Ask the assistant about Br. David's and the facilitators' material: it searches articles, books and videos, drafts pieces and shows you the sources.",
-    de: "Frag den Assistenten nach dem Material von Bruder David und den Begleitern: er durchsucht Artikel, Bücher und Videos, entwirft Beiträge und zeigt dir die Quellen.",
+    es: "Preguntale al asistente por el material de Br. David y los popes: busca en artículos, libros y videos, arma piezas y te muestra las fuentes.",
+    en: "Ask the assistant about Br. David's and the popes' material: it searches articles, books and videos, drafts pieces and shows you the sources.",
+    de: "Frag den Assistenten nach dem Material von Bruder David und den Popes: er durchsucht Artikel, Bücher und Videos, entwirft Beiträge und zeigt dir die Quellen.",
   },
   ejemplos: {
     es: ["¿Qué dice Br. David sobre la gratitud y el miedo?", "Buscame un video corto sobre la esperanza", "Armame un posteo de Instagram sobre la alegría"],
@@ -70,7 +70,7 @@ const T = {
   procSinAutor: { es: "sin autor identificado", en: "no author identified", de: "ohne erkannten Autor" },
   procHabla: { es: "habla", en: "speaker:", de: "spricht:" },
   soloDavid: { es: "Solo Br. David", en: "Only Br. David", de: "Nur Bruder David" },
-  soloDavidAyuda: { es: "Trae solo palabra de Br. David: libros, artículos y clips suyos. Deja afuera a los facilitadores", en: "Brings only Br. David's own words: his books, articles and clips. Leaves out facilitators", de: "Bringt nur Br. Davids eigene Worte: seine Bücher, Artikel und Clips. Lässt Moderatoren weg" },
+  soloDavidAyuda: { es: "Trae solo palabra de Br. David: libros, artículos y clips suyos. Deja afuera a los popes", en: "Brings only Br. David's own words: his books, articles and clips. Leaves out the popes", de: "Bringt nur Br. Davids eigene Worte: seine Bücher, Artikel und Clips. Lässt die Popes weg" },
   citadaBadge: { es: "citada en la respuesta", en: "cited in the answer", de: "in der Antwort zitiert" },
   verFuente: { es: "Ver fuente ↗", en: "View source ↗", de: "Quelle öffnen ↗" },
   traduccion: { es: "", en: "translation", de: "Übersetzung" },
