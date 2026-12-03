@@ -198,8 +198,15 @@ function PiezaParaAprobar({ p, modo, onHecho }: { p: Publicacion; modo: string; 
           </label>
           {error && <div className="aviso error chico">{error}</div>}
           <div className="acciones">
-            <button type="button" className="boton primario" data-ayuda="aprobacion.aprobar" onClick={() => accion("aprobar")} disabled={ocupado !== null || (!esNewsletter && !fecha)}>
-              <Icono nombre="check" /> {ocupado === "aprobar" ? "Aprobando…" : esNewsletter ? "Aprobar (queda listo para Perfit)" : "Aprobar y programar"}
+            <button
+              type="button"
+              className="boton primario"
+              data-ayuda="aprobacion.aprobar"
+              onClick={() => accion("aprobar")}
+              disabled={ocupado !== null || (!esNewsletter && !fecha)}
+              title={esNewsletter ? "No manda nada ni publica en ningún lado: el newsletter queda aprobado y el HTML listo para bajar y armar en Perfit." : undefined}
+            >
+              <Icono nombre="check" /> {ocupado === "aprobar" ? "Aprobando…" : esNewsletter ? "Aprobar (no manda nada: queda el HTML para Perfit)" : "Aprobar y programar"}
             </button>
             <button type="button" className="boton peligro" data-ayuda="aprobacion.rechazar" onClick={() => accion("rechazar")} disabled={ocupado !== null}>
               <Icono nombre="cruz" /> {ocupado === "rechazar" ? "Rechazando…" : "Rechazar"}

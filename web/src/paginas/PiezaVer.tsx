@@ -168,8 +168,12 @@ export default function PiezaVer() {
       </Cabecera>
 
       <div className="pieza-ver-grilla">
-        <div className={"pieza-ver-medio" + (p.formato === "historia" || p.formato === "vertical" || p.formato === "retrato" || p.formato === "reel" ? " vertical" : "")}>
-          {p.video_url ? (
+        <div className={"pieza-ver-medio" + (p.formato === "historia" || p.formato === "vertical" || p.formato === "retrato" || p.formato === "reel" ? " vertical" : "") + (esNewsletter ? " newsletter" : "")}>
+          {esNewsletter && p.texto ? (
+            // (3/12, Julián vía Franco) el newsletter se ve acá mismo, como en Aprobación: `texto` ya es el HTML completo.
+            // Antes mostraba «Sin imagen» y quien tenía la carpeta con solo ver (Lizzie) no tenía forma de verlo.
+            <iframe className="aprobar-iframe pieza-ver-iframe" title="Vista previa del newsletter" sandbox="" srcDoc={p.texto} />
+          ) : p.video_url ? (
             <video src={p.video_url} controls playsInline preload="metadata" />
           ) : (p.imagenes?.length ?? 0) >= 2 ? (
             <Carrusel imagenes={p.imagenes!} nombre="Fotos del carrusel" />
@@ -187,7 +191,10 @@ export default function PiezaVer() {
 
         <div className="pieza-ver-cuerpo">
           {esNewsletter ? (
-            <p className="suave">Newsletter · plantilla {p.plantilla || "mensual"}. El contenido se baja como HTML.</p>
+            <p className="suave">
+              Newsletter · plantilla {p.plantilla || "mensual"}. Lo que se ve a la izquierda es el mail tal cual quedaría. La plataforma no lo manda: aprobado, se baja el HTML
+              y se arma en Perfit.
+            </p>
           ) : (
             textoCompleto && (
               <div className="pieza-ver-texto">

@@ -1251,3 +1251,16 @@
     gap: 14px;
   }
 }
+
+/* (3/12) vista previa del newsletter en la pantalla de la pieza: el iframe ocupa el lugar de la foto */
+.pieza-ver-medio.newsletter {
+  display: block;
+  padding: 0;
+  background: #f3f3f3;
+}
+.pieza-ver-iframe {
+  display: block;
+  height: 78vh;
+  border: 0;
+  border-radius: 0;
+}
