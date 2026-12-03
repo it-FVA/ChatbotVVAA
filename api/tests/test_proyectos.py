@@ -279,6 +279,35 @@ def test_compartir_conversacion_suelta(logueado, base, cliente):
     assert cliente.patch("/conversaciones/c1", json={"titulo": "x"}).status_code == 404
 
 
+def test_compartir_avisa_solo_al_compartir_nuevo(logueado, base, cliente, monkeypatch):
+    """(3/12, Julián vía Franco) Al compartir una carpeta con alguien se le avisa por mail y Slack (avisos.carpeta_compartida)
+    con el nombre de la carpeta, el permiso y quién la compartió; al cambiar el permiso de un compartido que ya existía, no."""
+    import avisos
+    avisados, original = [], avisos.carpeta_compartida
+    monkeypatch.setattr(avisos, "carpeta_compartida", lambda *a, **k: avisados.append(a[1:]))
+    a = logueado.post("/proyectos", json={"nombre": "Diciembre: Honrar"}).json()
+    r = logueado.put(f"/compartidos/proyecto/{a['id']}", json={"usuario": "Lizzie", "permiso": "ver"})
+    assert r.status_code == 200 and r.json()["nuevo"]
+    assert avisados == [("lizzie", "franco", "proyecto", "Diciembre: Honrar", a["id"], "ver")]
+    # cambiar el permiso del mismo compartido no avisa de nuevo
+    r = logueado.put(f"/compartidos/proyecto/{a['id']}", json={"usuario": "lizzie", "permiso": "editar"})
+    assert r.status_code == 200 and not r.json()["nuevo"] and len(avisados) == 1
+    # una conversación suelta: avisa con su título
+    logueado.put("/compartidos/conversacion/c1", json={"usuario": "julian", "permiso": "editar"})
+    assert avisados[-1] == ("julian", "franco", "conversacion", "Gratitud", "c1", "editar")
+    # el aviso de verdad, con Slack configurado pero caído: el compartido igual queda guardado y la ruta contesta 200
+    monkeypatch.setattr(avisos, "carpeta_compartida", original)
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://hooks.slack.test/abc")
+    def rompe(texto):
+        raise RuntimeError("sin red")
+    monkeypatch.setattr(avisos, "_slack", rompe)
+    monkeypatch.setattr(avisos, "_en_hilo", lambda fn, *a: fn(*a))        # sincrónico para que el fallo pase dentro del pedido
+    b = logueado.post("/proyectos", json={"nombre": "Enero"}).json()
+    r = logueado.put(f"/compartidos/proyecto/{b['id']}", json={"usuario": "julian", "permiso": "ver"})
+    assert r.status_code == 200 and r.json()["nuevo"]
+    assert [c["con_usuario"] for c in base.t["compartidos"] if c["item_id"] == b["id"]] == ["julian"]
+
+
 def test_buscar_usuarios(logueado, base):
     r = logueado.get("/usuarios/buscar?q=li")
     assert [u["usuario"] for u in r.json()] == ["julian", "lizzie"]     # «julian@…» y «Lizzie»; sin «dormido» (inactivo) ni franco

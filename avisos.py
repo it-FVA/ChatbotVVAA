@@ -13,6 +13,8 @@ Qué avisa:
   - token_ig_por_vencer: al token de Instagram le quedan 10 días o menos (Slack, una vez por día).
   - frase_mail_terminado: el envío por mail de la frase cerró con errores, o quedó incompleto al cierre del día (Slack).
   «Una vez por día» se lleva en config.avisos_diarios ({nombre: 'AAAA-MM-DD'}): una_vez_por_dia / marcar_avisado_hoy.
+(3/12, Julián vía Franco) carpeta_compartida: alguien compartió una carpeta de Proyectos (o una pieza / conversación suelta)
+  con otra persona: mail y Slack a esa persona, con el link directo. Solo al crear el compartido, no al cambiar el permiso.
 
 Por dónde (los dos son opcionales; sin configuración no hace nada y nunca rompe el pedido que lo llamó):
   - Slack: SLACK_WEBHOOK_URL (un «Incoming Webhook» de la app «Avisos de la plataforma»). Un mensaje por aviso.
@@ -118,6 +120,17 @@ def _email_de(db, usuario):
     return None
 
 
+def _nombre_de(db, usuario):
+    """(3/12) La columna `nombre` de la tabla usuarios si está cargada; si no, el usuario tal cual."""
+    try:
+        for u in db.listar_usuarios():
+            if u.get("usuario") == usuario:
+                return (u.get("nombre") or "").strip() or usuario
+    except Exception as e:
+        log.warning("no pude leer el nombre de %s: %s", usuario, e)
+    return usuario
+
+
 # ---------------- avisos ----------------
 def pieza_a_aprobar(db, pid, usuario, canal, titulo, texto, formato=None, sincrono=False):
     """Llegó una pieza a aprobación: avisa a los aprobadores (Slack y/o mail)."""
@@ -176,6 +189,36 @@ def pieza_resuelta(db, pieza, decision, por, nota=None, cuando=None, sincrono=Fa
                   + (f"\nNota: {nota}" if nota else "")
                   + f"\nVerla (en Mis publicaciones → Rechazadas): {ver}")
     emails = [e for e in [_email_de(db, quien)] if e]
+    if sincrono:
+        return _mandar(asunto, cuerpo, emails)
+    return _en_hilo(_mandar, asunto, cuerpo, emails)
+
+
+# (3/12, Julián vía Franco) qué se comparte desde Proyectos y dónde se abre en la web: carpeta → /proyectos/{id},
+# pieza → /publicaciones/{id}, conversación → /chat/{id}
+COMPARTIBLES = {"proyecto": ("la carpeta", "verla", "editarla", "proyectos"),
+                "pieza": ("la pieza", "verla", "editarla", "publicaciones"),
+                "conversacion": ("la conversación", "verla", "escribir en ella", "chat")}
+
+
+def carpeta_compartida(db, con_usuario, quien, tipo, nombre, item_id, permiso, sincrono=False):
+    """(3/12, Julián vía Franco) Alguien compartió una carpeta de Proyectos (o una pieza o conversación suelta) con otra persona:
+    avisarle por mail y Slack, como con «pieza a aprobar» o «pieza resuelta». Julián compartió «Diciembre: Honrar» con Lizzie y
+    supuso que le llegaba un mail, y no llegaba nada. Solo cuando el compartido es nuevo, no al cambiar el permiso.
+    Mail a `con_usuario` (si tiene email en la tabla usuarios; si no, solo Slack). `quien` es el usuario que comparte: en el
+    texto va su columna `nombre` si está, si no el usuario."""
+    if not any(configurado().values()):
+        return None
+    que, ver, editar, ruta = COMPARTIBLES.get(tipo) or (tipo, "verlo", "editarlo", tipo)
+    nombre_quien = _nombre_de(db, quien)
+    nombre_con = _nombre_de(db, con_usuario)
+    titulo = (nombre or "").strip().replace("\n", " ")[:120] or "sin nombre"
+    puede = f"podés {editar}" if permiso == "editar" else f"podés {ver}"
+    asunto = f"{nombre_quien} te compartió {que} «{titulo}»"
+    cuerpo = (f"Hola {nombre_con}, {nombre_quien} te compartió {que} «{titulo}» en Proyectos y {puede}.\n"
+              f"Abrirla: {web_url()}/{ruta}/{item_id}\n"
+              "Entrás con tu usuario o con tu cuenta de Google de Vivir Agradecidos.")
+    emails = [e for e in [_email_de(db, con_usuario)] if e]
     if sincrono:
         return _mandar(asunto, cuerpo, emails)
     return _en_hilo(_mandar, asunto, cuerpo, emails)

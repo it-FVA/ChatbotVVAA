@@ -632,6 +632,11 @@ def compartir(tipo: str, item_id: str, datos: Compartir, usuario=Depends(auth.us
         _con(dbp.cambiar_permiso, ya[0]["id"], permiso)
     else:
         _con(dbp.compartir, {"tipo": tipo, "item_id": item_id, "con_usuario": con, "permiso": permiso, "compartido_por": usuario})
+        # (3/12, Julián vía Franco) avisar a la persona por mail y Slack, en un hilo, solo cuando el compartido es nuevo
+        # (no al cambiar el permiso). Julián compartió «Diciembre: Honrar» con Lizzie y supuso que le llegaba un mail.
+        import avisos as _avisos
+        nombre = obj.get("nombre") or obj.get("titulo") or ""        # carpeta: nombre; conversación / pieza: titulo
+        _avisos.carpeta_compartida(db, con, usuario, tipo, nombre, item_id, permiso)
     return {"ok": True, "usuario": con, "permiso": permiso, "nuevo": not ya}
 
 

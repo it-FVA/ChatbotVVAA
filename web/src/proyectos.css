@@ -1258,7 +1258,7 @@
   padding: 0;
   background: #f3f3f3;
 }
-.pieza-ver-iframe {
+.pieza-ver-medio.newsletter .pieza-ver-iframe {
   display: block;
   height: 78vh;
   border: 0;
