@@ -79,7 +79,7 @@ if os.path.exists(logo):
     im = Image(logo); r = im.imageWidth / im.imageHeight; im.drawHeight = 16 * mm; im.drawWidth = 16 * mm * r
     h += [im, Spacer(1, 8)]
 h.append(P("Auditoría SEO y GEO del sitio viviragradecidos.org", "titulo"))
-h.append(P("Informe del 9 de diciembre de 2026 · Hecho con los procedimientos abiertos de NotFair, sin cuenta ni servidor externo · 19 páginas, 7 sitemaps, robots y 38 enlaces revisados", "sub"))
+h.append(P("Informe del 9 de diciembre de 2026 · Hecho con los procedimientos abiertos de NotFair (licencia MIT) · 19 páginas, 7 sitemaps, robots y 38 enlaces revisados · Incluye lo corregido ese mismo día", "sub"))
 
 h.append(P("En una línea", "h1"))
 h.append(P("El sitio se deja rastrear y tiene buen contenido, pero lo que Google, WhatsApp y los buscadores de inteligencia artificial ven de él está mal presentado: descripciones con código, una portada que promociona un evento pasado, artículos sin autor identificable y fechas que no dicen nada. Casi todo se arregla con horas de trabajo, no con semanas."))
@@ -94,7 +94,7 @@ h.append(P("GEO es la preparación de una página para ser citada por ChatGPT, C
 
 h.append(P("Qué se hizo", "h1"))
 h.append(P("Se descargaron y analizaron, con un script propio y sin tocar nada del sitio, la portada, las páginas de Br. David (hub, biografía y artículos), Quiénes somos, Contacto, Frase del día, Libros y una ficha de libro, el blog, Donaciones, la landing de los cien años, el tema Gratitud, tres artículos, una categoría y el archivo de autor. Además robots.txt, los siete sitemaps, llms.txt, 38 enlaces internos y 11 páginas utilitarias del sitemap."))
-h.append(P("Se siguieron como guía los procedimientos de auditoría de sitio, de página, de GEO, de sitemap, de metadatos, de datos estructurados y de enlaces de NotFair, que son documentos abiertos con licencia MIT. Todo lo que esos procedimientos piden de Search Console o Analytics quedó marcado como hueco, porque no están conectados."))
+h.append(P("Se siguieron como guía los procedimientos de auditoría de sitio, de página, de GEO, de sitemap, de metadatos, de datos estructurados y de enlaces de NotFair, que son documentos abiertos con licencia MIT: 46 procedimientos escritos como listas de verificación con criterios de evaluación, que un agente de IA sigue paso a paso. Lo que esos procedimientos piden de Search Console o Analytics quedó marcado como hueco, porque al momento de la auditoría no estaban conectados."))
 h.append(P("Convención: <b>observado</b> es lo que se vio ese día en el HTML o los XML. <b>Estimado</b> es una inferencia. <b>Supuesto</b> es algo sin comprobar. <b>Hueco</b> es evidencia que el procedimiento pide y no hay.", "chico"))
 
 # ---------------- Hallazgos
@@ -152,22 +152,30 @@ h.append(tabla([
 
 # ---------------- Huecos y balance
 h.append(P("Lo que no se pudo medir", "h1"))
-for t in ["<b>Search Console.</b> Sin consultas, impresiones, clics, posiciones ni cobertura de indexación. No se sabe qué páginas traen visitas ni si las descripciones con código afectaron los clics.",
+for t in ["<b>Search Console.</b> Al momento de la auditoría no estaba conectado: sin consultas, impresiones, clics, posiciones ni cobertura de indexación. No se sabe todavía qué páginas traen visitas ni si las descripciones con código afectaban los clics.",
           "<b>Analytics.</b> Sin sesiones ni conversiones (suscripciones a la Frase del día, donaciones).",
           "<b>Velocidad real.</b> Solo peso de recursos: la portada carga 244 KB de estilos y scripts y 600 KB de imágenes. No se midió con Lighthouse ni con datos de usuarios reales.",
           "<b>Acceso de los bots de IA.</b> Las pruebas con identidad de rastreador desde una IP común devuelven 403 con un desafío de JavaScript del hosting. Es anti-suplantación, no una política del sitio. Qué pasa con GPTBot o ClaudeBot verificados no se puede saber desde afuera.",
           "<b>Cobertura.</b> 19 páginas de 1.672 URLs. Es una muestra, no un rastreo completo.",
           "<b>Plan de WordPress.com.</b> Qué permite sobre sitemap, robots y plugins se supone pero no se verificó."]:
     h.append(B(t))
-h.append(P("Conectar Search Console al sitio es gratis y es lo que más cambia la próxima auditoría: permite saber qué buscan las personas que llegan y qué páginas valen la pena arreglar primero.", "p"))
+h.append(P("Search Console se conectó esa misma tarde, ver más abajo. Es lo que más cambia la próxima auditoría: permite saber qué buscan las personas que llegan y qué páginas vale la pena arreglar primero.", "p"))
 
 h.append(P("Qué aportó usar los procedimientos de NotFair", "h1"))
 h.append(P("<b>Sumó método.</b> Un orden completo de revisión que evitó olvidos (el sitemap de usuarios y las páginas de gracias salieron de ahí), la disciplina de separar observado, estimado y hueco, una tabla actualizada de rastreadores de IA, un árbol de decisión de datos estructurados que descarta lo que Google ya no muestra, y una rúbrica GEO con vetos que puso en el centro el problema del autor técnico. Estimado: entre un cuarto y un tercio menos de tiempo que armar lo mismo desde cero."))
-h.append(P("<b>No sumó herramientas.</b> Las skills son texto. Todo lo que mide se hizo con descargas y un script propio. Más de la mitad del procedimiento depende de Search Console. La rúbrica GEO está pensada para contenido comercial y encaja a medias con textos espirituales. Y los documentos empujan todo el tiempo hacia el servicio pago de la empresa, que no se usó ni hace falta."))
-h.append(P("<b>Balance.</b> Los hallazgos que importan se habrían encontrado a mano con la misma extracción. La guía hizo más probable encontrarlos todos en una pasada y escribirlos con el grado de certeza correcto. Para repetir la auditoría en tres meses alcanza con este informe y el script."))
+h.append(P("<b>No sumó herramientas.</b> Los procedimientos son texto. Todo lo que mide se hizo con descargas y un script propio, que queda en el repositorio para repetir la auditoría. Más de la mitad del procedimiento depende de Search Console, que ahora ya está conectado. La rúbrica GEO está pensada para contenido comercial y encaja a medias con textos espirituales."))
+h.append(P("<b>Balance.</b> La guía hizo más probable encontrar todos los problemas en una pasada y escribirlos con el grado de certeza correcto. Lo que más vale para la Fundación, más allá de esta auditoría, es el modelo: conocimiento de un oficio escrito como procedimientos modulares con criterios de evaluación, que un agente sigue según la tarea. Es la misma idea que conviene aplicar a los agentes de la plataforma de contenido. Para repetir la auditoría en tres meses alcanza con este informe y el script."))
 
-h.append(P("Siguiente paso propuesto", "h1"))
-h.append(P("Elegir las correcciones chicas y hacerlas en una tarde: las siete descripciones, el lema y la portada, el noindex de las páginas de gracias y el texto alternativo de las tapas y fotos principales. Conectar Search Console. Después, con datos de tres o cuatro semanas, decidir lo mediano: autor real en los artículos, encabezados y sitemap."))
+h.append(P("Qué se corrigió esa misma tarde", "h1"))
+h.append(P("Con el informe en mano se hicieron las correcciones chicas, todas verificadas después en el sitio publicado y registradas con el valor anterior y el nuevo para poder volver atrás."))
+for t in ["<b>Lema del sitio.</b> De «viviragradecidos.org» a «Gratitud y enseñanzas de Br. David Steindl-Rast en español». Cambia el título de la portada, la vista previa al compartir y la descripción de la organización en los datos estructurados.",
+          "<b>Descripciones.</b> La portada ya no habla de julio, y las siete páginas que mostraban código tienen una descripción real de 140 a 160 caracteres: Br. David, Quiénes somos, Contacto, Frase del día, Libros, la ficha de un libro y Artículos de Br. David.",
+          "<b>Páginas fuera de Google.</b> Las 12 páginas de gracias y prueba quedaron con noindex, sin cambiar su estado, porque siguen siendo el destino de los formularios.",
+          "<b>Imágenes.</b> Texto alternativo en 23 imágenes de la biblioteca: tapas de libros, fotos de Br. David, mosaicos de navegación y el logo.",
+          "<b>Quiénes somos.</b> De siete H1 a uno, sin tocar el diseño.",
+          "<b>Search Console.</b> Propiedad del sitio creada y verificada con la cuenta de la Fundación, y sitemap enviado. En dos o tres semanas va a haber datos de consultas, indexación y velocidad real, que es lo que faltó en esta auditoría."]:
+    h.append(B(t))
+h.append(P("Quedó para hacer a mano en el editor de Elementor, en tres clics: bajar el encabezado «La ESPIRAL de la VIDA» de la portada y ocultar el bloque del encuentro del 15 de noviembre. Lo mediano, sobre todo poner a Br. David como autor de los artículos, se decide con los datos de Search Console.", "p"))
 h.append(Spacer(1, 10))
 h.append(P("Informe completo con todas las tablas, URLs y evidencia: docs/analisis/notfair-seo-geo-sitio-2026-12-09.md en el repositorio de la plataforma. Captura del 9 de diciembre de 2026 entre las 11:20 y las 11:50, hora de Argentina.", "chico"))
 
