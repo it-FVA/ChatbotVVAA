@@ -59,3 +59,67 @@ Referencia de laboratorio ya medida (sección 8 del diagnóstico): apagar el CSS
 ## 7. Decisión que queda
 
 El módulo de CSS crítico es el que causa el salto en gratitud, biografía y La Pausa. B2 no lo corrige porque Boost genera el mismo CSS para todas las páginas (y las páginas de Elementor llevan estilos propios que quedan afuera). Queda **B1: apagar el módulo**. Con el CSS bloqueante y las fuentes en `optional`, el CLS dio 0 a 0,007 en 5 páginas y en las 86 entradas de la muestra, a cambio de un primer pintado más lento. Antes de dejarlo hay que medir la portada en móvil (hoy 66 en el panel; la regla de la orden era no dejarlo si cae por debajo de 70, y ya está por debajo). **No lo apagué.**
+
+---
+
+# B1: módulo «Optimizar la carga de CSS crítico» apagado (10/12/2026, ~13:05)
+
+## 8. Qué se hizo
+
+- La sesión coordinadora apagó el módulo en Jetpack → Boost desde el Chrome de Franco (~13:05), con su aprobación. Se vaciaron la caché de Elementor y la de borde de WordPress.com. Los otros módulos de Boost quedaron como estaban.
+- Verificado con curl sin caché: portada, `/temas/gratitud/`, la biografía, La Pausa de los Viernes y `/fidelidad/` dan 200 y **ya no traen** el `<style id="jetpack-boost-critical-css">`. (Yo lo comprobé de nuevo antes de medir en portada, `/fidelidad/` y gratitud: 200 y 0 apariciones.)
+- No se borró contenido ni apareció ningún 404.
+
+## 9. Medición con B1 (Chrome en frío, red 4 Mbps/60 ms, 5 corridas por URL, fuentes ya en `optional`)
+
+CLS por corrida y FCP (primer contenido pintado, en ms). Comparación con B2 (módulo prendido, CSS regenerado, sección 3) medida con el mismo script el mismo día. «Mediana FCP» incluye la primera corrida de cada tanda, que siempre es la más lenta (1 a 2,6 s: arranque en frío del servidor, igual en B2 y en B1).
+
+| Página | Pantalla | CLS B2 (máx.) | CLS B1 | FCP B2 (mediana) | FCP B1 (mediana) |
+|---|---|---|---|---|---|
+| `/temas/gratitud/` | 1366 | 0,556 | **0** (5 corridas) | 460 | 940 |
+| | 1920 | 0,768 | **0,002** | 360 | 892 |
+| Biografía | 1366 | 0,231 | **0** | 328 | 724 |
+| | 1920 | 0,271 | **0** | 372 | 816 |
+| La Pausa de los Viernes | 1366 | 1,018 | **0** | 316 | 872 |
+| | 1920 | 1,355 | **0** | 288 | 868 |
+| `/fidelidad/` | 1366 | 0,019 | **0** | 336 | 1128 |
+| | 1920 | 0,002 | **0** | 328 | 1048 |
+| `/morir-para-ser-yo/` | 1366 | 0,046 | **0** | 344 | 948 |
+| | 1920 | 0,025 | **0** | 504 | 1024 |
+| Portada | 1366 | no medida | **0** | no medida | 1052 |
+| | 1920 | no medida | **0** | no medida | 828 |
+| | 390 (celular) | no medida | **0** | no medida | 828 |
+
+Lectura:
+- **El CLS de escritorio pasa de 0,2 a 1,35 a 0** (0,002 en un caso) en las cinco páginas, y la portada da 0 en escritorio y celular. Era el CSS crítico: confirmado.
+- **Costo:** el primer contenido tarda en mediana entre 0,5 y 0,8 s más (de unos 0,3-0,5 s a unos 0,7-1,1 s, en laboratorio con red simulada). La carga completa no se midió acá.
+- El `390×844` de la portada es el tamaño de pantalla de un celular, sin limitación de CPU: no equivale a la prueba móvil de PageSpeed.
+
+## 10. Puntajes del panel de Boost (pasados por la sesión coordinadora)
+
+| Momento | Ordenador | Móvil |
+|---|---|---|
+| Módulo prendido, esta mañana (antes de regenerar) | 93 | 66 |
+| Módulo prendido, justo antes de apagar (después de regenerar) | 79 | 68 |
+| Módulo apagado, primera corrida (en frío, cachés recién purgadas) | 74 | 60 |
+| Módulo apagado, segunda corrida (portada calentada con curl) | 93 | 65 |
+
+Boost estima +14 puntos en móvil si se vuelve a prender el CSS crítico. La regla de Franco era no dejar B1 si la portada en móvil bajaba de 70 en la prueba de Boost. Dio 65 con el módulo apagado, pero ya estaba en 66 a 68 antes de tocar nada.
+
+## 11. Decisión
+
+**Franco decidió dejar el módulo apagado** (10/12 ~13:20), aunque móvil dio 65 y la regla decía 70: la portada ya estaba en 66/68 antes y la diferencia es ruido de Boost.
+
+## 12. Search Console
+
+La sesión coordinadora apretó **«Validar corrección»** en Search Console → Core Web Vitals → Ordenador → «Problema con CLS: más de 0,25»: fecha de inicio **10/12/2026**, tarda hasta 28 días.
+
+## 13. Vuelta atrás de B1
+
+Prender el módulo «Optimizar la carga de CSS crítico» en Jetpack → Boost y apretar **Regenerar** (unos 5 minutos). Después vaciar la caché de Elementor y purgar la de borde de WordPress.com. Con eso vuelven los tres CSS críticos (portada, entradas, páginas) y el salto de CLS de gratitud, biografía y La Pausa. Las copias `critical-css-antes*.css` y `critical-css-despues*.css` son referencia, no se pegan a mano.
+
+## 14. Qué queda
+
+- Esperar el resultado de la validación (hasta 28 días, hasta el 7/1/2027).
+- Mirar el puntaje móvil de la portada en la prueba de Boost durante unos días (65 a 68, con ruido).
+- El grupo de las 671 entradas con 0,44 de campo sigue sin reproducirse en laboratorio (sección 10 del diagnóstico). Con CSS bloqueante el CLS de laboratorio da 0 en las páginas probadas; si Search Console sigue marcando ese grupo tras los 28 días, hace falta la lista de URL de ejemplo.
