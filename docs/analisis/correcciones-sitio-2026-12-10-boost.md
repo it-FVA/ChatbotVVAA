@@ -123,3 +123,38 @@ Prender el módulo «Optimizar la carga de CSS crítico» en Jetpack → Boost y
 - Esperar el resultado de la validación (hasta 28 días, hasta el 7/1/2027).
 - Mirar el puntaje móvil de la portada en la prueba de Boost durante unos días (65 a 68, con ruido).
 - El grupo de las 671 entradas con 0,44 de campo sigue sin reproducirse en laboratorio (sección 10 del diagnóstico). Con CSS bloqueante el CLS de laboratorio da 0 en las páginas probadas; si Search Console sigue marcando ese grupo tras los 28 días, hace falta la lista de URL de ejemplo.
+
+---
+
+# C: CLS bajando por la página, para buscar saltos tardíos en `/morir-para-ser-yo/` (10/12/2026, tarde)
+
+Pedido de Franco (por la sesión coordinadora): el grupo de 671 entradas de Search Console no tiene datos propios y hereda el 0,44 de campo de `/morir-para-ser-yo/`, que en laboratorio daba 0,05 antes y 0 ahora. Hipótesis: saltos tardíos al bajar (entradas relacionadas, comentarios, aviso de Perfit, videos incrustados, imágenes perezosas sin alto). **No se cambió nada en el sitio.**
+
+## 15. Método
+
+Script nuevo `docs/analisis/cls-escritorio-2026-12-10-scripts/cls-scroll.mjs`: Chrome en frío (contexto limpio, sin caché), red 4 Mbps/60 ms, carga, 5 s de asiento, y después baja de a 0,85 pantallas con pausas de 1 a 1,8 s hasta el pie (varias pasadas hasta que el alto de la página deja de cambiar), más 3 s de pausa al pie. Registra cada `layout-shift` con valor, momento, posición del scroll, alto del documento y los elementos (`sources`: nodo, rectángulo anterior y actual), separando «carga» de «scroll». Modo `mouse`: además, en cada pantalla mueve el cursor por vínculos, imágenes y botones visibles (hovers).
+
+Páginas: `/morir-para-ser-yo/`, `/fidelidad/` (control) y `/una-revolucion-de-autoridad/` (otra entrada de las 86 de la muestra). 1366×768 y 1920×1080, 5 corridas cada una, más 2 corridas con el cursor por tamaño. Total 36 corridas. Estado del sitio al medir: módulo de CSS crítico apagado y fuentes en `optional` (B1 y A aplicados).
+
+## 16. Resultado
+
+**Cero saltos de diseño en las 36 corridas**, ni en la carga ni al bajar ni con el cursor:
+
+| Página | 1366 (5 corridas) | 1920 (5 corridas) | Con cursor 1366 / 1920 (2 + 2) | Alto de la página en todas las corridas |
+|---|---|---|---|---|
+| `/morir-para-ser-yo/` | CLS 0 en las 5 | CLS 0 en las 5 | 0 / 0 | 3.973 px, sin cambio |
+| `/fidelidad/` | 0 | 0 | 0 / 0 | 3.762 px, sin cambio |
+| `/una-revolucion-de-autoridad/` | 0 | 0 | 0 / 0 | 3.466 px, sin cambio |
+
+Como no hubo ningún salto, no hay elementos que nombrar. El alto del documento no cambió en ningún momento de la bajada: no se agrega contenido tarde (ni entradas relacionadas, ni comentarios, ni videos, ni imágenes que crezcan). En el HTML de `/morir-para-ser-yo/` hay solo dos `loading="lazy"`, un bloque de comentarios y ningún `<iframe>` visible (solo el de Google Tag Manager, oculto, de 0×0).
+
+## 17. Lo que ya se sabía del estado anterior (módulo prendido)
+
+La medición del B2 (sección 3), hecha con el script `cls.mjs` que también baja hasta el pie (pasos de 250 px cada 200 ms), mostró para `/morir-para-ser-yo/` un único salto de 0,046 (1366) o 0,025 (1920) en la **carga** (a los 0,36 a 0,77 s, elemento `DIV.page-content`), y ninguno después. Con esa prueba no apareció tampoco ningún salto tardío en el estado anterior.
+
+## 18. Conclusión
+
+- **La hipótesis de saltos tardíos por la bajada no se sostiene** en el laboratorio: ni antes ni ahora aparece ninguno en esta entrada ni en las dos de control.
+- El 0,44 de campo de esa entrada **sigue sin explicación**. Lo que el laboratorio no reproduce y que podría explicarlo (sin probar): dispositivos más lentos y redes peores que las simuladas; anchos de ventana distintos de 1366 y 1920 (con el módulo prendido, `/morir-para-ser-yo/` daba 0,09 a 1024 y 0,05 a 1100 en la medición del diagnóstico); lo que inyecta Google Tag Manager o los anuncios en usuarios reales (en el laboratorio solo se vio la carga de GTM, GA, Ads y Facebook, sin elementos visibles); cachés parcialmente vacías.
+- Otra posibilidad es que el dato de campo sea de antes de que se arreglaran las dos causas ya medidas (fuentes y CSS crítico de Boost, que sí dan saltos de 0,2 a 1,35 en otras páginas) y se vaya a ver recién cuando se renueve la ventana de 28 días de Search Console.
+- Para cerrarlo hace falta un dato de campo por URL: la API de CrUX (necesita clave) o, en Search Console, la lista de URL de ejemplo del grupo. Con las URL con datos propios se mide con los mismos scripts.
