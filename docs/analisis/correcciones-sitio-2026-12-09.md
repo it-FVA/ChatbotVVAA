@@ -216,3 +216,16 @@ Aclaración: muchas de estas tienen `[&hellip;]`, que es el corte normal del ext
 - `/noche-de-la-gratitud/gracias-streaming/` (65185) es otra página de «gracias» indexable.
 - Elementor: si se activa el Atomic Editor (WP Admin → Elementor → Ajustes → Atomic Editor), `manage-elements` podría editar encabezados por API; es un cambio de configuración del sitio y no se hizo.
 - `/hno-david-steindl-rast/` tiene un segundo H1 que envuelve todo el mosaico (`<h1 style="text-align: center;font-size: 20px">` abierto en un editor de texto y cerrado en otro). No estaba en la lista; mismo tratamiento que Quiénes somos si se quiere corregir.
+
+## Portada, hecho el 9/12 a la noche desde el editor de Elementor (Chrome de Franco)
+
+La escritura por API no era viable (el filtro del servidor le sacaría el script de Perfit a la página). Se hizo en el editor, con la API interna del editor para los ajustes y el botón Publicar:
+
+| Elemento | Qué | Antes | Después |
+|---|---|---|---|
+| `9e13026` (hero: imagen, «Este 15 de noviembre…», botón «NO TE QUEDES SIN TU ENTRADA») | Adaptabilidad → ocultar | visible | oculto en escritorio, tableta y móvil (no se borró: Estructura → hero → Avanzado → Adaptabilidad para volver) |
+| `e0316d0` (tarjeta «15 DE NOVIEMBRE: EL EVENTO PRESENCIAL DEL AÑO · La ESPIRAL de la VIDA») | Adaptabilidad → ocultar | visible | oculto en los tres |
+| `422b448` (encabezado «La ESPIRAL de la VIDA») | etiqueta HTML | H1 | H2 (sigue oculto con su tarjeta; así el HTML tiene un solo H1) |
+| `5f07634` (encabezado «Sumate a nuestras actividades») | etiqueta HTML | H2 | H1 provisorio hasta que contenido escriba un título que diga qué es el sitio |
+
+Verificado en la página publicada: un solo H1 («Sumate a nuestras actividades»), la portada arranca en la grilla de actividades, el script de Perfit sigue (2 referencias a myperfit), HTTP 200, description nueva. El contador `fe3d5b4` ya estaba oculto.
