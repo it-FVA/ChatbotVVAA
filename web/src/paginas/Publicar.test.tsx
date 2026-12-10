@@ -144,6 +144,31 @@ describe("Diseñar", () => {
     expect(api.de("POST", "/publicar/enviar")).toHaveLength(0);
   });
 
+  // (10/12, Julián) después de mandar a aprobación, «Nueva pieza» desde la misma dirección no hacía nada: el panel quedaba clavado
+  // hasta salir a otra pantalla. Ahora vuelve al formulario vacío sin moverse de /publicar.
+  it("después de enviar, «Nueva pieza» vuelve al formulario vacío aunque ya se esté en /publicar", async () => {
+    const u = userEvent.setup();
+    instalarApi({
+      "GET /publicar/opciones": OPCIONES,
+      "GET /banco": [FOTO],
+      "GET /recortes": [RECORTE],
+      "POST /publicar/a-aprobar": { ok: true, id: "p1", estado: "a_aprobar", modo: "aprobacion", imagen_url: null, avisos: [], mensaje: "Quedó pendiente de aprobación (ana)." },
+    });
+    montar("/publicar");
+    await u.click(await screen.findByRole("radio", { name: /Facebook/ }));
+    await u.type(await screen.findByLabelText(/^Título/), "Primer carrusel");
+    await u.type(screen.getByLabelText(/Texto de la pieza/), "Hoy agradezco el día.");
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    await elegirFoto(u);
+    await u.click(await screen.findByRole("button", { name: /Siguiente: cuándo y enviar/ }));
+    await u.click(await screen.findByRole("button", { name: /Enviar a aprobación/ }));
+    expect(await screen.findByText(/Quedó pendiente de aprobación/)).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: /Nueva pieza/ }));
+    const titulo = await screen.findByLabelText(/^Título/);
+    expect(titulo).toHaveValue("");
+    expect(screen.queryByText(/Quedó pendiente de aprobación/)).not.toBeInTheDocument();
+  });
+
   // (4/11, Franco) una rechazada vuelve al circuito: se corrige en el mismo lugar, con la nota del rechazo a la vista
   const RECHAZADA = {
     id: "r1", usuario: "patricio", canal: "facebook", estado: "rechazada", titulo: "Al mismo nivel", texto: "Texto de Patricio",

@@ -204,16 +204,27 @@ export default function Publicar() {
     navParent(`/publicar?borrador=${encodeURIComponent(id)}`, { replace: true });
     setRecarga((n) => n + 1);
   };
-  return <Formulario key={`${form.borrador_id || origen}:${recarga}`} inicial={form} op={op} origen={origen} copiaDe={copiaDe} duenaDe={duenaDe} rechazo={rechazo} cancelada={cancelada} avisoInicial={error} avisar={avisar} versionInicial={versionBorrador} recargar={recargar} />;
+  // (10/12, Julián) «Nueva pieza» después de enviar: si ya se estaba en /publicar (entrada por el menú), navegar a la misma dirección
+  // no cambiaba nada y el panel de resultado quedaba clavado. Se limpia lo heredado y se arma el formulario vacío de nuevo.
+  const nueva = () => {
+    navParent("/publicar", { replace: true, state: null });
+    setCopiaDe(null);
+    setDuenaDe(null);
+    setRechazo(null);
+    setCancelada(null);
+    setVersionBorrador(null);
+    setError(null);
+    setRecarga((n) => n + 1);
+  };
+  return <Formulario key={`${form.borrador_id || origen}:${recarga}`} inicial={form} op={op} origen={origen} copiaDe={copiaDe} duenaDe={duenaDe} rechazo={rechazo} cancelada={cancelada} avisoInicial={error} avisar={avisar} versionInicial={versionBorrador} recargar={recargar} nueva={nueva} />;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, rechazo = null, cancelada = null, avisoInicial, avisar, versionInicial = null, recargar }: { inicial: PiezaForm; op: OpcionesPublicar; origen: string; copiaDe?: string | null; duenaDe?: string | null; rechazo?: Rechazo | null; cancelada?: string | null; avisoInicial: string | null; avisar: (t: string, tipo?: "ok" | "error" | "info") => void; versionInicial?: string | null; recargar: (id: string) => void }) {
+function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, rechazo = null, cancelada = null, avisoInicial, avisar, versionInicial = null, recargar, nueva }: { inicial: PiezaForm; op: OpcionesPublicar; origen: string; copiaDe?: string | null; duenaDe?: string | null; rechazo?: Rechazo | null; cancelada?: string | null; avisoInicial: string | null; avisar: (t: string, tipo?: "ok" | "error" | "info") => void; versionInicial?: string | null; recargar: (id: string) => void; nueva: () => void }) {
   // (2/11, reunión: Alberto) desde «Canales · Diseñar» se entra con el canal ya elegido: la pantalla se centra en ese canal
   // (título, texto de ayuda, el canal fijo en una línea: para otro canal se vuelve al menú)
   const [paramsMenu] = useSearchParams();
   const desdeMenu = !!paramsMenu.get("canal") && origen === "nueva";
-  const nav = useNavigate();
   const [f, setF] = useState<PiezaForm>(inicial);
   // (5/11) presencia y aviso de conflicto: la versión que cargó esta pantalla se manda al guardar; si otra persona guardó antes, la API contesta 409
   const [version, setVersion] = useState<string | null>(versionInicial);
@@ -585,7 +596,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   };
   const resumen3 = fechaIso ? `Programada: ${fechaLegible(fechaIso)}` : "Cuanto antes";
 
-  if (resultado) return <ResultadoPanel resultado={resultado} previa={previa} canal={canal} info={info && tipoIG ? { ...info, texto_canal: `${info.texto_canal} · ${NOMBRE_TIPO_INSTAGRAM[tipoIG]}` } : info} ajena={!!duenaDe} onVolver={() => setResultado(null)} onNueva={() => nav("/publicar", { replace: true, state: null })} />;
+  if (resultado) return <ResultadoPanel resultado={resultado} previa={previa} canal={canal} info={info && tipoIG ? { ...info, texto_canal: `${info.texto_canal} · ${NOMBRE_TIPO_INSTAGRAM[tipoIG]}` } : info} ajena={!!duenaDe} onVolver={() => setResultado(null)} onNueva={nueva} />;
 
   return (
     <div className="pagina publicar">
