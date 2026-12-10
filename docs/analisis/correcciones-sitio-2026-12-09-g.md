@@ -65,5 +65,23 @@ Para volver atrás: en la biblioteca, vaciar `alt_text` de los 19 medios listado
 
 ## 5. Pendientes
 
-- Espaciador `Blanco.png` (punto 3): decidir si se fija `image_size: full` o se reemplaza por un Espaciador.
+- ~~Espaciador `Blanco.png` (punto 3)~~: corregido a las 00:58 (sección 6).
 - Alt de las miniaturas del widget Posts en `/articulos-hermano-david/` y `/blog-2/` (son imágenes destacadas de artículos, se cargan en la biblioteca una por una; en esta página las 3 miniaturas ya tenían alt).
+
+## 6. Separador corregido (10/12/2026, 00:45 a 01:00)
+
+Autorizó Franco. Único cambio en `_elementor_data` de 63631: en el widget Imagen `c9bf718` (`Blanco.png`, medio 63842), `"image_size":"medium"` → `"image_size":"full"`. Nada más se tocó.
+
+**Antes del día (HTML `antes_cien-anios-de-br-david.html`, 00:29):** `<img … class="attachment-medium size-medium wp-image-63842" width="262" height="125" src="…/Blanco.png?fit=262%2C125&ssl=1" srcset="…?w=262 262w, …?resize=158%2C75 158w" sizes="(max-width: 262px) 100vw, 262px">`.
+
+**Después de regenerar la caché por los alt (00:35, y seguía así a las 00:45):** `class="attachment-medium size-medium" width="125" height="125" src="…?fit=125%2C125" srcset="…?resize=70%2C70 70w, …?resize=100%2C100 100w, …?zoom=2&resize=125%2C125 250w" sizes="(max-width: 125px) 100vw, 125px"`. El espaciador pasó de 262×125 a 125×125 (en pantalla unos 60 px de alto, el `height` lo corrige el CSS), unos 65 px menos de aire sobre «¡Felicidades, Br. David!».
+
+**Ahora (01:00, `despues_sep2_cien-anios-de-br-david.html`):** `class="attachment-full size-full wp-image-63842" width="262" height="125" src="…?fit=262%2C125&ssl=1"`, con el mismo `srcset` (262w, 158w) y el mismo `sizes` que antes del día. El único atributo distinto respecto del HTML de antes es la clase (`size-medium` → `size-full`). Quedó igual que antes, y ya no depende del fallback: el medio tiene tamaño `full` (262×125) en `media_details`, así que no puede volver a cambiar entre un render y otro.
+
+Cómo se hizo:
+- Comprobaciones previas: el `_elementor_data` actual era idéntico byte a byte a la copia `p63631_original.json` (70.928 caracteres); no contiene `<script`; `"image_size":"medium"` aparece una sola vez en toda la página (justamente en `c9bf718`); el reemplazo deja 125 nodos iguales, mismo árbol.
+- Escritura con `wpcom-mcp-pages-update` (meta `_elementor_data`). Hicieron falta **dos**: en la primera se perdieron dos espacios duros (U+00A0) del original al transcribir, en «un mundo mejor.&nbsp;</p>» (widget `83a9e54`, biografía 4) y en «feliz».</em>&nbsp;En este video» (widget `3d3fb0b`), el mismo tropiezo del 9/12 con 43852. La segunda escritura (00:58:22) los restauró; el meta releído del servidor es idéntico byte a byte al archivo previsto (70.926 caracteres), que a su vez difiere del original solo en `medium` → `full`.
+- `elementor-clear-cache` una vez después de cada escritura (dos en total).
+- Verificación con `curl -A "Mozilla/5.0" -b "comment_author_t=1"` y `?nc=…` (`X-ac: BYPASS`), antes del día vs ahora: `<img>` 27 = 27 (24 = 24 en el cuerpo), H1 1 = 1, H2 15 = 15, widgets 73 = 73, contenedores 49 = 49, espacios duros en el cuerpo 2 = 2, texto visible idéntico (8.943 caracteres contando los espacios duros). El cuerpo Elementor es idéntico salvo el `<img>` de `Blanco.png` (la clase) y los `alt` cargados en la sección 2.
+
+Copias en la carpeta temporal de la sesión (`C:\Users\Franco\AppData\Local\Temp\claude\0b81028f39f5513e\216d3a4f-f420-4cc8-accc-d31eb8258e3c\scratchpad\`): `p63631_nuevo.json` (lo escrito), `p63631_servidor_despues.json` (lo que quedó tras la primera escritura, con los dos espacios duros perdidos), `p63631_servidor_final.json` (estado final, igual a `p63631_nuevo.json`), `hoy_cien-anios-de-br-david.html` (la página con el espaciador a 125×125, antes de corregir) y `despues_sep2_cien-anios-de-br-david.html` (final). Para volver atrás: escribir `p63631_original.json` en el mismo meta y limpiar la caché de Elementor (volvería el fallback a 125×125).
