@@ -412,7 +412,7 @@ def test_meta_cuenta_instagram(monkeypatch):
     assert "me_gusta" not in r                                                         # lo que no dio la plataforma no está
     ins = next(u for u in visto if "/insights" in u)
     assert "metric=reach%2Cviews%2Caccounts_engaged%2Ctotal_interactions%2Cfollows_and_unfollows" in ins and "metric_type=total_value" in ins and "period=day" in ins
-    assert ins.startswith("https://graph.instagram.com/v21.0/17841/insights")
+    assert ins.startswith("https://graph.instagram.com/v27.0/17841/insights")
 
 
 def test_meta_rechazo_de_la_lista_reintenta_con_reach(monkeypatch):

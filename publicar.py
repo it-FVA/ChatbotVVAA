@@ -41,8 +41,11 @@ REGISTRO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "registro_pu
 MODOS_WP, MODOS_IG, MODOS_FB, MODOS_YT, MODOS_WA = canales.MODOS_WP, canales.MODOS_RED, canales.MODOS_RED, canales.MODOS_YT, canales.MODOS_WA
 YT_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YT_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
-IG_HOST = "https://graph.instagram.com/v21.0"
-FB_HOST = "https://graph.facebook.com/v21.0"
+# (15/12) Versión de la Graph API: UNA sola para todo (publicar, métricas, salud). Meta retira v21.0 el 21/1/2027; v27.0 es la última estable
+# (4/11/2026). Qué cambió y qué se verificó en vivo con v21, v25, v26 y v27: docs/analisis/graph-api-v25-2026-12.md.
+GRAPH_VERSION = "v27.0"
+IG_HOST = f"https://graph.instagram.com/{GRAPH_VERSION}"
+FB_HOST = f"https://graph.facebook.com/{GRAPH_VERSION}"
 
 # Gancho opcional: la app lo reemplaza para guardar el registro también en Supabase.
 REGISTRAR_EXTRA = None

@@ -38,6 +38,7 @@ from pydantic import BaseModel
 
 from . import config, auth, variables_entorno
 import nucleo    # noqa: E402  (api/__init__ pone la raíz del repo en sys.path)
+import publicar  # noqa: E402  (GRAPH_VERSION, IG_HOST y FB_HOST: la versión de la Graph API vive en un solo lugar)
 import db        # noqa: E402
 
 log = logging.getLogger("api")
@@ -186,7 +187,7 @@ def _chequear_meta(nombre, token, que):
 
     def _ir():
         q = urllib.parse.urlencode({"input_token": token, "access_token": token})
-        st, cuerpo, ms = _get(f"https://graph.facebook.com/debug_token?{q}")
+        st, cuerpo, ms = _get(f"{publicar.FB_HOST}/debug_token?{q}")
         d = (_json(cuerpo) or {}).get("data") or {}
         if st != 200 or not d:
             err = ((_json(cuerpo) or {}).get("error") or {}).get("message") or cuerpo[:150]
@@ -222,7 +223,7 @@ def _chequear_ig_login(token, inf=None):
     ahí; si viene del entorno, de META_IG_TOKEN_VENCE. Rojo si faltan menos de 7 días o no se sabe cuándo vence."""
     inf = inf or {"origen": "entorno", "vence": None, "renovado": None}
     def _ir():
-        st, cuerpo, ms = _get(f"https://graph.instagram.com/v21.0/me?fields=id,username&access_token={urllib.parse.quote(token)}")
+        st, cuerpo, ms = _get(f"{publicar.IG_HOST}/me?fields=id,username&access_token={urllib.parse.quote(token)}")
         d = _json(cuerpo) or {}
         if st != 200 or not d.get("id"):
             err = (d.get("error") or {}).get("message") or cuerpo[:150]

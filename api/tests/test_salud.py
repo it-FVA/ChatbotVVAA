@@ -55,7 +55,7 @@ def mundo(monkeypatch):
     mapa = {
         "viviragradecidos.org/wp-json/wp/v2/users/me": (200, {"slug": "admin", "roles": ["administrator"]}),
         "viviragradecidos.org/wp-json/": (200, {"name": "Vivir Agradecidos"}),
-        "graph.instagram.com/v21.0/me": (200, {"id": "396", "username": "vivir.agradecidos"}),
+        "graph.instagram.com/v27.0/me": (200, {"id": "396", "username": "vivir.agradecidos"}),
         "input_token=EAAIGTOKEN": (200, {"data": {"is_valid": True, "expires_at": vence_ig, "type": "USER", "scopes": ["instagram_basic"]}}),
         "input_token=FBTOKEN": (200, {"data": {"is_valid": True, "expires_at": 0, "type": "PAGE", "scopes": ["pages_manage_posts"]}}),
         "oauth2.googleapis.com/token": (200, {"access_token": "ya29", "scope": "drive"}),
@@ -168,7 +168,7 @@ def test_instagram_login(mundo, monkeypatch):
     salud._CACHE.clear()
     r = salud._chequear_instagram()
     assert r["estado"] == "error" and "renovar-token" in r["que_hacer"]     # (5/11) sin vencimiento conocido: rojo
-    mundo["mapa"]["graph.instagram.com/v21.0/me"] = (400, {"error": {"message": "Invalid OAuth access token - Cannot parse access token", "type": "OAuthException"}})
+    mundo["mapa"]["graph.instagram.com/v27.0/me"] = (400, {"error": {"message": "Invalid OAuth access token - Cannot parse access token", "type": "OAuthException"}})
     salud._CACHE.clear()
     r = salud._chequear_instagram()
     assert r["estado"] == "error" and "Cannot parse" in r["detalle"]
