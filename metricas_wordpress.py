@@ -320,6 +320,55 @@ def insights_sitio(token, site, dias=28):
     return _salida(normal, crudo, errores)
 
 
+def _items_utm(r):
+    """Las filas {label, value} de la respuesta de stats/utm/{param}, estén donde estén (top_utm_values, data, items… o la primera lista de dicts)."""
+    if not isinstance(r, dict):
+        return None
+    for clave in ("top_utm_values", "utm_values", "data", "items", "values"):
+        v = r.get(clave)
+        if isinstance(v, list):
+            return v
+        if isinstance(v, dict):                                  # a veces viene por día: {"2026-12-15": {"top_utm_values": [...]}}
+            for vv in v.values():
+                hallado = _items_utm(vv)
+                if hallado is not None:
+                    return hallado
+    for v in r.values():
+        if isinstance(v, list) and all(isinstance(x, dict) for x in v):
+            return v
+        if isinstance(v, dict):
+            hallado = _items_utm(v)
+            if hallado is not None:
+                return hallado
+    return None
+
+
+def insights_utm(token, site, dias=60, param="utm_content"):
+    """(15/12, documento de Beto) Las vistas que llegaron por enlaces con un UTM, agrupadas por ese parámetro: con `utm_content` = id de la pieza
+    (publicar.con_utm), cuántas visitas al sitio trajo cada pieza en los últimos `dias` días.
+    GET /rest/v1.1/sites/{site}/stats/utm/{param}?period=day&num=<dias>&max=0 (la misma lectura que hace la pantalla de Stats de WordPress.com;
+    el MCP de WordPress.com la expone como top-content type=utm). Necesita un plan de Stats con UTM: el de viviragradecidos.org lo tiene (verificado el 15/12).
+    Devuelve ({valor del utm: vistas}, None) o (None, «texto de error»)."""
+    if not token or not site:
+        return None, (TEXTO_SIN_TOKEN if not token else TEXTO_SIN_SITIO)
+    secretos = _secretos(None, token)
+    r, err = _get(token, f"/sites/{_site(site)}/stats/utm/{urllib.parse.quote(param, safe=',_')}", {"period": "day", "num": dias, "max": 0})
+    if r is None:
+        errores = []
+        _falla(err, secretos, errores, "las visitas por UTM")
+        return None, errores[0]
+    items = _items_utm(r)
+    if items is None:
+        return None, "WordPress.com no dio las visitas por UTM en una forma que se entienda."
+    out = {}
+    for it in items:
+        etiqueta = it.get("label") if isinstance(it, dict) else None
+        n = _entero(it.get("value")) if isinstance(it, dict) else None
+        if etiqueta is not None and n is not None:
+            out[str(etiqueta)] = out.get(str(etiqueta), 0) + n
+    return out, None
+
+
 def insights_entrada(token, site, post_id, dias=28):
     """Una entrada de WordPress: sus vistas. OJO: stats/post/{id} da el total desde que se publicó (no el de `dias`), y el crudo lo dice."""
     if not token:

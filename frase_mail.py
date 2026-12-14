@@ -77,6 +77,22 @@ def contexto_de(frase, fecha, imagen_url, pie=None, link=None, practica=None):
             "pie": pie or "", "practica": practica, "practica_html": bloque_practica_html(practica)}
 
 
+def sitio():
+    """El enlace al sitio que va en el mail: DOMINIO_WEB o https://viviragradecidos.org."""
+    return os.environ.get("DOMINIO_WEB") or "https://viviragradecidos.org"
+
+
+def link_con_utm(p):
+    """(15/12, documento de Beto) El enlace del mail con utm_source=mail, utm_medium=frase, utm_campaign (el Proyecto de la pieza o
+    frase_del_dia) y utm_content = id de la pieza (publicar.con_utm): así Jetpack Stats atribuye las visitas al mail de ese día.
+    Nunca lanza: si algo falla, el enlace sin UTM."""
+    try:
+        import publicar
+        return publicar.con_utm(sitio(), "mail", "frase", publicar.campana_de_pieza(p), p.get("id"))
+    except Exception:
+        return sitio()
+
+
 def _emails_prueba(db):
     lista = db.obtener_config("frase_mail_prueba") or []
     return [e.strip().lower() for e in lista if isinstance(e, str) and "@" in e]
@@ -149,7 +165,8 @@ def avanzar(db, perfit, max_por_corrida=POR_CORRIDA, piezas=None, hoy=None):
         frase = db.obtener_frase(res.get("frase_id")) if res.get("frase_id") else None
         ctx = contexto_de(frase or {"texto": res.get("texto_imagen"), "autor": res.get("autor")},
                           res.get("frase_del_dia") or str(p.get("fecha_programada") or "")[:10],
-                          p.get("imagen_url"), pie=db.obtener_config("frase_pie"), practica=practica_de(frase, db))
+                          p.get("imagen_url"), pie=db.obtener_config("frase_pie"), practica=practica_de(frase, db),
+                          link=link_con_utm(p))
         enviados = errores = 0
         limite = False
         if cupo > 0:

@@ -31,7 +31,7 @@ eso es el banco de imágenes.
 Registro: cada llamada (simulada o real) deja una línea en conectores/registro_publicaciones.jsonl,
 con fecha, canal, modo, quién, y qué se mandó. No va al repo.
 """
-import os, copy, json, base64, time, datetime, mimetypes, urllib.request, urllib.parse, urllib.error
+import os, re, copy, json, base64, time, datetime, mimetypes, unicodedata, urllib.request, urllib.parse, urllib.error
 
 import canales
 
@@ -166,13 +166,85 @@ def _fecha_futura(fecha):
     return dt.astimezone(ZONA_ARGENTINA).strftime("%Y-%m-%dT%H:%M:%S")
 
 
+# ----------------------------------------------------------------------------- UTM (15/12, documento de Beto del 12/12)
+# Todo enlace a viviragradecidos.org que sale en el texto de una pieza (y el del mail de la Frase del día, frase_mail.avanzar) lleva
+# utm_source = canal, utm_medium = tipo de pieza (metricas.tipo_de_pieza), utm_campaign = nombre del Proyecto (en minúsculas y sin
+# acentos; «frase_del_dia» para las automáticas; «sueltas» si no está en ninguno) y utm_content = id de la pieza. Se agregan AL PUBLICAR
+# (enviar_pieza), nunca al guardar el borrador, y no se duplican si el enlace ya trae utm_. Jetpack Stats los lee por utm_content
+# (metricas_wordpress.insights_utm) y la tabla de piezas de Métricas muestra las visitas que trajo cada pieza.
+DOMINIO_SITIO = "viviragradecidos.org"
+_RE_ENLACE_SITIO = re.compile(r"https?://(?:www\.)?viviragradecidos\.org(?:[^\s<>\"'()\[\]]*)", re.IGNORECASE)
+_PUNTUACION_FINAL = ".,;:!?"
+
+
+def _slug_utm(texto):
+    """«Lo común nos convoca» → «lo-comun-nos-convoca»: minúsculas, sin acentos, solo letras, números y guiones."""
+    s = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-z0-9_]+", "-", s.lower()).strip("-")
+    return s or "sueltas"
+
+
+def con_utm(texto, canal, tipo, campana=None, pieza_id=None):
+    """Devuelve el texto con los utm_* en cada enlace a viviragradecidos.org. Un enlace que ya trae utm_ queda como está; la puntuación
+    pegada al final del enlace («…org.», «…org,») queda afuera; si hay #ancla, los parámetros van antes."""
+    if not texto or DOMINIO_SITIO not in texto.lower():
+        return texto or ""
+    params = {"utm_source": (canal or "").strip().lower() or "plataforma", "utm_medium": (tipo or "").strip().lower() or "pieza",
+              "utm_campaign": _slug_utm(campana)}
+    if pieza_id:
+        params["utm_content"] = str(pieza_id)
+
+    def reemplazo(m):
+        url, cola = m.group(0), ""
+        while url and url[-1] in _PUNTUACION_FINAL:
+            cola, url = url[-1] + cola, url[:-1]
+        if "utm_" in url.lower():
+            return url + cola
+        base, numeral, ancla = url.partition("#")
+        return base + ("&" if "?" in base else "?") + urllib.parse.urlencode(params) + numeral + ancla + cola
+    return _RE_ENLACE_SITIO.sub(reemplazo, texto)
+
+
+def campana_de_pieza(pieza):
+    """El nombre del Proyecto donde está la pieza (una consulta), «frase_del_dia» para las piezas de los usuarios de servicio, None si es
+    suelta o no se puede saber. Nunca lanza."""
+    try:
+        import db
+        pid = pieza.get("id")
+        if pid and db.disponible():
+            ub = db.proyectos.ubicaciones_de("pieza", str(pid))
+            if ub:
+                pr = db.proyectos.proyecto_por_id(ub[0].get("proyecto_id"))
+                if pr and pr.get("nombre"):
+                    return pr["nombre"]
+    except Exception:
+        pass
+    return "frase_del_dia" if (pieza.get("usuario") or "") in ("frase_del_dia", "bot", "cola", "prueba") else None
+
+
+def utm_de_pieza(pieza):
+    """(canal, tipo, campaña, id) de una pieza, listos para con_utm."""
+    import metricas
+    return (pieza.get("canal") or "", metricas.tipo_de_pieza(pieza), campana_de_pieza(pieza), pieza.get("id"))
+
+
+def texto_con_utm(pieza):
+    """El texto de la pieza con los UTM en sus enlaces al sitio (sin enlaces al sitio, el mismo texto y ninguna consulta)."""
+    texto = pieza.get("texto") or ""
+    if DOMINIO_SITIO not in texto.lower():
+        return texto
+    return con_utm(texto, *utm_de_pieza(pieza))
+
+
 def enviar_pieza(cfg, pieza, quien="cola"):
     """(3/11) EL despacho por canal, único: recibe la fila de `publicaciones` (o un dict con las mismas claves) y llama al conector
     que dice el registro (canales.CANALES[canal].foto o .video, según resultado.video_url). Lo usan la cola (procesar_cola.py),
-    el envío directo y la aprobación (api/publicar_rutas.py). Devuelve el dict del conector: {"ok", "modo", "aviso", …}."""
+    el envío directo y la aprobación (api/publicar_rutas.py). Devuelve el dict del conector: {"ok", "modo", "aviso", …}.
+    (15/12) Los enlaces al sitio del texto salen con UTM (texto_con_utm); la fila guardada no cambia."""
     c = canales.canal(pieza.get("canal"))
     if not c:
         return {"ok": False, "modo": "", "aviso": f"canal desconocido: {pieza.get('canal')}"}
+    pieza = dict(pieza, texto=texto_con_utm(pieza))
     res = pieza.get("resultado") or {}
     if res.get("video_url") and c.video:
         fn = c.video

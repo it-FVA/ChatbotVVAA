@@ -5,7 +5,7 @@ consulta/insertar/actualizar/borrar, que escapan siempre. Los errores (RuntimeEr
 """
 import db as _db
 
-COLS = "id,nombre,descripcion,dueno,padre_id,color,emoji,creado,actualizado"
+COLS = "id,nombre,descripcion,dueno,padre_id,color,emoji,creado,actualizado,objetivo,inicio,fin"     # (15/12) la campaña como objeto: objetivo y fechas
 COLS_ITEM = "id,proyecto_id,tipo,item_id,datos,agregado_por,agregado"
 COLS_COMP = "id,tipo,item_id,con_usuario,permiso,compartido_por,creado"
 

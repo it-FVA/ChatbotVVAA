@@ -11,6 +11,10 @@ export interface Proyecto {
   padre_id: string | null;
   color: string | null;
   emoji: string | null;
+  /** (15/12, Beto) la campaña como objeto: qué se busca, escrito antes de arrancar, y sus fechas (AAAA-MM-DD); los muestra Métricas */
+  objetivo?: string | null;
+  inicio?: string | null;
+  fin?: string | null;
   creado: string;
   actualizado: string;
   permiso: Permiso;

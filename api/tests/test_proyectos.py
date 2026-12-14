@@ -578,3 +578,21 @@ def test_newsletter_ajeno_se_corrige_por_carpeta(logueado, base, cliente, monkey
     res = nl["resultado"]
     assert nl["estado"] == "a_aprobar" and nl["usuario"] == "franco" and res["propuesta_por"] == "lizzie" and res["rechazada_por"] == "julian"
     assert avisados == ["n1"] and [i["item_id"] for i in base.t["proyecto_items"] if i["tipo"] == "pieza"] == ["n1"]
+
+
+def test_objetivo_y_fechas_de_la_campana(logueado, base):
+    """(15/12, documento de Beto) La campaña como objeto: objetivo (la frase escrita antes de arrancar) e inicio/fin, al crear y al editar."""
+    r = logueado.post("/proyectos", json={"nombre": "Gratitud en Acción", "objetivo": "  Que cada pieza invite a hacer algo concreto  ", "inicio": "2027-01-05", "fin": ""})
+    assert r.status_code == 200, r.text
+    p = r.json()
+    assert p["objetivo"] == "Que cada pieza invite a hacer algo concreto" and p["inicio"] == "2027-01-05" and p["fin"] is None
+    r = logueado.patch(f"/proyectos/{p['id']}", json={"fin": "2027-01-31"})
+    assert r.status_code == 200 and r.json()["fin"] == "2027-01-31" and r.json()["objetivo"] == "Que cada pieza invite a hacer algo concreto"
+    assert logueado.patch(f"/proyectos/{p['id']}", json={"fin": "2026-12-01"}).status_code == 400                 # termina antes de empezar
+    assert logueado.patch(f"/proyectos/{p['id']}", json={"inicio": "ayer"}).status_code == 400
+    assert logueado.post("/proyectos", json={"nombre": "x", "inicio": "2027-02-01", "fin": "2027-01-01"}).status_code == 400
+    r = logueado.patch(f"/proyectos/{p['id']}", json={"objetivo": "", "inicio": ""})
+    assert r.json()["objetivo"] is None and r.json()["inicio"] is None and r.json()["fin"] == "2027-01-31"
+    listado = logueado.get("/proyectos").json()["proyectos"]
+    assert next(x for x in listado if x["id"] == p["id"])["fin"] == "2027-01-31"
+    assert logueado.get(f"/proyectos/{p['id']}").json()["proyecto"]["fin"] == "2027-01-31"

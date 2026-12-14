@@ -147,8 +147,29 @@ def _chunks(xs, n):
     return [xs[i:i + n] for i in range(0, len(xs), n)]
 
 
+def _es_numero(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def tasa_cabecera(m):
+    """(15/12, documento de Beto del 12/12) La métrica de cabecera de una pieza: guardados + compartidos por cada 100 personas alcanzadas,
+    con un decimal. None si la pieza no tiene alcance (o es 0) o no tiene ni guardados ni compartidos: nunca un número inventado."""
+    if not isinstance(m, dict):
+        return None
+    a, g, c = m.get("alcance"), m.get("guardados"), m.get("compartidos")
+    if not _es_numero(a) or a <= 0 or (not _es_numero(g) and not _es_numero(c)):
+        return None
+    return round(((g if _es_numero(g) else 0) + (c if _es_numero(c) else 0)) * 100 / a, 1)
+
+
+def _promedio(valores):
+    v = [x for x in valores if _es_numero(x)]
+    return round(sum(v) / len(v), 1) if v else None
+
+
 def metricas_de_piezas(ids):
-    """{id de pieza: {numeros…, fuente, capturado}} con la última de la API o, si no hay, la última cargada a mano."""
+    """{id de pieza: {numeros…, tasa_cabecera, fuente, capturado}} con la última de la API o, si no hay, la última cargada a mano.
+    (15/12) `tasa_cabecera` (guardados + compartidos por 100 de alcance) viaja con los números; None si no se puede calcular."""
     out = {}
     for tanda in _chunks(sorted({str(i) for i in ids}), 40):     # la lista va en la URL: de a 40 ids
         api = db.ultimas_metricas("pieza", refs=tanda, fuente="api")
@@ -156,11 +177,23 @@ def metricas_de_piezas(ids):
         for ref in tanda:
             fila = api.get((ref, "api")) or man.get((ref, "manual"))
             if fila and _numeros(fila):
-                out[ref] = dict(_numeros(fila), fuente=fila.get("fuente"), capturado=fila.get("capturado"))
+                nums = _numeros(fila)
+                out[ref] = dict(nums, tasa_cabecera=tasa_cabecera(nums), fuente=fila.get("fuente"), capturado=fila.get("capturado"))
     return out
 
 
-def _armar_campana(proyecto, piezas):
+def agregado_de(piezas):
+    """(15/12, Beto) Lo que suman las piezas publicadas con números de una campaña: cuántas tienen números, alcance, guardados y compartidos
+    (sumas de las que traen cada número) y el promedio de la tasa de cabecera de las piezas que la tienen. None si ninguna tiene números."""
+    con = [p["metricas"] for p in piezas if p.get("estado_grupo") == "publicada" and isinstance(p.get("metricas"), dict)]
+    if not con:
+        return None
+    suma = lambda k: (sum(m[k] for m in con if _es_numero(m.get(k))) if any(_es_numero(m.get(k)) for m in con) else None)
+    return {"piezas": len(con), "alcance": suma("alcance"), "guardados": suma("guardados"), "compartidos": suma("compartidos"),
+            "alcance_promedio": _promedio([m.get("alcance") for m in con]), "tasa_cabecera": _promedio([m.get("tasa_cabecera") for m in con])}
+
+
+def _armar_campana(proyecto, piezas, comparacion=None):
     por_canal, por_estado = {}, _por_canal_vacio()
     for p in piezas:
         por_canal.setdefault(p["canal"], _por_canal_vacio())[p["estado_grupo"]] += 1
@@ -168,9 +201,12 @@ def _armar_campana(proyecto, piezas):
     fechas = [p["fecha"] for p in piezas if p["fecha"]]
     base = {"id": proyecto.get("id"), "nombre": proyecto.get("nombre"), "emoji": proyecto.get("emoji"), "color": proyecto.get("color"),
             "dueno": proyecto.get("dueno"), "creado": proyecto.get("creado"),
-            "descripcion": (proyecto.get("descripcion") or "").strip() or None}      # (12/11, Franco) la del Proyecto; null si no tiene
+            "descripcion": (proyecto.get("descripcion") or "").strip() or None,      # (12/11, Franco) la del Proyecto; null si no tiene
+            # (15/12, Beto) la campaña como objeto: el objetivo tal como se escribió antes de arrancar, y sus fechas
+            "objetivo": (proyecto.get("objetivo") or "").strip() or None, "inicio": proyecto.get("inicio") or None, "fin": proyecto.get("fin") or None}
     return dict(base, piezas_total=len(piezas), por_canal=por_canal, por_estado=por_estado,
                 primera=min(fechas) if fechas else None, ultima=max(fechas) if fechas else None,
+                agregado=agregado_de(piezas), comparacion=comparacion,
                 piezas=sorted(piezas, key=lambda p: p["fecha"] or "", reverse=True))
 
 
@@ -215,11 +251,12 @@ def campanas(periodo):
         piezas_de.setdefault(clave, []).append(pieza)
     ids_proyecto = {v for v in proyecto_de.values()}
     proyectos = db.proyectos.proyectos_por_ids(ids_proyecto) if ids_proyecto else []
-    camps = [_armar_campana(pr, piezas_de.get(str(pr["id"]), [])) for pr in proyectos]
+    # (15/12, Beto) las sueltas van primero: su agregado es la vara contra la que se compara cada campaña («piezas comunes del mismo período»)
+    sueltas = _armar_campana(vacia, piezas_de.get("sueltas", []))
+    camps = [_armar_campana(pr, piezas_de.get(str(pr["id"]), []), comparacion=sueltas["agregado"]) for pr in proyectos]
     camps.sort(key=lambda c: (c["ultima"] or "", c["nombre"] or ""), reverse=True)
     if piezas_de.get("frase_del_dia"):
-        camps.append(_armar_campana(FRASE_DEL_DIA, piezas_de["frase_del_dia"]))
-    sueltas = _armar_campana(vacia, piezas_de.get("sueltas", []))
+        camps.append(_armar_campana(FRASE_DEL_DIA, piezas_de["frase_del_dia"], comparacion=sueltas["agregado"]))
     todas = [p for c in camps + [sueltas] for p in c["piezas"]]
     totales = {"piezas": sum(1 for p in todas if p["estado_grupo"] in GRUPOS_HECHAS), **{g: sum(1 for p in todas if p["estado_grupo"] == g) for g in GRUPOS}, "por_canal": {}}
     for p in todas:
@@ -420,10 +457,12 @@ def piezas_por_canal():
     por_clave = {c: [(d, p) for d, p in pubs if p.get("canal") in canales] for c, canales in CANALES_DE_PUBLICACION.items()}
     ids = {str(p["id"]) for lista in por_clave.values() for i, (d, p) in enumerate(lista) if d >= corte or i < ULTIMAS_PIEZAS}
     mets = metricas_de_piezas(ids)
-    elegidas, mejores = {}, {}
+    elegidas, mejores, tasas = {}, {}, {}
     for clave, lista in por_clave.items():
         elegidas[clave] = [p for d, p in lista[:ULTIMAS_PIEZAS]]
         candidatas = [p for d, p in lista if d >= corte and mets.get(str(p["id"]))]
+        # (15/12, Beto) la tasa de cabecera del canal: promedio de la de sus piezas de los últimos 28 días que la tienen; None si ninguna
+        tasas[clave] = _promedio([mets[str(p["id"])].get("tasa_cabecera") for p in candidatas])
         mejores[clave] = None
         for k in RANKING_MEJOR:
             con = [p for p in candidatas if (mets[str(p["id"])].get(k) or 0) > 0]
@@ -444,7 +483,8 @@ def piezas_por_canal():
         return FRASE_DEL_DIA["nombre"] if p.get("usuario") in SERVICIO else None
 
     return {c: {"ultimas_piezas": [_pieza_de_canal(p, mets, campana(p)) for p in elegidas[c]],
-                "mejor_pieza": _pieza_de_canal(mejores[c], mets, campana(mejores[c])) if mejores[c] else None} for c in por_clave}
+                "mejor_pieza": _pieza_de_canal(mejores[c], mets, campana(mejores[c])) if mejores[c] else None,
+                "tasa_cabecera": tasas[c]} for c in por_clave}
 
 
 def _piezas_por_canal_seguro():
@@ -501,6 +541,194 @@ def piezas_por_tipo(periodo):
     return {clave: [{"tipo": t, "texto": TEXTO_TIPO.get(t, t), "cantidad": n} for t, n in d.items()] for clave, d in cuenta.items()}
 
 
+# ---------------- (15/12, documento de Beto del 12/12, aprobado por Franco el 14/12) atributos de la pieza, para los cortes ----------------
+# Se derivan solos de lo que la pieza ya guarda (nada se carga a mano) y quedan en publicaciones.atributos (jsonb) al capturar las
+# métricas; la pasada única para lo publicado desde el 8/11 es pasada_atributos(). Claves:
+#   plantilla   id de la plantilla (resultado.plantilla_id) o «sin plantilla»
+#   tipo        el de tipo_de_pieza: historia, posteo, carrusel, reel, video, frase, newsletter, entrada, home, mensaje
+#   formato     cuadrado, vertical, historia, reel o carrusel (lo que haya); null si no se sabe
+#   fondo       «placa» (texto sobre color plano: la práctica del día) o «foto»; «video» o «sin imagen» si no hay foto
+#   autor       el autor de la frase si la pieza vino de una frase (Br. David u otro); null si no
+#   tema        frases.tema de esa frase; null si no tiene o la pieza no vino de una frase
+#   largo       el texto en tramos: «hasta 10», «11 a 20» o «más de 20» palabras (y `palabras`, el número)
+#   hora        la hora de salida en Argentina (0 a 23)
+#   campana     nombre del Proyecto donde está la pieza; «Frase del día (automática)» para los usuarios de servicio; null si es suelta
+#   campana_id  id del Proyecto, «frase_del_dia» o «sueltas»
+#   canal       publicaciones.canal
+SIN_PLANTILLA = "sin plantilla"
+TRAMOS_LARGO = ("hasta 10", "11 a 20", "más de 20")
+DESDE_ATRIBUTOS = "2026-11-08T00:00:00Z"       # desde cuándo hay métricas por pieza: la pasada única cubre desde acá
+_CLAVES_ATRIBUTOS = ("plantilla", "tipo", "formato", "fondo", "autor", "tema", "largo", "palabras", "hora", "campana", "campana_id", "canal")
+
+
+def tramo_largo(texto):
+    """(palabras, tramo) del texto de la pieza: hasta 10, 11 a 20 o más de 20 palabras."""
+    n = len((texto or "").split())
+    return n, (TRAMOS_LARGO[0] if n <= 10 else TRAMOS_LARGO[1] if n <= 20 else TRAMOS_LARGO[2])
+
+
+def _formato_atributo(p):
+    r = _res(p)
+    if r.get("formato") in ("historia", "cuadrado", "vertical", "reel", "carrusel"):
+        return r["formato"]
+    f = _formato(p)
+    if f:
+        return f
+    pieza = r.get("pieza") if isinstance(r.get("pieza"), dict) else {}
+    return pieza.get("fmt") if pieza.get("fmt") in ("historia", "cuadrado", "vertical") else None
+
+
+def _fondo(p):
+    r = _res(p)
+    if r.get("practica"):
+        return "placa"          # (14/12) la práctica del día va sobre una placa de color plano (imagen.componer_placa)
+    if p.get("imagen_url") or [u for u in (r.get("imagenes") or []) if u]:
+        return "foto"
+    return "video" if r.get("video_url") else "sin imagen"
+
+
+def atributos_de(p, frase=None, campana_id=None, campana=None):
+    """Los atributos de una pieza (ver arriba). `frase` es la fila de frases si la pieza vino de una (resultado.frase_id);
+    `campana_id` y `campana` los resuelve derivar_atributos. Determinista: con los mismos datos da el mismo dict."""
+    r = _res(p)
+    d = _fecha(fecha_efectiva(p))
+    palabras, largo = tramo_largo(p.get("texto"))
+    de_frase = bool(r.get("frase_id") or r.get("frase_del_dia"))
+    frase = frase if isinstance(frase, dict) else {}
+    autor = ((frase.get("autor") or r.get("autor") or "Br. David").strip() or "Br. David") if de_frase else None
+    return {"plantilla": str(r.get("plantilla_id")) if r.get("plantilla_id") else SIN_PLANTILLA, "tipo": tipo_de_pieza(p),
+            "formato": _formato_atributo(p), "fondo": _fondo(p), "autor": autor,
+            "tema": ((frase.get("tema") or "").strip() or None) if de_frase else None,
+            "largo": largo, "palabras": palabras, "hora": d.astimezone(ZONA_AR).hour if d else None,
+            "campana": campana, "campana_id": campana_id, "canal": p.get("canal")}
+
+
+def _frases_por_id(ids):
+    """{id: {autor, tema}} de esas frases, de a 40 por consulta. Nunca lanza: sin base, vacío."""
+    out = {}
+    for tanda in _chunks(sorted({str(i) for i in ids if i}), 40):
+        try:
+            for f in db.consulta("frases", {"id": ("in", tanda)}, "id,autor,tema"):
+                out[str(f.get("id"))] = f
+        except Exception:
+            pass
+    return out
+
+
+def derivar_atributos(pubs):
+    """{id de pieza: atributos} de esas piezas, con las frases y los Proyectos leídos en pocas consultas."""
+    from api.admin_rutas import SERVICIO           # recién acá: la cola no carga FastAPI
+    pubs = list(pubs)
+    frases = _frases_por_id([_res(p).get("frase_id") for p in pubs])
+    ids = {str(p["id"]) for p in pubs}
+    proyecto_de = {}
+    for it in db.piezas_de_proyectos():
+        if str(it.get("item_id")) in ids:
+            proyecto_de.setdefault(str(it["item_id"]), str(it.get("proyecto_id")))
+    nombres = {str(pr["id"]): pr.get("nombre") for pr in (db.proyectos.proyectos_por_ids(set(proyecto_de.values())) if proyecto_de else [])}
+    out = {}
+    for p in pubs:
+        pid = str(p["id"])
+        if proyecto_de.get(pid):
+            cid, nombre = proyecto_de[pid], nombres.get(proyecto_de[pid])
+        elif p.get("usuario") in SERVICIO:
+            cid, nombre = "frase_del_dia", FRASE_DEL_DIA["nombre"]
+        else:
+            cid, nombre = "sueltas", None
+        out[pid] = atributos_de(p, frases.get(str(_res(p).get("frase_id"))), cid, nombre)
+    return out
+
+
+def _mismos_atributos(a, b):
+    return all((a or {}).get(k) == (b or {}).get(k) for k in _CLAVES_ATRIBUTOS)
+
+
+def actualizar_atributos(pubs):
+    """Deriva y guarda los atributos de esas piezas (solo las que cambiaron o no los tenían). Devuelve cuántas guardó. Nunca lanza:
+    los atributos son un extra de la captura y no la tumban."""
+    try:
+        nuevos = derivar_atributos(pubs)
+    except Exception as e:
+        print(f"métricas: no pude derivar los atributos: {type(e).__name__}: {str(e)[:120]}")
+        return 0
+    n = 0
+    for p in pubs:
+        a = nuevos.get(str(p["id"]))
+        if not a or _mismos_atributos(a, p.get("atributos") if isinstance(p.get("atributos"), dict) else None):
+            continue
+        try:
+            db.guardar_atributos(p["id"], dict(a, derivado=_iso(_ahora())))
+            n += 1
+        except Exception as e:
+            print(f"métricas: no pude guardar los atributos de {p['id']}: {type(e).__name__}: {str(e)[:120]}")
+    return n
+
+
+def _publicadas_de_verdad(desde_iso, periodo=None):
+    """Las piezas que salieron de verdad: grupo «publicada», modo real (YouTube también privado), sin los usuarios excluidos; con `periodo`,
+    solo las de ese período (fecha efectiva)."""
+    excluidos = usuarios_excluidos()
+    desde = _fecha(desde_iso)
+    out = []
+    for p in db.publicaciones_para_metricas(desde_iso):
+        modos = ("real", "privado") if p.get("canal") == "youtube" else ("real",)
+        if grupo_de(p.get("estado")) != "publicada" or (p.get("modo") or "real") not in modos or p.get("usuario") in excluidos:
+            continue
+        d = _fecha(fecha_efectiva(p))
+        if (desde and d and d < desde) or (periodo and not _en_periodo(fecha_efectiva(p), periodo)):
+            continue
+        out.append(p)
+    return out
+
+
+def _atributos_al_capturar(ahora):
+    """(15/12) En cada captura, los atributos de todo lo publicado de verdad en los últimos DIAS_PIEZAS días (no solo de las piezas que se
+    van a leer: una historia de hace dos días ya no se lee pero sí tiene atributos). Nunca lanza."""
+    try:
+        return actualizar_atributos(_publicadas_de_verdad(_iso(ahora - dt.timedelta(days=DIAS_PIEZAS))))
+    except Exception as e:
+        print(f"métricas: no pude derivar los atributos: {type(e).__name__}: {str(e)[:120]}")
+        return 0
+
+
+def pasada_atributos(desde_iso=DESDE_ATRIBUTOS):
+    """La pasada única (y repetible): deriva los atributos de todo lo publicado de verdad desde `desde_iso`. Devuelve (piezas, guardadas)."""
+    pubs = _publicadas_de_verdad(desde_iso)
+    return len(pubs), actualizar_atributos(pubs)
+
+
+def _visitas_por_utm():
+    """(15/12) {id de pieza: vistas del sitio que llegaron por enlaces con utm_content = ese id}, de la última captura del sitio
+    (crudo.utm_content, ver metricas_wordpress.insights_utm). Vacío si no hay captura o el sitio no lo dio."""
+    try:
+        f = db.ultimas_metricas("canal", refs=["sitio"], fuente="api").get(("sitio", "api")) or {}
+        u = ((f.get("datos") or {}).get("crudo") or {}).get("utm_content")
+        return {str(k): int(v) for k, v in u.items() if _es_numero(v)} if isinstance(u, dict) else {}
+    except Exception:
+        return {}
+
+
+def tabla_piezas(periodo):
+    """(15/12, Beto) GET /piezas: una fila por pieza publicada de verdad en el período, con sus atributos (los guardados; si una no los tiene,
+    se derivan al vuelo), sus números, la tasa de cabecera y las visitas al sitio que llegaron por su utm_content. Ordenadas por fecha, la
+    más nueva primero; la web las reordena por la columna que se toque."""
+    pubs = _publicadas_de_verdad(periodo["desde"], periodo)
+    mets = metricas_de_piezas([p["id"] for p in pubs])
+    sin = [p for p in pubs if not isinstance(p.get("atributos"), dict)]
+    derivados = derivar_atributos(sin) if sin else {}
+    visitas = _visitas_por_utm()
+    filas = []
+    for p in pubs:
+        pid = str(p["id"])
+        a = p["atributos"] if isinstance(p.get("atributos"), dict) else derivados.get(pid) or {}
+        m = mets.get(pid)
+        filas.append({"id": pid, "titulo": p.get("titulo") or "", "canal": p.get("canal"), "canal_texto": _canal_texto(p.get("canal")),
+                      "fecha": fecha_efectiva(p), "ver_url": _ver_url(p), "atributos": {k: a.get(k) for k in _CLAVES_ATRIBUTOS},
+                      "metricas": m, "tasa_cabecera": (m or {}).get("tasa_cabecera"), "visitas_sitio": visitas.get(pid)})
+    filas.sort(key=lambda f: f["fecha"] or "", reverse=True)
+    return {"periodo": periodo, "piezas": filas, "tasa_promedio": _promedio([f["tasa_cabecera"] for f in filas])}
+
+
 def _periodo_defecto():
     return {"tipo": "dias", "dias": DIAS_CUENTA, "desde": _iso(_ahora() - dt.timedelta(days=DIAS_CUENTA)), "hasta": None, "texto": f"últimos {DIAS_CUENTA} días"}
 
@@ -550,7 +778,9 @@ def canales_estado(cfg, periodo=None):
         out.append({"clave": clave, "texto": texto, "icono": icono, "modo": mod, "configurado": configurado, "api": estado,
                     "nota_api": nota, "enlace": url, "enlace_texto": url_texto, "conectado": conectado, "conectar_url": conectar_url, "ultima": _fila_publica(fa),
                     "manual": _fila_publica(fm, con_nota=True), "anterior": _anterior(clave, fa) if fa else None,
-                    "tasas": _tasas(clave, fa) if fa else {},
+                    # (15/12, Beto) cabecera_por_100_alcance: guardados + compartidos por 100 de alcance, promedio de las piezas de 28 días (Instagram y Facebook)
+                    "tasas": dict(_tasas(clave, fa) if fa else {}, **({"cabecera_por_100_alcance": piezas.get(clave, {}).get("tasa_cabecera")}
+                                                                      if clave in ("instagram", "facebook") else {})),
                     "ultimas_piezas": piezas.get(clave, {}).get("ultimas_piezas", []), "mejor_pieza": piezas.get(clave, {}).get("mejor_pieza"),
                     "piezas_por_tipo": tipos.get(clave, [])})
     return {"actualizado": actualizado, "periodo": periodo, "canales": out}
@@ -687,6 +917,13 @@ def _captura_sitio(cfg, por, ahora, desde_pub):
         t = tok["access_token"]
         site = getattr(cfg, "wp_site", "") or tok.get("blog_id") or ""
         cuenta = mw.insights_sitio(t, site, DIAS_CUENTA)
+        # (15/12) las visitas que llegaron por enlaces con utm_content = id de la pieza (Jetpack Stats, los últimos DIAS_PIEZAS días): quedan en
+        # crudo.utm_content de la captura del sitio y la tabla de piezas las muestra por pieza. Si el sitio no las da, se anota y se sigue.
+        utm, err_utm = mw.insights_utm(t, site, DIAS_PIEZAS)
+        if utm is not None:
+            cuenta.setdefault("crudo", {})["utm_content"] = utm
+        elif err_utm:
+            cuenta.setdefault("crudo", {})["utm_error"] = err_utm        # no va a `errores`: un UTM que falla no es «el sitio no se pudo leer»
         hoy = ahora.astimezone(ZONA_AR).date()
         db.guardar_metrica({"ambito": "canal", "ref": "sitio", "canal": "sitio", "fuente": "api",
                             "periodo_desde": (hoy - dt.timedelta(days=DIAS_CUENTA)).isoformat(), "periodo_hasta": hoy.isoformat(),
@@ -839,7 +1076,7 @@ def capturar(cfg, por="api", todas=True):
         cand = _piezas_a_capturar(todas, ahora)
     except Exception:
         cand = []
-    res = {"capturado": _iso(ahora)}
+    res = {"capturado": _iso(ahora), "atributos": _atributos_al_capturar(ahora)}      # (15/12) los atributos se derivan al capturar, sin carga manual
     for clave in ("instagram", "facebook"):
         hay = bool(cfg.ig_token and cfg.ig_id) if clave == "instagram" else bool(cfg.fb_token and cfg.fb_page_id)
         res[clave] = (_captura_canal(cfg, clave, por, todas, ahora, cand) if hay else
@@ -1005,3 +1242,19 @@ def texto_para_el_modelo(d, tope=MAX_CARACTERES_MODELO):
                 return "\n".join(salida)[:tope]
             salida.append(ln)
     return "\n".join(salida)[:tope]
+
+
+if __name__ == "__main__":
+    # (15/12) `python metricas.py --atributos [desde ISO]`: la pasada única de atributos sobre lo publicado de verdad (desde el 8/11 por defecto).
+    import sys
+    from procesar_cola import _cargar_config_local
+    _cargar_config_local()
+    if "--atributos" in sys.argv:
+        desde = next((a for a in sys.argv[1:] if a != "--atributos"), DESDE_ATRIBUTOS)
+        if not db.disponible():
+            print("Sin Supabase no hay piezas que mirar.")
+            sys.exit(1)
+        total, guardadas = pasada_atributos(desde)
+        print(f"atributos: {total} piezas publicadas desde {desde[:10]}, {guardadas} guardadas (las demás ya los tenían iguales)")
+    else:
+        print("Uso: python metricas.py --atributos [desde ISO]")

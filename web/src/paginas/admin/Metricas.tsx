@@ -10,7 +10,7 @@ import { fechaCompleta, hace } from "../../util/fechas";
 import { aHtml } from "../../util/markdown";
 import { mesesRecientes } from "./Dashboard";
 import type { Proyecto } from "../../tiposProyectos";
-import { adminApi, type PiezaCanal, type SerieCanal, type Campana, type Apertura, type Campanas, type CanalMetricas, type CanalesMetricas, type DatosMetricas, type GrupoEstado, type MensajeAsesor, type PiezaCampana, type ResultadoActualizar, type ResumenCampana } from "./adminApi";
+import { adminApi, type Agregado, type PiezaCanal, type PiezaTabla, type PiezasTabla, type SerieCanal, type Campana, type Apertura, type Campanas, type CanalMetricas, type CanalesMetricas, type DatosMetricas, type GrupoEstado, type MensajeAsesor, type PiezaCampana, type ResultadoActualizar, type ResumenCampana } from "./adminApi";
 import { AvisoError, Cargando, EstadoChip, IconoAdmin, Metrica, Plegable, diaCorto, miles } from "./comun";
 import { Linea } from "./Graficos";
 
@@ -158,10 +158,14 @@ function subtituloPeriodo(canal: CanalMetricas): string | null {
   return `Últimos ${dias} días${u.periodo_desde && u.periodo_hasta && r ? ` (${r})` : ""}${canal.anterior ? ` · vs. los ${dias} anteriores` : ""}`;
 }
 
-/** (12/11, Franco) Los números de una pieza en una línea: «alcance 955 · vistas 1.173», o null si no tiene ninguno de esos. */
-function numerosPieza(m: Record<string, unknown> | null | undefined, claves = ["alcance", "vistas", "enviados", "aperturas", "me_gusta", "comentarios", "compartidos", "clics"], tope = 3): string | null {
+/** (15/12, Beto) La tasa de cabecera con un decimal y coma: 2 → «2,0». */
+const tasaTexto = (t: number) => t.toFixed(1).replace(".", ",");
+
+/** (12/11, Franco) Los números de una pieza en una línea: «alcance 955 · vistas 1.173», o null si no tiene ninguno de esos.
+ *  (15/12, Beto) La tasa de cabecera (guardados + compartidos por cada 100 de alcance) va primero, antes que el alcance: «2,0 por 100 · alcance 955». */
+function numerosPieza(m: Record<string, unknown> | null | undefined, claves = ["tasa_cabecera", "alcance", "vistas", "enviados", "aperturas", "me_gusta", "comentarios", "compartidos", "clics"], tope = 3): string | null {
   if (!m) return null;
-  const partes = claves.filter((k) => typeof m[k] === "number").slice(0, tope).map((k) => `${ETIQUETA[k]} ${miles(m[k] as number)}`);
+  const partes = claves.filter((k) => typeof m[k] === "number").slice(0, tope).map((k) => (k === "tasa_cabecera" ? `${tasaTexto(m[k] as number)} por 100` : `${ETIQUETA[k]} ${miles(m[k] as number)}`));
   return partes.length ? partes.join(" · ") : null;
 }
 
@@ -206,6 +210,8 @@ export default function Metricas() {
   const [errorCanales, setErrorCanales] = useState<string | null>(null);
   const [campanas, setCampanas] = useState<Campanas | null>(null);
   const [errorCampanas, setErrorCampanas] = useState<string | null>(null);
+  const [tabla, setTabla] = useState<PiezasTabla | null>(null); // (15/12, Beto) la tabla de piezas, con el mismo período que las campañas
+  const [errorTabla, setErrorTabla] = useState<string | null>(null);
   const [recarga, setRecarga] = useState(0); // sube al mover una pieza a otra campaña: vuelve a pedir las campañas
   const [actualizando, setActualizando] = useState(false);
   const [resultado, setResultado] = useState<ResultadoActualizar | null>(null);
@@ -261,6 +267,22 @@ export default function Metricas() {
         setErrorCampanas(null);
       })
       .catch((e) => vivo && setErrorCampanas(mensaje(e, "No pude leer las campañas.")));
+    return () => {
+      vivo = false;
+    };
+  }, [periodo, recarga]);
+
+  useEffect(() => {
+    let vivo = true;
+    setTabla(null);
+    adminApi
+      .piezasMetricas(periodo.dias, periodo.mes)
+      .then((t) => {
+        if (!vivo) return;
+        setTabla(t);
+        setErrorTabla(null);
+      })
+      .catch((e) => vivo && setErrorTabla(mensaje(e, "No pude leer las piezas.")));
     return () => {
       vivo = false;
     };
@@ -368,6 +390,10 @@ export default function Metricas() {
               Aparte: {t.prueba} en prueba, {t.borrador} {t.borrador === 1 ? "borrador" : "borradores"}.
             </p>
           )}
+          <section className="met-piezas-seccion" aria-label="Piezas una por una">
+            <h3 className="met-piezas-titulo">Piezas una por una · {campanas.periodo.texto}</h3>
+            <TablaPiezas datos={tabla} error={errorTabla} />
+          </section>
           {lista.length === 0 ? (
             <EstadoVacio icono="carpeta" titulo="No hay campañas con piezas en este período" texto="Probá con un período más largo, o armá piezas desde Diseñar." />
           ) : (
@@ -434,6 +460,13 @@ function TarjetaCanal({ canal, periodoTexto, alGuardar, alDesconectar }: { canal
         )}
       </header>
       {canal.api !== "disponible" && canal.nota_api && <p className="suave chico met-nota">{canal.nota_api}</p>}
+      {/* (15/12, Beto) la métrica de cabecera va antes que el alcance: guardados + compartidos por cada 100 personas alcanzadas, promedio de las piezas de 28 días */}
+      {typeof (canal.tasas as Record<string, number | null> | undefined)?.cabecera_por_100_alcance === "number" && (
+        <div className="met-cabecera" title="Guardados más compartidos por cada 100 personas alcanzadas, promedio de las piezas publicadas en los últimos 28 días">
+          <span className="metrica-valor">{tasaTexto((canal.tasas as Record<string, number>).cabecera_por_100_alcance)}</span>
+          <span className="metrica-etiqueta">guardan o comparten por cada 100 que la ven</span>
+        </div>
+      )}
       {canal.ultima && nums.length > 0 && (
         <>
           {subtitulo && <div className="suave chico met-periodo">{subtitulo}</div>}
@@ -670,6 +703,7 @@ function lineaMetricas(p: PiezaCampana): string | null {
   const m = p.metricas;
   if (!m) return null;
   const partes = ["alcance", "vistas", "me_gusta", "comentarios", "guardados", "compartidos", "clics", "interacciones"].filter((k) => typeof m[k] === "number").map((k) => `${ETIQUETA[k]} ${miles(m[k] as number)}`);
+  if (typeof m.tasa_cabecera === "number") partes.unshift(`${tasaTexto(m.tasa_cabecera)} por 100 guardan o comparten`); // (15/12) la cabecera, antes que el alcance
   if (partes.length === 0) return null;
   const fuente = m.fuente === "manual" ? "anotado a mano" : `desde ${p.canal_texto}${m.capturado ? ", " + hace(m.capturado) : ""}`;
   return `${partes.join(" · ")} · ${fuente}`;
@@ -741,7 +775,20 @@ function TarjetaCampana({ campana, dias, alResumir, alMover }: { campana: Campan
         </h3>
         {campana.dueno && <span className="suave chico">de {campana.dueno}</span>}
       </header>
+      {/* (15/12, Beto) la campaña como objeto: el objetivo tal como se escribió, arriba de todo, y sus fechas */}
+      {campana.objetivo && (
+        <p className="met-objetivo">
+          <strong>Objetivo</strong>
+          {campana.objetivo}
+        </p>
+      )}
+      {(campana.inicio || campana.fin) && (
+        <p className="suave chico met-fechas-campana">
+          {campana.inicio && campana.fin ? `Del ${diaCorto(campana.inicio)} al ${diaCorto(campana.fin)}` : campana.inicio ? `Desde el ${diaCorto(campana.inicio)}` : `Hasta el ${diaCorto(campana.fin!)}`}
+        </p>
+      )}
       {campana.descripcion && <p className="suave chico met-descripcion">{campana.descripcion}</p>}
+      {campana.agregado && <Comparacion agregado={campana.agregado} comparacion={campana.comparacion ?? null} />}
       {piezasHechas === 0 && campana.piezas_total > 0 ? (
         <div className="met-chips met-vacia">
           <span>Todavía no salió nada de esta campaña</span>
@@ -817,6 +864,107 @@ function TarjetaCampana({ campana, dias, alResumir, alMover }: { campana: Campan
   );
 }
 
+/** (15/12, Beto) Lo que suman las piezas de la campaña contra las piezas sin campaña del mismo período: tasa de cabecera y alcance promedio. */
+function Comparacion({ agregado, comparacion }: { agregado: Agregado; comparacion: Agregado | null }) {
+  const parte = (a: Agregado) => [a.tasa_cabecera != null ? `${tasaTexto(a.tasa_cabecera)} por 100` : null, a.alcance_promedio != null ? `alcance promedio ${miles(Math.round(a.alcance_promedio))}` : null].filter(Boolean).join(" · ");
+  const propio = parte(agregado);
+  if (!propio) return null;
+  const otro = comparacion ? parte(comparacion) : "";
+  return (
+    <p className="chico met-agregado">
+      <strong>Sus piezas:</strong> {propio} ({agregado.piezas} con números)
+      {otro ? <span className="suave"> · sin campaña en el mismo período: {otro} ({comparacion!.piezas})</span> : <span className="suave"> · sin piezas sueltas con números para comparar</span>}
+    </p>
+  );
+}
+
+type ColumnaTabla = { clave: string; texto: string; num?: boolean; valor: (p: PiezaTabla) => string | number | null | undefined; ver?: (p: PiezaTabla) => string };
+const HORA = (h: number | null | undefined) => (typeof h === "number" ? `${String(h).padStart(2, "0")} h` : "");
+const COLUMNAS_TABLA: ColumnaTabla[] = [
+  { clave: "fecha", texto: "Fecha", valor: (p) => p.fecha ?? "", ver: (p) => (p.fecha ? diaCorto(p.fecha.slice(0, 10)) : "") },
+  { clave: "titulo", texto: "Pieza", valor: (p) => p.titulo },
+  { clave: "canal", texto: "Canal", valor: (p) => p.canal_texto },
+  { clave: "tasa", texto: "Tasa por 100", num: true, valor: (p) => p.tasa_cabecera, ver: (p) => (p.tasa_cabecera != null ? tasaTexto(p.tasa_cabecera) : "·") },
+  { clave: "alcance", texto: "Alcance", num: true, valor: (p) => p.metricas?.alcance, ver: (p) => (typeof p.metricas?.alcance === "number" ? miles(p.metricas.alcance) : "·") },
+  { clave: "guardados", texto: "Guardados", num: true, valor: (p) => p.metricas?.guardados, ver: (p) => (typeof p.metricas?.guardados === "number" ? miles(p.metricas.guardados) : "·") },
+  { clave: "compartidos", texto: "Compartidos", num: true, valor: (p) => p.metricas?.compartidos, ver: (p) => (typeof p.metricas?.compartidos === "number" ? miles(p.metricas.compartidos) : "·") },
+  { clave: "visitas", texto: "Visitas al sitio", num: true, valor: (p) => p.visitas_sitio, ver: (p) => (typeof p.visitas_sitio === "number" ? miles(p.visitas_sitio) : "·") },
+  { clave: "tipo", texto: "Tipo", valor: (p) => p.atributos.tipo },
+  { clave: "formato", texto: "Formato", valor: (p) => p.atributos.formato },
+  { clave: "fondo", texto: "Fondo", valor: (p) => p.atributos.fondo },
+  { clave: "plantilla", texto: "Plantilla", valor: (p) => p.atributos.plantilla, ver: (p) => (p.atributos.plantilla && p.atributos.plantilla !== "sin plantilla" ? p.atributos.plantilla.slice(0, 8) : (p.atributos.plantilla ?? "")) },
+  { clave: "campana", texto: "Campaña", valor: (p) => p.atributos.campana ?? "", ver: (p) => p.atributos.campana ?? "sin campaña" },
+  { clave: "autor", texto: "Autor", valor: (p) => p.atributos.autor },
+  { clave: "tema", texto: "Tema", valor: (p) => p.atributos.tema },
+  { clave: "largo", texto: "Largo", valor: (p) => p.atributos.palabras, ver: (p) => p.atributos.largo ?? "" },
+  { clave: "hora", texto: "Hora", num: true, valor: (p) => p.atributos.hora, ver: (p) => HORA(p.atributos.hora) },
+];
+
+/** (15/12, Beto) La tabla de piezas: una fila por pieza publicada del período, con la tasa de cabecera y sus atributos como columnas ordenables
+ *  (clic en el encabezado; otro clic invierte). Sin gráficos: es para mirar los cortes cuando haya unas 100 piezas. */
+function TablaPiezas({ datos, error }: { datos: PiezasTabla | null; error: string | null }) {
+  const [orden, setOrden] = useState<{ clave: string; asc: boolean }>({ clave: "fecha", asc: false });
+  const filas = useMemo(() => {
+    if (!datos) return [];
+    const col = COLUMNAS_TABLA.find((c) => c.clave === orden.clave) ?? COLUMNAS_TABLA[0];
+    const v = (p: PiezaTabla) => col.valor(p);
+    return [...datos.piezas].sort((a, b) => {
+      const x = v(a), y = v(b);
+      const vacioX = x == null || x === "", vacioY = y == null || y === "";
+      if (vacioX && vacioY) return 0;
+      if (vacioX) return 1; // lo vacío siempre al final
+      if (vacioY) return -1;
+      const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "es");
+      return orden.asc ? r : -r;
+    });
+  }, [datos, orden]);
+  if (error) return <AvisoError texto={error} />;
+  if (!datos) return <Cargando filas={3} />;
+  if (datos.piezas.length === 0) return <p className="suave chico">No hay piezas publicadas en este período.</p>;
+  return (
+    <div className="met-piezas-tabla-caja">
+      <table className="met-piezas-tabla" aria-label="Piezas publicadas con su tasa y sus atributos">
+        <thead>
+          <tr>
+            {COLUMNAS_TABLA.map((c) => (
+              <th key={c.clave} scope="col" className={c.num ? "num" : undefined} aria-sort={orden.clave === c.clave ? (orden.asc ? "ascending" : "descending") : "none"}>
+                <button type="button" aria-pressed={orden.clave === c.clave} onClick={() => setOrden((o) => ({ clave: c.clave, asc: o.clave === c.clave ? !o.asc : c.num ? false : true }))}>
+                  {c.texto}
+                  {orden.clave === c.clave ? (orden.asc ? " ↑" : " ↓") : ""}
+                </button>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {filas.map((p) => (
+            <tr key={p.id}>
+              {COLUMNAS_TABLA.map((c) => {
+                const texto = c.ver ? c.ver(p) : String(c.valor(p) ?? "");
+                return (
+                  <td key={c.clave} className={[c.num ? "num" : "", c.clave === "tasa" ? "met-tasa-celda" : "", c.clave === "titulo" ? "met-titulo" : ""].filter(Boolean).join(" ") || undefined} title={c.clave === "titulo" ? p.titulo : c.clave === "plantilla" ? (p.atributos.plantilla ?? undefined) : undefined}>
+                    {c.clave === "titulo" && p.ver_url ? (
+                      <a href={p.ver_url} target="_blank" rel="noopener noreferrer">
+                        {p.titulo || "(sin título)"}
+                      </a>
+                    ) : (
+                      texto
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="suave chico">
+        {datos.piezas.length} {datos.piezas.length === 1 ? "pieza" : "piezas"}
+        {datos.tasa_promedio != null ? ` · tasa promedio ${tasaTexto(datos.tasa_promedio)} por 100` : ""} · la tasa es guardados más compartidos por cada 100 personas alcanzadas; las visitas al sitio llegan por los enlaces con UTM de cada pieza.
+      </p>
+    </div>
+  );
+}
+
 function ListaPiezas({ piezas, movible, alMover }: { piezas: PiezaCampana[]; movible: boolean; alMover: () => void }) {
   return (
     <ul className="met-piezas">
@@ -827,7 +975,7 @@ function ListaPiezas({ piezas, movible, alMover }: { piezas: PiezaCampana[]; mov
           <li key={p.id}>
             <div className="met-pieza-cab">
               <strong>{p.titulo || "(sin título)"}</strong>
-              {numerosPieza(p.metricas, ["alcance", "vistas", "enviados"], 3) && <span className="met-pieza-nums">{numerosPieza(p.metricas, ["alcance", "vistas", "enviados"], 3)}</span>}
+              {numerosPieza(p.metricas, ["tasa_cabecera", "alcance", "vistas", "enviados"], 3) && <span className="met-pieza-nums">{numerosPieza(p.metricas, ["tasa_cabecera", "alcance", "vistas", "enviados"], 3)}</span>}
               <span className="suave chico">
                 {p.canal_texto} · {diaCorto((p.fecha ?? "").slice(0, 10))}
               </span>

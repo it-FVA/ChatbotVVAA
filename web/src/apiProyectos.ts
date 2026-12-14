@@ -4,10 +4,10 @@ import type { CompartidosConmigo, ContenidoProyecto, ItemProyecto, PersonaCompar
 
 export const apiProyectos = {
   listar: () => pedir<{ proyectos: Proyecto[]; ubicaciones: Ubicaciones }>("/proyectos"),
-  crear: (datos: { nombre: string; descripcion?: string | null; padre_id?: string | null; color?: string | null; emoji?: string | null }) =>
+  crear: (datos: { nombre: string; descripcion?: string | null; padre_id?: string | null; color?: string | null; emoji?: string | null; objetivo?: string | null; inicio?: string | null; fin?: string | null }) =>
     pedir<Proyecto>("/proyectos", { method: "POST", body: JSON.stringify(datos) }),
   ver: (id: string) => pedir<ContenidoProyecto>(`/proyectos/${id}`),
-  editar: (id: string, datos: { nombre?: string; descripcion?: string | null; padre_id?: string | null; color?: string | null; emoji?: string | null }) =>
+  editar: (id: string, datos: { nombre?: string; descripcion?: string | null; padre_id?: string | null; color?: string | null; emoji?: string | null; objetivo?: string | null; inicio?: string | null; fin?: string | null }) =>
     pedir<Proyecto>(`/proyectos/${id}`, { method: "PATCH", body: JSON.stringify(datos) }),
   borrar: (id: string) => pedir<{ ok: boolean }>(`/proyectos/${id}`, { method: "DELETE" }),
   agregarItem: (id: string, tipo: TipoItem, item_id: string, datos?: { url?: string; miniatura?: string; titulo?: string }) =>

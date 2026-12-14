@@ -123,8 +123,9 @@ def test_anterior_y_tasas(logueado, mundo):
     ig = por["instagram"]
     assert ig["anterior"]["datos"] == {"alcance": 2000, "seguidores": 9900} and ig["anterior"]["periodo_hasta"] == "2026-10-29"
     assert "crudo" not in ig["anterior"]["datos"] and ig["anterior"]["capturado"] == hace(27)
-    assert ig["tasas"] == {"alcance_sobre_seguidores": 0.31, "interacciones_sobre_alcance": 0.1}
-    assert por["facebook"]["anterior"] is None and por["facebook"]["tasas"] == {"alcance_sobre_seguidores": None, "interacciones_sobre_alcance": None}
+    # (15/12) cabecera_por_100_alcance: promedio de la tasa de cabecera de las piezas de 28 días; None mientras ninguna tenga guardados o compartidos
+    assert ig["tasas"] == {"alcance_sobre_seguidores": 0.31, "interacciones_sobre_alcance": 0.1, "cabecera_por_100_alcance": None}
+    assert por["facebook"]["anterior"] is None and por["facebook"]["tasas"] == {"alcance_sobre_seguidores": None, "interacciones_sobre_alcance": None, "cabecera_por_100_alcance": None}
     assert por["sitio"]["tasas"] == {"visitas_por_dia": 441.143}                         # 12.352 / 28
     assert por["mail"]["tasas"] == {"aperturas_sobre_enviados": 0.4, "clics_sobre_enviados": 0.025}
     assert por["youtube"]["tasas"]["alcance_sobre_seguidores"] is None

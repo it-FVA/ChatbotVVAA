@@ -6,6 +6,7 @@ metricas.py (campañas, canales, captura), metricas_meta.py (HTTP contra Meta) y
   GET  /admin/metricas/canales                           una tarjeta por canal: estado de la conexión, últimos números, enlace y lo anotado a mano, últimas piezas y la mejor (12/11)
                                                          y cuántas piezas salieron por tipo en el período ?dias= o ?mes= (14/12, Beto)
   GET  /admin/metricas/serie?canal=instagram&dias=28     (12/11) un punto por día de los números del canal: la tendencia de la tarjeta
+  GET  /admin/metricas/piezas?dias=90 | mes=AAAA-MM       (15/12, Beto) la tabla de piezas publicadas del período: atributos, números, tasa de cabecera y visitas por UTM
   POST /admin/metricas/actualizar                        captura ahora Instagram, Facebook, YouTube, el sitio y el mail (Perfit) (cuenta de 28 días + piezas de los últimos 60); nunca 500 por las plataformas
   GET  /admin/metricas/wordpress/autorizar               (8/11) redirige (302) a WordPress.com para conectar el sitio; el `state` va firmado y vence a los 10 minutos
   GET  /admin/metricas/wordpress/callback?code&state     (8/11) vuelve de WordPress.com: canjea el código, guarda el token y redirige a la web (?wordpress=ok | error&motivo=)
@@ -59,6 +60,7 @@ class MetricasPieza(BaseModel):
     clics: Optional[int] = None
     interacciones: Optional[int] = None
     respuestas: Optional[int] = None
+    tasa_cabecera: Optional[float] = None          # (15/12, Beto) guardados + compartidos por cada 100 de alcance, un decimal; null si no se puede calcular
     fuente: str
     capturado: Optional[str] = None
 
@@ -78,6 +80,16 @@ class PiezaCampana(BaseModel):
     metricas: Optional[MetricasPieza] = None
 
 
+class Agregado(BaseModel):
+    """(15/12, Beto) Lo que suman las piezas publicadas con números de una campaña (o de las sueltas, para comparar)."""
+    piezas: int                                   # cuántas piezas publicadas tienen números
+    alcance: Optional[int] = None                 # suma de las que lo traen; null si ninguna
+    guardados: Optional[int] = None
+    compartidos: Optional[int] = None
+    alcance_promedio: Optional[float] = None      # por pieza
+    tasa_cabecera: Optional[float] = None         # promedio de la tasa de cabecera de las piezas que la tienen
+
+
 class Campana(BaseModel):
     id: str
     nombre: Optional[str] = None
@@ -86,11 +98,16 @@ class Campana(BaseModel):
     dueno: Optional[str] = None
     creado: Optional[str] = None
     descripcion: Optional[str] = None             # (12/11) la del Proyecto, o null; la Frase del día automática lleva la suya
+    objetivo: Optional[str] = None                # (15/12, Beto) la frase escrita antes de arrancar, tal cual
+    inicio: Optional[str] = None                  # (15/12) AAAA-MM-DD
+    fin: Optional[str] = None
     piezas_total: int
     por_canal: dict[str, dict[str, int]]
     por_estado: dict[str, int]
     primera: Optional[str] = None
     ultima: Optional[str] = None
+    agregado: Optional[Agregado] = None           # (15/12) null si ninguna pieza publicada tiene números
+    comparacion: Optional[Agregado] = None        # (15/12) el agregado de las piezas sin campaña del mismo período (null en «Sin campaña»)
     piezas: list[PiezaCampana]
 
 
@@ -200,11 +217,48 @@ class ResultadoCanal(BaseModel):
 
 class ActualizarResp(BaseModel):
     capturado: str
+    atributos: int = 0                           # (15/12) cuántas piezas quedaron con atributos nuevos o cambiados en esta captura
     instagram: ResultadoCanal
     facebook: ResultadoCanal
     youtube: ResultadoCanal                      # (8/11, Franco)
     sitio: ResultadoCanal                        # (8/11, Franco) estadísticas de WordPress.com
     mail: ResultadoCanal                         # (8/11, Franco) Perfit: cuenta de 28 días + envíos de la Frase del día
+
+
+class AtributosPieza(BaseModel):
+    """(15/12, Beto) Los atributos derivados de una pieza (metricas.atributos_de): nada se carga a mano."""
+    plantilla: Optional[str] = None               # id de la plantilla o «sin plantilla»
+    tipo: Optional[str] = None                    # historia, posteo, carrusel, reel, video, frase, newsletter, entrada, home, mensaje
+    formato: Optional[str] = None                 # cuadrado, vertical, historia, reel, carrusel
+    fondo: Optional[str] = None                   # foto | placa | video | sin imagen
+    autor: Optional[str] = None                   # autor de la frase si vino de una (Br. David u otro)
+    tema: Optional[str] = None                    # frases.tema
+    largo: Optional[str] = None                   # hasta 10 | 11 a 20 | más de 20 (palabras del texto)
+    palabras: Optional[int] = None
+    hora: Optional[int] = None                    # hora de salida, Argentina (0-23)
+    campana: Optional[str] = None                 # nombre del Proyecto, «Frase del día (automática)» o null
+    campana_id: Optional[str] = None              # id del Proyecto, «frase_del_dia» o «sueltas»
+    canal: Optional[str] = None
+
+
+class PiezaTabla(BaseModel):
+    """(15/12, Beto) Una fila de la tabla de piezas de Métricas."""
+    id: str
+    titulo: str
+    canal: Optional[str] = None
+    canal_texto: str
+    fecha: Optional[str] = None
+    ver_url: Optional[str] = None
+    atributos: AtributosPieza
+    metricas: Optional[MetricasPieza] = None
+    tasa_cabecera: Optional[float] = None
+    visitas_sitio: Optional[int] = None           # vistas del sitio que llegaron por enlaces con utm_content = esta pieza (Jetpack Stats); null si no hay lectura
+
+
+class PiezasResp(BaseModel):
+    periodo: Periodo
+    piezas: list[PiezaTabla]
+    tasa_promedio: Optional[float] = None         # promedio de la tasa de cabecera de las piezas de la tabla que la tienen
 
 
 class ManualIn(BaseModel):
@@ -304,6 +358,14 @@ def ver_serie(canal: str, dias: int = Query(28, ge=1, le=120), quien=Depends(aut
     if canal not in metricas.CLAVES_CANAL:
         raise HTTPException(400, "Ese canal no existe: " + ", ".join(metricas.CLAVES_CANAL) + ".")
     return {"canal": canal, "dias": dias, "puntos": _leer(metricas.serie, canal, dias)}
+
+
+@router.get("/piezas", response_model=PiezasResp)
+def ver_piezas(dias: Optional[int] = None, mes: Optional[str] = None, quien=Depends(auth.aprobador_o_admin)):
+    """(15/12, Beto) La tabla de piezas publicadas de verdad en el período (90 días por defecto): atributos derivados, números de la plataforma,
+    tasa de cabecera (guardados + compartidos por 100 de alcance) y visitas al sitio atribuidas por utm_content. La web la ordena por columna."""
+    p = periodo(DIAS_DEFECTO if (dias is None and not mes) else dias, mes)
+    return _leer(metricas.tabla_piezas, p)
 
 
 @router.post("/actualizar", response_model=ActualizarResp)

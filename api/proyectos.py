@@ -13,9 +13,10 @@ Reglas de acceso (las aplica este módulo):
 
 Rutas (todas con sesión):
   GET    /proyectos                                  mis proyectos + los compartidos conmigo (lista plana con padre_id) + dónde está cada ítem
-  POST   /proyectos                                  {nombre, descripcion?, padre_id?, color?, emoji?}
+  POST   /proyectos                                  {nombre, descripcion?, padre_id?, color?, emoji?, objetivo?, inicio?, fin?}
   GET    /proyectos/{id}                             contenido: subcarpetas, ítems con resumen (título, fecha, miniatura, estado), migas, permiso
-  PATCH  /proyectos/{id}                             {nombre?, descripcion?, padre_id?, color?, emoji?} (editar; mover de carpeta = padre_id)
+  PATCH  /proyectos/{id}                             {nombre?, descripcion?, padre_id?, color?, emoji?, objetivo?, inicio?, fin?} (editar; mover de carpeta = padre_id)
+                                                     (15/12, Beto) objetivo (la frase escrita antes de arrancar la campaña) e inicio/fin (AAAA-MM-DD): la campaña como objeto, los lee Métricas
   DELETE /proyectos/{id}                             solo el dueño (cascade: subcarpetas y referencias; NO borra conversaciones ni clips)
   POST   /proyectos/{id}/items                       {tipo, item_id, datos?} agrega (y lo saca de otro proyecto)
   DELETE /proyectos/{id}/items/{iid}                 saca del proyecto (no borra el original)
@@ -53,6 +54,9 @@ class ProyectoNuevo(BaseModel):
     padre_id: Optional[str] = None
     color: Optional[str] = None
     emoji: Optional[str] = None
+    objetivo: Optional[str] = None      # (15/12, Beto) la campaña como objeto: qué se busca, escrito antes de arrancar
+    inicio: Optional[str] = None        # AAAA-MM-DD ("" = sin fecha)
+    fin: Optional[str] = None
 
 
 class ProyectoCambios(BaseModel):
@@ -61,6 +65,9 @@ class ProyectoCambios(BaseModel):
     padre_id: Optional[str] = None      # "" = pasarlo al primer nivel
     color: Optional[str] = None
     emoji: Optional[str] = None
+    objetivo: Optional[str] = None      # (15/12) "" = borrarlo
+    inicio: Optional[str] = None        # (15/12) AAAA-MM-DD; "" = sin fecha
+    fin: Optional[str] = None
 
 
 class ItemNuevo(BaseModel):
@@ -291,10 +298,30 @@ def _nombre(n):
     return n
 
 
+OBJETIVO_MAX = 600
+
+
+def _fecha_campana(valor, etiqueta):
+    """(15/12) AAAA-MM-DD o None (""); otra cosa es 400."""
+    v = (valor or "").strip()
+    if not v:
+        return None
+    try:
+        return datetime.strptime(v[:10], "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        raise HTTPException(400, f"La fecha de {etiqueta} tiene que ser AAAA-MM-DD.")
+
+
+def _fechas_en_orden(inicio, fin):
+    if inicio and fin and inicio > fin:
+        raise HTTPException(400, "La campaña no puede terminar antes de empezar.")
+
+
 def _publico(p, perm=None, extra=None):
     d = {"id": p["id"], "nombre": p.get("nombre"), "descripcion": p.get("descripcion"), "dueno": p.get("dueno"),
          "padre_id": p.get("padre_id"), "color": p.get("color"), "emoji": p.get("emoji"),
-         "creado": p.get("creado"), "actualizado": p.get("actualizado"), "permiso": perm}
+         "creado": p.get("creado"), "actualizado": p.get("actualizado"), "permiso": perm,
+         "objetivo": p.get("objetivo"), "inicio": p.get("inicio"), "fin": p.get("fin")}       # (15/12, Beto) la campaña como objeto
     if extra:
         d.update(extra)
     return d
@@ -394,8 +421,11 @@ def crear(datos: ProyectoNuevo, usuario=Depends(auth.usuario_actual)):
         padre, _ = _proyecto_con(padre_id, usuario, "editar")
         if len(_cadena(padre)) >= PROFUNDIDAD_MAX:
             raise HTTPException(400, f"Demasiados niveles de carpetas (máximo {PROFUNDIDAD_MAX}).")
+    inicio, fin = _fecha_campana(datos.inicio, "inicio"), _fecha_campana(datos.fin, "fin")
+    _fechas_en_orden(inicio, fin)
     fila = {"nombre": nombre, "descripcion": (datos.descripcion or "").strip() or None, "dueno": usuario, "padre_id": padre_id,
-            "color": (datos.color or "").strip() or None, "emoji": (datos.emoji or "").strip()[:4] or None}
+            "color": (datos.color or "").strip() or None, "emoji": (datos.emoji or "").strip()[:4] or None,
+            "objetivo": (datos.objetivo or "").strip()[:OBJETIVO_MAX] or None, "inicio": inicio, "fin": fin}
     p = _con(dbp.crear_proyecto, fila)
     if not p:
         raise HTTPException(503, "No pude crear el proyecto.")
@@ -435,6 +465,13 @@ def editar(pid: str, datos: ProyectoCambios, usuario=Depends(auth.usuario_actual
         cambios["color"] = datos.color.strip() or None
     if datos.emoji is not None:
         cambios["emoji"] = datos.emoji.strip()[:4] or None
+    if datos.objetivo is not None:                                  # (15/12, Beto) la campaña como objeto
+        cambios["objetivo"] = datos.objetivo.strip()[:OBJETIVO_MAX] or None
+    if datos.inicio is not None:
+        cambios["inicio"] = _fecha_campana(datos.inicio, "inicio")
+    if datos.fin is not None:
+        cambios["fin"] = _fecha_campana(datos.fin, "fin")
+    _fechas_en_orden(cambios.get("inicio", p.get("inicio")), cambios.get("fin", p.get("fin")))
     if datos.padre_id is not None:
         nuevo = datos.padre_id.strip() or None
         if nuevo == p["id"]:

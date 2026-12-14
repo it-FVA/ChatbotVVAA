@@ -262,6 +262,7 @@ def test_actualizar_suma_el_sitio(logueado, con_app, monkeypatch):
         return {"visitas": 321, "crudo": {}, "errores": []}
     monkeypatch.setattr(mw, "insights_sitio", lambda token, site, dias=28: {"visitas": 2400, "visitantes": 900, "crudo": {}, "errores": []})
     monkeypatch.setattr(mw, "insights_entrada", entrada)
+    monkeypatch.setattr(mw, "insights_utm", lambda token, site, dias=60, param="utm_content": ({"pub-30": 12}, None))     # (15/12) visitas por utm_content
     import metricas_meta, metricas_youtube
     monkeypatch.setattr(metricas_meta, "insights_cuenta_instagram", lambda cfg, dias=28: {"alcance": 1, "crudo": {}, "errores": []})
     monkeypatch.setattr(metricas_meta, "insights_pieza_instagram", lambda *a, **k: {"alcance": 1, "crudo": {}, "errores": []})
@@ -271,7 +272,7 @@ def test_actualizar_suma_el_sitio(logueado, con_app, monkeypatch):
     d = logueado.post("/admin/metricas/actualizar").json()
     assert d["sitio"] == {"ok": True, "piezas": 1, "error": None}
     assert pedidos == [(TOKEN, "viviragradecidos.org", "99")]
-    assert any(f["ambito"] == "canal" and f["ref"] == "sitio" and f["fuente"] == "api" for f in con_app["filas"])
+    assert any(f["ambito"] == "canal" and f["ref"] == "sitio" and f["fuente"] == "api" and f["datos"]["crudo"].get("utm_content") == {"pub-30": 12} for f in con_app["filas"])
     assert any(f["ambito"] == "pieza" and f["ref"] == "pub-30" and f["datos"]["visitas"] == 321 for f in con_app["filas"])
     assert _sitio(logueado)["api"] == "disponible"
 

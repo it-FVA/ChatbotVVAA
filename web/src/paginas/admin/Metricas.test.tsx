@@ -20,9 +20,13 @@ const CAMPANAS = {
   campanas: [
     {
       id: "c1", nombre: "Lo común nos convoca", emoji: "🤝", color: "#3a6b35", dueno: "pato", creado: ahora, piezas_total: 3,
+      // (15/12, Beto) la campaña como objeto: objetivo, fechas y el agregado de sus piezas contra las sueltas
+      objetivo: "Que la gente comparta lo que la une", inicio: "2026-11-01", fin: "2026-12-31",
+      agregado: { piezas: 1, alcance: 120, guardados: 2, compartidos: 1, alcance_promedio: 120, tasa_cabecera: 2.5 },
+      comparacion: { piezas: 2, alcance: 600, guardados: 2, compartidos: 2, alcance_promedio: 300, tasa_cabecera: 1 },
       por_canal: { instagram: { ...G0, publicada: 1, programada: 1, borrador: 1 } }, por_estado: { ...G0, publicada: 1, programada: 1, borrador: 1 }, primera: ahora, ultima: ahora,
       piezas: [
-        { id: "p1", canal: "instagram", canal_texto: "Instagram", titulo: "Gratitud en casa", estado: "publicada", estado_grupo: "publicada", fecha: "2026-11-05T12:00:00+00:00", ver_url: "https://instagram.com/p/x", formato: "cuadrado", usuario: "pato", modo: "real", metricas: { alcance: 120, me_gusta: 14, fuente: "api", capturado: ahora } },
+        { id: "p1", canal: "instagram", canal_texto: "Instagram", titulo: "Gratitud en casa", estado: "publicada", estado_grupo: "publicada", fecha: "2026-11-05T12:00:00+00:00", ver_url: "https://instagram.com/p/x", formato: "cuadrado", usuario: "pato", modo: "real", metricas: { alcance: 120, me_gusta: 14, tasa_cabecera: 2.5, fuente: "api", capturado: ahora } },
         { id: "p2", canal: "instagram", canal_texto: "Instagram", titulo: "Mañana sale", estado: "pendiente", estado_grupo: "programada", fecha: "2026-11-09T12:00:00+00:00", ver_url: null, formato: "historia", usuario: "pato", modo: "real", metricas: null },
         { id: "p3", canal: "instagram", canal_texto: "Instagram", titulo: "Idea a medias", estado: "borrador", estado_grupo: "borrador", fecha: "2026-11-04T12:00:00+00:00", ver_url: null, formato: null, usuario: "pato", modo: "real", metricas: null },
       ],
@@ -56,6 +60,22 @@ const PROYECTOS = {
   ],
   ubicaciones: {},
 };
+// (15/12, Beto) la tabla de piezas con atributos y tasa de cabecera
+const PIEZAS = {
+  periodo: { tipo: "dias", dias: 90, desde: "2026-08-10", hasta: null, texto: "últimos 90 días" },
+  tasa_promedio: 1.8,
+  piezas: [
+    { id: "p1", titulo: "Gratitud en casa", canal: "instagram", canal_texto: "Instagram", fecha: "2026-11-05T12:00:00+00:00", ver_url: "https://instagram.com/p/x", tasa_cabecera: 2.5, visitas_sitio: 7,
+      atributos: { plantilla: "sin plantilla", tipo: "posteo", formato: "cuadrado", fondo: "foto", autor: null, tema: null, largo: "más de 20", palabras: 23, hora: 9, campana: "Lo común nos convoca", campana_id: "c1", canal: "instagram" },
+      metricas: { alcance: 120, guardados: 2, compartidos: 1, tasa_cabecera: 2.5, fuente: "api", capturado: ahora } },
+    { id: "f1", titulo: "Frase de ayer", canal: "instagram", canal_texto: "Instagram", fecha: "2026-11-07T10:00:00+00:00", ver_url: null, tasa_cabecera: 1.1, visitas_sitio: null,
+      atributos: { plantilla: "e2e0540d-2208", tipo: "historia", formato: "historia", fondo: "placa", autor: "León XIV", tema: "esperanza", largo: "hasta 10", palabras: 8, hora: 7, campana: "Frase del día (automática)", campana_id: "frase_del_dia", canal: "instagram" },
+      metricas: { alcance: 900, guardados: 5, compartidos: 5, tasa_cabecera: 1.1, fuente: "api", capturado: ahora } },
+    { id: "s1", titulo: "Una suelta", canal: "facebook", canal_texto: "Facebook", fecha: "2026-11-06T15:00:00+00:00", ver_url: null, tasa_cabecera: null, visitas_sitio: null,
+      atributos: { plantilla: "sin plantilla", tipo: "carrusel", formato: "carrusel", fondo: "foto", autor: null, tema: null, largo: "11 a 20", palabras: 15, hora: 12, campana: null, campana_id: "sueltas", canal: "facebook" },
+      metricas: null },
+  ],
+};
 const APERTURA = { texto: "Esta semana se movió **Lo común**.", fuentes: ["Instagram (desde la plataforma, 8/11)"], falto: [], capturado: ahora, nuevo: true };
 
 function Lugar() {
@@ -64,7 +84,7 @@ function Lugar() {
 }
 
 function abrir(extra: Record<string, unknown> = {}, ruta = "/aprobacion/metricas") {
-  const api = instalarApi({ "GET /admin/metricas/campanas": CAMPANAS, "GET /admin/metricas/canales": CANALES, "GET /admin/metricas/resumen/c1": null, "GET /admin/metricas/asesor/apertura": APERTURA, "GET /proyectos": PROYECTOS, "GET /admin/resumen": { salud: { estado: "ok" }, costo: null, registro_desde: "" }, ...extra });
+  const api = instalarApi({ "GET /admin/metricas/campanas": CAMPANAS, "GET /admin/metricas/canales": CANALES, "GET /admin/metricas/resumen/c1": null, "GET /admin/metricas/asesor/apertura": APERTURA, "GET /admin/metricas/piezas": PIEZAS, "GET /proyectos": PROYECTOS, "GET /admin/resumen": { salud: { estado: "ok" }, costo: null, registro_desde: "" }, ...extra });
   render(
     <MemoryRouter initialEntries={[ruta]}>
       <Routes>
@@ -105,8 +125,8 @@ describe("Métricas", () => {
     const fb = screen.getByRole("article", { name: "Facebook" });
     expect(within(fb).getByText("conectado")).toBeInTheDocument();
     expect(within(fb).getByText("3.400")).toBeInTheDocument();
-    expect(await screen.findByText(/Lo común nos convoca/)).toBeInTheDocument();
-    expect(screen.getByText("Gratitud en casa")).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Lo común nos convoca" })).toBeInTheDocument();
+    expect(screen.getAllByText("Gratitud en casa").length).toBeGreaterThan(0);
     expect(screen.getByText(/alcance 120 · me gusta 14 · desde Instagram/)).toBeInTheDocument();
   });
 
@@ -512,5 +532,65 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     expect(resto.closest("details")).not.toHaveAttribute("open");
     await userEvent.setup().click(resto);
     expect(within(r).getByText("Pieza número 7")).toBeVisible();
+  });
+
+  // ---------------- (15/12, documento de Beto) tasa de cabecera, tabla de piezas y la campaña como objeto ----------------
+  it("la tasa de cabecera va antes que el alcance en cada pieza y en la tarjeta del canal", async () => {
+    const canales = { ...CANALES, canales: CANALES.canales.map((c) => (c.clave === "facebook" ? { ...c, tasas: { alcance_sobre_seguidores: 0.35, interacciones_sobre_alcance: 0.1, cabecera_por_100_alcance: 1.8 } } : c)) };
+    abrir({ "GET /admin/metricas/canales": canales });
+    const fb = await screen.findByRole("article", { name: "Facebook" });
+    expect(within(fb).getByText("1,8")).toBeInTheDocument();
+    expect(within(fb).getByText("guardan o comparten por cada 100 que la ven")).toBeInTheDocument();
+    expect(await screen.findByText(/2,5 por 100 guardan o comparten · alcance 120 · me gusta 14 · desde Instagram/)).toBeInTheDocument();
+  });
+
+  it("la campaña muestra el objetivo arriba, sus fechas y el agregado comparado con las piezas sin campaña", async () => {
+    abrir();
+    const c = await screen.findByRole("region", { name: "Lo común nos convoca" });
+    const objetivo = within(c).getByText("Que la gente comparta lo que la une");
+    expect(objetivo).toBeInTheDocument();
+    expect(within(c).getByText("Objetivo")).toBeInTheDocument();
+    expect(within(c).getByText(/Del 01\/11 al 31\/12/)).toBeInTheDocument();
+    expect(within(c).getByText(/2,5 por 100 · alcance promedio 120/)).toBeInTheDocument();
+    expect(within(c).getByText(/sin campaña en el mismo período: 1,0 por 100 · alcance promedio 300 \(2\)/)).toBeInTheDocument();
+    // el objetivo aparece antes que los chips de estado
+    const chips = within(c).getByText(/1 publicadas/);
+    expect(objetivo.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // la Frase del día automática no tiene objetivo
+    const f = screen.getByRole("region", { name: "Frase del día (automática)" });
+    expect(within(f).queryByText("Objetivo")).not.toBeInTheDocument();
+  });
+
+  it("la tabla de piezas trae la tasa y los atributos como columnas y se ordena al tocar el encabezado", async () => {
+    const u = userEvent.setup();
+    const api = abrir();
+    const tabla = await screen.findByRole("table", { name: "Piezas publicadas con su tasa y sus atributos" });
+    expect(api.de("GET", "/admin/metricas/piezas")[0].consulta.get("dias")).toBe("90");
+    const filas = () => within(tabla).getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[1].textContent);
+    expect(filas()).toEqual(["Frase de ayer", "Una suelta", "Gratitud en casa"]); // por fecha, la más nueva primero
+    const fila = within(tabla).getAllByRole("row")[3];
+    const celdas = within(fila).getAllByRole("cell").map((c) => c.textContent);
+    expect(celdas).toEqual(["05/11", "Gratitud en casa", "Instagram", "2,5", "120", "2", "1", "7", "posteo", "cuadrado", "foto", "sin plantilla", "Lo común nos convoca", "", "", "más de 20", "09 h"]);
+    expect(within(fila).getByRole("link", { name: "Gratitud en casa" })).toHaveAttribute("href", "https://instagram.com/p/x");
+    expect(within(within(tabla).getAllByRole("row")[1]).getAllByRole("cell").map((c) => c.textContent)).toContain("placa");
+    expect(within(within(tabla).getAllByRole("row")[2]).getAllByRole("cell").map((c) => c.textContent)).toContain("sin campaña");
+    await u.click(within(tabla).getByRole("button", { name: "Tasa por 100" }));
+    expect(filas()).toEqual(["Gratitud en casa", "Frase de ayer", "Una suelta"]); // mayor tasa primero; sin tasa al final
+    await u.click(within(tabla).getByRole("button", { name: /Tasa por 100/ }));
+    expect(filas()).toEqual(["Frase de ayer", "Gratitud en casa", "Una suelta"]); // invertido; lo vacío sigue al final
+    await u.click(within(tabla).getByRole("button", { name: "Campaña" }));
+    expect(filas()[0]).toBe("Frase de ayer");
+    expect(screen.getByText(/3 piezas · tasa promedio 1,8 por 100/)).toBeInTheDocument();
+    // el período de la tabla sigue al selector
+    await u.click(screen.getByRole("button", { name: "28 días" }));
+    await waitFor(() => {
+      const pedidos = api.de("GET", "/admin/metricas/piezas");
+      expect(pedidos[pedidos.length - 1].consulta.get("dias")).toBe("28");
+    });
+  });
+
+  it("sin piezas publicadas la tabla lo dice", async () => {
+    abrir({ "GET /admin/metricas/piezas": { ...PIEZAS, piezas: [], tasa_promedio: null } });
+    expect(await screen.findByText("No hay piezas publicadas en este período.")).toBeInTheDocument();
   });
 });

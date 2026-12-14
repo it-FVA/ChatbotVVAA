@@ -313,6 +313,12 @@ export type CanalesMetricas = Omit<Esq["CanalesResp"], "canales"> & { canales: C
 
 export type ResultadoActualizar = Esq["ActualizarResp"];
 
+// (15/12, Beto) la tabla de piezas: atributos derivados, números, tasa de cabecera y visitas al sitio por utm_content
+export type AtributosPieza = Esq["AtributosPieza"];
+export type PiezaTabla = Omit<Esq["PiezaTabla"], "metricas"> & { metricas?: (Esq["MetricasPieza"] & { fuente: "api" | "manual" }) | null };
+export type PiezasTabla = Omit<Esq["PiezasResp"], "piezas"> & { piezas: PiezaTabla[] };
+export type Agregado = Esq["Agregado"];
+
 // (8/11) ajustes sobre ManualIn: `ambito` literal y `datos` solo con números (lo que la pantalla manda)
 export type MetricaManual = Omit<Esq["ManualIn"], "ambito" | "datos"> & { ambito: "canal" | "pieza"; datos: Record<string, number> };
 
@@ -340,6 +346,7 @@ export const adminApi = {
   guardarConfig: (cambios: Record<string, unknown>) => pedir<{ ok: boolean; guardadas: Record<string, unknown> }>("/admin/config", { method: "PUT", body: JSON.stringify({ cambios }) }),
   campanas: (dias?: number, mes?: string) => pedir<Campanas>("/admin/metricas/campanas" + q(dias, mes)),
   canalesMetricas: (dias?: number, mes?: string) => pedir<CanalesMetricas>("/admin/metricas/canales" + q(dias, mes)),     // (14/12) el período de la tablita por tipo
+  piezasMetricas: (dias?: number, mes?: string) => pedir<PiezasTabla>("/admin/metricas/piezas" + q(dias, mes)),           // (15/12, Beto) la tabla de piezas con atributos y tasa
   serieMetricas: (canal: string, dias = 28) => pedir<SerieCanal>(`/admin/metricas/serie?canal=${encodeURIComponent(canal)}&dias=${dias}`),
   actualizarMetricas: () => pedir<ResultadoActualizar>("/admin/metricas/actualizar", { method: "POST" }),
   desconectarWordpress: () => pedir<{ ok: boolean }>("/admin/metricas/wordpress", { method: "DELETE" }),

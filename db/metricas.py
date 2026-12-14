@@ -10,6 +10,7 @@ Migración: api/migraciones/20261108_1200_metricas.sql. Contrato: web/maquetas/m
   serie_canal(ref, dias)                        (12/11) las capturas por API de un canal en los últimos días, una por día (la última, hora Argentina)
   publicaciones_para_metricas(desde_iso)        las piezas desde una fecha, con lo que hace falta para las campañas
   publicacion_por_id(pid)                       una pieza (id, canal, usuario, titulo) para validar la carga a mano
+  guardar_atributos(pid, atributos)             (15/12) deja los atributos derivados de la pieza en publicaciones.atributos (jsonb)
   piezas_de_proyectos()                         proyecto_items de tipo «pieza»: a qué campaña pertenece cada publicación
 
 Sin Supabase (db.disponible() falso) todo devuelve vacío. Los errores de la base (RuntimeError) los convierte la ruta en HTTP 503.
@@ -111,7 +112,7 @@ def publicaciones_para_metricas(desde_iso):
     (procesado_en → fecha_programada → creado) la resuelve metricas.py; acá solo se trae de más para no perder ninguna. Hasta 5.000."""
     if not _db.disponible():
         return []
-    cols = "id,creado,usuario,canal,modo,titulo,estado,fecha_programada,procesado_en,resultado,imagen_url"
+    cols = "id,creado,usuario,canal,modo,titulo,texto,estado,fecha_programada,procesado_en,resultado,imagen_url,atributos"     # (15/12) texto y atributos: para los cortes
     if not desde_iso:
         return _db.consulta("publicaciones", None, cols, order="creado.desc", limite=5000)
     d = _q(desde_iso)
@@ -132,3 +133,11 @@ def publicacion_por_id(pid):
         return None
     r = _db.consulta("publicaciones", {"id": ("eq", pid)}, "id,canal,usuario,titulo", limite=1)
     return r[0] if r else None
+
+
+def guardar_atributos(pid, atributos):
+    """(15/12, documento de Beto) Guarda los atributos derivados de una pieza (plantilla, tipo, formato, fondo, autor, tema, largo, hora,
+    campaña, canal) en publicaciones.atributos. Migración: 20261215_0900_atributos_campanas.sql. None sin Supabase."""
+    if not _db.disponible():
+        return None
+    return _db.actualizar("publicaciones", {"id": ("eq", pid)}, {"atributos": atributos}, select="id,atributos")

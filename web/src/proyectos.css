@@ -1264,3 +1264,8 @@
   border: 0;
   border-radius: 0;
 }
+
+/* (15/12, Beto) fechas de la campaña en el panel de detalles */
+.detalle-fechas-campos { display: flex; gap: 10px; flex-wrap: wrap; }
+.detalle-fechas-campos label { display: flex; flex-direction: column; gap: 2px; }
+.detalle-fechas-campos input { font: inherit; padding: 4px 6px; }

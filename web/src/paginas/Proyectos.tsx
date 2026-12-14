@@ -196,7 +196,7 @@ export default function Proyectos() {
       throw e;
     }
   }
-  async function editarCarpeta(p: Proyecto, datos: { descripcion?: string | null; color?: string | null; emoji?: string | null }) {
+  async function editarCarpeta(p: Proyecto, datos: { descripcion?: string | null; color?: string | null; emoji?: string | null; objetivo?: string | null; inicio?: string | null; fin?: string | null }) {
     try {
       await apiProyectos.editar(p.id, datos);
       await refrescar();
@@ -779,13 +779,21 @@ export default function Proyectos() {
 }
 
 // ---------------- Panel de detalles ----------------
-function DetalleCarpeta({ p, puedeEditar, esDueno, actual = false, compartidoCon, nItems, nSub, onAbrir, onCompartir, onRenombrar, onBorrar, onEditar }: { p: Proyecto; puedeEditar: boolean; esDueno: boolean; actual?: boolean; compartidoCon?: ContenidoProyecto["compartido_con"]; nItems?: number; nSub?: number; onAbrir?: () => void; onCompartir: () => void; onRenombrar: () => void; onBorrar: () => void; onEditar: (d: { descripcion?: string | null; color?: string | null; emoji?: string | null }) => void }) {
+function DetalleCarpeta({ p, puedeEditar, esDueno, actual = false, compartidoCon, nItems, nSub, onAbrir, onCompartir, onRenombrar, onBorrar, onEditar }: { p: Proyecto; puedeEditar: boolean; esDueno: boolean; actual?: boolean; compartidoCon?: ContenidoProyecto["compartido_con"]; nItems?: number; nSub?: number; onAbrir?: () => void; onCompartir: () => void; onRenombrar: () => void; onBorrar: () => void; onEditar: (d: { descripcion?: string | null; color?: string | null; emoji?: string | null; objetivo?: string | null; inicio?: string | null; fin?: string | null }) => void }) {
   const [desc, setDesc] = useState(p.descripcion || "");
   const [emoji, setEmoji] = useState(p.emoji || "");
+  // (15/12, Beto) la campaña como objeto: el objetivo (una frase escrita antes de arrancar) y sus fechas; los muestra Métricas
+  const [objetivo, setObjetivo] = useState(p.objetivo || "");
+  const [inicio, setInicio] = useState(p.inicio || "");
+  const [fin, setFin] = useState(p.fin || "");
   useEffect(() => {
     setDesc(p.descripcion || "");
     setEmoji(p.emoji || "");
-  }, [p.id, p.descripcion, p.emoji]);
+    setObjetivo(p.objetivo || "");
+    setInicio(p.inicio || "");
+    setFin(p.fin || "");
+  }, [p.id, p.descripcion, p.emoji, p.objetivo, p.inicio, p.fin]);
+  const fechas = p.inicio && p.fin ? `del ${p.inicio.split("-").reverse().join("/")} al ${p.fin.split("-").reverse().join("/")}` : p.inicio ? `desde el ${p.inicio.split("-").reverse().join("/")}` : p.fin ? `hasta el ${p.fin.split("-").reverse().join("/")}` : "";
   return (
     <div className="detalle">
       <div className="detalle-icono" style={{ color: p.color || "var(--amarillo-oscuro)" }}>
@@ -828,6 +836,36 @@ function DetalleCarpeta({ p, puedeEditar, esDueno, actual = false, compartidoCon
         </label>
       ) : (
         p.descripcion && <p className="chico">{p.descripcion}</p>
+      )}
+      {puedeEditar ? (
+        <>
+          <label className="detalle-campo">
+            <span className="chico suave">Objetivo de la campaña</span>
+            <textarea value={objetivo} onChange={(e) => setObjetivo(e.target.value)} onBlur={() => objetivo !== (p.objetivo || "") && onEditar({ objetivo })} rows={2} placeholder="Qué buscamos con esta campaña, escrito antes de arrancar" maxLength={600} />
+          </label>
+          <div className="detalle-campo detalle-fechas">
+            <span className="chico suave">Fechas de la campaña</span>
+            <div className="detalle-fechas-campos">
+              <label>
+                <span className="chico suave">Inicio</span>
+                <input type="date" value={inicio} aria-label="Inicio de la campaña" onChange={(e) => setInicio(e.target.value)} onBlur={() => inicio !== (p.inicio || "") && onEditar({ inicio })} />
+              </label>
+              <label>
+                <span className="chico suave">Fin</span>
+                <input type="date" value={fin} aria-label="Fin de la campaña" onChange={(e) => setFin(e.target.value)} onBlur={() => fin !== (p.fin || "") && onEditar({ fin })} />
+              </label>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          {p.objetivo && (
+            <p className="chico">
+              <strong>Objetivo:</strong> {p.objetivo}
+            </p>
+          )}
+          {fechas && <p className="chico suave">Campaña {fechas}</p>}
+        </>
       )}
       {puedeEditar && (
         <div className="detalle-campo">

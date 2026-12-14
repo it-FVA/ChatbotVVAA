@@ -1211,3 +1211,19 @@ h2 .estado-chip {
 .met-remirar .enlace { background: none; border: 0; padding: 0; color: var(--verde, #3a6b35); text-decoration: underline; cursor: pointer; font: inherit; }
 .met-remirar .enlace:disabled { opacity: 0.6; cursor: default; }
 .met-pie { display: flex; flex-direction: column; gap: 2px; }
+
+/* (15/12, Beto) tasa de cabecera y tabla de piezas con atributos */
+.met-cabecera { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 6px 0 2px; }
+.met-cabecera .metrica-valor { font-size: 1.6rem; }
+.met-objetivo { margin: 4px 0 8px; padding: 8px 12px; border-left: 3px solid var(--amarillo-oscuro, #d99a1f); background: var(--fondo-suave, #faf7f0); }
+.met-objetivo strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+.met-agregado { margin: 2px 0 8px; }
+.met-piezas-tabla-caja { overflow-x: auto; margin: 8px 0 18px; }
+.met-piezas-tabla { border-collapse: collapse; width: 100%; font-size: 0.85rem; white-space: nowrap; }
+.met-piezas-tabla th, .met-piezas-tabla td { padding: 4px 8px; border-bottom: 1px solid var(--borde, #e5e0d5); text-align: left; vertical-align: top; }
+.met-piezas-tabla th { position: sticky; top: 0; background: var(--fondo, #fff); }
+.met-piezas-tabla th button { all: unset; cursor: pointer; font-weight: 600; }
+.met-piezas-tabla th button:hover, .met-piezas-tabla th button[aria-pressed="true"] { text-decoration: underline; }
+.met-piezas-tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.met-piezas-tabla td.met-titulo { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.met-piezas-tabla .met-tasa-celda { font-weight: 700; }
