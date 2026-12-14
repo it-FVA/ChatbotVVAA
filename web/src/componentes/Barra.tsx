@@ -4,7 +4,7 @@ import { api } from "../api";
 import { useSesion } from "../App";
 import { Icono, type NombreIcono } from "./Iconos";
 import { useProyectos } from "./proyectos/ProyectosContexto";
-import { NOMBRE_TIPO_INSTAGRAM, TIPOS_INSTAGRAM, tipoInstagramValido } from "../tiposPublicar";
+import { TIPOS_FACEBOOK, NOMBRE_TIPO_INSTAGRAM, TIPOS_INSTAGRAM, tipoInstagramValido } from "../tiposPublicar";
 
 // Barra lateral. Rediseñada el 2/11 a pedido de Alberto (reunión del 2/11): de lo general a lo particular.
 //   Chat · Canales (Diseñar: Instagram · Posteo / Reel / Historia, Facebook, Blogpost, YouTube, Email; WhatsApp pronto) · Campañas (Frase del día,
@@ -61,6 +61,7 @@ export default function Barra() {
   const canalActivo = loc.pathname === "/publicar" ? new URLSearchParams(loc.search).get("canal") : null;
   // (5/11) Instagram son tres entradas (Posteo, Reel, Historia): el activo es el del ?tipo= (sin tipo, el viejo ?canal=instagram, es Posteo)
   const tipoActivo = tipoInstagramValido(loc.pathname === "/publicar" ? new URLSearchParams(loc.search).get("tipo") : null) ?? "posteo";
+  const tipoActivoFB = loc.pathname === "/publicar" && new URLSearchParams(loc.search).get("tipo") === "historia" ? "historia" : "posteo";
 
   return (
     <aside className={"barra" + (abierto ? " abierta" : "")}>
@@ -88,6 +89,13 @@ export default function Barra() {
           c.clave === "instagram" ? (
             TIPOS_INSTAGRAM.map((t) => (
               <NavLink key={t} to={`/publicar?canal=instagram&tipo=${t}`} className={"barra-link sub" + (canalActivo === "instagram" && tipoActivo === t ? " activo" : "")} title={`Diseñar ${t === "historia" ? "una historia" : t === "reel" ? "un reel" : "un posteo"} de Instagram`}>
+                <Icono nombre={c.icono as NombreIcono} /> {c.texto} · {NOMBRE_TIPO_INSTAGRAM[t]}
+              </NavLink>
+            ))
+          ) : c.clave === "facebook" ? (
+            // (14/12) Facebook son dos entradas: Posteo e Historia (historia de la página, 24 h, sin texto)
+            TIPOS_FACEBOOK.map((t) => (
+              <NavLink key={t} to={`/publicar?canal=facebook&tipo=${t}`} className={"barra-link sub" + (canalActivo === "facebook" && tipoActivoFB === t ? " activo" : "")} title={`Diseñar ${t === "historia" ? "una historia" : "un posteo"} de Facebook`}>
                 <Icono nombre={c.icono as NombreIcono} /> {c.texto} · {NOMBRE_TIPO_INSTAGRAM[t]}
               </NavLink>
             ))

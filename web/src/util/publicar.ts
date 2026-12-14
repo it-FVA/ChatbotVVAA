@@ -4,6 +4,7 @@
 import type { CanalInfo } from "../tipos";
 import type { CanalOpcion, OpcionesPublicar, PiezaForm, PiezaGuardada } from "../tiposPublicar";
 import type { Pieza } from "../tiposChat";
+import type { Plantilla } from "../tiposPlantillas";
 
 /** El nombre visible de un canal según el registro de la API (o la clave, si no está). */
 export function nombreCanal(canales: CanalInfo[] | undefined | null, clave: string | null | undefined): string {
@@ -85,6 +86,7 @@ export function formularioVacio(op?: OpcionesPublicar | null): PiezaForm {
     video_formato: null,
     vfmt: "reel",
     borrador_id: null,
+    plantilla_id: null,
   };
 }
 
@@ -126,6 +128,7 @@ export function desdeGuardada(g: PiezaGuardada, op: OpcionesPublicar | null): Pi
     video_formato: g.video_formato || null,
     vfmt: g.vfmt || base.vfmt,
     borrador_id: g.borrador_id || null,
+    plantilla_id: g.plantilla_id || null,
   };
 }
 
@@ -152,4 +155,25 @@ export function desdePropuesta(p: Pieza, op: OpcionesPublicar | null): PiezaForm
 export function desdeRecorte(r: { url: string | null; formato: string; titulo: string | null }, op: OpcionesPublicar | null): PiezaForm {
   const base = formularioVacio(op);
   return { ...base, canal: r.formato === "vertical" ? "instagram" : "", titulo: (r.titulo || "").slice(0, 100), video_url: r.url, video_formato: r.formato, vfmt: "reel" };
+}
+
+/** (14/12) Aplica una plantilla de campaña al formulario (= api/plantillas.aplicar, que la API repite al guardar): pone los valores
+ *  fijos y respeta las variables (la firma queda si es variable, la bajada se vacía si no lo es, el formato va por canal salvo en una
+ *  historia o un video). Deja plantilla_id. */
+export function conPlantilla(x: PiezaForm, pl: Plantilla, canal: string): PiezaForm {
+  const par = pl.parametros || {};
+  const vars = new Set<string>(pl.variables || []);
+  const y: PiezaForm = { ...x, plantilla_id: pl.id };
+  for (const k of ["tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo"] as const) {
+    const v = par[k];
+    if (typeof v === "string" && v) y[k] = v;
+  }
+  if (typeof par.usar_compuesta === "boolean") y.usar_compuesta = par.usar_compuesta;
+  if (!vars.has("firma") && typeof par.firma === "string") y.firma = par.firma;
+  if (!vars.has("bajada")) y.subtitulo = (par.subtitulo || "").trim();
+  if (!vars.has("frase")) y.texto_imagen = "";
+  const esHistoria = x.formato === "historia" || (!!x.video_url && x.vfmt === "historia");
+  const fmt = par.formato?.[canal];
+  if (fmt && fmt !== "historia" && !esHistoria && !x.video_url) y.formato = fmt;
+  return y;
 }

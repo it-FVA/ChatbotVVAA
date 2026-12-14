@@ -101,6 +101,9 @@ class Pieza(BaseModel):
     # (18/11, Franco) Carrusel con composición: por foto, si va compuesta y con qué frase (alineada a `imagenes`; se empareja por url).
     # Sin esta lista, todas las fotos llevan la frase común (texto_imagen), la firma y el logo de la pieza, como la foto única.
     imagenes_diseno: Optional[list[FotoDiseno]] = None
+    # (14/12, weekly: plantillas de campaña) La plantilla con la que se diseñó (api/plantillas.py). Al guardar o mandar la pieza la API
+    # vuelve a aplicar sus valores fijos (publicar_rutas._con_plantilla): la identidad de la campaña no depende de la pantalla.
+    plantilla_id: Optional[str] = None
 
     @field_validator("hashtags", mode="before")
     @classmethod

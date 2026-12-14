@@ -35,6 +35,7 @@ from . import chat_rutas as cr
 from . import presencia_rutas as _presencia
 from .pieza import Pieza
 import db            # noqa: E402  (api/__init__ pone la raíz del repo en sys.path)
+from . import plantillas as _plantillas
 import publicar      # noqa: E402
 import imagen        # noqa: E402
 import canales       # noqa: E402
@@ -318,6 +319,17 @@ def _validar(p: PiezaCompleta, simulado=False):
     return canal
 
 
+def _con_plantilla(p: Pieza, canal):
+    """(14/12, plantillas de campaña) Si la pieza trae plantilla_id, se vuelven a poner los valores fijos de esa plantilla (api/plantillas.aplicar):
+    lo que la pantalla haya mandado en esos campos no cuenta. 400 si la plantilla no existe, está desactivada o no es de ese canal."""
+    if not p.plantilla_id:
+        return p
+    pl = db.obtener_plantilla(p.plantilla_id) if db.disponible() else None
+    if not pl or not pl.get("activa", True):
+        raise HTTPException(400, "Esa plantilla ya no existe o está desactivada: elegí otra (o «Sin plantilla») y volvé a guardar.")
+    return _plantillas.aplicar(p, pl, canal)
+
+
 def _datos_borrador(p: Pieza, canal, fecha_iso):
     """El dict `pieza` que guarda «💾 Guardar borrador» y que el formulario sabe retomar (= Pieza.a_borrador)."""
     return p.a_borrador(canal, fecha_iso)
@@ -347,6 +359,7 @@ def decorar(p):
     p["corregida_por"] = res.get("corregida_por")       # (4/11) quién corrigió una rechazada
     p["cancelada_por"] = res.get("cancelada_por")
     p["plantilla"] = (res.get("pieza") or {}).get("plantilla") or res.get("plantilla") if p.get("canal") == "newsletter" else None
+    p["plantilla_id"] = res.get("plantilla_id") or (res.get("pieza") or {}).get("plantilla_id") or None   # (14/12) plantilla de campaña
     # «ver publicación ↗»: el permalink (IG/FB) o el link (WP/YT) de lo que efectivamente salió
     p["ver_url"] = ultimo.get("permalink") or ultimo.get("link") or res.get("permalink") or res.get("link") or None
     p["link_editar"] = ultimo.get("link_editar") or res.get("link_editar") or None
@@ -500,6 +513,7 @@ def guardar_borrador(p: PiezaBorrador, request: Request):
     if canal not in CANALES:
         raise HTTPException(400, "Elegí el canal para guardar el borrador.")
     p.aplicar_carrusel(canal, estricto=False)
+    _con_plantilla(p, canal)      # (14/12) la plantilla fija el diseño también al guardar el borrador
     fecha_iso = _fecha_iso(p.fecha, p.hora)
     duena = usuario
     conservar = None
@@ -554,6 +568,7 @@ def enviar_a_aprobacion(p: PiezaCompleta, request: Request):
     if not db.disponible():
         raise HTTPException(503, "No pude guardar la pieza para aprobación (falta la base de datos).")
     canal = _validar(p)
+    _con_plantilla(p, canal)      # (14/12) la plantilla fija el diseño antes de componer
     r = cr.modos()
     if not cr._puede_proponer(canal, r):
         if canal == "youtube":
@@ -586,6 +601,8 @@ def enviar_a_aprobacion(p: PiezaCompleta, request: Request):
     # imagen ya compuesta. (18/11) En un carrusel, `imagenes` son las compuestas (lo que sube la cola) y `pieza.imagenes` las originales.
     extra = {"texto_imagen": (p.texto_imagen or None), "formato": formato or None, "video_url": (p.video_url or None), "imagenes": imagenes, "origen": "web",
              "pieza": _datos_borrador(p, canal, fecha_iso)}
+    if p.plantilla_id:
+        extra["plantilla_id"] = p.plantilla_id      # (14/12) qué plantilla de campaña usa, también al nivel de resultado
     try:
         if duena:     # (4/11) un borrador o una rechazada que se corrige: la misma fila pasa a a_aprobar (mismo id, misma carpeta)
             previa = db.obtener_publicacion(p.borrador_id) or {}
@@ -621,6 +638,7 @@ def enviar(p: Envio, request: Request):
     if not simulado:     # (5/11) nadie publica directo, tampoco aprobadores ni admins: se publica desde Aprobación
         raise HTTPException(403, "Las piezas se publican desde Aprobación: mandala a aprobación.")
     canal = _validar(p, simulado=simulado)
+    _con_plantilla(p, canal)      # (14/12) la plantilla fija el diseño también en «Ver cómo quedaría»
     nombre = CANALES[canal]
     cfg_real = _cfg_real()
     cfg = _cfg_simulada(cfg_real) if simulado else cfg_real
@@ -713,6 +731,8 @@ def una_publicacion(pid: str, request: Request):
     p["permiso"] = permiso               # (4/11) con «editar» se retoma la misma pieza: edición en colaboración
     p["editada_por"] = (p.get("resultado") or {}).get("editada_por")
     p["version"] = _presencia.version_de_fila(p)[0]     # (5/11) control de versión al guardar
+    from .plantillas_rutas import plantilla_sugerida_para
+    p["plantilla_sugerida"] = plantilla_sugerida_para(p) if permiso != "ver" else None   # (14/12) la plantilla por defecto de su campaña
     if permiso == "ver":
         p["retomable"] = False
     if not propia:                       # borrar sigue siendo solo de la dueña

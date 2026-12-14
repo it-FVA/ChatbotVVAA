@@ -32,3 +32,4 @@ from .banco import *            # noqa: F401,F403
 from .metricas import *         # noqa: F401,F403   (8/11: métricas de campañas y canales)
 from . import proyectos         # noqa: F401
 from .presencia import *        # noqa: F401,F403   (5/11: quién está mirando o editando una pieza o un recorte)
+from .plantillas import *       # noqa: F401,F403   (14/12: plantillas de campaña)

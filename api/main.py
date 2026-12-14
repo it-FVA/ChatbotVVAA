@@ -103,6 +103,8 @@ from . import frases as _frases                 # noqa: E402  (22/10: el calenda
 app.include_router(_frases.router)
 from . import presencia_rutas as _presencia   # noqa: E402  (5/11: quién está mirando o editando una pieza o un recorte)
 app.include_router(_presencia.router)
+from . import plantillas_rutas as _plantillas   # noqa: E402  (14/12: plantillas de campaña; va después de publicar_rutas por /publicaciones/{id}/…)
+app.include_router(_plantillas.router)
 
 
 # ---------------- Modelos de entrada ----------------

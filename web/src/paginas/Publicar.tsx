@@ -13,9 +13,11 @@ import { api, ErrorApi } from "../api";
 import type { Recorte } from "../tipos";
 import { apiChat } from "../apiChat";
 import { apiPublicar } from "../apiPublicar";
+import { apiPlantillas } from "../apiPlantillas";
+import type { Plantilla } from "../tiposPlantillas";
 import type { FotoBanco, Pieza } from "../tiposChat";
-import { NOMBRE_TIPO_INSTAGRAM, tipoInstagram, tipoInstagramValido, type FotoDiseno, type OpcionesPublicar, type PiezaForm, type RespuestaAprobacion, type RespuestaEnvio, type TipoInstagram } from "../tiposPublicar";
-import { aviso as textoAviso, conHashtags, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio } from "../util/publicar";
+import { NOMBRE_TIPO_INSTAGRAM, tipoFacebook, tipoInstagram, tipoInstagramValido, type FotoDiseno, type OpcionesPublicar, type PiezaForm, type RespuestaAprobacion, type RespuestaEnvio, type TipoInstagram } from "../tiposPublicar";
+import { aviso as textoAviso, conHashtags, conPlantilla, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio } from "../util/publicar";
 import VistaPrevia, { type DatosPrevia } from "../componentes/VistaPrevia";
 import { Icono } from "../componentes/Iconos";
 import { AvisoBanco, Hueso } from "../componentes/Comunes";
@@ -40,7 +42,14 @@ const AYUDA_INSTAGRAM: Record<TipoInstagram, string> = {
   historia: "Una foto vertical con la frase encima, o un video vertical. No lleva caption y dura 24 horas. Lo publica quien aprueba.",
 };
 
-/** El `?tipo=` del menú se traduce a lo que ya existe en la pieza (formato, vfmt y si hay video): `tipo` no es un campo nuevo. */
+// (14/12) Facebook son dos entradas: Posteo e Historia (la Page Stories API; el conector publicar_facebook_historia ya existía).
+const AYUDA_FACEBOOK: Record<string, string> = {
+  posteo: AYUDA_CANAL.facebook,
+  historia: "Una foto vertical con la frase encima, o un video vertical, como historia de la página. No lleva texto y dura 24 horas. La publica la cola a su hora.",
+};
+
+/** El `?tipo=` del menú se traduce a lo que ya existe en la pieza (formato, vfmt y si hay video): `tipo` no es un campo nuevo.
+ *  (14/12) Vale también para Facebook (posteo | historia). */
 function aplicarTipo(x: PiezaForm, t: TipoInstagram): PiezaForm {
   if (t === "posteo") return { ...x, video_url: null, video_formato: null, vfmt: "reel", formato: x.formato === "vertical" || x.formato === "retrato" ? x.formato : "cuadrado" };
   if (t === "reel") return { ...x, formato: "vertical", vfmt: "reel" };
@@ -103,6 +112,8 @@ export default function Publicar() {
   const [duenaDe, setDuenaDe] = useState<string | null>(null); // (4/11) de quién es el borrador ajeno que se edita en colaboración
   const [rechazo, setRechazo] = useState<Rechazo | null>(null); // (4/11) la pieza que se corrige fue rechazada: quién y con qué nota
   const [cancelada, setCancelada] = useState<string | null>(null); // (18/11) la pieza que se retoma estaba aprobada y alguien la canceló
+  const [plantillas, setPlantillas] = useState<Plantilla[]>([]); // (14/12) las plantillas de campaña activas
+  const [sugerida, setSugerida] = useState<{ id: string; nombre: string } | null>(null); // (14/12) la plantilla por defecto de la campaña de la pieza
   const [error, setError] = useState<string | null>(null);
 
   // 1) opciones; 2) el formulario según de dónde se entra
@@ -113,6 +124,11 @@ export default function Publicar() {
         const o = await apiPublicar.opciones();
         if (!vivo) return;
         setOp(o);
+        // (14/12) las plantillas de campaña; si la API no las tiene (migración sin correr), la pantalla sigue sin selector
+        apiPlantillas
+          .listar()
+          .then((l) => vivo && setPlantillas(l.plantillas.filter((x) => x.activa)))
+          .catch(() => {});
         // (4/11) ?base=<id>: «Usar como base» desde una pieza (propia o compartida): el formulario arranca con una copia y al
         // guardar se crea una pieza nueva de quien la usa; la original no cambia
         const base = params.get("base");
@@ -140,6 +156,7 @@ export default function Publicar() {
             if (p.estado === "cancelada") setCancelada(p.cancelada_por || "alguien");
           }
           if (!(base || (p.propia === false && !colabora))) setOrigen("borrador");
+          setSugerida(!base && p.plantilla_sugerida ? p.plantilla_sugerida : null);
         } else if (recorte) {
           const r = await api.recorte(recorte);
           if (!vivo) return;
@@ -216,11 +233,11 @@ export default function Publicar() {
     setError(null);
     setRecarga((n) => n + 1);
   };
-  return <Formulario key={`${form.borrador_id || origen}:${recarga}`} inicial={form} op={op} origen={origen} copiaDe={copiaDe} duenaDe={duenaDe} rechazo={rechazo} cancelada={cancelada} avisoInicial={error} avisar={avisar} versionInicial={versionBorrador} recargar={recargar} nueva={nueva} />;
+  return <Formulario key={`${form.borrador_id || origen}:${recarga}`} inicial={form} op={op} origen={origen} copiaDe={copiaDe} duenaDe={duenaDe} rechazo={rechazo} cancelada={cancelada} avisoInicial={error} avisar={avisar} versionInicial={versionBorrador} recargar={recargar} nueva={nueva} plantillas={plantillas} sugerida={sugerida} />;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, rechazo = null, cancelada = null, avisoInicial, avisar, versionInicial = null, recargar, nueva }: { inicial: PiezaForm; op: OpcionesPublicar; origen: string; copiaDe?: string | null; duenaDe?: string | null; rechazo?: Rechazo | null; cancelada?: string | null; avisoInicial: string | null; avisar: (t: string, tipo?: "ok" | "error" | "info") => void; versionInicial?: string | null; recargar: (id: string) => void; nueva: () => void }) {
+function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, rechazo = null, cancelada = null, avisoInicial, avisar, versionInicial = null, recargar, nueva, plantillas = [], sugerida = null }: { inicial: PiezaForm; op: OpcionesPublicar; origen: string; copiaDe?: string | null; duenaDe?: string | null; rechazo?: Rechazo | null; cancelada?: string | null; avisoInicial: string | null; avisar: (t: string, tipo?: "ok" | "error" | "info") => void; versionInicial?: string | null; recargar: (id: string) => void; nueva: () => void; plantillas?: Plantilla[]; sugerida?: { id: string; nombre: string } | null }) {
   // (2/11, reunión: Alberto) desde «Canales · Diseñar» se entra con el canal ya elegido: la pantalla se centra en ese canal
   // (título, texto de ayuda, el canal fijo en una línea: para otro canal se vuelve al menú)
   const [paramsMenu] = useSearchParams();
@@ -261,11 +278,14 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   }, [canalMenu, op.canales]);
   const canal = f.canal;
   // (5/11) tipo de Instagram: el del menú (?tipo=; sin tipo, Posteo) o, al retomar un borrador o venir del chat, el que se deduce de la pieza
-  const tipoUrl = desdeMenu && canalMenu === "instagram" ? tipoInstagramValido(paramsMenu.get("tipo")) ?? "posteo" : null;
+  // (14/12) Facebook también: Posteo o Historia (?tipo=historia); sin tipo, Posteo
+  const tipoUrl: TipoInstagram | null = desdeMenu && canalMenu === "instagram" ? tipoInstagramValido(paramsMenu.get("tipo")) ?? "posteo" : desdeMenu && canalMenu === "facebook" ? (paramsMenu.get("tipo") === "historia" ? "historia" : "posteo") : null;
   const [tipoElegido, setTipoElegido] = useState<TipoInstagram | null>(tipoUrl);
-  const tipoIG: TipoInstagram | null = canal === "instagram" ? tipoElegido ?? tipoInstagram(f) : null;
-  const esReel = tipoIG === "reel";
-  const esHistoria = tipoIG === "historia";
+  const tipoRed: TipoInstagram | null = canal === "instagram" ? tipoElegido ?? tipoInstagram(f) : canal === "facebook" ? tipoElegido ?? tipoFacebook(f) : null;
+  const esReel = tipoRed === "reel";
+  const esHistoria = tipoRed === "historia";
+  // el « · Posteo» del título: siempre en Instagram (tres entradas); en Facebook solo si se entró por «Facebook · Historia» o «· Posteo» (?tipo=)
+  const sufijoTipo = tipoRed && (canal === "instagram" || esHistoria || !!paramsMenu.get("tipo")) ? ` · ${NOMBRE_TIPO_INSTAGRAM[tipoRed]}` : "";
   // al cambiar de tipo en el menú se conserva el texto escrito (el formulario es el mismo): solo se ajusta formato y video
   useEffect(() => {
     if (!tipoUrl) return;
@@ -280,7 +300,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const largoCaption = esRed ? conHashtags(f.texto, f.hashtags, canal).length : f.texto.length;
   const conVideo = !!f.video_url;
   // (5/11, Franco) carrusel: solo en posteo de Instagram y en Facebook. Mientras se arma, `imagenes` es la lista y `imagen_url` la portada.
-  const permiteCarrusel = canal === "facebook" || tipoIG === "posteo";
+  const permiteCarrusel = tipoRed === "posteo"; // (14/12) posteo de Instagram o de Facebook (una historia no es un carrusel)
   const soloVideo = canal === "youtube" || tipoUrl === "reel" || tipoElegido === "reel";
   const caminoEf: Camino = soloVideo ? "video" : camino === "varias" && !permiteCarrusel ? "elegir" : camino;
   const enVarias = caminoEf === "varias";
@@ -312,6 +332,23 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     const t = disenoDe(url).texto;
     return (t === null ? f.texto_imagen : t).trim();
   };
+  // (14/12, weekly) Plantilla de campaña: con una elegida, los once controles del diseño se pliegan detrás de «Avanzado» y quedan a la
+  // vista solo sus variables. Tocar un control fijo saca la plantilla (la pieza pasa a ser «personalizada»): la API vuelve a aplicar
+  // los valores fijos al guardar, así que no tendría sentido dejar un cambio que después se pisa.
+  const plantillasDelCanal = plantillas.filter((x) => !canal || x.canales.includes(canal));
+  const plantilla = (f.plantilla_id && plantillas.find((x) => x.id === f.plantilla_id)) || null;
+  const [avanzado, setAvanzado] = useState(false);
+  const esVariable = (v: string) => !plantilla || plantilla.variables.includes(v as Plantilla["variables"][number]);
+  const elegirPlantilla = (id: string) => {
+    const pl = plantillas.find((x) => x.id === id);
+    setAvanzado(false);
+    if (!pl) setF((x) => ({ ...x, plantilla_id: null }));
+    else setF((x) => conPlantilla(x, pl, canal));
+  };
+  // cambiar un control que la plantilla fija: se aplica y la pieza deja de usar la plantilla
+  const setFijo = <K extends keyof PiezaForm>(k: K, v: PiezaForm[K]) => setF((x) => ({ ...x, [k]: v, plantilla_id: null }));
+  const setCtrl = plantilla ? setFijo : set;
+  const sugeridaVisible = sugerida && !f.plantilla_id && esRed && !conVideo ? plantillas.find((x) => x.id === sugerida.id && x.canales.includes(canal)) ?? null : null;
   const seComponeFoto = (url: string) => esRed && enVarias && f.usar_compuesta && disenoDe(url).compuesta && (!!textoDe(url) || !!logoDe(url));
   const seComponeVarias = enVarias && lista.some(seComponeFoto);
   const [compuestas, setCompuestas] = useState<(string | null)[]>([]);
@@ -369,7 +406,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
 
   const faltaTitulo = (canal === "wordpress" || canal === "youtube") && !f.titulo.trim();
   const faltaVideoYT = (canal === "youtube" || esReel) && !conVideo;
-  const faltaFotoIG = (tipoIG === "posteo" || esHistoria) && !conVideo && !enVarias && !f.imagen_url;
+  const faltaFotoIG = ((canal === "instagram" && tipoRed === "posteo") || esHistoria) && !conVideo && !enVarias && !f.imagen_url;
   const faltanFotos = enVarias && nFotos < MIN_FOTOS;
   // (5/11, Franco) el paso 3 espera a que haya foto o video; YouTube y el reel solo llevan video (no hay elección)
   const hayPieza = conVideo || (enVarias ? nFotos > 0 : !!f.imagen_url);
@@ -523,7 +560,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     if (enVarias) pz = { ...pz, imagenes: nFotos >= MIN_FOTOS ? lista : null, imagenes_diseno: nFotos >= MIN_FOTOS ? lista.map(disenoDe) : null, imagen_url: lista[0] ?? null, video_url: null, video_formato: null };
     if (esReel) pz = { ...pz, formato: "vertical", vfmt: "reel" };
     if (esHistoria) pz = pz.video_url ? { ...pz, vfmt: "historia", formato: "historia" } : { ...pz, formato: "historia" };
-    if (esHistoria && que !== "borrador" && !pz.texto.trim()) pz = { ...pz, texto: pz.texto_imagen.trim() || pz.titulo.trim() || "Historia de Instagram" };
+    if (esHistoria && que !== "borrador" && !pz.texto.trim()) pz = { ...pz, texto: pz.texto_imagen.trim() || pz.titulo.trim() || `Historia de ${info?.texto_canal || canal}` };
     try {
       if (que === "borrador") {
         const r = await apiPublicar.borrador(pz, pisar ? null : version);
@@ -562,7 +599,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     : conVideo
     ? `Video${nombreDelVideo ? ` «${nombreDelVideo.slice(0, 40)}»` : ""}, ${f.video_formato === "horizontal" ? "horizontal" : "vertical"}`
     : f.imagen_url
-      ? `${queFoto}${esRed ? (conQue ? `, con ${conQue}` : ", sola") : canal === "wordpress" ? ", destacada" : ""}`
+      ? `${queFoto}${esRed ? (conQue ? `, con ${conQue}` : ", sola") : canal === "wordpress" ? ", destacada" : ""}${plantilla ? ` · plantilla «${plantilla.nombre}»` : ""}`
       : "Todavía no elegiste";
   const avisoVideo =
     esHistoria ? "La historia es vertical y dura 24 h."
@@ -596,14 +633,14 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   };
   const resumen3 = fechaIso ? `Programada: ${fechaLegible(fechaIso)}` : "Cuanto antes";
 
-  if (resultado) return <ResultadoPanel resultado={resultado} previa={previa} canal={canal} info={info && tipoIG ? { ...info, texto_canal: `${info.texto_canal} · ${NOMBRE_TIPO_INSTAGRAM[tipoIG]}` } : info} ajena={!!duenaDe} onVolver={() => setResultado(null)} onNueva={nueva} />;
+  if (resultado) return <ResultadoPanel resultado={resultado} previa={previa} canal={canal} info={info && sufijoTipo ? { ...info, texto_canal: `${info.texto_canal}${sufijoTipo}` } : info} ajena={!!duenaDe} onVolver={() => setResultado(null)} onNueva={nueva} />;
 
   return (
     <div className="pagina publicar">
       <Cabecera
         titulo={
           <>
-            Diseñar{desdeMenu && canal ? <span className="pub-titulo-canal"> · {info?.texto_canal || canal}{tipoIG ? ` · ${NOMBRE_TIPO_INSTAGRAM[tipoIG]}` : ""}</span> : null}
+            Diseñar{desdeMenu && canal ? <span className="pub-titulo-canal"> · {info?.texto_canal || canal}{sufijoTipo}</span> : null}
           </>
         }
         ayuda="disenar"
@@ -614,7 +651,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
         }
         subtitulo={
           <>
-            {desdeMenu && canal && (tipoIG ? AYUDA_INSTAGRAM[tipoIG] : AYUDA_CANAL[canal] ?? "Acá se diseña la pieza: foto, frase, texto y fecha. Publicarla es el paso siguiente, desde Aprobación.")}
+            {desdeMenu && canal && (canal === "instagram" && tipoRed ? AYUDA_INSTAGRAM[tipoRed] : canal === "facebook" && tipoRed ? AYUDA_FACEBOOK[tipoRed] : AYUDA_CANAL[canal] ?? "Acá se diseña la pieza: foto, frase, texto y fecha. Publicarla es el paso siguiente, desde Aprobación.")}
             {desdeMenu && canal === "youtube" && (
               /* (5/11) Lo exige la política de desarrolladores de YouTube (III.A.1 y III.A.2): el cliente de la API muestra el link a los
                  Términos de YouTube y a la Política de privacidad de Google, y la nuestra cuenta cómo se usan los datos. */
@@ -712,7 +749,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
             </label>
             {esHistoria ? (
               <div className="aviso" role="note" data-ayuda="disenar.texto">
-                <Icono nombre="info" tam={16} /> <span>La historia dura 24 horas y no lleva caption: la frase va escrita en la foto. No hace falta escribir el texto de la pieza.</span>
+                <Icono nombre="info" tam={16} /> <span>La historia dura 24 horas y no lleva {canal === "facebook" ? "texto" : "caption"}: la frase va escrita en la foto. No hace falta escribir el texto de la pieza.</span>
               </div>
             ) : (
             <label data-ayuda="disenar.texto">
@@ -741,6 +778,17 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
           {/* ---------- Paso 2: qué va en la pieza (foto o video) ---------- */}
           {/* (5/11, Franco) El paso se llama siempre igual y arranca con la elección: una pieza lleva una foto o un video. Diseño de web/maquetas/disenar-paso-2.html. */}
           <Paso data-ayuda="disenar.foto" n={2} titulo={TITULO_PASO_2} resumen={resumen2} abierto={paso === 2} hecho={paso > 2} onAbrir={() => canal && setPaso(2)} deshabilitado={!canal}>
+            {sugeridaVisible && (
+              <div className="aviso pub-sugerida" role="note">
+                <Icono nombre="info" tam={16} />
+                <span>
+                  Esta pieza está en la campaña de la plantilla <strong>«{sugeridaVisible.nombre}»</strong>: el diseño fijo de la campaña, con la foto y el texto de esta pieza.
+                </span>
+                <button type="button" className="boton chico primario" onClick={() => elegirPlantilla(sugeridaVisible.id)}>
+                  Aplicar plantilla
+                </button>
+              </div>
+            )}
             {caminoEf === "elegir" && (
               <div>
                 <p className="suave pub-caminos-intro">Una pieza lleva una foto o un video. Elegí por dónde vas.</p>
@@ -941,24 +989,57 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                   <div className="pub-diseno">
                     <h3>{enVarias ? "Frase, formato y logo de las fotos" : conFrase ? "Con la frase encima" : "Frase, formato y logo"}</h3>
                     {enVarias && <p className="suave chico">Van en todas las fotos del carrusel. Debajo de cada foto podés ponerle otra frase, sacársela o dejarla tal cual.</p>}
+                    {/* (14/12, weekly) la plantilla de campaña va arriba de los controles: con una elegida, casi todo queda fijo */}
+                    {plantillasDelCanal.length > 0 && (
+                      <label className="pub-plantilla">
+                        Plantilla <span className="suave chico">(el diseño base de la campaña: fija casi todo y vos ponés lo que varía)</span>
+                        <select value={plantilla ? plantilla.id : ""} onChange={(e) => elegirPlantilla(e.target.value)}>
+                          <option value="">{f.plantilla_id && !plantilla ? "Personalizada (la plantilla ya no está)" : "Sin plantilla (diseño libre)"}</option>
+                          {plantillasDelCanal.map((x) => (
+                            <option key={x.id} value={x.id}>
+                              {x.nombre}
+                              {x.proyecto_nombre ? ` · ${x.proyecto_nombre}` : ""}
+                            </option>
+                          ))}
+                        </select>
+                        {plantilla?.descripcion && <span className="suave chico">{plantilla.descripcion}</span>}
+                      </label>
+                    )}
+                    {esVariable("frase") && (
                     <label>
                       Texto sobre la imagen <span className="suave chico">(va encima de {enVarias ? "cada foto" : "la foto"}, no es el caption)</span>
                       <input value={f.texto_imagen} onChange={(e) => set("texto_imagen", e.target.value)} maxLength={400} placeholder="ej. La gratitud es la llave de la alegría" />
                     </label>
-                    {!enVarias && conFrase && (
+                    )}
+                    {!enVarias && conFrase && esVariable("bajada") && (
                       <label>
                         Texto debajo del título <span className="suave chico">(para placas tipo carátula; vacío = sin texto)</span>
                         <input value={f.subtitulo} onChange={(e) => set("subtitulo", e.target.value)} maxLength={200} placeholder="ej. Tres pasos para empezar el día" />
                       </label>
                     )}
-                    {f.imagen_url && (
+                    {plantilla && conFrase && esVariable("firma") && (
+                      <label>
+                        Firma
+                        <input value={f.firma} onChange={(e) => set("firma", e.target.value)} maxLength={60} />
+                      </label>
+                    )}
+                    {plantilla && f.imagen_url && (
+                      <p className="suave chico pub-avanzado-nota">
+                        Lo demás lo fija la plantilla: {[plantilla.parametros.formato?.[canal], plantilla.parametros.tipografia, plantilla.parametros.peso, plantilla.parametros.logo && plantilla.parametros.logo !== "Sin logo" ? `logo ${plantilla.parametros.logo}` : "sin logo"].filter(Boolean).join(", ")}.{" "}
+                        <button type="button" className="boton sutil chico" onClick={() => setAvanzado((a) => !a)} aria-expanded={avanzado}>
+                          <Icono nombre="chevron" tam={14} /> Avanzado
+                        </button>
+                      </p>
+                    )}
+                    {f.imagen_url && (!plantilla || avanzado) && (
                       <>
+                        {plantilla && <p className="aviso chico pub-avanzado-aviso">Si cambiás alguno de estos valores, la pieza deja de usar la plantilla «{plantilla.nombre}» y queda como diseño personalizado.</p>}
                         <div className="pub-fila">
                           {!esHistoria && (
                           <label>
                             Formato
-                            <select value={f.formato} onChange={(e) => set("formato", e.target.value)}>
-                              {Object.entries(op.formatos).filter(([k]) => (canal !== "instagram" && !enVarias) || k === "cuadrado" || k === "vertical" || k === "retrato").map(([k, [w, h]]) => (
+                            <select value={f.formato} onChange={(e) => setCtrl("formato", e.target.value)}>
+                              {Object.entries(op.formatos).filter(([k]) => k !== "historia" && ((canal !== "instagram" && !enVarias) || k === "cuadrado" || k === "vertical" || k === "retrato")).map(([k, [w, h]]) => (
                                 <option key={k} value={k}>
                                   {k} ({w}×{h}){k === "retrato" ? ", nuevo posteo de Instagram" : ""}
                                 </option>
@@ -968,7 +1049,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                           )}
                           <label>
                             Logo
-                            <select value={f.logo} onChange={(e) => set("logo", e.target.value)}>
+                            <select value={f.logo} onChange={(e) => setCtrl("logo", e.target.value)}>
                               {op.logos.map((l) => (
                                 <option key={l}>{l}</option>
                               ))}
@@ -976,7 +1057,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                           </label>
                           <label>
                             Posición del logo
-                            <select value={f.posicion_logo} onChange={(e) => set("posicion_logo", e.target.value)} disabled={!conLogo}>
+                            <select value={f.posicion_logo} onChange={(e) => setCtrl("posicion_logo", e.target.value)} disabled={!conLogo}>
                               {op.posiciones_logo.map((l) => (
                                 <option key={l}>{l}</option>
                               ))}
@@ -985,13 +1066,15 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                         </div>
                         {conFrase && (
                           <div className="pub-fila">
+                            {!(plantilla && esVariable("firma")) && (
                             <label>
                               Firma
-                              <input value={f.firma} onChange={(e) => set("firma", e.target.value)} maxLength={60} />
+                              <input value={f.firma} onChange={(e) => setCtrl("firma", e.target.value)} maxLength={60} />
                             </label>
+                            )}
                             <label>
                               Tipografía
-                              <select value={f.tipografia} onChange={(e) => set("tipografia", e.target.value)}>
+                              <select value={f.tipografia} onChange={(e) => setCtrl("tipografia", e.target.value)}>
                                 {op.tipografias.map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
@@ -999,7 +1082,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                             </label>
                             <label>
                               Peso
-                              <select value={f.peso} onChange={(e) => set("peso", e.target.value)}>
+                              <select value={f.peso} onChange={(e) => setCtrl("peso", e.target.value)}>
                                 {op.pesos.map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
@@ -1007,7 +1090,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                             </label>
                             <label title="Automático: el más grande con el que entra la frase. Un tamaño fijo igual se achica si el texto no entra">
                               Tamaño del título
-                              <select value={f.tamano} onChange={(e) => set("tamano", e.target.value)}>
+                              <select value={f.tamano} onChange={(e) => setCtrl("tamano", e.target.value)}>
                                 {(op.tamanos ?? ["automático"]).map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
@@ -1015,7 +1098,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                             </label>
                             <label title="Para fotos con fondo muy claro: el texto oscuro y el fondo se aclara detrás de la frase">
                               Color del texto
-                              <select value={f.color} onChange={(e) => set("color", e.target.value)}>
+                              <select value={f.color} onChange={(e) => setCtrl("color", e.target.value)}>
                                 {(op.colores ?? ["blanco"]).map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
@@ -1023,7 +1106,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                             </label>
                             <label>
                               Posición del texto
-                              <select value={f.posicion} onChange={(e) => set("posicion", e.target.value)}>
+                              <select value={f.posicion} onChange={(e) => setCtrl("posicion", e.target.value)}>
                                 {op.posiciones.map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
@@ -1031,7 +1114,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                             </label>
                             <label>
                               Alineación
-                              <select value={f.alineacion} onChange={(e) => set("alineacion", e.target.value)}>
+                              <select value={f.alineacion} onChange={(e) => setCtrl("alineacion", e.target.value)}>
                                 {op.alineaciones.map((l) => (
                                   <option key={l}>{l}</option>
                                 ))}
@@ -1041,10 +1124,14 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                         )}
                         {(conFrase || conLogo) && (
                           <label className="casilla">
-                            <input type="checkbox" checked={f.usar_compuesta} onChange={(e) => set("usar_compuesta", e.target.checked)} /> Publicar así ({enVarias ? "las fotos" : "la foto"} con {conFrase ? "la frase" : "el logo"} encima). Si lo destildás, {enVarias ? "se publican las fotos solas" : "se publica la foto sola"} y el texto queda solo en el registro.
+                            <input type="checkbox" checked={f.usar_compuesta} onChange={(e) => setCtrl("usar_compuesta", e.target.checked)} /> Publicar así ({enVarias ? "las fotos" : "la foto"} con {conFrase ? "la frase" : "el logo"} encima). Si lo destildás, {enVarias ? "se publican las fotos solas" : "se publica la foto sola"} y el texto queda solo en el registro.
                           </label>
                         )}
-                        {esHistoria && <p className="suave chico">Historia de Instagram: dura 24 h y no lleva caption. El texto de la pieza queda solo en el registro.{!(conFrase || conLogo) || !f.usar_compuesta ? " La foto sale tal cual; si no es vertical 9:16, Instagram la recorta." : ""}</p>}
+                      </>
+                    )}
+                    {f.imagen_url && (
+                      <>
+                        {esHistoria && <p className="suave chico">Historia de {info?.texto_canal || canal}: dura 24 h y no lleva {canal === "facebook" ? "texto" : "caption"}. El texto de la pieza queda solo en el registro.{!(conFrase || conLogo) || !f.usar_compuesta ? ` La foto sale tal cual; si no es vertical 9:16, ${info?.texto_canal || canal} la recorta.` : ""}</p>}
                         {errorCompuesta && <div className="aviso error chico">{errorCompuesta}</div>}
                       </>
                     )}

@@ -11,6 +11,9 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ErrorApi } from "../api";
 import { apiPublicar } from "../apiPublicar";
+import { apiPlantillas } from "../apiPlantillas";
+import type { Plantilla } from "../tiposPlantillas";
+import Modal from "../componentes/Modal";
 import { etiquetaCanal, tipoInstagram, type Publicacion } from "../tiposPublicar";
 import { useSesion } from "../App";
 import { fechaCreacion, fechaLegible } from "../util/fechas";
@@ -55,6 +58,10 @@ export default function PiezaVer() {
   const [aRetirar, setARetirar] = useState(false); // (2/12, Julián) confirmación de «Retirar»
   const [retirando, setRetirando] = useState(false);
   const presentes = usePresencia("pieza", id, "mira"); // (5/11) quién más la está mirando o editando
+  // (14/12, weekly) plantillas de campaña: «Aplicar plantilla» recompone la pieza con el diseño fijo; «Guardar como plantilla» (aprobadores)
+  const [plantillas, setPlantillas] = useState<Plantilla[]>([]);
+  const [aAplicar, setAAplicar] = useState(false);
+  const [aGuardar, setAGuardar] = useState(false);
 
   useEffect(() => {
     let vivo = true;
@@ -64,6 +71,10 @@ export default function PiezaVer() {
       .una(id)
       .then((x) => vivo && setP(x))
       .catch((e) => vivo && setError(e instanceof ErrorApi ? e.message : "No pude abrir la pieza."));
+    apiPlantillas
+      .listar(true)
+      .then((l) => vivo && setPlantillas(l.plantillas))
+      .catch(() => {});
     return () => {
       vivo = false;
     };
@@ -113,6 +124,11 @@ export default function PiezaVer() {
   const esNewsletter = p.canal === "newsletter";
   const autor = p.propuesta_por || p.usuario || "otra persona";
   const icono = (canales.find((c) => c.clave === p.canal)?.icono as NombreIcono) || "megafono";
+  // (14/12) plantillas: solo piezas de foto en Instagram o Facebook que todavía se pueden cambiar
+  const esRedFoto = (p.canal === "instagram" || p.canal === "facebook") && !p.video_url;
+  const admitePlantilla = edita && esRedFoto && ["borrador", "prueba", "rechazada", "cancelada", "a_aprobar", "pendiente"].includes(p.estado);
+  const plantillaUsada = p.plantilla_id ? plantillas.find((x) => x.id === p.plantilla_id) ?? null : null;
+  const puedeGuardarPlantilla = !!(yo?.rol.aprueba || yo?.rol.admin) && esRedFoto;
 
   // (2/12, Julián) retirar: la pieza queda cancelada; la API devuelve la pieza decorada y la pantalla se refresca con ella
   async function retirar() {
@@ -251,6 +267,12 @@ export default function PiezaVer() {
                 <dd>{p.nota}</dd>
               </>
             )}
+            {p.plantilla_id && (
+              <>
+                <dt>Plantilla</dt>
+                <dd>{plantillaUsada ? `${plantillaUsada.nombre}${plantillaUsada.proyecto_nombre ? ` (${plantillaUsada.proyecto_nombre})` : ""}${plantillaUsada.activa ? "" : " · desactivada"}` : "una plantilla que ya no está"}</dd>
+              </>
+            )}
             {carpeta && (
               <>
                 <dt>Carpeta</dt>
@@ -291,6 +313,16 @@ export default function PiezaVer() {
                 <Icono nombre="descargar" /> Bajar la imagen
               </a>
             )}
+            {admitePlantilla && plantillas.some((x) => x.activa && x.canales.includes(p.canal)) && (
+              <button type="button" className="boton" onClick={() => setAAplicar(true)} title="Recompone esta pieza con el diseño fijo de una plantilla de campaña; la foto, el texto y la fecha quedan">
+                <Icono nombre="imagen" /> Aplicar plantilla
+              </button>
+            )}
+            {puedeGuardarPlantilla && (
+              <button type="button" className="boton sutil" onClick={() => setAGuardar(true)} title="Crea una plantilla de campaña con el diseño de esta pieza (tipografía, formato, logo, firma…)">
+                <Icono nombre="mas" /> Guardar como plantilla
+              </button>
+            )}
             {p.ver_url && (
               <a className="boton sutil" href={p.ver_url} target="_blank" rel="noreferrer">
                 <Icono nombre="externo" /> Ver {p.canal === "wordpress" ? "la entrada" : "el posteo"}
@@ -308,6 +340,127 @@ export default function PiezaVer() {
         </div>
       </div>
       {aRetirar && <ModalRetirar p={p} ocupado={retirando} onCerrar={() => setARetirar(false)} onConfirmar={retirar} />}
+      {aAplicar && (
+        <ModalAplicarPlantilla
+          p={p}
+          plantillas={plantillas.filter((x) => x.activa && x.canales.includes(p.canal))}
+          onCerrar={() => setAAplicar(false)}
+          onAplicada={(nueva, mensaje) => {
+            setP({ ...p, ...nueva });
+            setAAplicar(false);
+            avisar(mensaje);
+          }}
+        />
+      )}
+      {aGuardar && (
+        <ModalGuardarPlantilla
+          p={p}
+          carpeta={carpeta}
+          onCerrar={() => setAGuardar(false)}
+          onGuardada={(pl) => {
+            setPlantillas((l) => [...l, pl]);
+            setAGuardar(false);
+            avisar(`Plantilla «${pl.nombre}» creada. Se administra en Gestión → Plantillas.`);
+          }}
+        />
+      )}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// (14/12, weekly) «Aplicar plantilla»: elegir una plantilla de campaña del canal y recomponer la pieza con su diseño fijo.
+export function ModalAplicarPlantilla({ p, plantillas, onCerrar, onAplicada }: { p: Publicacion; plantillas: Plantilla[]; onCerrar: () => void; onAplicada: (nueva: Publicacion, mensaje: string) => void }) {
+  const [elegida, setElegida] = useState(plantillas[0]?.id ?? "");
+  const [ocupado, setOcupado] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const pl = plantillas.find((x) => x.id === elegida);
+  async function aplicar() {
+    if (!pl) return;
+    setOcupado(true);
+    setError(null);
+    try {
+      const r = await apiPlantillas.aplicar(p.id, pl.id);
+      onAplicada(r.pieza, [r.mensaje, ...r.avisos].join(" "));
+    } catch (e) {
+      setError(e instanceof ErrorApi ? e.message : "No pude aplicar la plantilla.");
+    } finally {
+      setOcupado(false);
+    }
+  }
+  return (
+    <Modal titulo="Aplicar una plantilla" onCerrar={onCerrar}>
+      <p className="suave">La foto, el texto, la frase y la fecha de la pieza quedan; el resto del diseño pasa a ser el de la plantilla.{p.estado === "a_aprobar" || p.estado === "pendiente" ? " Como ya está mandada, la imagen se vuelve a componer y subir." : ""}</p>
+      <label>
+        Plantilla
+        <select value={elegida} onChange={(e) => setElegida(e.target.value)} aria-label="Plantilla">
+          {plantillas.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.nombre}
+              {x.proyecto_nombre ? ` · ${x.proyecto_nombre}` : ""}
+            </option>
+          ))}
+        </select>
+      </label>
+      {pl?.descripcion && <p className="suave chico">{pl.descripcion}</p>}
+      {pl && <p className="suave chico">Vos ponés: {pl.variables.join(", ")}. Lo fija la plantilla: {[pl.parametros.formato?.[p.canal], pl.parametros.tipografia, pl.parametros.peso, pl.parametros.logo].filter(Boolean).join(", ")}.</p>}
+      {error && <div className="aviso error chico">{error}</div>}
+      <div className="acciones" style={{ justifyContent: "flex-end" }}>
+        <button type="button" className="boton" onClick={onCerrar} disabled={ocupado}>
+          Cancelar
+        </button>
+        <button type="button" className="boton primario" onClick={aplicar} disabled={ocupado || !pl}>
+          <Icono nombre="check" /> {ocupado ? "Aplicando…" : "Aplicar"}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+// (14/12, weekly) «Guardar como plantilla»: el diseño de esta pieza pasa a ser el fijo de una plantilla nueva (solo aprobadores y admins).
+export function ModalGuardarPlantilla({ p, carpeta, onCerrar, onGuardada }: { p: Publicacion; carpeta: { id: string; nombre: string } | null; onCerrar: () => void; onGuardada: (pl: Plantilla) => void }) {
+  const [nombre, setNombre] = useState(carpeta?.nombre || p.titulo || "");
+  const [descripcion, setDescripcion] = useState("");
+  const [porDefecto, setPorDefecto] = useState(false);
+  const [ocupado, setOcupado] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function guardar() {
+    setOcupado(true);
+    setError(null);
+    try {
+      onGuardada(await apiPlantillas.desdePieza(p.id, { nombre, descripcion: descripcion || null, proyecto_id: carpeta?.id || null, por_defecto: porDefecto && !!carpeta }));
+    } catch (e) {
+      setError(e instanceof ErrorApi ? e.message : "No pude guardar la plantilla.");
+    } finally {
+      setOcupado(false);
+    }
+  }
+  return (
+    <Modal titulo="Guardar como plantilla" onCerrar={onCerrar}>
+      <p className="suave">La tipografía, el formato, el logo, la firma y las posiciones de esta pieza quedan fijos en una plantilla nueva. Las variables (foto, texto, frase, fecha y canal) se ajustan después en Gestión → Plantillas.</p>
+      <label>
+        Nombre
+        <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={80} aria-label="Nombre de la plantilla" />
+      </label>
+      <label>
+        Descripción <span className="suave chico">(opcional)</span>
+        <input value={descripcion} onChange={(e) => setDescripcion(e.target.value)} maxLength={300} />
+      </label>
+      <p className="suave chico">Campaña: {carpeta ? carpeta.nombre : "ninguna (plantilla general); se puede cambiar después"}.</p>
+      {carpeta && (
+        <label className="casilla">
+          <input type="checkbox" checked={porDefecto} onChange={(e) => setPorDefecto(e.target.checked)} /> Plantilla por defecto de esta campaña (Diseñar la propone sola)
+        </label>
+      )}
+      {error && <div className="aviso error chico">{error}</div>}
+      <div className="acciones" style={{ justifyContent: "flex-end" }}>
+        <button type="button" className="boton" onClick={onCerrar} disabled={ocupado}>
+          Cancelar
+        </button>
+        <button type="button" className="boton primario" onClick={guardar} disabled={ocupado || !nombre.trim()}>
+          <Icono nombre="check" /> {ocupado ? "Guardando…" : "Guardar"}
+        </button>
+      </div>
+    </Modal>
   );
 }

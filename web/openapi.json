@@ -92,6 +92,19 @@
     "title": "AperturaOut",
     "type": "object"
    },
+   "AplicarPlantilla": {
+    "properties": {
+     "plantilla_id": {
+      "title": "Plantilla Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "plantilla_id"
+    ],
+    "title": "AplicarPlantilla",
+    "type": "object"
+   },
    "Aprobar": {
     "properties": {
      "fecha": {
@@ -853,6 +866,74 @@
     "title": "ConteoTipo",
     "type": "object"
    },
+   "DesdePieza": {
+    "properties": {
+     "canales": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canales"
+     },
+     "descripcion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Descripcion"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "por_defecto": {
+      "default": false,
+      "title": "Por Defecto",
+      "type": "boolean"
+     },
+     "proyecto_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proyecto Id"
+     },
+     "variables": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variables"
+     }
+    },
+    "required": [
+     "nombre"
+    ],
+    "title": "DesdePieza",
+    "type": "object"
+   },
    "EdicionUsuario": {
     "properties": {
      "activo": {
@@ -1073,6 +1154,17 @@
        }
       ],
       "title": "Peso"
+     },
+     "plantilla_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plantilla Id"
      },
      "posicion": {
       "anyOf": [
@@ -2370,6 +2462,17 @@
       ],
       "title": "Peso"
      },
+     "plantilla_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plantilla Id"
+     },
      "posicion": {
       "anyOf": [
        {
@@ -2656,6 +2759,17 @@
        }
       ],
       "title": "Peso"
+     },
+     "plantilla_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plantilla Id"
      },
      "posicion": {
       "anyOf": [
@@ -2969,6 +3083,181 @@
      "titulo"
     ],
     "title": "PiezaCanal",
+    "type": "object"
+   },
+   "PlantillaCambios": {
+    "properties": {
+     "activa": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activa"
+     },
+     "canales": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canales"
+     },
+     "descripcion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Descripcion"
+     },
+     "nombre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nombre"
+     },
+     "parametros": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parametros"
+     },
+     "por_defecto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Por Defecto"
+     },
+     "proyecto_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proyecto Id"
+     },
+     "variables": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variables"
+     }
+    },
+    "title": "PlantillaCambios",
+    "type": "object"
+   },
+   "PlantillaNueva": {
+    "properties": {
+     "canales": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canales"
+     },
+     "descripcion": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Descripcion"
+     },
+     "nombre": {
+      "title": "Nombre",
+      "type": "string"
+     },
+     "parametros": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Parametros",
+      "type": "object"
+     },
+     "por_defecto": {
+      "default": false,
+      "title": "Por Defecto",
+      "type": "boolean"
+     },
+     "proyecto_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proyecto Id"
+     },
+     "variables": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variables"
+     }
+    },
+    "required": [
+     "nombre"
+    ],
+    "title": "PlantillaNueva",
     "type": "object"
    },
    "Pope": {
@@ -8030,6 +8319,311 @@
     ]
    }
   },
+  "/plantillas": {
+   "get": {
+    "operationId": "listar_plantillas_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "proyecto_id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Proyecto Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "todas",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "title": "Todas",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Listar",
+    "tags": [
+     "plantillas"
+    ]
+   },
+   "post": {
+    "operationId": "crear_plantillas_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlantillaNueva"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Crear",
+    "tags": [
+     "plantillas"
+    ]
+   }
+  },
+  "/plantillas/desde-pieza/{pid}": {
+   "post": {
+    "description": "«Guardar como plantilla» desde una pieza ya diseñada: sus valores de diseño pasan a ser los fijos de la plantilla nueva.",
+    "operationId": "desde_pieza_plantillas_desde_pieza__pid__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pid",
+      "required": true,
+      "schema": {
+       "title": "Pid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DesdePieza"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Desde Pieza",
+    "tags": [
+     "plantillas"
+    ]
+   }
+  },
+  "/plantillas/proyectos": {
+   "get": {
+    "description": "Todas las campañas (de cualquier persona), para elegir a cuál pertenece una plantilla. Solo id, nombre y dueño.",
+    "operationId": "proyectos_para_plantillas_plantillas_proyectos_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Proyectos Para Plantillas",
+    "tags": [
+     "plantillas"
+    ]
+   }
+  },
+  "/plantillas/variables": {
+   "get": {
+    "operationId": "variables_plantillas_variables_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Variables",
+    "tags": [
+     "plantillas"
+    ]
+   }
+  },
+  "/plantillas/{pid}": {
+   "delete": {
+    "description": "No se borra: las piezas que la usaron la siguen nombrando (resultado.plantilla_id). Queda inactiva y sin «por defecto».",
+    "operationId": "desactivar_plantillas__pid__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pid",
+      "required": true,
+      "schema": {
+       "title": "Pid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Desactivar",
+    "tags": [
+     "plantillas"
+    ]
+   },
+   "get": {
+    "operationId": "una_plantillas__pid__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pid",
+      "required": true,
+      "schema": {
+       "title": "Pid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Una",
+    "tags": [
+     "plantillas"
+    ]
+   },
+   "patch": {
+    "operationId": "editar_plantillas__pid__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pid",
+      "required": true,
+      "schema": {
+       "title": "Pid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlantillaCambios"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Editar",
+    "tags": [
+     "plantillas"
+    ]
+   }
+  },
   "/presencia/{tipo}/{item_id}": {
    "delete": {
     "operationId": "salir_presencia__tipo___item_id__delete",
@@ -8704,6 +9298,57 @@
     "summary": "Una Publicacion",
     "tags": [
      "publicar"
+    ]
+   }
+  },
+  "/publicaciones/{pid}/aplicar-plantilla": {
+   "post": {
+    "description": "Recompone una pieza existente con los valores fijos de la plantilla, conservando foto, texto, frase y fecha. Guarda qué\nplantilla se usó (resultado.plantilla_id). En una pieza a aprobar o aprobada vuelve a subir la imagen compuesta a WordPress,\nporque es la que publica la cola; en un borrador la composición se hace al mandarla, como siempre.",
+    "operationId": "aplicar_a_pieza_publicaciones__pid__aplicar_plantilla_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pid",
+      "required": true,
+      "schema": {
+       "title": "Pid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AplicarPlantilla"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aplicar A Pieza",
+    "tags": [
+     "plantillas"
     ]
    }
   },

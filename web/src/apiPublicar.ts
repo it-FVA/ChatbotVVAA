@@ -33,6 +33,7 @@ export function cuerpo(p: PiezaForm): PiezaApi {
     video_formato: p.video_formato,
     vfmt: p.vfmt,
     borrador_id: p.borrador_id,
+    plantilla_id: p.plantilla_id, // (14/12) la plantilla de campaña: la API vuelve a aplicar sus valores fijos
   };
 }
 

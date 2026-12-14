@@ -794,3 +794,44 @@
   padding-left: 8px;
   padding-right: 8px;
 }
+
+/* (14/12, weekly) Plantillas de campaña en Diseñar: el selector arriba de los controles, la nota de qué fija y el botón «Avanzado» */
+.pub-plantilla {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde, #dfe3e6);
+  border-radius: 10px;
+  background: var(--fondo-suave, #f6f8f9);
+}
+.pub-plantilla select {
+  max-width: 420px;
+}
+.pub-avanzado-nota {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 8px;
+}
+.pub-avanzado-nota .boton svg {
+  transition: transform 0.15s;
+}
+.pub-avanzado-nota .boton[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.pub-avanzado-aviso {
+  margin: 0 0 8px;
+}
+.pub-sugerida {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pub-sugerida > span {
+  flex: 1 1 260px;
+}

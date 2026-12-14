@@ -1,6 +1,6 @@
 // El flujo de Diseñar con la API simulada: entrar desde el menú «Canales · Diseñar», completar el formulario, pasar al paso 2 y al 3
 // y apretar «Ver simulado» (revisión 3/11, 5.3 punto 19).
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Link, MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
@@ -637,5 +637,92 @@ describe("Diseñar", () => {
     montar("/publicar?canal=facebook");
     expect(await screen.findByRole("alert")).toHaveTextContent("La prueba no simuló GET /publicar/opciones");
     expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+  });
+});
+
+// (14/12, weekly) Plantillas de campaña en Diseñar: el selector arriba de los controles, los once controles plegados detrás de «Avanzado»
+// con una plantilla elegida, y la plantilla sugerida por la campaña de la pieza.
+const PLANTILLA = {
+  id: "pl1", nombre: "Lo común nos convoca", descripcion: "Provisoria hasta el mockup", proyecto_id: "c1", proyecto_nombre: "Lo común nos convoca",
+  canales: ["instagram", "facebook"], canales_texto: ["Instagram", "Facebook"],
+  parametros: { formato: { instagram: "vertical", facebook: "cuadrado" }, tipografia: "Lora", peso: "Normal", tamano: "automático", color: "blanco", posicion: "Centro", alineacion: "Centro", logo: "Ninguno", posicion_logo: "Abajo a la derecha", firma: "— Br. David", usar_compuesta: true, subtitulo: "" },
+  variables: ["foto", "texto", "frase", "fecha", "canal"], por_defecto: true, activa: true, creado_por: "ana", creado: "2026-12-14T10:00:00+00:00", actualizado: "2026-12-14T10:00:00+00:00",
+};
+const OPCIONES_PL: OpcionesPublicar = { ...OPCIONES, tipografias: ["Raleway", "Lora"] };
+
+describe("Diseñar con plantillas de campaña", () => {
+  function pantallaConPlantillas(ruta: string, extra: Record<string, unknown> = {}) {
+    const api = instalarApi({
+      "GET /publicar/opciones": OPCIONES_PL,
+      "GET /banco": [FOTO],
+      "GET /recortes": [RECORTE],
+      "GET /plantillas": { plantillas: [PLANTILLA], variables: { foto: "La foto", texto: "El texto", frase: "La frase", bajada: "La bajada", firma: "La firma", fecha: "Cuándo sale", canal: "El canal" } },
+      "POST /publicar/enviar": SIMULADO,
+      ...extra,
+    });
+    montar(ruta);
+    return api;
+  }
+
+  it("con una plantilla elegida los controles se pliegan detrás de «Avanzado» y tocar uno saca la plantilla", async () => {
+    const u = userEvent.setup();
+    const api = pantallaConPlantillas("/publicar?canal=facebook");
+    await u.type(await screen.findByLabelText(/^Título/), "Una mesa, muchas manos");
+    await u.type(screen.getByLabelText(/Texto de la pieza/), "Lo que nos une no es una idea.");
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    await elegirFoto(u);
+    await u.type(await screen.findByLabelText(/Texto sobre la imagen/), "Lo que nos une");
+    // sin plantilla: el selector está arriba y los controles a la vista
+    const selector = await screen.findByLabelText(/^Plantilla/);
+    expect(selector).toHaveValue("");
+    expect(screen.getByLabelText(/^Tipografía/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Avanzado/ })).not.toBeInTheDocument();
+    // con la plantilla: quedan la frase (variable) y el botón Avanzado; la tipografía se plegó
+    await u.selectOptions(selector, "pl1");
+    expect(screen.getByLabelText(/Texto sobre la imagen/)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/^Tipografía/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Lo demás lo fija la plantilla: cuadrado, Lora/)).toBeInTheDocument();
+    const avanzado = screen.getByRole("button", { name: /Avanzado/ });
+    expect(avanzado).toHaveAttribute("aria-expanded", "false");
+    await u.click(avanzado);
+    const tipografia = await screen.findByLabelText(/^Tipografía/);
+    expect(tipografia).toHaveValue("Lora");
+    expect(screen.getByText(/deja de usar la plantilla «Lo común nos convoca»/)).toBeInTheDocument();
+    // mandar con plantilla: viaja plantilla_id y los valores fijos
+    await u.click(screen.getByRole("button", { name: /Siguiente: cuándo y enviar/ }));
+    await u.click(await screen.findByRole("button", { name: /Ver cómo quedaría/ }));
+    await waitFor(() => expect(api.de("POST", "/publicar/enviar")).toHaveLength(1));
+    expect(api.de("POST", "/publicar/enviar")[0].cuerpo).toMatchObject({ plantilla_id: "pl1", tipografia: "Lora", formato: "cuadrado", firma: "— Br. David" });
+    await u.click(screen.getByRole("button", { name: /Volver al formulario/ }));
+    // tocar un control fijo: la pieza deja de usar la plantilla y el selector vuelve a «Sin plantilla»
+    await u.click(await screen.findByRole("button", { name: /Qué va en la pieza/ }));
+    await u.selectOptions(await screen.findByLabelText(/^Tipografía/), "Raleway");
+    expect(screen.getByLabelText(/^Plantilla/)).toHaveValue("");
+    expect(screen.queryByRole("button", { name: /Avanzado/ })).not.toBeInTheDocument();
+  });
+
+  it("la plantilla por defecto de la campaña se propone sola al retomar una pieza de esa carpeta", async () => {
+    const u = userEvent.setup();
+    pantallaConPlantillas("/publicar?borrador=b1", {
+      "GET /publicaciones/b1": {
+        id: "b1", usuario: "ana", canal: "instagram", estado: "borrador", titulo: "Al mismo nivel", texto: "Texto", propia: true, retomable: true, plantilla_id: null,
+        plantilla_sugerida: { id: "pl1", nombre: "Lo común nos convoca" },
+        pieza: { canal: "instagram", titulo: "Al mismo nivel", texto: "Texto", imagen_url: "https://w/foto.jpg", texto_imagen: "Mirar", tipografia: "Raleway", borrador_id: "b1" },
+      },
+    });
+    const nota = await screen.findByRole("note");
+    expect(nota).toHaveTextContent("Esta pieza está en la campaña de la plantilla «Lo común nos convoca»");
+    await u.click(within(nota).getByRole("button", { name: "Aplicar plantilla" }));
+    expect(screen.getByLabelText(/^Plantilla/)).toHaveValue("pl1");
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/Texto sobre la imagen/)).toHaveValue("Mirar"); // la frase es variable: queda
+  });
+
+  // (14/12) Facebook también tiene historias: la entrada «Facebook · Historia» del menú
+  it("Facebook · Historia: sin caption y formato historia", async () => {
+    pantallaConPlantillas("/publicar?canal=facebook&tipo=historia");
+    expect(await screen.findByRole("heading", { level: 1, name: "Diseñar · Facebook · Historia" })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Texto de la pieza/)).not.toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent("La historia dura 24 horas y no lleva texto");
   });
 });

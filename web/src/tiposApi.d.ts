@@ -1765,6 +1765,103 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_plantillas_get"];
+        put?: never;
+        /** Crear */
+        post: operations["crear_plantillas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/plantillas/desde-pieza/{pid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Desde Pieza
+         * @description «Guardar como plantilla» desde una pieza ya diseñada: sus valores de diseño pasan a ser los fijos de la plantilla nueva.
+         */
+        post: operations["desde_pieza_plantillas_desde_pieza__pid__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/plantillas/proyectos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Proyectos Para Plantillas
+         * @description Todas las campañas (de cualquier persona), para elegir a cuál pertenece una plantilla. Solo id, nombre y dueño.
+         */
+        get: operations["proyectos_para_plantillas_plantillas_proyectos_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/plantillas/variables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Variables */
+        get: operations["variables_plantillas_variables_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/plantillas/{pid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Una */
+        get: operations["una_plantillas__pid__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Desactivar
+         * @description No se borra: las piezas que la usaron la siguen nombrando (resultado.plantilla_id). Queda inactiva y sin «por defecto».
+         */
+        delete: operations["desactivar_plantillas__pid__delete"];
+        options?: never;
+        head?: never;
+        /** Editar */
+        patch: operations["editar_plantillas__pid__patch"];
+        trace?: never;
+    };
     "/presencia/{tipo}/{item_id}": {
         parameters: {
             query?: never;
@@ -1983,6 +2080,28 @@ export interface paths {
          * @description = «🗑 Eliminar»: borra de verdad, solo si es propia y está en un estado eliminable (db.ELIMINABLES).
          */
         delete: operations["eliminar_publicacion_publicaciones__pid__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/publicaciones/{pid}/aplicar-plantilla": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Aplicar A Pieza
+         * @description Recompone una pieza existente con los valores fijos de la plantilla, conservando foto, texto, frase y fecha. Guarda qué
+         *     plantilla se usó (resultado.plantilla_id). En una pieza a aprobar o aprobada vuelve a subir la imagen compuesta a WordPress,
+         *     porque es la que publica la cola; en un borrador la composición se hace al mandarla, como siempre.
+         */
+        post: operations["aplicar_a_pieza_publicaciones__pid__aplicar_plantilla_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2526,6 +2645,11 @@ export interface components {
             /** Texto */
             texto: string;
         };
+        /** AplicarPlantilla */
+        AplicarPlantilla: {
+            /** Plantilla Id */
+            plantilla_id: string;
+        };
         /** Aprobar */
         Aprobar: {
             /** Fecha */
@@ -2809,6 +2933,24 @@ export interface components {
             /** Tipo */
             tipo: string;
         };
+        /** DesdePieza */
+        DesdePieza: {
+            /** Canales */
+            canales?: string[] | null;
+            /** Descripcion */
+            descripcion?: string | null;
+            /** Nombre */
+            nombre: string;
+            /**
+             * Por Defecto
+             * @default false
+             */
+            por_defecto: boolean;
+            /** Proyecto Id */
+            proyecto_id?: string | null;
+            /** Variables */
+            variables?: string[] | null;
+        };
         /** EdicionUsuario */
         EdicionUsuario: {
             /** Activo */
@@ -2857,6 +2999,8 @@ export interface components {
             modo: string;
             /** Peso */
             peso?: string | null;
+            /** Plantilla Id */
+            plantilla_id?: string | null;
             /** Posicion */
             posicion?: string | null;
             /** Posicion Logo */
@@ -3266,6 +3410,8 @@ export interface components {
             logo?: string | null;
             /** Peso */
             peso?: string | null;
+            /** Plantilla Id */
+            plantilla_id?: string | null;
             /** Posicion */
             posicion?: string | null;
             /** Posicion Logo */
@@ -3332,6 +3478,8 @@ export interface components {
             logo?: string | null;
             /** Peso */
             peso?: string | null;
+            /** Plantilla Id */
+            plantilla_id?: string | null;
             /** Posicion */
             posicion?: string | null;
             /** Posicion Logo */
@@ -3412,6 +3560,52 @@ export interface components {
             titulo: string;
             /** Ver Url */
             ver_url?: string | null;
+        };
+        /** PlantillaCambios */
+        PlantillaCambios: {
+            /** Activa */
+            activa?: boolean | null;
+            /** Canales */
+            canales?: string[] | null;
+            /** Descripcion */
+            descripcion?: string | null;
+            /** Nombre */
+            nombre?: string | null;
+            /** Parametros */
+            parametros?: {
+                [key: string]: unknown;
+            } | null;
+            /** Por Defecto */
+            por_defecto?: boolean | null;
+            /** Proyecto Id */
+            proyecto_id?: string | null;
+            /** Variables */
+            variables?: string[] | null;
+        };
+        /** PlantillaNueva */
+        PlantillaNueva: {
+            /** Canales */
+            canales?: string[] | null;
+            /** Descripcion */
+            descripcion?: string | null;
+            /** Nombre */
+            nombre: string;
+            /**
+             * Parametros
+             * @default {}
+             */
+            parametros: {
+                [key: string]: unknown;
+            };
+            /**
+             * Por Defecto
+             * @default false
+             */
+            por_defecto: boolean;
+            /** Proyecto Id */
+            proyecto_id?: string | null;
+            /** Variables */
+            variables?: string[] | null;
         };
         /** Pope */
         Pope: {
@@ -6784,6 +6978,243 @@ export interface operations {
             };
         };
     };
+    listar_plantillas_get: {
+        parameters: {
+            query?: {
+                proyecto_id?: string;
+                todas?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_plantillas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlantillaNueva"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    desde_pieza_plantillas_desde_pieza__pid__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesdePieza"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    proyectos_para_plantillas_plantillas_proyectos_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    variables_plantillas_variables_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    una_plantillas__pid__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    desactivar_plantillas__pid__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    editar_plantillas__pid__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlantillaCambios"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     latir_presencia__tipo___item_id__post: {
         parameters: {
             query?: never;
@@ -7264,6 +7695,41 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    aplicar_a_pieza_publicaciones__pid__aplicar_plantilla_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AplicarPlantilla"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

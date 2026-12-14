@@ -31,6 +31,7 @@ const TODAS: { a: string; texto: string; icono: string; fin?: boolean }[] = [
   { a: "/aprobacion/papelera", texto: "Papelera", icono: "tacho" },
   { a: "/aprobacion/clips", texto: "Clips", icono: "pelicula" },
   { a: "/aprobacion/metricas", texto: "Métricas", icono: "grafico" },
+  { a: "/aprobacion/plantillas", texto: "Plantillas", icono: "imagen" }, // (14/12, weekly) plantillas de campaña
 ];
 const MENU = TODAS.filter((m) => MOSTRAR_METRICAS || m.a !== "/aprobacion/metricas");
 

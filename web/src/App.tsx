@@ -22,6 +22,7 @@ import Salud from "./paginas/admin/Salud";
 import Servicios from "./paginas/admin/Servicios";
 import Configuracion from "./paginas/admin/Configuracion";
 import Metricas from "./paginas/admin/Metricas";
+import Plantillas from "./paginas/admin/Plantillas";
 import RedirigeMetricas from "./paginas/admin/RedirigeMetricas";
 import Barra from "./componentes/Barra";
 import Proyectos from "./paginas/Proyectos";
@@ -84,6 +85,7 @@ export default function App() {
                       <Route path="papelera" element={<Papelera />} />
                       <Route path="clips" element={<Clips />} />
                       <Route path="metricas" element={<Metricas />} />
+                      <Route path="plantillas" element={<Plantillas />} />
                       <Route path="*" element={<Navigate to="/aprobacion" replace />} />
                     </Route>
                     {/* (8/11, Franco) Métricas se mudó a Gestión; los links que ya circulan (y el regreso de WordPress.com) siguen andando */}

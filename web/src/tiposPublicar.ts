@@ -85,6 +85,7 @@ export interface PiezaForm {
   video_formato: string | null;
   vfmt: string; // reel | historia
   borrador_id: string | null;
+  plantilla_id: string | null; // (14/12) la plantilla de campaña elegida: la API vuelve a aplicar sus valores fijos al guardar
 }
 
 /** (3/11) La pieza tal como la define la API (api/pieza.py → OpenAPI → tiposApi.d.ts, `npm run tipos`). Es lo que se manda a
@@ -188,6 +189,8 @@ export interface Publicacion {
   propia?: boolean; // (4/11) false si es de otra persona (llegó por un proyecto compartido o por «Del equipo»)
   permiso?: "dueño" | "editar" | "ver"; // (4/11) con «editar» se retoma la misma pieza (edición en colaboración)
   editada_por?: string | null; // (4/11) quién la guardó por última vez, si no fue la dueña
+  plantilla_id?: string | null; // (14/12) con qué plantilla de campaña se diseñó (resultado.plantilla_id)
+  plantilla_sugerida?: { id: string; nombre: string } | null; // (14/12) la plantilla por defecto de su campaña, si no tiene una puesta
 }
 
 export interface MisPublicaciones {
@@ -232,8 +235,25 @@ export function tipoInstagram(p: { canal?: string | null; formato?: string | nul
   return "posteo";
 }
 
-/** «Instagram · Reel» para una pieza de Instagram; el nombre del canal para las demás. */
+// (14/12) Facebook también tiene historias (la Page Stories API, conector publicar_facebook_historia): dos entradas, Posteo e Historia.
+export type TipoFacebook = "posteo" | "historia";
+export const TIPOS_FACEBOOK: TipoFacebook[] = ["posteo", "historia"];
+
+/** El tipo de una pieza de Facebook (historia si el formato es historia, con foto o con video; si no, posteo), o null si no es de Facebook. */
+export function tipoFacebook(p: { canal?: string | null; formato?: string | null; video_url?: string | null; vfmt?: string | null }): TipoFacebook | null {
+  if ((p.canal || "").toLowerCase() !== "facebook") return null;
+  return (p.video_url ? p.vfmt || p.formato : p.formato) === "historia" ? "historia" : "posteo";
+}
+
+/** (14/12) El tipo de una pieza de red (Instagram: posteo | reel | historia; Facebook: posteo | historia), o null en los demás canales. */
+export function tipoRed(p: { canal?: string | null; formato?: string | null; video_url?: string | null; vfmt?: string | null }): TipoInstagram | null {
+  return tipoInstagram(p) ?? tipoFacebook(p);
+}
+
+/** «Instagram · Reel» para una pieza de Instagram, «Facebook · Historia» para una historia de Facebook; el nombre del canal para las demás. */
 export function etiquetaCanal(p: { canal?: string | null; canal_texto?: string | null; formato?: string | null; video_url?: string | null }): string {
   const t = tipoInstagram(p);
-  return t ? `${p.canal_texto || "Instagram"} · ${NOMBRE_TIPO_INSTAGRAM[t]}` : p.canal_texto || p.canal || "";
+  if (t) return `${p.canal_texto || "Instagram"} · ${NOMBRE_TIPO_INSTAGRAM[t]}`;
+  if (tipoFacebook(p) === "historia") return `${p.canal_texto || "Facebook"} · Historia`;
+  return p.canal_texto || p.canal || "";
 }
