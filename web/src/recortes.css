@@ -567,3 +567,205 @@
 .recortes-embebidos .filtros {
   margin-top: 0;
 }
+
+/* ---------- (14/12) encuadre del vertical y portada del reel ---------- */
+.editor-encuadre {
+  grid-area: encuadre;
+}
+.editor-portada {
+  grid-area: portada;
+}
+.ev-modos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ev-posicion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.ev-posicion .acciones {
+  margin: 0;
+}
+.ev-posicion .boton.activo {
+  background: var(--amarillo-suave);
+  border-color: var(--amarillo-oscuro);
+}
+.ev-rango {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+}
+.ev-rango input[type="range"] {
+  flex: 1;
+  accent-color: var(--amarillo-oscuro);
+}
+.ev-rango output {
+  min-width: 3.2em;
+  text-align: right;
+}
+.ev-previa {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ev-previa figure {
+  margin: 0;
+}
+.ev-previa figcaption {
+  margin-top: 4px;
+}
+.ev-original {
+  position: relative;
+}
+.ev-original img,
+.ev-sin-cuadro {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #ddd;
+}
+.ev-original .ventana {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--amarillo);
+  border-radius: 4px;
+  pointer-events: none;
+  transition: left var(--rapido), width var(--rapido);
+}
+.ev-original .ventana.entera {
+  left: 0;
+  width: 100%;
+  box-shadow: none;
+}
+.ev-original {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.ev-original figcaption {
+  position: relative;
+}
+.ev-salida .lienzo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #111;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ev-salida .lienzo img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ev-salida.recorte .frente {
+  object-fit: cover;
+}
+.ev-salida.completo .fondo {
+  object-fit: cover;
+  filter: blur(14px) brightness(0.8);
+  transform: scale(1.1);
+}
+.ev-salida.completo .frente {
+  object-fit: contain;
+}
+.ev-sin-cuadro.vertical {
+  aspect-ratio: 9 / 16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+.tira {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 8px;
+}
+.tira.horizontal {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+.tira .cuadro {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111;
+  cursor: default;
+  font: inherit;
+  color: inherit;
+}
+.tira button.cuadro {
+  cursor: pointer;
+}
+.tira button.cuadro:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+.tira .cuadro img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.tira.horizontal .cuadro img {
+  aspect-ratio: 16 / 9;
+}
+.tira .cuadro.elegido {
+  border-color: var(--amarillo);
+}
+.cuadro-marca {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  padding: 2px 4px;
+  border-radius: 6px;
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+.portada-propia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.portada-propia img {
+  width: 90px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--amarillo);
+}
+.portada-propia.horizontal img {
+  width: 150px;
+  aspect-ratio: 16 / 9;
+}
+.portada-acciones {
+  margin-top: 10px;
+}
+.pieza-ver-subtitulos .portada {
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .ev-previa {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}

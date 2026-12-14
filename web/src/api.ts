@@ -1,6 +1,6 @@
 // Cliente de la API. La sesión es una cookie HttpOnly que pone POST /login: el navegador la manda solo
 // (credentials: "include" por si la API está en otro dominio en producción).
-import type { Autorizado, Cambio, Detalle, Opciones, Recorte, RespuestaEdicion, Uso, Usuario, Yo, Estilo } from "./tipos";
+import type { Autorizado, Cambio, Detalle, Opciones, Recorte, RespuestaEdicion, RespuestaPortada, Uso, Usuario, Yo, Estilo } from "./tipos";
 
 export const BASE = (import.meta.env.VITE_API_URL as string | undefined) || "/api";
 
@@ -115,6 +115,10 @@ export const api = {
   /** (5/11, Julián) sube un video propio (multipart: archivo, titulo, formato); sin Content-Type manual, lo pone el navegador. */
   subirRecorte: async (form: FormData) => (await pedirCrudo("/recortes/subir", { method: "POST", body: form })).json() as Promise<{ ok: boolean; id: string | null; url: string; aviso: string | null }>,
   compartir: (id: string, compartido: boolean) => pedir<{ ok: boolean; compartido: boolean }>(`/recortes/${id}/compartir`, { method: "POST", body: JSON.stringify({ compartido }) }),
+  /** (14/12) La portada del reel: un cuadro de la tira (null = ninguna: al publicar va el del medio). Cambia al instante, sin regenerar. */
+  portada: (id: string, url: string | null) => pedir<RespuestaPortada>(`/recortes/${id}/portada`, { method: "POST", body: JSON.stringify({ url }) }),
+  /** (14/12) Una imagen propia como portada (jpg/png/webp, hasta 5 MB): la API la pasa a JPEG, la sube a WordPress y queda elegida. */
+  subirPortada: async (id: string, form: FormData) => (await pedirCrudo(`/recortes/${id}/portada/subir`, { method: "POST", body: form })).json() as Promise<RespuestaPortada>,
   editar: (id: string, datos: Record<string, unknown>) =>
     pedir<RespuestaEdicion>(`/recortes/${id}/edicion`, { method: "POST", body: JSON.stringify(datos) }),
   guardarEstiloDefecto: (estilo: Estilo) =>

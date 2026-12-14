@@ -65,9 +65,30 @@ def _instagram(cfg, p, quien, fecha):
     return publicar.publicar_instagram(cfg, p.get("imagen_url") or "", _texto(p), quien=quien, historia=_historia(p))
 
 
+def _portada_reel(video_url):
+    """(14/12, documento de Beto) La portada del reel: la que la persona eligió en «Mis recortes» (clips.portada_url) o, si no eligió,
+    el cuadro del medio de la tira que dejó la cola (clips.cuadros.tira). None si el video no es un recorte nuestro o no hay tira."""
+    try:
+        import db
+        c = db.clip_por_url(video_url)
+    except Exception:
+        return None
+    if not c:
+        return None
+    tira = ((c.get("cuadros") or {}).get("tira")) or []
+    return c.get("portada_url") or (tira[len(tira) // 2] if tira else None)
+
+
 def _instagram_video(cfg, p, quien, fecha):
-    import publicar
-    return publicar.publicar_instagram_video(cfg, _extra(p)["video_url"], _texto(p), quien=quien, historia=_historia(p))
+    import inspect, publicar
+    extra = {}
+    if not _historia(p):
+        # (14/12) la portada va como cover_url del contenedor del reel. publicar_instagram_video la acepta cuando esté aplicado el parche
+        # de docs/analisis/parche-publicar-portada-reel-2026-12.md; hasta entonces se publica sin portada (Instagram elige el cuadro).
+        portada = _extra(p).get("portada_url") or _portada_reel(_extra(p)["video_url"])
+        if portada and "cover_url" in inspect.signature(publicar.publicar_instagram_video).parameters:
+            extra["cover_url"] = portada
+    return publicar.publicar_instagram_video(cfg, _extra(p)["video_url"], _texto(p), quien=quien, historia=_historia(p), **extra)
 
 
 def _facebook(cfg, p, quien, fecha):

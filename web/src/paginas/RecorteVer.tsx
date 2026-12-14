@@ -16,6 +16,8 @@ import { useToast } from "../componentes/Toasts";
 import Presencia from "../componentes/Presencia";
 import { usePresencia } from "../util/usePresencia";
 import { etiqueta, useProyectos } from "../componentes/proyectos/ProyectosContexto";
+import Portada from "../componentes/Portada";
+import { textoEncuadre } from "../componentes/EncuadreVertical";
 import type { DesdeCarpeta } from "./PiezaVer";
 import "../proyectos.css";
 
@@ -65,6 +67,7 @@ export default function RecorteVer({ det }: { det: Detalle }) {
               {mmss(det.inicio_ms)}–{mmss(det.fin_ms)} · {(det.duracion_ms / 1000).toFixed(0)} s
             </span>
             <ChipEstado estado={det.estado} texto={det.estado_texto} />
+            {det.encuadre?.modo === "recorte" && <span>encuadre {textoEncuadre(det.encuadre)}</span>}
             {!det.propio && (
               <span className="chip suave" title="Lo pidió otra persona: lo podés ver, bajar y usar en una pieza, no editarlo.">
                 <Icono nombre="compartir" tam={12} /> de {det.pedido_por || "otra persona"} · solo lectura
@@ -109,6 +112,12 @@ export default function RecorteVer({ det }: { det: Detalle }) {
               </>
             )}
           </dl>
+          {listo && (det.cuadros || det.portada_url) && (
+            <details className="pieza-ver-subtitulos" open>
+              <summary>Portada del reel</summary>
+              <Portada id={det.id} cuadros={det.cuadros} portada={det.portada_url} formato={det.formato} editable={false} />
+            </details>
+          )}
           {det.lineas?.length > 0 && (
             <details className="pieza-ver-subtitulos">
               <summary>Subtítulos ({det.lineas.length} líneas)</summary>

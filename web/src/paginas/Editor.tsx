@@ -11,6 +11,8 @@ import type { Detalle, Estilo, Linea, Opciones, RespuestaEdicion } from "../tipo
 import LineaTiempo, { calcularPicos, sacarMiniaturas, ZOOM_MAX, type Miniatura } from "../componentes/LineaTiempo";
 import Subtitulos, { lineaEn } from "../componentes/Subtitulos";
 import { ControlesEstilo, cssSubtitulo } from "../componentes/Estilo";
+import EncuadreVertical, { ENCUADRE_DEFECTO, mismoEncuadre, textoEncuadre } from "../componentes/EncuadreVertical";
+import Portada from "../componentes/Portada";
 import { Icono } from "../componentes/Iconos";
 import Modal from "../componentes/Modal";
 import { EditorEsqueleto, Migas, Tecla } from "../componentes/Comunes";
@@ -88,6 +90,7 @@ function EditorCargado({ det, opciones, onRecargar }: { det: Detalle; opciones: 
   const [lineas, setLineas] = useState<Linea[]>(det.lineas.map((l) => ({ ...l })));
   const [estilo, setEstilo] = useState<Estilo>(det.estilo_actual);
   const [quitarPausas, setQuitarPausas] = useState(!!det.edicion?.quitar_pausas);
+  const [encuadre, setEncuadre] = useState(det.encuadre ?? ENCUADRE_DEFECTO); // (14/12) solo vertical: qué parte del cuadro horizontal queda
   const [descartarSrt, setDescartarSrt] = useState(true);
   const [mostrarPrevia, setMostrarPrevia] = useState(true);
   const [tiempo, setTiempo] = useState(0);
@@ -255,7 +258,8 @@ function EditorCargado({ det, opciones, onRecargar }: { det: Detalle; opciones: 
   const srtCambio = vertical && lineas.some((l, i) => l.texto !== det.lineas[i]?.texto);
   const estiloCambio = vertical && JSON.stringify(estilo) !== JSON.stringify(det.estilo_actual);
   const pausasCambio = quitarPausas !== !!det.edicion?.quitar_pausas;
-  const cambios = [tramoCambio && "tramo", segmentosCambio && (reordenados ? "pedazos (en otro orden)" : "pedazos"), srtCambio && "subtítulos", estiloCambio && "estilo", pausasCambio && "pausas"].filter(Boolean) as string[];
+  const encuadreCambio = vertical && !mismoEncuadre(encuadre, det.encuadre);
+  const cambios = [tramoCambio && "tramo", segmentosCambio && (reordenados ? "pedazos (en otro orden)" : "pedazos"), encuadreCambio && "encuadre", srtCambio && "subtítulos", estiloCambio && "estilo", pausasCambio && "pausas"].filter(Boolean) as string[];
   const hayCambios = cambios.length > 0;
 
   // --- validación (la misma que la API) ---
@@ -316,6 +320,7 @@ function EditorCargado({ det, opciones, onRecargar }: { det: Detalle; opciones: 
     }
     if (vertical) {
       datos.estilo = estilo;
+      datos.encuadre = encuadre;
       if (lineas.length && srtCambio) datos.lineas = lineas.map((l) => ({ inicio: l.inicio, fin: l.fin, texto: l.texto }));
     }
     try {
@@ -406,6 +411,7 @@ function EditorCargado({ det, opciones, onRecargar }: { det: Detalle; opciones: 
               {det.segmentos_hechos.length} pedazos conservados{pz.reordenada(det.segmentos_hechos) ? " (en otro orden)" : ""}
             </span>
           )}
+          {vertical && det.encuadre?.modo === "recorte" && <span>encuadre {textoEncuadre(det.encuadre)}</span>}
           {!det.propio && (
             <span className="chip suave" title="Lo pidió otra persona y lo podés editar (por una carpeta compartida con permiso de edición, o porque aprobás). Sigue siendo suyo.">
               <Icono nombre="compartir" tam={12} /> de {det.pedido_por || "otra persona"} · lo editás en colaboración
@@ -581,6 +587,20 @@ function EditorCargado({ det, opciones, onRecargar }: { det: Detalle; opciones: 
           )}
         </section>
 
+        {/* ---------- encuadre del vertical (14/12) ---------- */}
+        {vertical && (
+          <section className="editor-encuadre">
+            <div className="seccion-cabecera">
+              <h2>
+                <Icono nombre="celular" /> Encuadre
+              </h2>
+              <span className="suave chico">hoy: {textoEncuadre(det.encuadre)}</span>
+            </div>
+            <p className="suave chico">Los videos están grabados en horizontal: elegí qué parte del cuadro se conserva al pasarlo a vertical. Se aplica al regenerar.</p>
+            <EncuadreVertical valor={encuadre} onCambio={setEncuadre} cuadro={det.cuadros?.horizontal ?? null} />
+          </section>
+        )}
+
         {/* ---------- subtítulos ---------- */}
         {vertical && (
           <section className="editor-subs">
@@ -628,6 +648,21 @@ function EditorCargado({ det, opciones, onRecargar }: { det: Detalle; opciones: 
             <ControlesEstilo estilo={estilo} opciones={opciones} onCambio={setEstilo} />
           </section>
         )}
+
+        {/* ---------- portada del reel (14/12) ---------- */}
+        <section className="editor-portada">
+          <div className="seccion-cabecera">
+            <h2>
+              <Icono nombre="imagen" /> Portada
+            </h2>
+            <span className="suave chico">se guarda al instante, sin regenerar</span>
+          </div>
+          <p className="suave chico">
+            La imagen que muestra Instagram en la pestaña Reels y antes de reproducir. Tocá un cuadro de la tira (que nadie salga con los ojos cerrados) o subí una
+            imagen propia. Sin elegir, va el cuadro del medio.
+          </p>
+          <Portada id={det.id} cuadros={det.cuadros} portada={det.portada_url} formato={det.formato} editable />
+        </section>
 
         {/* ---------- regenerar ---------- */}
         {barraRegenerar}

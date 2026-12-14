@@ -19,6 +19,14 @@ para llevar un segundo del reproductor al segundo del original). Si no hay "segm
 ORDEN DE SALIDA: si no es el del original, recortar_clip pega los pedazos en ese orden (trim + concat) y rearma los subtítulos
 pedazo por pedazo; "timeline" queda en ese mismo orden.
 
+(14/12, documento de Beto del 12/12) "encuadre" = {"modo": "completo" | "recorte", "x": 0..100} (solo vertical): qué parte del cuadro
+horizontal se conserva al pasar a 9:16 (recortar_clip.filtro_vertical); sin nada, «completo» (el cuadro entero sobre fondo desenfocado,
+lo de siempre). Al terminar, la cola saca una TIRA DE CUADROS del video (recortar_clip.extraer_cuadros, 7 JPG a intervalos regulares)
+y, en vertical, un cuadro del tramo horizontal, los sube a WordPress y los deja en clips.cuadros = {"tira": [url…], "horizontal": url};
+la persona elige la portada del reel en «Mis recortes» (clips.portada_url). Si la portada elegida era un cuadro de la tira anterior,
+se vuelve a null (el cuadro del medio vale por defecto); una imagen propia subida se conserva. Los cuadros del video anterior se
+borran de WordPress como el video.
+
 Variables de entorno: SUPABASE_URL, SUPABASE_KEY, DRIVE_TOKEN_JSON, WP_SITE, WP_USER, WP_APP_PASSWORD,
 PUBLICAR_WORDPRESS. Local: python procesar_clips.py (lee .streamlit/secrets.toml si faltan).
 """
@@ -33,6 +41,45 @@ def _cargar_config_local():
         return
     import secretos
     secretos.cargar_al_entorno()
+
+
+def _subir_cuadros(cfg, publicar, rc, clip, info, titulo, quien, ffmpeg):
+    """(14/12) La tira de cuadros del clip terminado y, en vertical, el cuadro horizontal de muestra, subidos a WordPress.
+    Devuelve {"tira": [url…], "horizontal": url | None} (lo que se pudo subir; None si no salió ningún cuadro). Nunca lanza: una
+    falla acá no vale un recorte en error, el video ya está subido."""
+    base = os.path.splitext(os.path.basename(clip))[0]
+    tira, horizontal = [], None
+    try:
+        rutas = rc.extraer_cuadros(clip, rc.CUADROS_TIRA, ffmpeg, prefijo=base)
+        for i, ruta in enumerate(rutas, 1):
+            try:
+                r = publicar.subir_imagen_wordpress(cfg, open(ruta, "rb").read(), os.path.basename(ruta),
+                                                    titulo=f"{titulo} · cuadro {i}", etiquetas=["clip-cuadro"], quien=quien, pieza=titulo)
+                if r.get("url"):
+                    tira.append(r["url"])
+                else:
+                    print("  cuadro", i, "no subió:", r.get("aviso"))
+            finally:
+                try:
+                    os.remove(ruta)
+                except OSError:
+                    pass
+        jpg = (info or {}).get("cuadro_horizontal")
+        if jpg and os.path.exists(jpg):
+            try:
+                r = publicar.subir_imagen_wordpress(cfg, open(jpg, "rb").read(), os.path.basename(jpg),
+                                                    titulo=f"{titulo} · cuadro horizontal", etiquetas=["clip-cuadro"], quien=quien, pieza=titulo)
+                horizontal = r.get("url")
+            finally:
+                try:
+                    os.remove(jpg)
+                except OSError:
+                    pass
+    except Exception as e:
+        print("  (no pude armar la tira de cuadros:", str(e)[:200], ")")
+    if not tira and not horizontal:
+        return None
+    return {"tira": tira, "horizontal": horizontal}
 
 
 def main():
@@ -97,11 +144,16 @@ def main():
                     srt_editado, descartar_srt = "", True
             palabras = None if srt_editado else (rc.buscar_palabras(svc, vid) if rc.quiere_subtitulos(fmt) else None)
             estilo = rc.normalizar_estilo(edicion.get("estilo") or estilo_defecto)
+            # (14/12) "encuadre": qué parte del cuadro horizontal se conserva en el vertical (sin nada: el cuadro entero, lo de siempre)
+            encuadre = rc.normalizar_encuadre(edicion.get("encuadre")) if fmt == "vertical" else None
             info = {}
             srt_usado = rc.cortar(original, clip, ini, fin, ffmpeg, fmt, palabras, srt_editado or None, estilo,
-                                  quitar_pausas=quitar, srt_ya_sin_pausas=srt_ya_sin_pausas, info=info, segmentos=segmentos)
+                                  quitar_pausas=quitar, srt_ya_sin_pausas=srt_ya_sin_pausas, info=info, segmentos=segmentos,
+                                  encuadre=encuadre)
             if srt_usado:
                 print("  con subtítulos quemados" + (" (corregidos a mano)" if srt_editado else "") + f" · estilo {estilo}")
+            if encuadre:
+                print(f"  encuadre: {rc.texto_encuadre(encuadre)}")
             sp = info.get("sin_pausas")
             if sp:
                 print(f"  sin pausas: {sp['antes']:.1f} s → {sp['despues']:.1f} s, {sp['pausas']} pausas")
@@ -113,9 +165,16 @@ def main():
                                                 etiquetas=["clip-exacto", fmt], quien=p.get("pedido_por") or "cola", pieza=titulo)
             if not r.get("url"):
                 raise RuntimeError("WordPress: " + str(r.get("aviso")))
+            # (14/12) la tira de cuadros para elegir la portada (y el cuadro horizontal de muestra en vertical)
+            cuadros_viejos = p.get("cuadros") or {}
+            cuadros = _subir_cuadros(cfg, publicar, rc, clip, info, titulo, p.get("pedido_por") or "cola", ffmpeg)
+            if cuadros:
+                print(f"  tira: {len(cuadros['tira'])} cuadros" + (" + cuadro horizontal" if cuadros.get("horizontal") else ""))
             campos = {"estado": "listo", "url": r["url"], "srt": srt_usado or None, "error": None,
-                      "estilo": estilo if srt_usado else None,
+                      "estilo": estilo if srt_usado else None, "cuadros": cuadros,
                       "procesado_en": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+            if p.get("portada_url") and p["portada_url"] in (cuadros_viejos.get("tira") or []):
+                campos["portada_url"] = None     # era un cuadro de la tira anterior, que se borra: vuelve a valer el del medio
             edicion_nueva = {k: v for k, v in edicion.items() if k not in ("inicio_ms", "fin_ms")} if tramo_cambio else dict(edicion)
             if tramo_cambio:
                 # el tramo nuevo pasa a las columnas (la tarjeta muestra el tramo real) y sale del JSON de edición
@@ -127,6 +186,10 @@ def main():
                 notas.append(f"Pedazos sacados del medio: {sg['antes']:.0f} s → {sg['despues']:.0f} s ({sg['tramos']} tramos conservados)")
             else:
                 edicion_nueva.pop("segmentos_hechos", None)
+            if encuadre and (edicion.get("encuadre") is not None or encuadre["modo"] == "recorte"):
+                edicion_nueva["encuadre"] = encuadre      # normalizado: lo que tiene el video
+                if encuadre["modo"] == "recorte":
+                    notas.append(f"Encuadre vertical: {rc.texto_encuadre(encuadre)}")
             if sp:
                 # (21/10) queda la marca de que este video está sin pausas y la nota con cuánto duró antes y después
                 edicion_nueva["sin_pausas"] = sp
@@ -158,6 +221,15 @@ def main():
                 # (19/10) regenerado: el archivo anterior se borra de WordPress para no acumular (ya quedó la URL nueva en la fila)
                 ok, aviso = publicar.borrar_media_por_url(cfg, url_vieja, quien="cola")
                 print("  archivo anterior:", "borrado" if ok else aviso)
+            # (14/12) los cuadros del video anterior también se borran (la portada elegida, si era uno de ellos, ya quedó en null)
+            viejos = list(cuadros_viejos.get("tira") or []) + ([cuadros_viejos["horizontal"]] if cuadros_viejos.get("horizontal") else [])
+            nuevos = set((cuadros or {}).get("tira") or []) | {(cuadros or {}).get("horizontal")}
+            for u in viejos:
+                if u and u not in nuevos:
+                    try:
+                        publicar.borrar_media_por_url(cfg, u, quien="cola")
+                    except Exception as e:
+                        print("  cuadro anterior no borrado:", str(e)[:120])
             os.remove(clip)
         except Exception as e:
             db.actualizar_clip(cid, {"estado": "error", "error": str(e)[:300], "procesado_en": datetime.datetime.now(datetime.timezone.utc).isoformat()})

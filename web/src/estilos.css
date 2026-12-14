@@ -738,8 +738,10 @@ input[type="number"] {
   grid-template-columns: minmax(250px, 360px) minmax(0, 1fr);
   grid-template-areas:
     "video tramo"
+    "video encuadre"
     "video subs"
     "video estilo"
+    "video portada"
     "video regenerar";
   gap: 16px 22px;
   align-items: start;
@@ -920,8 +922,10 @@ input[type="number"] {
     grid-template-areas:
       "video"
       "tramo"
+      "encuadre"
       "subs"
       "estilo"
+      "portada"
       "regenerar";
   }
 .editor-video {

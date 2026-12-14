@@ -1,5 +1,5 @@
 """Pruebas de api/recortes.py sin Supabase ni WordPress: la tabla clips es una lista en memoria (monkeypatch de db.*)."""
-import copy
+import copy, io, os
 import pytest
 
 import db
@@ -102,7 +102,10 @@ def test_opciones(logueado, tabla):
     assert d["colores"]["amarillo de la marca"] == "F4B43C"
     assert d["fondos"]["sombra oscura"] == {"tipo": "caja", "color": "000000", "alpha": "90"}
     assert d["estilo_defecto"] == rc.ESTILO_DEFECTO and d["estilo_equipo"] is None
-    assert d["limites"] == {"min_ms": 2000, "max_ms": 180000, "min_pedazo_ms": 500}
+    assert d["limites"] == {"min_ms": 2000, "max_ms": 180000, "min_pedazo_ms": 500, "portada_mb": 5}
+    # (14/12) encuadre del vertical y tira de cuadros
+    assert d["encuadres"] == {"completo": None, "izquierda": 0, "centro": 50, "derecha": 100}
+    assert d["encuadre_defecto"] == {"modo": "completo", "x": 50} and d["cuadros_tira"] == 7
 
 
 def test_estilo_defecto(cliente, tabla):
@@ -377,3 +380,217 @@ def test_editar_con_version_vieja_da_409_y_sin_version_guarda(logueado, tabla):
     assert r.status_code == 200, r.text
     tabla["filas"][0]["estado"] = "listo"
     assert logueado.post("/recortes/c1/edicion", json={"inicio_ms": 13000}).status_code == 200
+
+
+# ---------------- Encuadre del vertical y portada del reel (14/12, documento de Beto del 12/12) ----------------
+CUADROS = {"tira": [f"https://wp/cuadro-{i}.jpg" for i in range(1, 8)], "horizontal": "https://wp/horizontal.jpg"}
+
+
+def test_normalizar_encuadre():
+    assert rc.normalizar_encuadre(None) == {"modo": "completo", "x": 50}
+    assert rc.normalizar_encuadre("izquierda") == {"modo": "recorte", "x": 0}
+    assert rc.normalizar_encuadre("Centro") == {"modo": "recorte", "x": 50}
+    assert rc.normalizar_encuadre("derecha") == {"modo": "recorte", "x": 100}
+    assert rc.normalizar_encuadre("completo") == {"modo": "completo", "x": 50}
+    assert rc.normalizar_encuadre(35) == {"modo": "recorte", "x": 35}
+    assert rc.normalizar_encuadre("35 %") == {"modo": "recorte", "x": 35}
+    assert rc.normalizar_encuadre({"modo": "recorte", "x": "72.6"}) == {"modo": "recorte", "x": 73}
+    assert rc.normalizar_encuadre({"modo": "completo", "x": 10}) == {"modo": "completo", "x": 50}
+    # la cola no se rompe con basura; la API avisa
+    assert rc.normalizar_encuadre("arriba") == {"modo": "completo", "x": 50}
+    assert rc.normalizar_encuadre({"modo": "recorte", "x": 250}) == {"modo": "recorte", "x": 100}
+    assert rc.normalizar_encuadre(True) == {"modo": "completo", "x": 50}
+    for malo in ("arriba", 250, -1, {"modo": "zoom", "x": 10}, {"modo": "recorte", "x": "mucho"}, {"modo": "recorte", "x": 101}, [1]):
+        with pytest.raises(ValueError):
+            rc.normalizar_encuadre(malo, estricto=True)
+    assert rc.texto_encuadre(None) == "cuadro entero" and rc.texto_encuadre("izquierda") == "izquierda"
+    assert rc.texto_encuadre({"modo": "recorte", "x": 35}) == "al 35 %" and rc.texto_encuadre(50) == "centro"
+
+
+def test_filtro_vertical():
+    op, vf = rc.filtro_vertical(None, ",subtitles=x.srt")
+    assert op == "-filter_complex" and "boxblur" in vf and "overlay=(W-w)/2:(H-h)/2" in vf and vf.endswith(",subtitles=x.srt")
+    op, vf = rc.filtro_vertical({"modo": "recorte", "x": 0})
+    assert op == "-vf" and vf.startswith("crop=w='min(iw,floor(ih*9/16/2)*2)':h=ih:x='(iw-ow)*0.0000':y=0,scale=1080:1920")
+    assert "boxblur" not in vf and vf.endswith("crop=1080:1920,format=yuv420p")
+    assert "x='(iw-ow)*1.0000'" in rc.filtro_vertical("derecha")[1] and "x='(iw-ow)*0.3500'" in rc.filtro_vertical(35)[1]
+
+
+def test_editar_encuadre(logueado, tabla):
+    r = logueado.post("/recortes/c1/edicion", json={"encuadre": "izquierda"})
+    assert r.status_code == 200, r.text
+    assert r.json()["edicion"] == {"encuadre": {"modo": "recorte", "x": 0}} and r.json()["partes"] == ["encuadre izquierda"]
+    assert tabla["filas"][0]["estado"] == "pedido"
+    tabla["filas"][0]["estado"] = "listo"
+    # el mismo encuadre que ya tiene → nada cambió; un porcentaje distinto sí
+    assert logueado.post("/recortes/c1/edicion", json={"encuadre": {"modo": "recorte", "x": 0}}).status_code == 400
+    r = logueado.post("/recortes/c1/edicion", json={"encuadre": 35})
+    assert r.status_code == 200 and r.json()["partes"] == ["encuadre al 35 %"] and tabla["filas"][0]["edicion"]["encuadre"] == {"modo": "recorte", "x": 35}
+    tabla["filas"][0]["estado"] = "listo"
+    r = logueado.post("/recortes/c1/edicion", json={"encuadre": "completo"})
+    assert r.status_code == 200 and r.json()["partes"] == ["encuadre cuadro entero"]
+    tabla["filas"][0]["estado"] = "listo"
+    # inválido, y en horizontal no existe
+    r = logueado.post("/recortes/c1/edicion", json={"encuadre": "arriba"})
+    assert r.status_code == 400 and "izquierda" in r.json()["detail"]
+    r = logueado.post("/recortes/c2/edicion", json={"encuadre": "centro"})
+    assert r.status_code == 400 and "solo para los recortes verticales" in r.json()["detail"]
+
+
+def test_detalle_con_cuadros_y_portada_por_defecto(logueado, tabla):
+    tabla["filas"][0]["cuadros"] = CUADROS
+    c = logueado.get("/recortes/c1").json()
+    assert c["cuadros"] == CUADROS and c["portada_url"] is None
+    assert c["portada_efectiva"] == "https://wp/cuadro-4.jpg"         # el del medio de una tira de 7
+    assert c["miniatura"] == "https://wp/cuadro-4.jpg"                 # la tarjeta y el póster muestran la portada
+    assert c["encuadre"] == {"modo": "completo", "x": 50}
+    assert logueado.get("/recortes/c2").json()["encuadre"] is None    # horizontal: no hay encuadre
+    # en la lista también
+    fila = next(x for x in logueado.get("/recortes").json() if x["id"] == "c1")
+    assert fila["portada_efectiva"] == "https://wp/cuadro-4.jpg"
+    assert rec.portada_para_publicar({"cuadros": {"tira": ["a", "b"]}}) == "b" and rec.portada_para_publicar({}) is None
+    assert rec.portada_para_publicar({"cuadros": CUADROS, "portada_url": "https://wp/mia.jpg"}) == "https://wp/mia.jpg"
+
+
+def test_elegir_portada(cliente, tabla):
+    _login(cliente, "franco", "clave-franco")
+    tabla["filas"][0]["cuadros"] = CUADROS
+    r = cliente.post("/recortes/c1/portada", json={"url": "https://wp/cuadro-2.jpg"})
+    assert r.status_code == 200, r.text
+    assert r.json() == {"ok": True, "portada_url": "https://wp/cuadro-2.jpg", "portada_efectiva": "https://wp/cuadro-2.jpg"}
+    assert tabla["cambios"][-1] == ("c1", {"portada_url": "https://wp/cuadro-2.jpg"}) and tabla["filas"][0]["estado"] == "listo"
+    assert tabla["borrados_wp"] == []                                   # un cuadro de la tira no se borra al cambiar
+    # una url que no es de la tira, no
+    r = cliente.post("/recortes/c1/portada", json={"url": "https://otro/x.jpg"})
+    assert r.status_code == 400 and "Subir una portada" in r.json()["detail"]
+    # sacarla: vuelve a valer el del medio
+    r = cliente.post("/recortes/c1/portada", json={"url": None})
+    assert r.status_code == 200 and r.json()["portada_url"] is None and r.json()["portada_efectiva"] == "https://wp/cuadro-4.jpg"
+    # ajeno (lizzie no aprueba), en proceso
+    _login(cliente, "lizzie", "clave-lizzie")
+    assert cliente.post("/recortes/c1/portada", json={"url": "https://wp/cuadro-2.jpg"}).status_code == 403
+    assert cliente.post("/recortes/c4/portada", json={"url": None}).status_code == 409
+
+
+def _png():
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (2400, 1200), (200, 30, 30)).save(buf, "PNG")
+    return buf.getvalue()
+
+
+def test_subir_portada(logueado, tabla, monkeypatch):
+    subidas = []
+
+    def _subir(cfg, datos, nombre, titulo="", etiquetas=None, quien="", pieza="", banco=False):
+        subidas.append((nombre, datos, titulo, etiquetas, quien))
+        return {"ok": True, "url": f"https://wp/{nombre}", "id": 9}
+
+    monkeypatch.setattr(publicar, "subir_imagen_wordpress", _subir)
+    tabla["filas"][0]["cuadros"] = CUADROS
+    r = logueado.post("/recortes/c1/portada/subir", files={"archivo": ("mia.png", _png(), "image/png")})
+    assert r.status_code == 200, r.text
+    nombre, datos, titulo, etiquetas, quien = subidas[0]
+    assert nombre.startswith("portada-c1-") and nombre.endswith(".jpg") and etiquetas == ["clip-portada"] and quien == "franco"
+    assert titulo.startswith("Portada · Charla sobre la gratitud")
+    from PIL import Image
+    im = Image.open(io.BytesIO(datos))
+    assert im.format == "JPEG" and im.size == (1080, 540)                 # a JPEG y como mucho 1080 de ancho
+    assert r.json()["portada_url"] == f"https://wp/{nombre}" and tabla["filas"][0]["portada_url"] == f"https://wp/{nombre}"
+    # otra imagen propia reemplaza a la anterior, que se borra de WordPress; elegir un cuadro de la tira después también la borra
+    r = logueado.post("/recortes/c1/portada/subir", files={"archivo": ("otra.jpg", _png(), "image/jpeg")})
+    assert r.status_code == 200 and tabla["borrados_wp"] == [f"https://wp/{nombre}"]
+    r = logueado.post("/recortes/c1/portada", json={"url": "https://wp/cuadro-1.jpg"})
+    assert r.status_code == 200 and len(tabla["borrados_wp"]) == 2 and tabla["borrados_wp"][1] == f"https://wp/{subidas[1][0]}"
+    # tipo inválido y archivo vacío
+    assert logueado.post("/recortes/c1/portada/subir", files={"archivo": ("x.gif", b"GIF89a", "image/gif")}).status_code == 415
+    assert logueado.post("/recortes/c1/portada/subir", files={"archivo": ("x.png", b"", "image/png")}).status_code == 400
+    assert logueado.post("/recortes/c1/portada/subir", files={"archivo": ("x.png", b"no es una imagen", "image/png")}).status_code == 400
+
+
+def test_borrar_borra_los_cuadros(cliente, tabla):
+    _login(cliente, "franco", "clave-franco")
+    tabla["filas"][0]["cuadros"] = CUADROS
+    tabla["filas"][0]["portada_url"] = "https://wp/mia.jpg"
+    assert cliente.delete("/recortes/c1").status_code == 200
+    assert tabla["borrados_wp"] == [URL] + CUADROS["tira"] + ["https://wp/horizontal.jpg", "https://wp/mia.jpg"]
+
+
+def test_portada_del_reel_en_canales(monkeypatch):
+    """canales._instagram_video manda cover_url cuando publicar_instagram_video lo acepta (parche en docs/analisis/) y no antes."""
+    import canales
+    filas = {"https://wp/clip.mp4": {"id": "c1", "portada_url": None, "cuadros": CUADROS},
+             "https://wp/elegida.mp4": {"id": "c2", "portada_url": "https://wp/mia.jpg", "cuadros": CUADROS}}
+    monkeypatch.setattr(db, "clip_por_url", lambda url: filas.get(url))
+    assert canales._portada_reel("https://wp/clip.mp4") == "https://wp/cuadro-4.jpg"
+    assert canales._portada_reel("https://wp/elegida.mp4") == "https://wp/mia.jpg"
+    assert canales._portada_reel("https://wp/otro.mp4") is None
+    llamadas = []
+    # la función de hoy (sin cover_url): se llama como siempre
+    monkeypatch.setattr(publicar, "publicar_instagram_video", lambda cfg, url, texto, quien="", historia=False: llamadas.append(("vieja", url, historia)) or {"ok": True})
+    pieza = {"texto": "Hola", "resultado": {"video_url": "https://wp/clip.mp4", "formato": "reel"}}
+    canales._instagram_video(None, pieza, "u", None)
+    # con el parche aplicado: cover_url = la portada efectiva; en historia no va
+    monkeypatch.setattr(publicar, "publicar_instagram_video",
+                        lambda cfg, url, texto, quien="", historia=False, cover_url=None: llamadas.append(("nueva", url, historia, cover_url)) or {"ok": True})
+    canales._instagram_video(None, pieza, "u", None)
+    canales._instagram_video(None, {"texto": "", "resultado": {"video_url": "https://wp/elegida.mp4", "formato": "reel"}}, "u", None)
+    canales._instagram_video(None, {"texto": "", "resultado": {"video_url": "https://wp/elegida.mp4", "formato": "historia"}}, "u", None)
+    canales._instagram_video(None, {"texto": "", "resultado": {"video_url": "https://wp/otro.mp4", "formato": "reel", "portada_url": "https://wp/de-la-pieza.jpg"}}, "u", None)
+    assert llamadas == [("vieja", "https://wp/clip.mp4", False),
+                        ("nueva", "https://wp/clip.mp4", False, "https://wp/cuadro-4.jpg"),
+                        ("nueva", "https://wp/elegida.mp4", False, "https://wp/mia.jpg"),
+                        ("nueva", "https://wp/elegida.mp4", True, None),
+                        ("nueva", "https://wp/otro.mp4", False, "https://wp/de-la-pieza.jpg")]
+
+
+# ---------------- Con ffmpeg de verdad (se saltea si no está): crop del vertical y tira de cuadros ----------------
+def _ffmpeg():
+    import shutil
+    f = shutil.which("ffmpeg")
+    if f:
+        return f
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+def _tamano(path, ffmpeg):
+    import re as _re
+    r = rc._run_ffmpeg(ffmpeg, ["-i", path])
+    m = _re.search(r"Video:.*?, (\d{2,5})x(\d{2,5})", r.stderr)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+@pytest.mark.skipif(_ffmpeg() is None, reason="sin ffmpeg")
+def test_crop_vertical_y_tira_con_ffmpeg(tmp_path, monkeypatch):
+    import subprocess
+    ffmpeg = _ffmpeg()
+    monkeypatch.chdir(tmp_path)
+    # un original sintético de 3 s, 1280×720, con una franja de color distinta a cada lado (así se ve qué conserva cada encuadre)
+    subprocess.check_call([ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=red:s=426x720:d=3", "-f", "lavfi", "-i", "color=c=green:s=428x720:d=3",
+                           "-f", "lavfi", "-i", "color=c=blue:s=426x720:d=3", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono:d=3",
+                           "-filter_complex", "[0:v][1:v][2:v]hstack=inputs=3[v]", "-map", "[v]", "-map", "3:a", "-shortest",
+                           "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "original.mp4"])
+    info = {}
+    rc.cortar("original.mp4", "clip-v.mp4", 0.5, 2.5, ffmpeg, "vertical", None, None, None, info=info, encuadre="izquierda")
+    assert _tamano("clip-v.mp4", ffmpeg) == (1080, 1920)
+    assert info["encuadre"] == {"modo": "recorte", "x": 0}
+    assert info["cuadro_horizontal"] and os.path.exists(info["cuadro_horizontal"])
+    from PIL import Image
+    assert Image.open(info["cuadro_horizontal"]).size == (1280, 720)         # el cuadro de muestra es el tramo horizontal, sin lienzo
+    tira = rc.extraer_cuadros("clip-v.mp4", 7, ffmpeg)
+    assert len(tira) == 7 and all(os.path.exists(t) for t in tira) and tira[3].endswith(".cuadro-4.jpg")
+    im = Image.open(tira[3]).convert("RGB")
+    assert im.size == (1080, 1920)
+    r, g, b = im.getpixel((540, 960))
+    assert r > 150 and g < 90 and b < 90, (r, g, b)      # encuadre izquierda: la ventana 9:16 cae en la franja roja
+    # el mismo tramo con el cuadro entero (lo de siempre) sigue saliendo 1080×1920, y en horizontal no hay cuadro de muestra
+    info2 = {}
+    rc.cortar("original.mp4", "clip-c.mp4", 0.5, 2.5, ffmpeg, "vertical", None, None, None, info=info2)
+    assert _tamano("clip-c.mp4", ffmpeg) == (1080, 1920) and info2["encuadre"]["modo"] == "completo"
+    info3 = {}
+    rc.cortar("original.mp4", "clip-h.mp4", 0.5, 2.5, ffmpeg, "horizontal", None, None, None, info=info3)
+    assert "cuadro_horizontal" not in info3 and _tamano("clip-h.mp4", ffmpeg) == (1280, 720)

@@ -20,9 +20,16 @@ Rutas (todas con sesión):
   POST   /recortes/{id}/reintentar     (aprobadores) un recorte en error vuelve a 'pedido' (= «↻ Reintentar»)
   POST   /recortes/subir               (5/11, Julián) un video propio (mp4/mov, hasta 200 MB) entra como un recorte más
   GET    /recortes/{id}/descargar      (3/11, pedido de Julián) el mp4 del recorte como archivo para bajar (se edita afuera, p. ej. Premiere)
+  POST   /recortes/{id}/portada        (14/12) {url} elige la portada del reel entre los cuadros de la tira (null = ninguna: vale el del medio)
+  POST   /recortes/{id}/portada/subir  (14/12) una imagen propia (jpg/png, hasta 5 MB) como portada: se sube a WordPress y queda elegida
+
+(14/12, documento de Beto del 12/12) `edicion["encuadre"]` = {"modo": "completo" | "recorte", "x": 0..100} (solo vertical): qué parte
+del cuadro horizontal se conserva al pasar a 9:16 (recortar_clip.filtro_vertical). La cola deja en clips.cuadros la tira de cuadros
+del video terminado y, en vertical, un cuadro horizontal de muestra; la portada elegida va a clips.portada_url y canales.py la manda
+como cover_url al publicar el reel.
 """
-import os, datetime, logging, re, tempfile, uuid
-from typing import Optional
+import io, os, datetime, logging, re, tempfile, uuid
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
@@ -39,7 +46,9 @@ router = APIRouter(prefix="/recortes", tags=["recortes"])
 MIN_MS, MAX_MS = 2000, 180000          # el tramo tiene que durar entre 2 s y 3 min
 MIN_PEDAZO_MS = 500                    # (22/10) cada pedazo conservado dura al menos medio segundo
 MAX_SUBIDA_MB = 200                    # (5/11) tope de «Subir un video»
+MAX_PORTADA_MB = 5                     # (14/12) tope de la imagen propia de portada
 TIPOS_VIDEO = {"video/mp4": ".mp4", "video/quicktime": ".mov"}
+TIPOS_PORTADA = ("image/jpeg", "image/png", "image/webp")
 PREFIJO_SUBIDO = "subido:"
 ESTADOS = {"listo": "listo", "pedido": "en proceso", "error": "error"}
 
@@ -60,6 +69,7 @@ class Edicion(BaseModel):
     srt: Optional[str] = None                     # o el SRT entero
     estilo: Optional[dict] = None
     quitar_pausas: Optional[bool] = None
+    encuadre: Optional[Any] = None                # (14/12, solo vertical) {"modo", "x"}, o "izquierda"/"centro"/"derecha"/"completo", o un porcentaje
     descartar_srt: bool = True                    # si cambió el tramo y había subtítulos corregidos: descartarlos y rearmarlos
     version: Optional[str] = None                 # (5/11) la que la pantalla cargó (edicion.guardado_en): si otra persona guardó después, 409
 
@@ -95,6 +105,21 @@ def _edita_por_proyecto(c, usuario):
     return permiso_por_proyectos("recorte", c.get("id"), usuario) == "editar"
 
 
+def _puede_cambiar(c, usuario, aprueba):
+    """Quién puede editar o elegir la portada: quien lo pidió, un aprobador o quien lo tiene en una carpeta con permiso de edición."""
+    return _propio(c, usuario) or aprueba or _edita_por_proyecto(c, usuario)
+
+
+def _tira(c):
+    return list(((c.get("cuadros") or {}).get("tira")) or [])
+
+
+def portada_para_publicar(c):
+    """(14/12) La portada que va como cover_url del reel: la elegida o, si no eligieron, el cuadro del medio de la tira. None sin tira."""
+    tira = _tira(c)
+    return c.get("portada_url") or (tira[len(tira) // 2] if tira else None)
+
+
 def _estilo_defecto_equipo():
     try:
         return db.obtener_config("clips_estilo")
@@ -124,6 +149,13 @@ def _decorar(c, usuario, aprueba):
     c["sin_pausas"] = e.get("sin_pausas") if listo else None
     c["segmentos_hechos"] = e.get("segmentos_hechos") if listo else None
     c["timeline"] = e.get("timeline") if listo else None
+    # (14/12) portada del reel y encuadre del vertical
+    c["cuadros"] = (c.get("cuadros") or None) if c.get("url") else None
+    c["portada_url"] = c.get("portada_url") or None
+    c["portada_efectiva"] = portada_para_publicar(c) if c["cuadros"] or c["portada_url"] else None
+    c["encuadre"] = rc.normalizar_encuadre(e.get("encuadre")) if c.get("formato") == "vertical" and not c["subido"] else None
+    if listo and c["portada_efectiva"]:
+        c["miniatura"] = c["portada_efectiva"]      # la tarjeta y el póster del reproductor muestran la portada
     return c
 
 
@@ -140,7 +172,11 @@ def _opciones():
         "fondos": {n: {"tipo": t, "color": col, "alpha": a} for n, (t, col, a) in rc.FONDOS.items()},
         "posiciones": list(rc.POSICIONES_SUB),
         "estilo_defecto": dict(rc.ESTILO_DEFECTO),
-        "limites": {"min_ms": MIN_MS, "max_ms": MAX_MS, "min_pedazo_ms": MIN_PEDAZO_MS},
+        "limites": {"min_ms": MIN_MS, "max_ms": MAX_MS, "min_pedazo_ms": MIN_PEDAZO_MS, "portada_mb": MAX_PORTADA_MB},
+        # (14/12) encuadre del vertical: nombre → x (None = el cuadro entero sobre fondo desenfocado); y cuántos cuadros trae la tira
+        "encuadres": dict(rc.ENCUADRES),
+        "encuadre_defecto": dict(rc.ENCUADRE_DEFECTO),
+        "cuadros_tira": rc.CUADROS_TIRA,
     }
 
 
@@ -278,7 +314,7 @@ def editar(cid: str, datos: Edicion, request: Request):
     nube lo aplica en ~15 min. Devuelve {ok, edicion, partes, avisos, mensaje}."""
     usuario, aprueba = _sesion_y_rol(request)
     c = _cargar(cid)
-    if not (_propio(c, usuario) or aprueba or _edita_por_proyecto(c, usuario)):
+    if not _puede_cambiar(c, usuario, aprueba):
         raise HTTPException(403, "Este recorte lo pidió otra persona: solo quien lo pidió, un aprobador o quien lo tiene en una carpeta con permiso de edición pueden cambiarlo.")
     if str(c.get("video_id") or "").startswith(PREFIJO_SUBIDO):
         raise HTTPException(409, "Un video subido no se edita acá: se edita afuera y se vuelve a subir.")
@@ -348,6 +384,20 @@ def editar(cid: str, datos: Edicion, request: Request):
             avisos.append("Los subtítulos que corregiste son del video sin pausas: al volver a poner las pausas se arman de nuevo "
                           "desde la transcripción (después los podés volver a corregir).")
             nueva.pop("srt", None)
+
+    # --- Encuadre del vertical (14/12): qué parte del cuadro horizontal se conserva ---
+    if datos.encuadre is not None:
+        if not vertical:
+            raise HTTPException(400, "El encuadre es solo para los recortes verticales: el horizontal sale con el cuadro entero.")
+        try:
+            enc = rc.normalizar_encuadre(datos.encuadre, estricto=True)
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        if enc != rc.normalizar_encuadre(edicion.get("encuadre")):
+            nueva["encuadre"] = enc
+            partes.append(f"encuadre {rc.texto_encuadre(enc)}")
+        elif "encuadre" in edicion:
+            nueva["encuadre"] = edicion["encuadre"]
 
     # --- Subtítulos (solo vertical) ---
     if vertical:
@@ -428,10 +478,86 @@ def borrar(cid: str, request: Request):
         ok, aviso = publicar.borrar_media_por_url(cfg, c["url"], quien=usuario)
         if not ok and c.get("estado") == "listo":
             raise HTTPException(502, aviso)
+    # (14/12) la tira de cuadros, el cuadro horizontal y la portada propia también salen de WordPress (sin frenar el borrado si fallan)
+    for u in _tira(c) + [(c.get("cuadros") or {}).get("horizontal"), c.get("portada_url")]:
+        if u:
+            try:
+                publicar.borrar_media_por_url(cfg, u, quien=usuario)
+            except Exception as e:
+                log.warning("No pude borrar el cuadro %s: %s", u, e)
     db.borrar_clip(cid)
     from .proyectos import quitar_de_todos_los_proyectos
     quitar_de_todos_los_proyectos("recorte", cid)   # (2/11) que no quede como «(ya no existe)» en una carpeta
     return {"ok": True, "aviso": aviso}
+
+
+# ---------------- Portada del reel (14/12, documento de Beto: «elegir la portada del reel, hoy queda un cuadro al azar») ----------------
+class Portada(BaseModel):
+    url: Optional[str] = None      # un cuadro de la tira (clips.cuadros.tira); null = ninguna elegida (vale el del medio)
+
+
+def _guardar_portada(c, url, usuario):
+    """Deja clips.portada_url = url. Si la anterior era una imagen propia (no está en la tira), se borra de WordPress."""
+    anterior = c.get("portada_url")
+    if anterior and anterior != url and anterior not in _tira(c):
+        try:
+            publicar.borrar_media_por_url(publicar.Config(os.environ), anterior, quien=usuario)
+        except Exception as e:
+            log.warning("No pude borrar la portada anterior %s: %s", anterior, e)
+    db.actualizar_clip(c["id"], {"portada_url": url})
+    c["portada_url"] = url
+    return {"ok": True, "portada_url": url, "portada_efectiva": portada_para_publicar(c)}
+
+
+@router.post("/{cid}/portada")
+def elegir_portada(cid: str, datos: Portada, request: Request):
+    """Un clic en un cuadro de la tira lo deja como portada del reel (clips.portada_url); null la saca (al publicar va el del medio).
+    No regenera nada: la portada es un dato aparte del video. Mismos permisos que editar, sobre un recorte listo."""
+    usuario, aprueba = _sesion_y_rol(request)
+    c = _cargar(cid)
+    if not _puede_cambiar(c, usuario, aprueba):
+        raise HTTPException(403, "Este recorte lo pidió otra persona: solo quien lo pidió, un aprobador o quien lo tiene en una carpeta con permiso de edición pueden elegir la portada.")
+    if c.get("estado") != "listo" or not c.get("url"):
+        raise HTTPException(409, "La portada se elige cuando el recorte está listo.")
+    url = (datos.url or "").strip() or None
+    if url and url not in _tira(c) and url != c.get("portada_url"):
+        raise HTTPException(400, "Esa imagen no es un cuadro de la tira de este recorte. Para una imagen propia usá «Subir una portada».")
+    return _guardar_portada(c, url, usuario)
+
+
+@router.post("/{cid}/portada/subir")
+def subir_portada(cid: str, request: Request, archivo: UploadFile = File(...)):
+    """«Subir una portada»: una imagen propia (jpg/png/webp, hasta 5 MB). Se pasa a JPEG (Instagram pide JPEG para cover_url) de
+    hasta 1080×1920, se sube a WordPress y queda elegida."""
+    usuario, aprueba = _sesion_y_rol(request)
+    c = _cargar(cid)
+    if not _puede_cambiar(c, usuario, aprueba):
+        raise HTTPException(403, "Este recorte lo pidió otra persona: solo quien lo pidió, un aprobador o quien lo tiene en una carpeta con permiso de edición pueden elegir la portada.")
+    if c.get("estado") != "listo" or not c.get("url"):
+        raise HTTPException(409, "La portada se elige cuando el recorte está listo.")
+    if (archivo.content_type or "").lower() not in TIPOS_PORTADA:
+        raise HTTPException(415, "La portada tiene que ser una imagen jpg, png o webp.")
+    datos = archivo.file.read(MAX_PORTADA_MB * 1024 * 1024 + 1)
+    if len(datos) > MAX_PORTADA_MB * 1024 * 1024:
+        raise HTTPException(413, f"La imagen pesa más de {MAX_PORTADA_MB} MB.")
+    if not datos:
+        raise HTTPException(400, "El archivo está vacío.")
+    try:
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(datos)))
+        im = im.convert("RGB")
+        im.thumbnail((1080, 1920))
+        salida = io.BytesIO()
+        im.save(salida, "JPEG", quality=88, optimize=True)
+        jpg = salida.getvalue()
+    except Exception as e:
+        raise HTTPException(400, f"No pude leer la imagen: {str(e)[:120]}")
+    nombre = f"portada-{re.sub(r'[^a-z0-9]+', '-', str(cid).lower())[:24]}-{uuid.uuid4().hex[:6]}.jpg"
+    titulo = f"Portada · {(c.get('titulo') or c.get('video_id') or '')[:80]}"
+    r = publicar.subir_imagen_wordpress(publicar.Config(os.environ), jpg, nombre, titulo=titulo, etiquetas=["clip-portada"], quien=usuario, pieza=titulo)
+    if not r.get("url"):
+        raise HTTPException(502, r.get("aviso") or "WordPress no aceptó la imagen.")
+    return _guardar_portada(c, r["url"], usuario)
 
 
 class Compartir(BaseModel):

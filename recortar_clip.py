@@ -38,6 +38,19 @@ Segmentos (21/10, noche; fase 1 de la interfaz propia, editor visual de «Mis re
 conserva solo esos tramos del clip (segundos relativos al tramo) y los pega uno tras otro: es «partir el recorte y sacar un
 pedazo del medio». En clips.edicion viaja como "segmentos" = [[a_ms, b_ms], ...] absolutos del original (normalizar_segmentos
 los pasa a relativos). Mismo mecanismo que quitar pausas (select/aselect) y los subtítulos se corren igual. Ver conservar_tramos().
+
+Encuadre del vertical (14/12; documento de Beto del 12/12: «decidir qué parte del cuadro horizontal se conserva al pasar a vertical»):
+cortar(..., encuadre=) elige cómo entra el cuadro horizontal en el lienzo 9:16. "completo" (lo de siempre y el defecto: el cuadro
+entero, centrado, sobre el mismo video desenfocado) o "recorte" con x de 0 a 100: se recorta una ventana 9:16 de toda la altura y
+se llena la pantalla con ella; x dice dónde está la ventana (0 = pegada a la izquierda, 50 = centro, 100 = derecha). En
+clips.edicion viaja como "encuadre" = {"modo", "x"} (normalizar_encuadre acepta también "izquierda" / "centro" / "derecha" / "completo"
+o un número). Ver filtro_vertical(). CLI: --encuadre centro | izquierda | derecha | completo | 35.
+
+Tira de cuadros para la portada (14/12, mismo documento: «elegir la portada del reel, hoy queda un cuadro al azar»): extraer_cuadros()
+saca N cuadros JPG a intervalos regulares del video terminado; la cola los sube a WordPress y la persona elige uno en «Mis recortes»
+(clips.portada_url) o sube una imagen propia; al publicar el reel va como cover_url del contenedor de Instagram. Sin elección, el del
+medio. En vertical, cortar() deja además un cuadro del tramo horizontal (info["cuadro_horizontal"]) para la vista previa del encuadre.
+CLI: --cuadros 7 escribe <clip>.cuadro-1.jpg … al lado del clip.
 """
 import argparse, io, json, os, re, subprocess, shutil
 
@@ -207,6 +220,115 @@ def _filtro_subtitulos(srt, formato, estilo=None):
 def quiere_subtitulos(formato, opcion="auto"):
     """'auto': sí en vertical (shorts/reels), no en horizontal. 'si'/'no' fuerzan."""
     return opcion == "si" or (opcion == "auto" and formato == "vertical")
+
+
+# ---------------- Encuadre del vertical y tira de cuadros (14/12; documento de Beto del 12/12) ----------------
+# Los videos de la Fundación están grabados en horizontal. Hasta hoy el vertical ponía el cuadro entero (1080×608) en el medio del
+# lienzo 1080×1920 sobre el mismo video desenfocado («completo»). «recorte» llena la pantalla con una ventana 9:16 de toda la altura
+# del cuadro, y x (0 a 100) dice dónde está esa ventana: 0 pegada a la izquierda, 50 en el centro, 100 a la derecha.
+ENCUADRES = {"completo": None, "izquierda": 0, "centro": 50, "derecha": 100}   # nombre → x (None = el cuadro entero)
+ENCUADRE_DEFECTO = {"modo": "completo", "x": 50}
+CUADROS_TIRA = 7      # cuadros de la tira para elegir la portada: impar, así hay uno exactamente en la mitad
+
+
+def normalizar_encuadre(encuadre, estricto=False):
+    """Lo que viene en clips.edicion["encuadre"] → {"modo": "completo" | "recorte", "x": 0..100}. Acepta el dict, un nombre de ENCUADRES
+    ("izquierda", "centro", "derecha", "completo") o un número (porcentaje: modo recorte). Con estricto=False (la cola) lo que no se
+    entiende cae al defecto; con estricto=True (la API) lanza ValueError con el motivo en castellano."""
+    if encuadre is None or encuadre == "":
+        return dict(ENCUADRE_DEFECTO)
+    if isinstance(encuadre, str):
+        clave = encuadre.strip().lower().replace("%", "")
+        if clave in ENCUADRES:
+            x = ENCUADRES[clave]
+            return {"modo": "completo", "x": 50} if x is None else {"modo": "recorte", "x": x}
+        try:
+            encuadre = float(clave)
+        except ValueError:
+            if estricto:
+                raise ValueError("El encuadre es «completo», «izquierda», «centro», «derecha» o un porcentaje de 0 a 100.")
+            return dict(ENCUADRE_DEFECTO)
+    if isinstance(encuadre, bool):
+        encuadre = {"modo": "nada"}
+    if isinstance(encuadre, (int, float)):
+        if estricto and not 0 <= encuadre <= 100:
+            raise ValueError("El encuadre en porcentaje va de 0 (izquierda) a 100 (derecha).")
+        return {"modo": "recorte", "x": int(round(max(0, min(100, encuadre))))}
+    if not isinstance(encuadre, dict):
+        if estricto:
+            raise ValueError("No entiendo ese encuadre.")
+        return dict(ENCUADRE_DEFECTO)
+    modo = str(encuadre.get("modo") or "").strip().lower()
+    x = encuadre.get("x", 50)
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        if estricto:
+            raise ValueError("La posición del encuadre tiene que ser un número de 0 a 100.")
+        x = 50
+    if estricto and not 0 <= x <= 100:
+        raise ValueError("El encuadre en porcentaje va de 0 (izquierda) a 100 (derecha).")
+    x = int(round(max(0, min(100, x))))
+    if modo == "recorte":
+        return {"modo": "recorte", "x": x}
+    if modo in ("completo", ""):
+        return {"modo": "completo", "x": 50}
+    if estricto:
+        raise ValueError("El modo del encuadre es «completo» (el cuadro entero sobre fondo desenfocado) o «recorte» (llenar la pantalla).")
+    return dict(ENCUADRE_DEFECTO)
+
+
+def texto_encuadre(encuadre):
+    """Para la nota y la tarjeta: «cuadro entero», «centro», «izquierda», «derecha» o «al 35 %»."""
+    e = normalizar_encuadre(encuadre)
+    if e["modo"] != "recorte":
+        return "cuadro entero"
+    nombres = {0: "izquierda", 50: "centro", 100: "derecha"}
+    return nombres.get(e["x"], f"al {e['x']} %")
+
+
+def filtro_vertical(encuadre=None, sub=""):
+    """El filtro de video del formato vertical (lienzo 1080×1920) según el encuadre. Devuelve (opción, cadena) para ffmpeg:
+    «completo» usa filter_complex (el cuadro entero centrado sobre el mismo video desenfocado, lo de siempre); «recorte» usa -vf:
+    ventana 9:16 de toda la altura, corrida según x, escalada a 1080×1920 (si el original ya fuera más angosto que 9:16 se toma
+    entero). `sub` es la coma más el filtro de subtítulos, o ''."""
+    e = normalizar_encuadre(encuadre)
+    if e["modo"] == "recorte":
+        pos = e["x"] / 100
+        vf = (f"crop=w='min(iw,floor(ih*9/16/2)*2)':h=ih:x='(iw-ow)*{pos:.4f}':y=0,"
+              "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p" + sub)
+        return "-vf", vf
+    vf = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:5,eq=brightness=-0.08[bg];"
+          "[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p" + sub)
+    return "-filter_complex", vf
+
+
+def cuadro_de(video, t, salida, ffmpeg="ffmpeg", ancho_max=1280):
+    """Un cuadro JPG del segundo `t` de `video` (hasta ancho_max de ancho). Devuelve la ruta o None si ffmpeg no pudo."""
+    r = _run_ffmpeg(ffmpeg, ["-loglevel", "error", "-ss", f"{max(0.0, t):.3f}", "-i", video, "-frames:v", "1",
+                             "-vf", f"scale='min({int(ancho_max)},iw)':-2", "-q:v", "3", salida])
+    if r.returncode != 0 or not os.path.exists(salida) or os.path.getsize(salida) == 0:
+        return None
+    return salida
+
+
+def extraer_cuadros(video, n=CUADROS_TIRA, ffmpeg="ffmpeg", prefijo=None):
+    """La tira de cuadros para elegir la portada: `n` JPG a intervalos regulares del video (en el centro de cada n-avo, así el del
+    medio de una tira impar cae justo en la mitad). Archivos <prefijo>.cuadro-1.jpg … en el cwd. Devuelve la lista de rutas (las que
+    salieron bien, en orden); vacía si no se pudo leer la duración."""
+    total = duracion_video(video, ffmpeg)
+    if not total or n < 1:
+        return []
+    base = prefijo or os.path.splitext(os.path.basename(video))[0]
+    rutas = []
+    for i in range(n):
+        t = total * (i + 0.5) / n
+        if t >= total - 0.05:      # el último cuadro, nunca más allá del final (ffmpeg no devuelve nada)
+            t = max(0.0, total - 0.1)
+        salida = f"{base}.cuadro-{i + 1}.jpg"
+        if cuadro_de(video, t, salida, ffmpeg, ancho_max=1920):
+            rutas.append(salida)
+    return rutas
 
 
 # ---------------- Quitar pausas largas (21/10; experimento del 19/10 aprobado por Franco) ----------------
@@ -443,7 +565,7 @@ def _correr_srt(srt_txt, keep):
 
 
 def cortar(entrada, salida, inicio, fin, ffmpeg="ffmpeg", formato="horizontal", palabras=None, srt_texto=None, estilo=None,
-           quitar_pausas=False, srt_ya_sin_pausas=False, info=None, segmentos=None):
+           quitar_pausas=False, srt_ya_sin_pausas=False, info=None, segmentos=None, encuadre=None):
     """formato 'horizontal': el tramo tal cual (hasta 1280 de ancho). 'vertical' (15/10, pedido de Franco: shorts,
     reels, historias): lienzo 1080x1920 con el video centrado y, de fondo, el mismo video desenfocado.
     palabras: lista [[palabra, inicio_ms, fin_ms], ...] del video entero → subtítulos quemados (None = sin).
@@ -461,6 +583,10 @@ def cortar(entrada, salida, inicio, fin, ffmpeg="ffmpeg", formato="horizontal", 
     subtítulos se rearman desde las palabras pedazo por pedazo (_mapear_palabras), con los tiempos corridos al orden nuevo; un
     `srt_texto` corregido se corre con _mapear_tiempo (la API y la cola lo descartan antes cuando cambiaron los pedazos).
     srt_ya_sin_pausas vale también para los segmentos: True = el SRT ya está en la timeline del video final.
+    encuadre (14/12): solo en vertical, ver filtro_vertical / normalizar_encuadre (None = «completo», lo de siempre). En vertical, si
+    `info` es un dict, queda info["encuadre"] (normalizado) e info["cuadro_horizontal"] = ruta de un JPG del medio del tramo tal como
+    está en el original (horizontal, sin lienzo ni subtítulos), para la vista previa del encuadre en la web; ese archivo NO se borra
+    acá: lo usa y lo borra quien llamó.
     Devuelve el texto SRT que se quemó ('' si el clip salió sin subtítulos)."""
     sub, srt_txt = "", ""
     temporales = []
@@ -517,9 +643,12 @@ def cortar(entrada, salida, inicio, fin, ffmpeg="ffmpeg", formato="horizontal", 
         open(srt, "w", encoding="utf-8").write(srt_txt)
         sub = "," + _filtro_subtitulos(srt, formato, estilo)
     if formato == "vertical":
-        vf = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:5,eq=brightness=-0.08[bg];"
-              "[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p" + sub)
-        filtro = ["-filter_complex", vf]
+        filtro = list(filtro_vertical(encuadre, sub))
+        if isinstance(info, dict):
+            info["encuadre"] = normalizar_encuadre(encuadre)
+            # un cuadro del tramo horizontal (antes del lienzo), del medio: la web lo usa para mostrar qué conserva cada encuadre
+            jpg = os.path.splitext(os.path.basename(salida))[0] + ".horizontal.jpg"
+            info["cuadro_horizontal"] = cuadro_de(entrada, (inicio + fin) / 2, jpg, ffmpeg)
     else:
         filtro = ["-vf", "scale='min(1280,iw)':-2" + sub]
     cmd = [ffmpeg, "-y", "-loglevel", "error", "-ss", f"{inicio:.3f}", "-to", f"{fin:.3f}", "-i", entrada,
@@ -579,6 +708,8 @@ def main():
     ap.add_argument("--estilo", default="", help='(19/10) estilo de los subtítulos, JSON: {"tipografia":"Lato","tamano":"grande","color":"amarillo de la marca","fondo":"borde negro","negrita":true,"posicion":"centro"}')
     ap.add_argument("--quitar-pausas", action="store_true", help="(21/10) sacar los silencios de más de 0,7 s (umbral -32 dB, colchón 0,25 s)")
     ap.add_argument("--segmentos", default="", help='(21/10, noche) tramos que se conservan, en segundos del ORIGINAL: "58.6-70,75-106.6" (lo demás del tramo se saca); (22/10) en el orden en que salen: "90-100,60-70" pega el segundo antes que el primero')
+    ap.add_argument("--encuadre", default="", help="(14/12) solo vertical: completo (el cuadro entero sobre fondo desenfocado, lo de siempre), izquierda, centro, derecha o un porcentaje 0-100 (llenar la pantalla con esa parte del cuadro)")
+    ap.add_argument("--cuadros", type=int, default=0, help=f"(14/12) escribir N cuadros JPG a intervalos regulares del clip terminado (<clip>.cuadro-1.jpg …), la tira para elegir la portada; la cola usa {CUADROS_TIRA}")
     a = ap.parse_args()
     nombre = a.nombre or a.youtube or a.drive_id or os.path.splitext(os.path.basename(a.original))[0]
     srt_texto = open(a.srt, encoding="utf-8").read() if a.srt else None
@@ -604,8 +735,13 @@ def main():
         pares = [[int(float(x) * 1000) for x in t.split("-")] for t in a.segmentos.split(",") if t.strip()]
         segmentos = normalizar_segmentos(pares, int(a.inicio * 1000), int(a.fin * 1000))
     con_sub = cortar(original, clip, a.inicio, a.fin, a.ffmpeg, a.formato, palabras, srt_texto, estilo,
-                     quitar_pausas=a.quitar_pausas, info=info, segmentos=segmentos)
+                     quitar_pausas=a.quitar_pausas, info=info, segmentos=segmentos, encuadre=a.encuadre or None)
     print(f"clip: {clip} ({os.path.getsize(clip) // 1024} KB){' · con subtítulos' if con_sub else ''}")
+    if info.get("encuadre"):
+        print(f"encuadre: {texto_encuadre(info['encuadre'])}" + (f" · cuadro horizontal de muestra: {info['cuadro_horizontal']}" if info.get("cuadro_horizontal") else ""))
+    if a.cuadros:
+        tira = extraer_cuadros(clip, a.cuadros, a.ffmpeg)
+        print(f"tira: {len(tira)} cuadros" + (f" ({tira[0]} … {tira[-1]})" if tira else ""))
     if info.get("segmentos"):
         sg = info["segmentos"]
         print(f"segmentos: {sg['antes']:.1f} s → {sg['despues']:.1f} s, {sg['tramos']} tramos conservados" + (" (reordenados)" if sg.get("reordenados") else ""))

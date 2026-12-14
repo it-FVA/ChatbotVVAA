@@ -79,6 +79,26 @@ export interface Estilo {
   posicion: string;
 }
 
+/** (14/12, documento de Beto) Qué parte del cuadro horizontal conserva el vertical: el cuadro entero sobre fondo desenfocado
+ *  («completo», lo de siempre) o una ventana 9:16 de toda la altura («recorte»), con x de 0 (izquierda) a 100 (derecha). */
+export interface Encuadre {
+  modo: "completo" | "recorte";
+  x: number;
+}
+
+/** (14/12) Lo que deja la cola al terminar: la tira de cuadros del video (para elegir la portada) y, en vertical, un cuadro del
+ *  tramo tal como está en el original (para la vista previa del encuadre). */
+export interface Cuadros {
+  tira: string[];
+  horizontal: string | null;
+}
+
+export interface RespuestaPortada {
+  ok: boolean;
+  portada_url: string | null;
+  portada_efectiva: string | null;
+}
+
 export interface Opciones {
   tipografias: string[];
   tamanos: Record<string, number>;
@@ -87,7 +107,10 @@ export interface Opciones {
   posiciones: string[];
   estilo_defecto: Estilo;
   estilo_equipo: Estilo | null;
-  limites: { min_ms: number; max_ms: number; min_pedazo_ms?: number };
+  limites: { min_ms: number; max_ms: number; min_pedazo_ms?: number; portada_mb?: number };
+  encuadres?: Record<string, number | null>; // (14/12) nombre → x (null = cuadro entero)
+  encuadre_defecto?: Encuadre;
+  cuadros_tira?: number;
 }
 
 export interface SinPausas {
@@ -106,6 +129,7 @@ export interface Edicion {
   segmentos?: number[][]; // [[a_ms, b_ms], …] absolutos del original, EN ORDEN DE SALIDA (22/10: se pueden reordenar)
   segmentos_hechos?: number[][];
   timeline?: number[][]; // lo que queda del tramo plano en el video actual, en el orden en que sale
+  encuadre?: Encuadre; // (14/12) solo vertical
 }
 
 export interface Recorte {
@@ -140,6 +164,11 @@ export interface Recorte {
   sin_pausas: SinPausas | null;
   segmentos_hechos: number[][] | null;
   timeline: number[][] | null;
+  // (14/12) portada del reel y encuadre del vertical
+  portada_url: string | null; // la elegida (un cuadro de la tira o una imagen propia); null = vale el del medio
+  portada_efectiva: string | null; // la que va al publicar: la elegida o el cuadro del medio de la tira
+  cuadros: Cuadros | null;
+  encuadre: Encuadre | null; // null en horizontal y en videos subidos
 }
 
 export interface Linea {
