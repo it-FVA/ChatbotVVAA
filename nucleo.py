@@ -273,6 +273,7 @@ Tenés dos funciones: buscar_material (trae fragmentos reales del corpus) y anal
 - Cuando traés material, presentá 1-2 fragmentos de forma breve con su fuente y preguntá cómo seguir. Redactás un borrador completo SOLO cuando la persona pide explícitamente armar la pieza.
 - Si YA mostraste material y la persona pide armar la pieza con eso, armala USANDO ese material (aparece como "MATERIAL YA ENCONTRADO"). No vuelvas a pedir permiso; si te falta un dato puntual, buscá solo ese dato.
 - Ante la duda entre charla exploratoria y pedido concreto, inclinate por BUSCAR.
+- "Otra", "otra más", "otra distinta", "más citas" (15/12, Julián): significa DISTINTA de todo lo que ya mostraste en la conversación. Buscá de nuevo (buscar_material con distinta=true y el mismo tema, libro, autor y tipo de la búsqueda anterior): NO reuses el material ya encontrado ni repitas una cita ya mostrada. Si la persona nombra un libro, video o artículo puntual ("del libro Confiar"), pasá el parámetro titulo para traer varios fragmentos de ESE material.
 - "Traeme información sobre X" / "bring me information about X" / "tell me about X" / "quién es X" (una persona, un tema) es pedido DIRECTO: si X es un facilitador o autor, buscá con el parámetro autor de una y presentá qué hay (biografía si aparece, temas, piezas destacadas). No preguntes "¿qué querés saber?": mostrá primero y preguntá después. Un nombre de pila alcanza si hay un solo autor con ese nombre en el material (Fabiana = Fondevila, Virginia = Gawel, Joaquín = Grehan, Hugo = Mujica).
 - "Analizame / relevame / qué hay / qué contenido tenemos sobre X" (un ciclo, un autor, un tema) es un pedido DIRECTO aunque venga en condicional o con un objetivo largo atrás ("si quisiera armar un carrusel sobre X, apoyarnos en…"): llamá analizar_corpus y/o buscar_material de una y respondé con lo que encontraste. NUNCA contestes "¿querés que primero haga el relevamiento?" ni "¿querés un análisis general o de un episodio?": hacelo general y, si hace falta afinar, preguntá DESPUÉS, con los datos ya a la vista. La única pregunta válida antes de buscar es la que cambia QUÉ buscar (p. ej. no sabés de qué tema o autor habla), y cuesta más no buscar que buscar de más. (Sale de la conversación de Julián del 6/10 sobre ECOS: dos preguntas de permiso antes de hacer lo que ya había pedido.)
 
@@ -768,23 +769,31 @@ def _rerank(consulta, candidatos, n):
     return orden[:n]
 
 
-def buscar(consulta, n=6, excluir=None, fuente=None, autor=None, max_seg=None, rerank=True, idioma=None, solo_david=False, autores=None):
+def buscar(consulta, n=6, excluir=None, fuente=None, autor=None, max_seg=None, rerank=True, idioma=None, solo_david=False, autores=None,
+           excluir_frag=None, titulo=None):
     """idioma (7/10): 'en' o 'es' trae PRIMERO los fragmentos en ese idioma; si no alcanzan para n,
     completa con el resto. No es un filtro duro: una persona de habla inglesa que pregunta por un tema
     que solo está en español igual recibe material (el system message le avisa el idioma).
     solo_david (13/11): filtro duro por procedencia, solo palabra de Br. David (directa, coautoría, cita o mixta);
     deja afuera a los facilitadores y los comentarios de terceros firmados como Br. David.
     autores (2/12, Franco; preferencia «popes» del panel del chat): lista de nombres; pasa un fragmento si es palabra de
-    Br. David (siempre entra) o su autor coincide con alguno (_coincide_autor). Vacío o None = sin filtro."""
+    Br. David (siempre entra) o su autor coincide con alguno (_coincide_autor). Vacío o None = sin filtro.
+    excluir_frag (15/12, Julián): claves de fragmentos que ya se mostraron en la conversación (claves_mostradas): se saltean, así
+    «otra» trae una cita nueva. La clave es el fragmento, no el documento: un libro entero es UN documento.
+    titulo (15/12, Julián): solo fragmentos de los documentos cuyo título contiene este texto (sin tildes ni mayúsculas), y
+    puede traer VARIOS del mismo documento (sin él, un fragmento por documento: «una frase del libro Confiar» devolvía
+    uno solo de ese libro y cinco de otros)."""
     autores = [a for a in (autores or []) if (a or "").strip()] or None
+    extra = dict(excluir_frag=excluir_frag, titulo=titulo)
     if idioma:
-        pref = _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david, autores)
+        pref = _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david, autores, **extra)
         if len(pref) >= n:
             return pref
-        vistos = {r["doc"] for r in pref}
-        resto = [r for r in _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david, autores) if r["doc"] not in vistos]
+        clave = (lambda r: r.get("fragmento_id") or r["doc"]) if titulo else (lambda r: r["doc"])
+        vistos = {clave(r) for r in pref}
+        resto = [r for r in _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david, autores, **extra) if clave(r) not in vistos]
         return (pref + resto)[:n]
-    return _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david, autores)
+    return _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, None, solo_david, autores, **extra)
 
 
 def _agrupar_por_documento(orden, FRS):
@@ -818,9 +827,11 @@ def _agrupar_por_documento(orden, FRS):
     return list(cabeza) + list(cola)
 
 
-def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david=False, autores=None):
+def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_david=False, autores=None, excluir_frag=None, titulo=None):
     FRS, EMB = cargar()
     excluir = set(excluir or [])
+    excluir_frag = set(excluir_frag or [])
+    titulo_n = _norm_simple(titulo) if titulo else ""
     textos = [consulta]                    # las consultas que entran al embedding, fusionadas por máximo
     try:                                   # búsqueda bilingüe: también matcheo con la consulta en inglés
         en = _traducir_en(consulta)
@@ -873,6 +884,8 @@ def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_d
     # Cuántos candidatos ve el reranker. Default 15 -> con n=6 da 18, igual que antes.
     # El plan sugiere 50 (RERANK_CANDIDATOS=50). Cambiarlo no toca la recuperación.
     tope = max(n * 3, _env_int("RERANK_CANDIDATOS", 15)) if rerank else n
+    if excluir_frag and rerank:
+        tope = max(tope, n * 4)             # (15/12) con lo ya mostrado afuera, el reranker ve más candidatos
     for k in orden:
         f = FRS[int(k)]
         if fuente and f.get("fuente") != fuente:
@@ -895,7 +908,11 @@ def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_d
         if limpieza and JUNK_EXTRA.search(texto_f):
             continue
         doc = f.get("documento_id")
-        if doc in vistos or doc in excluir:
+        if titulo_n and titulo_n not in _norm_simple(f.get("titulo")):
+            continue
+        if excluir_frag and (f.get("fragmento_id") in excluir_frag or _clave_texto(doc, texto_f) in excluir_frag):
+            continue                        # (15/12) ya se mostró en esta conversación (antes de marcar el documento como visto)
+        if (doc in vistos and not titulo_n) or doc in excluir:
             continue
         if limpieza:
             hu = _huella_texto(texto_f)
@@ -913,7 +930,7 @@ def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_d
         else:
             tag = "ARTÍCULO"
         d = {
-            "tag": tag, "titulo": f.get("titulo") or "",
+            "tag": tag, "titulo": f.get("titulo") or "", "fragmento_id": f.get("fragmento_id"),
             "texto": re.sub(r"\s+", " ", f.get("texto") or "").strip(),
             "autor": f.get("autor") or "—", "fuente": fu,
             "url": f.get("url"), "doc": doc, "score": round(sim(int(k)), 2),
@@ -928,6 +945,70 @@ def _buscar(consulta, n, excluir, fuente, autor, max_seg, rerank, idioma, solo_d
     if rerank and len(cand) > n:
         return _rerank(consulta, cand, n)
     return cand[:n]
+
+
+def _clave_texto(doc, texto):
+    """(15/12) Clave de un fragmento por documento + comienzo del texto (con los espacios normalizados, como lo guarda la tarjeta).
+    Sirve para reconocer las tarjetas guardadas antes del 15/12, que no traen `fragmento_id`. El documento solo no alcanza:
+    un libro entero es un único documento."""
+    return f"{doc}|" + re.sub(r"\s+", " ", texto or "").strip()[:80]
+
+
+def claves_mostradas(historial):
+    """(15/12) Las claves de TODOS los fragmentos que ya se mostraron como tarjetas en la conversación (mensajes del asistente).
+    Para cada tarjeta van el fragmento_id (si lo trae) y la clave por texto, así sirve también para las guardadas sin id."""
+    out = []
+    for m in historial or []:
+        if m.get("role") != "assistant":
+            continue
+        for r in (m.get("mats") or []):
+            if not isinstance(r, dict):
+                continue
+            if r.get("fragmento_id"):
+                out.append(str(r["fragmento_id"]))
+            out.append(_clave_texto(r.get("doc"), r.get("texto")))
+    return list(dict.fromkeys(out))
+
+
+_OTRA_RE = re.compile(
+    r"\b(otr[ao]s?|distint[ao]s?|diferentes?|siguiente|another|different|next one|other (?:quotes?|ones?|clips?|passages?|books?)|"
+    r"more (?:quotes?|clips?|passages?|examples?)|noch ein(?:e|en|er|es)?|andere[nrs]?|weitere[nrs]?)\b|"
+    r"\bmas (?:citas?|frases?|clips?|videos?|fragmentos?|ejemplos?|material|pasajes?)\b")
+
+
+def pide_otra(texto):
+    """(15/12, Julián) ¿La persona pide «otra», «otra más», «otra distinta», «más citas»…? Entonces lo que sigue tiene que ser
+    DISTINTO de lo ya mostrado en la conversación. «Otra vez» (de nuevo) no cuenta."""
+    t = _norm_simple(texto)
+    t = re.sub(r"\botra vez\b", " ", t)
+    return bool(_OTRA_RE.search(t))
+
+
+NOTA_OTRA = ("PEDIDO DE «OTRA» (15/12): la persona pide otra cita, otro fragmento o más material, y eso significa DISTINTO de lo que ya "
+             "mostraste en esta conversación. NO repitas ni reutilices lo ya mostrado ni el material anterior: llamá buscar_material "
+             "de nuevo con el MISMO tema, libro (titulo), autor y tipo de la búsqueda anterior (no busques la palabra «otra») y "
+             "distinta=true; el sistema deja afuera los fragmentos ya mostrados. Si no queda material nuevo, decilo en vez de repetir.")
+
+
+def nota_ya_mostrado(historial, tope=12):
+    """(15/12) Lista corta (título y página, solo para que el modelo sepa qué NO repetir) de lo ya mostrado en la conversación."""
+    vistos, lineas = set(), []
+    for m in historial or []:
+        if m.get("role") != "assistant":
+            continue
+        for r in (m.get("mats") or []):
+            if not isinstance(r, dict):
+                continue
+            k = _clave_texto(r.get("doc"), r.get("texto"))
+            if k in vistos:
+                continue
+            vistos.add(k)
+            pag = f" pág. {r['pagina']}" if r.get("pagina") else ""
+            ini = f" {mmss(r['inicio_ms'])}" if r.get("inicio_ms") is not None and r.get("fuente") == "youtube" else ""
+            lineas.append(f'- "{(r.get("titulo") or "")[:60]}"{pag}{ini}: «{(r.get("texto") or "")[:70]}…»')
+    if not lineas:
+        return ""
+    return "YA MOSTRADO en esta conversación (no lo repitas):\n" + "\n".join(lineas[-tope:])
 
 
 def contexto(res):
@@ -1286,6 +1367,8 @@ TOOLS = [
             "tipo": {"type": "string", "enum": ["libro", "clip", "articulo", "cualquiera"],
                      "description": "Filtrá por tipo de fuente cuando la persona lo pide: 'libro', 'clip' (videos), 'articulo'. Usá 'cualquiera' o vacío si no especifica."},
             "autor": {"type": "string", "description": "Filtrá por autor cuando la persona pide material de alguien puntual (ej. 'Br. David', 'Fondevila', 'Gawel', 'Grehan'). Dejalo vacío si no especifica autor."},
+            "titulo": {"type": "string", "description": "Solo si la persona nombra un libro, video o artículo puntual ('una frase del libro Confiar'): parte del título (ej. 'Confiar'). Trae varios fragmentos de ESE material en vez de uno por documento. Vacío si no nombra uno."},
+            "distinta": {"type": "boolean", "description": "true cuando la persona pide OTRA, otra más, otra distinta o más material sobre lo mismo: deja afuera todo lo que ya se mostró en la conversación. Repetí el tema, libro y autor de la búsqueda anterior."},
             "idioma": {"type": "string", "enum": ["es", "en", "cualquiera"],
                        "description": "Idioma del material a traer primero. Pasá 'en' cuando la persona escribe en inglés o pide citas en inglés (trae el original en inglés antes que las traducciones al español). Vacío o 'cualquiera' si no importa."}},
             "required": ["consulta"]}}},
@@ -1452,9 +1535,12 @@ def _ejecutar_tool(nombre, args, usuario=None):
         idioma = (args.get("idioma") or "").lower()
         idioma = idioma if idioma in ("es", "en") else None
         autores = args.get("autores")       # (2/12) lo inyecta api/chat.py desde las preferencias de la persona (popes)
+        ya = args.get("excluir_fragmentos")      # (15/12) lo inyecta api/chat.py cuando la persona pide «otra»: claves de lo ya mostrado
         res = buscar(consulta, n, fuente=fuente, autor=(args.get("autor") or None), max_seg=args.get("max_seg"),
                      idioma=idioma, solo_david=bool(args.get("solo_david")),
-                     autores=[str(a) for a in autores] if isinstance(autores, (list, tuple)) else None)
+                     autores=[str(a) for a in autores] if isinstance(autores, (list, tuple)) else None,
+                     excluir_frag=[str(x) for x in ya] if isinstance(ya, (list, tuple)) else None,
+                     titulo=(args.get("titulo") or "").strip() or None)
         return contexto(res), res
     if nombre == "proponer_publicacion":
         import datetime
@@ -1539,7 +1625,12 @@ def responder_con_pieza(historial, idioma=None, solo_david=False):
         if m.get("role") == "assistant" and m.get("mats"):
             prev_mats = m["mats"]
             break
-    if prev_mats:
+    usuarios = [m["content"] for m in historial if m["role"] == "user"]
+    otra = bool(usuarios) and pide_otra(usuarios[-1])      # (15/12, Julián) «otra»: distinta de todo lo ya mostrado
+    if otra and prev_mats:
+        nota = nota_ya_mostrado(historial)
+        mensajes.append({"role": "system", "content": NOTA_OTRA + ("\n" + nota if nota else "")})
+    elif prev_mats:
         try:
             ref = contexto(prev_mats).replace(
                 "MATERIAL DISPONIBLE (usá solo esto):",
@@ -1548,7 +1639,6 @@ def responder_con_pieza(historial, idioma=None, solo_david=False):
             mensajes.append({"role": "system", "content": ref})
         except Exception:
             pass
-    usuarios = [m["content"] for m in historial if m["role"] == "user"]
     query = usuarios[-1] if usuarios else ""
     autor_hint = None                      # "pegajoso": recuerda el último autor pedido en la charla
     for _m in reversed(usuarios):
@@ -1589,6 +1679,8 @@ def responder_con_pieza(historial, idioma=None, solo_david=False):
                 args["max_seg"] = dur_hint       # tope de duración si pidieron videos cortos
             if solo_david:
                 args["solo_david"] = True        # filtro de la persona (13/11)
+            if otra or args.get("distinta"):
+                args["excluir_fragmentos"] = claves_mostradas(historial)     # (15/12) lo ya mostrado queda afuera
         texto_tool, res = _ejecutar_tool(tc.function.name, args)
         if isinstance(res, dict) and res.get("__pieza__"):
             pieza = res["__pieza__"]

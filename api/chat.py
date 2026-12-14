@@ -151,7 +151,12 @@ def generar(historial, idioma=None, usuario="", solo_david=False, prefs=None):
         if m.get("role") == "assistant" and m.get("mats"):
             prev_mats = m["mats"]
             break
-    if prev_mats:
+    usuarios = [m["content"] for m in historial if m["role"] == "user"]
+    otra = bool(usuarios) and nucleo.pide_otra(usuarios[-1])    # (15/12, Julián) «otra»: DISTINTA de todo lo ya mostrado
+    if otra and prev_mats:
+        nota = nucleo.nota_ya_mostrado(historial)
+        mensajes.append({"role": "system", "content": nucleo.NOTA_OTRA + ("\n" + nota if nota else "")})
+    elif prev_mats:
         try:
             ref = nucleo.contexto(prev_mats).replace(
                 "MATERIAL DISPONIBLE (usá solo esto):",
@@ -160,7 +165,6 @@ def generar(historial, idioma=None, usuario="", solo_david=False, prefs=None):
             mensajes.append({"role": "system", "content": ref})
         except Exception:
             pass
-    usuarios = [m["content"] for m in historial if m["role"] == "user"]
     query = usuarios[-1] if usuarios else ""
     autor_hint = None
     for _m in reversed(usuarios):
@@ -207,6 +211,8 @@ def generar(historial, idioma=None, usuario="", solo_david=False, prefs=None):
                 args["solo_david"] = True
             elif prefs["autores"]:
                 args["autores"] = list(prefs["autores"])     # (2/12) popes elegidos: nucleo.buscar deja pasar a Br. David y a esos
+            if otra or args.get("distinta"):
+                args["excluir_fragmentos"] = nucleo.claves_mostradas(historial)     # (15/12, Julián) lo ya mostrado queda afuera
         elif tc.function.name == "proponer_publicacion":
             if not (args.get("canal") or "").strip() and prefs["canal_defecto"]:
                 args["canal"] = prefs["canal_defecto"]      # (2/12) la persona no dijo canal: el de su panel
