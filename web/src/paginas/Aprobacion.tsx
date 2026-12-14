@@ -129,9 +129,117 @@ export function ParaAprobar() {
       {error && <div className="aviso error">{error}</div>}
       {piezas === null && <PublicacionEsqueleto />}
       {piezas && piezas.length === 0 && !error && <EstadoVacio titulo="No hay piezas esperando aprobación" texto="Cuando alguien mande una pieza a aprobación desde el chat o desde Diseñar, aparece acá con su vista previa." />}
-      {piezas?.map((p) => <PiezaParaAprobar key={p.id} p={p} modo={modos[p.canal] || "?"} onHecho={hecho} />)}
+      {agruparPorGrupo(piezas ?? []).map((g) => (g.length > 1 ? <GrupoParaAprobar key={g[0].grupo!} piezas={g} modos={modos} onHecho={hecho} /> : <PiezaParaAprobar key={g[0].id} p={g[0]} modo={modos[g[0].canal] || "?"} onHecho={hecho} />))}
     </section>
   );
+}
+
+/** (15/12, Beto) Las piezas a aprobar, de a una, salvo las que son salidas de una misma pieza (resultado.grupo): esas van juntas, en el orden
+ *  en que se mandaron (grupo_n). Una pieza cuyo grupo quedó con una sola salida pendiente se muestra sola. */
+export function agruparPorGrupo(piezas: Publicacion[]): Publicacion[][] {
+  const grupos = new Map<string, Publicacion[]>();
+  const salida: Publicacion[][] = [];
+  for (const p of piezas) {
+    if (!p.grupo) {
+      salida.push([p]);
+      continue;
+    }
+    const g = grupos.get(p.grupo);
+    if (g) g.push(p);
+    else {
+      const nuevo = [p];
+      grupos.set(p.grupo, nuevo);
+      salida.push(nuevo);
+    }
+  }
+  for (const g of salida) if (g.length > 1) g.sort((a, b) => (a.grupo_n ?? 0) - (b.grupo_n ?? 0));
+  return salida;
+}
+
+/** (15/12, Beto) Un grupo de salidas de la misma pieza: las vistas previas en fila, una fecha y hora para todas, y «Aprobar las N» /
+ *  «Rechazar las N» de una vez (POST /aprobacion/grupo/{grupo}/aprobar y /rechazar). */
+function GrupoParaAprobar({ piezas, modos, onHecho }: { piezas: Publicacion[]; modos: Record<string, string>; onHecho: (m: string) => void }) {
+  const p = piezas[0];
+  const [fecha, setFecha] = useState(p.fecha_sugerida || "");
+  const [hora, setHora] = useState(p.hora_sugerida || "09:00");
+  const [nota, setNota] = useState("");
+  const [ocupado, setOcupado] = useState<"aprobar" | "rechazar" | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const n = piezas.length;
+  const canales = Array.from(new Set(piezas.map((x) => x.canal)));
+
+  async function accion(que: "aprobar" | "rechazar") {
+    setOcupado(que);
+    setError(null);
+    try {
+      const r = que === "aprobar" ? await apiPublicar.aprobarGrupo(p.grupo!, fecha, hora) : await apiPublicar.rechazarGrupo(p.grupo!, nota);
+      onHecho(r.mensaje);
+    } catch (e) {
+      setError(e instanceof ErrorApi ? e.message : "No pude conectarme con la API.");
+    } finally {
+      setOcupado(null);
+    }
+  }
+
+  return (
+    <article className="tarjeta aprobar aprobar-grupo" aria-label={`Una pieza en ${n} salidas`}>
+      <div className="aprobar-cabecera">
+        <strong>Una pieza, {n} salidas</strong>
+        <span className="suave">
+          · {piezas.map((x) => x.grupo_salida || etiquetaCanal(x)).join(" · ")} · propuso <strong>{p.propuesta_por || p.usuario}</strong> · {fechaCreacion(p.creado)}
+        </span>
+      </div>
+      <div className="aprobar-previa">
+        <div className="pub-salidas-fila" data-testid="grupo-salidas">
+          {piezas.map((x) => (
+            <figure key={x.id} className="pub-salida-previa">
+              <figcaption className="chico">
+                <strong>{x.grupo_salida || etiquetaCanal(x)}</strong>
+                {x.formato && x.formato !== "historia" && x.formato !== "cuadrado" ? ` · ${x.formato}` : ""}
+              </figcaption>
+              <VistaPrevia d={{ canal: x.canal, titulo: x.titulo || "", texto: x.texto || "", imagenSrc: x.imagen_url, videoUrl: x.video_url, imagenes: x.imagenes, formato: x.formato, fechaIso: x.fecha_programada, textoImagen: x.texto_imagen }} compacta />
+            </figure>
+          ))}
+        </div>
+      </div>
+      <div className="aprobar-datos">
+        {p.titulo && <h3>{p.titulo}</h3>}
+        <pre className="aprobar-texto">{p.texto}</pre>
+        {p.texto_imagen && <p className="suave chico">Sobre la imagen: «{p.texto_imagen}»</p>}
+        {p.alt && <p className="suave chico">Texto alternativo: «{p.alt}»</p>}
+        <p className="suave chico">
+          Fecha y hora que pidió para las {n}: <strong>{p.fecha_programada ? fechaLegible(p.fecha_programada) : "cuanto antes"}</strong> · {canales.map((c) => `${nombreCanalDe(piezas, c)} hoy en modo ${modos[c] || "?"}`).join(" · ")} · podés cambiarla antes de aprobar.
+        </p>
+        <div className="pub-fecha">
+          <label>
+            Salen el
+            <input type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} />
+          </label>
+          <label>
+            a las
+            <input type="time" value={hora} onChange={(e) => setHora(e.target.value)} step={300} />
+          </label>
+        </div>
+        <label>
+          Nota <span className="suave">(si rechazás, decí por qué; vale para las {n})</span>
+          <input value={nota} onChange={(e) => setNota(e.target.value)} maxLength={300} />
+        </label>
+        {error && <div className="aviso error chico">{error}</div>}
+        <div className="acciones">
+          <button type="button" className="boton primario" onClick={() => accion("aprobar")} disabled={ocupado !== null || !fecha}>
+            <Icono nombre="check" /> {ocupado === "aprobar" ? "Aprobando…" : `Aprobar las ${n} y programar`}
+          </button>
+          <button type="button" className="boton peligro" onClick={() => accion("rechazar")} disabled={ocupado !== null}>
+            <Icono nombre="cruz" /> {ocupado === "rechazar" ? "Rechazando…" : `Rechazar las ${n}`}
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function nombreCanalDe(piezas: Publicacion[], canal: string): string {
+  return piezas.find((x) => x.canal === canal)?.canal_texto || canal;
 }
 
 function PiezaParaAprobar({ p, modo, onHecho }: { p: Publicacion; modo: string; onHecho: (m: string) => void }) {

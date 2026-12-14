@@ -37,6 +37,8 @@ export function cuerpo(p: PiezaForm): PiezaApi {
     vfmt: p.vfmt,
     borrador_id: p.borrador_id,
     plantilla_id: p.plantilla_id, // (14/12) la plantilla de campaña: la API vuelve a aplicar sus valores fijos
+    alt: p.alt.trim() || null, // (15/12, Beto) texto alternativo (vacío = la API lo propone desde la frase y la firma)
+    salidas: p.salidas.length ? p.salidas : null, // (15/12, Beto) las otras salidas de la misma pieza
   };
 }
 
@@ -88,6 +90,9 @@ export const apiPublicar = {
   paraAprobar: () => pedir<ParaAprobar>("/aprobacion/para-aprobar"),
   aprobar: (id: string, fecha: string, hora: string) => pedir<{ ok: boolean; estado: string; mensaje: string }>(`/aprobacion/${id}/aprobar`, { method: "POST", body: JSON.stringify({ fecha, hora }) }),
   rechazar: (id: string, nota: string) => pedir<{ ok: boolean; estado: string; mensaje: string }>(`/aprobacion/${id}/rechazar`, { method: "POST", body: JSON.stringify({ nota }) }),
+  // (15/12, Beto) una pieza mandada a varias salidas: se aprueban o rechazan todas de una vez
+  aprobarGrupo: (grupo: string, fecha: string, hora: string) => pedir<{ ok: boolean; estado: string; n: number; mensaje: string }>(`/aprobacion/grupo/${encodeURIComponent(grupo)}/aprobar`, { method: "POST", body: JSON.stringify({ fecha, hora }) }),
+  rechazarGrupo: (grupo: string, nota: string) => pedir<{ ok: boolean; estado: string; n: number; mensaje: string }>(`/aprobacion/grupo/${encodeURIComponent(grupo)}/rechazar`, { method: "POST", body: JSON.stringify({ nota }) }),
   cola: () => pedir<Publicacion[]>("/aprobacion/cola"),
   cancelar: (id: string) => pedir<{ ok: boolean }>(`/aprobacion/${id}/cancelar`, { method: "POST" }),
   registro: () => pedir<Publicacion[]>("/aprobacion/registro"),

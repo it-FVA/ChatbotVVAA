@@ -53,7 +53,7 @@ def red(monkeypatch):
 # ---------------- modos ----------------
 def test_simulado_y_apagado(red):
     r = publicar.publicar_facebook_historia(_cfg(), IMG, quien="u")
-    assert r["ok"] and r["modo"] == "simulado" and r["pieza"] == {"image_url": IMG, "historia": True, "fecha_programada": None} and "historia" in r["aviso"]
+    assert r["ok"] and r["modo"] == "simulado" and r["pieza"] == {"image_url": IMG, "historia": True, "fecha_programada": None, "alt_text": None} and "historia" in r["aviso"]
     r = publicar.publicar_facebook_historia_video(_cfg(), VID, quien="u")
     assert r["ok"] and r["modo"] == "simulado" and "video" in r["aviso"]
     assert publicar.publicar_facebook_historia(_cfg(facebook="apagado"), IMG)["ok"] is False

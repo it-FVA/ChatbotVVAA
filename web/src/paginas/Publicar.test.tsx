@@ -770,3 +770,123 @@ describe("Diseñar · encuadre, velo y vista previa", () => {
     expect(api.de("POST", "/publicar/enviar")[0].cuerpo).toMatchObject({ encuadre: "abajo derecha", acercamiento: 1, velo_auto: true });
   });
 });
+
+// (15/12, documento de Beto) «Una pieza, todos los formatos de una vez» y el texto alternativo.
+describe("Diseñar · varias salidas de una vez y texto alternativo", () => {
+  const OPC = { ...OPCIONES, encuadres: ["centro", "arriba centro", "abajo centro"], acercamiento_max: 3, formato_por_canal: { facebook: "cuadrado", instagram: "cuadrado" } };
+
+  it("marca Instagram historia y Facebook posteo, ve las tres versiones en fila y manda `salidas` con el encuadre propio de la historia", async () => {
+    const u = userEvent.setup();
+    const compuestas: Record<string, unknown>[] = [];
+    const api = instalarApi({
+      "GET /publicar/opciones": OPC,
+      "GET /banco": [FOTO],
+      "GET /recortes": [RECORTE],
+      "POST /publicar/componer": (c: unknown) => (compuestas.push(c as Record<string, unknown>), new Blob(["jpg"], { type: "image/jpeg" })),
+      "POST /publicar/a-aprobar": {
+        ok: true, id: "p1", estado: "a_aprobar", modo: "aprobacion", imagen_url: "https://wp/c1.jpg", avisos: [], ids: ["p1", "p2", "p3"], grupo: "g1",
+        piezas: [{ id: "p1", canal: "instagram", formato: "cuadrado", etiqueta: "Instagram · Posteo", imagen_url: "https://wp/c1.jpg" }, { id: "p2", canal: "instagram", formato: "historia", etiqueta: "Instagram · Historia", imagen_url: "https://wp/c2.jpg" }, { id: "p3", canal: "facebook", formato: "cuadrado", etiqueta: "Facebook · Posteo", imagen_url: "https://wp/c3.jpg" }],
+        mensaje: "Quedaron pendientes de aprobación las 3 salidas (Instagram · Posteo, Instagram · Historia, Facebook · Posteo), juntas.",
+      },
+    });
+    montar("/publicar?canal=instagram&tipo=posteo");
+    await u.type(await screen.findByLabelText(/Texto de la pieza/), "Hoy agradezco el día.");
+    // las casillas: la principal fija, las otras tres salidas de foto a elegir
+    const grupo = screen.getByRole("group", { name: /Más salidas de esta misma pieza/ });
+    expect(within(grupo).getByRole("checkbox", { name: /Instagram · Posteo/ })).toBeDisabled();
+    await u.click(within(grupo).getByRole("checkbox", { name: /Instagram · Historia/ }));
+    await u.click(within(grupo).getByRole("checkbox", { name: /Facebook · Posteo/ }));
+    expect(within(grupo).getByRole("checkbox", { name: /Facebook · Historia/ })).not.toBeChecked();
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    // el resumen del paso 1 cuenta las salidas
+    expect(screen.getByText(/3 salidas/)).toBeInTheDocument();
+    await elegirFoto(u);
+    await u.type(await screen.findByLabelText(/Texto sobre la imagen/), "La gratitud");
+    // la vista previa muestra las tres versiones en fila, cada una con su etiqueta, y compone la historia en 1080×1920
+    const fila = await screen.findByTestId("previas-salidas");
+    expect(within(fila).getAllByRole("figure")).toHaveLength(3);
+    expect(within(fila).getByText("Instagram · Historia")).toBeInTheDocument();
+    expect(within(fila).getByText("Facebook · Posteo")).toBeInTheDocument();
+    await waitFor(() => expect(compuestas.some((c) => c.formato === "historia")).toBe(true), { timeout: 3000 });
+    // el encuadre por salida: la historia con más aire arriba
+    await u.selectOptions(screen.getByLabelText("Encuadre de Instagram · Historia"), "arriba centro");
+    await waitFor(() => expect(compuestas.some((c) => c.formato === "historia" && c.encuadre === "arriba centro")).toBe(true), { timeout: 3000 });
+    // al enviar viajan las salidas extra (la principal es la pieza misma) y el alt propuesto
+    await u.click(screen.getByRole("button", { name: /Siguiente: cuándo y enviar/ }));
+    await u.click(await screen.findByRole("button", { name: /Enviar a aprobación/ }));
+    await waitFor(() => expect(api.de("POST", "/publicar/a-aprobar")).toHaveLength(1));
+    const cuerpo = api.de("POST", "/publicar/a-aprobar")[0].cuerpo as Record<string, unknown>;
+    expect(cuerpo).toMatchObject({ canal: "instagram", formato: "cuadrado", alt: "Frase de Vivir Agradecidos: “La gratitud”" });
+    expect(cuerpo.salidas).toEqual([
+      { canal: "instagram", formato: "historia", encuadre: "arriba centro", acercamiento: null },
+      { canal: "facebook", formato: null, encuadre: null, acercamiento: null },
+    ]);
+    // el panel de resultado muestra las tres salidas en fila
+    expect(await screen.findByText(/Quedaron pendientes de aprobación las 3 salidas/)).toBeInTheDocument();
+    expect(within(screen.getByTestId("resultado-salidas")).getAllByRole("figure")).toHaveLength(3);
+  });
+
+  it("el texto alternativo se propone solo desde la frase y la firma, se puede escribir a mano y volver a proponer", async () => {
+    const u = userEvent.setup();
+    const api = instalarApi({
+      "GET /publicar/opciones": OPC,
+      "GET /banco": [{ ...FOTO, titulo: "un amanecer en las sierras" }],
+      "GET /recortes": [RECORTE],
+      "POST /publicar/componer": () => new Blob(["jpg"], { type: "image/jpeg" }),
+      "POST /publicar/a-aprobar": { ok: true, id: "p1", estado: "a_aprobar", modo: "aprobacion", imagen_url: null, avisos: [], mensaje: "Quedó pendiente." },
+    });
+    montar("/publicar?canal=facebook");
+    await u.type(await screen.findByLabelText(/Texto de la pieza/), "Hoy agradezco el día.");
+    const alt = screen.getByLabelText(/Texto alternativo de la foto/);
+    expect(alt).toHaveValue("");
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    await u.click(await screen.findByRole("button", { name: /^Foto/ }));
+    await u.click(await screen.findByRole("radio", { name: /amanecer en las sierras/ }));
+    await u.type(await screen.findByLabelText(/Texto sobre la imagen/), "Gracias");
+    // vuelve al paso 1: el alt ya está propuesto con la frase, la firma y la descripción de la foto del banco
+    await u.click(screen.getByRole("button", { name: /Qué se publica/ }));
+    expect(await screen.findByLabelText(/Texto alternativo de la foto/)).toHaveValue("Frase de Vivir Agradecidos: “Gracias” sobre un amanecer en las sierras");
+    // lo escribe a mano: queda lo escrito aunque cambie la frase; «Proponer de nuevo» vuelve al automático
+    await u.clear(screen.getByLabelText(/Texto alternativo de la foto/));
+    await u.type(screen.getByLabelText(/Texto alternativo de la foto/), "Una foto mía");
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    await u.type(await screen.findByLabelText(/Texto sobre la imagen/), " y paz");
+    await u.click(screen.getByRole("button", { name: /Qué se publica/ }));
+    expect(await screen.findByLabelText(/Texto alternativo de la foto/)).toHaveValue("Una foto mía");
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    await u.click(await screen.findByRole("button", { name: /Siguiente: cuándo y enviar/ }));
+    await u.click(await screen.findByRole("button", { name: /Enviar a aprobación/ }));
+    await waitFor(() => expect(api.de("POST", "/publicar/a-aprobar")).toHaveLength(1));
+    expect(api.de("POST", "/publicar/a-aprobar")[0].cuerpo).toMatchObject({ alt: "Una foto mía", salidas: null });
+    await u.click(screen.getByRole("button", { name: /Volver al formulario/ }));
+    await u.click(await screen.findByRole("button", { name: /Qué se publica/ }));
+    await u.click(await screen.findByRole("button", { name: /Proponer de nuevo/ }));
+    expect(screen.getByLabelText(/Texto alternativo de la foto/)).toHaveValue("Frase de Vivir Agradecidos: “Gracias y paz” sobre un amanecer en las sierras");
+  });
+
+  it("un reel no ofrece más salidas ni texto alternativo, y un borrador con salidas las retoma", async () => {
+    instalarApi({ "GET /publicar/opciones": OPC, "GET /banco": [FOTO], "GET /recortes": [RECORTE] });
+    montar("/publicar?canal=instagram&tipo=reel");
+    expect(await screen.findByLabelText(/Texto de la pieza/)).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: /Más salidas/ })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Texto alternativo/)).not.toBeInTheDocument();
+    cleanup();
+    instalarApi({
+      "GET /publicar/opciones": OPC,
+      "GET /banco": [FOTO],
+      "GET /publicaciones/b1": {
+        id: "b1", usuario: "ana", canal: "facebook", estado: "borrador", titulo: "", texto: "Texto", propia: true, retomable: true,
+        pieza: { canal: "facebook", texto: "Texto", imagen_url: FOTO.url, formato: "cuadrado", alt: "Alt guardado", borrador_id: "b1", salidas: [{ canal: "instagram", formato: "historia", encuadre: null, acercamiento: 1.5 }, { canal: "facebook", formato: null }] },
+      },
+    });
+    montar("/publicar?borrador=b1");
+    // un borrador abre en el paso 2: se vuelve al 1 para ver las casillas y el alt
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole("button", { name: /Qué se publica/ }));
+    const grupo = await screen.findByRole("group", { name: /Más salidas de esta misma pieza/ });
+    expect(within(grupo).getByRole("checkbox", { name: /Instagram · Historia/ })).toBeChecked();
+    expect(within(grupo).getByRole("checkbox", { name: /Instagram · Posteo/ })).not.toBeChecked();
+    expect(within(grupo).getByRole("checkbox", { name: /Facebook · Posteo/ })).toBeDisabled(); // la principal
+    expect(screen.getByLabelText(/Texto alternativo de la foto/)).toHaveValue("Alt guardado");
+  });
+});

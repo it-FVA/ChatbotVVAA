@@ -1326,6 +1326,17 @@
       ],
       "title": "Alineacion"
      },
+     "alt": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alt"
+     },
      "borrador_id": {
       "anyOf": [
        {
@@ -1527,6 +1538,20 @@
        }
       ],
       "title": "Posicion Logo"
+     },
+     "salidas": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Salida"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Salidas"
      },
      "subtitulo": {
       "anyOf": [
@@ -2682,6 +2707,17 @@
       ],
       "title": "Alineacion"
      },
+     "alt": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alt"
+     },
      "borrador_id": {
       "anyOf": [
        {
@@ -2878,6 +2914,20 @@
        }
       ],
       "title": "Posicion Logo"
+     },
+     "salidas": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Salida"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Salidas"
      },
      "subtitulo": {
       "anyOf": [
@@ -3013,6 +3063,17 @@
       ],
       "title": "Alineacion"
      },
+     "alt": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alt"
+     },
      "borrador_id": {
       "anyOf": [
        {
@@ -3209,6 +3270,20 @@
        }
       ],
       "title": "Posicion Logo"
+     },
+     "salidas": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Salida"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Salidas"
      },
      "subtitulo": {
       "anyOf": [
@@ -4530,6 +4605,53 @@
      "modelo"
     ],
     "title": "ResumenOut",
+    "type": "object"
+   },
+   "Salida": {
+    "description": "(15/12, documento de Beto: «una pieza, todos los formatos de una vez») Una salida más de la misma pieza, además de la principal\n(el canal y formato de la pieza): canal (instagram | facebook), formato (cuadrado | vertical | retrato | historia; None = el del\ncanal) y, si se quiere, un encuadre y acercamiento propios (None = los de la pieza; la historia necesita más aire arriba).",
+    "properties": {
+     "acercamiento": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acercamiento"
+     },
+     "canal": {
+      "title": "Canal",
+      "type": "string"
+     },
+     "encuadre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encuadre"
+     },
+     "formato": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Formato"
+     }
+    },
+    "required": [
+     "canal"
+    ],
+    "title": "Salida",
     "type": "object"
    },
    "SerieResp": {
@@ -6444,6 +6566,108 @@
      }
     },
     "summary": "Cola",
+    "tags": [
+     "publicar"
+    ]
+   }
+  },
+  "/aprobacion/grupo/{grupo}/aprobar": {
+   "post": {
+    "description": "(15/12, documento de Beto) = «Aprobar las N»: una pieza mandada a varias salidas de una vez se aprueba de una vez, todas con la\nmisma fecha y hora. Devuelve lo de cada una (`piezas`) y cuántas quedaron programadas.",
+    "operationId": "aprobar_grupo_aprobacion_grupo__grupo__aprobar_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "grupo",
+      "required": true,
+      "schema": {
+       "title": "Grupo",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Aprobar"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Aprobar Grupo",
+    "tags": [
+     "publicar"
+    ]
+   }
+  },
+  "/aprobacion/grupo/{grupo}/rechazar": {
+   "post": {
+    "description": "(15/12) = «Rechazar las N» con una sola nota para todas las salidas del grupo.",
+    "operationId": "rechazar_grupo_aprobacion_grupo__grupo__rechazar_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "grupo",
+      "required": true,
+      "schema": {
+       "title": "Grupo",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Rechazar"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Rechazar Grupo",
     "tags": [
      "publicar"
     ]
@@ -10217,7 +10441,7 @@
   },
   "/publicar/a-aprobar": {
    "post": {
-    "description": "= «📨 Enviar a aprobación» sube la imagen compuesta a WordPress (si hay frase o\nlogo y WordPress está en borrador/real) y deja la pieza 'a_aprobar' con texto_imagen, formato y video_url para la cola.",
+    "description": "= «📨 Enviar a aprobación» sube la imagen compuesta a WordPress (si hay frase o\nlogo y WordPress está en borrador/real) y deja la pieza 'a_aprobar' con texto_imagen, formato y video_url para la cola.\n(15/12, documento de Beto) Con `salidas` (otras salidas de la misma foto: Instagram historia, Facebook posteo…) deja UNA pieza por\nsalida, cada una compuesta con su formato y encuadre, todas con la misma fecha y hora y enlazadas por resultado.grupo (Aprobación las\nmuestra juntas y las aprueba de una vez). La respuesta es la de la principal más `ids`, `grupo` y `piezas` (una por salida).",
     "operationId": "enviar_a_aprobacion_publicar_a_aprobar_post",
     "requestBody": {
      "content": {
@@ -10337,7 +10561,7 @@
   },
   "/publicar/enviar": {
    "post": {
-    "description": "= «Enviar a <canal>» (modo real, 403 siempre: nadie publica directo desde el 5/11) y «👁 Ver simulado» (modo simulado: arma la pieza tal cual\nsaldría y la muestra; no manda nada y queda como 'prueba' en el registro). Sube la imagen compuesta\na WordPress, encola si hay fecha y el canal no programa solo, o llama al conector. Devuelve el resultado del conector.",
+    "description": "= «Enviar a <canal>» (modo real, 403 siempre: nadie publica directo desde el 5/11) y «👁 Ver simulado» (modo simulado: arma la pieza tal cual\nsaldría y la muestra; no manda nada y queda como 'prueba' en el registro). Sube la imagen compuesta\na WordPress, encola si hay fecha y el canal no programa solo, o llama al conector. Devuelve el resultado del conector.\n(15/12) Con `salidas` arma cada salida por separado (una prueba por salida en el registro) y devuelve la de la principal más\n`salidas_resultado`, una por salida, con su imagen y su aviso.",
     "operationId": "enviar_publicar_enviar_post",
     "requestBody": {
      "content": {

@@ -576,6 +576,28 @@ def publicar_frase_home(cfg, texto, autor, fecha=None, quien=""):
                       "future": f"PROGRAMADA para {fecha}: WordPress la pone en la home sola ese día."}.get(r.get("status"), "PUBLICADA: ya está en la home.")}
 
 
+# (15/12, documento de Beto) Texto alternativo: Instagram lo acepta hasta 1000 caracteres (alt_text del contenedor de imagen);
+# Facebook no dice tope (alt_text_custom de la foto). Se corta en 1000 para los dos.
+ALT_MAX = 1000
+
+
+def alt_de(texto_imagen, autor=None, foto=None):
+    """(15/12, documento de Beto) El texto alternativo propuesto, sin IA: «Frase de {autor}: “{frase}” sobre {foto}», con lo que haya.
+    `autor` puede venir como firma («— Br. David»): se le saca la raya. Sin frase: «Foto: {foto}» si el banco describe la foto, o None.
+    Verificado contra la Graph API v27 (14/12): Instagram lo acepta en POST /{ig-user-id}/media solo para imagen sola y para cada foto
+    del carrusel (is_carousel_item), hasta 1000 caracteres, NO en historias ni reels; Facebook lo acepta como alt_text_custom en
+    POST /{page-id}/photos (posteo, cada foto del carrusel y la foto de la historia), sin tope documentado."""
+    texto = " ".join((texto_imagen or "").split())
+    autor = " ".join((autor or "").split()).lstrip("—–- ").strip()
+    foto = " ".join((foto or "").split())
+    if not texto:
+        return (f"Foto: {foto}"[:ALT_MAX]) if foto else None
+    base = f"Frase de {autor}: “{texto}”" if autor else f"Frase: “{texto}”"
+    if foto:
+        base += f" sobre {foto}"
+    return base[:ALT_MAX]
+
+
 def mensaje_whatsapp(texto, autor, link=None):
     """El mensaje del grupo: la frase entre comillas, el autor y el sitio. Sin hashtags (en WhatsApp no sirven)."""
     t = (texto or "").strip()
@@ -613,7 +635,7 @@ def publicar_whatsapp(cfg, imagen_url, texto, quien="", grupo=None):
 
 # ----------------------------------------------------------------------------- Instagram
 
-def publicar_instagram(cfg, imagen_url, texto, quien="", historia=False):
+def publicar_instagram(cfg, imagen_url, texto, quien="", historia=False, alt_text=None):
     """
     Publica una imagen con texto. Según el modo:
       apagado  -> no hace nada
@@ -622,9 +644,14 @@ def publicar_instagram(cfg, imagen_url, texto, quien="", historia=False):
     historia=True (5/10): la publica como HISTORIA (media_type=STORIES, 24 h, sin caption: Instagram
     no acepta texto en historias por API; la frase va dentro de la imagen, formato 1080x1920).
     Instagram no tiene borradores. Devuelve {"ok", "modo", "id", "permalink", "aviso", "pieza"}.
+    (15/12) `alt_text`: el texto alternativo de la imagen (accesibilidad), va en el contenedor del posteo (Graph API v27, hasta 1000
+    caracteres); en una historia Instagram no lo acepta y no se manda (queda None en la pieza).
     """
     modo = cfg.modo_ig
-    pieza = {"image_url": imagen_url, "caption": "" if historia else texto, "historia": bool(historia)}
+    alt_text = (alt_text or "")[:ALT_MAX] or None
+    if historia:
+        alt_text = None
+    pieza = {"image_url": imagen_url, "caption": "" if historia else texto, "historia": bool(historia), "alt_text": alt_text}
     base = {"canal": "instagram", "accion": "historia" if historia else "imagen", "modo": modo, "quien": quien, "pieza": pieza}
     if modo == "apagado":
         _registrar({**base, "resultado": "no se hizo nada (apagado)"})
@@ -651,6 +678,8 @@ def publicar_instagram(cfg, imagen_url, texto, quien="", historia=False):
         return _http(url, "POST", {"Content-Type": "application/x-www-form-urlencoded"}, data)
 
     params_media = {"image_url": imagen_url, "media_type": "STORIES"} if historia else {"image_url": imagen_url, "caption": texto}
+    if alt_text:
+        params_media["alt_text"] = alt_text
     r, err = call(f"{cfg.ig_id}/media", params_media)
     if not r:
         _registrar({**base, "resultado": "error contenedor", "error": err})
@@ -675,7 +704,7 @@ def publicar_instagram(cfg, imagen_url, texto, quien="", historia=False):
             "aviso": "PUBLICADA como historia en Instagram (dura 24 h)." if historia else "PUBLICADO en Instagram."}
 
 
-def publicar_instagram_carrusel(cfg, imagenes, texto, quien=""):
+def publicar_instagram_carrusel(cfg, imagenes, texto, quien="", alt_text=None):
     """(5/11, Franco) Carrusel de Instagram: un posteo con varias fotos. Mismos modos que publicar_instagram.
     Lo que pide la Graph API para carruseles (en esta versión, solo imágenes):
       - de 2 a 10 elementos; todos con URL pública https (jpg; Instagram recorta al formato de la primera);
@@ -683,10 +712,13 @@ def publicar_instagram_carrusel(cfg, imagenes, texto, quien=""):
       - el contenedor del carrusel: POST /{ig_id}/media con media_type=CAROUSEL, children (ids separados por coma) y el caption;
       - se publica con POST /{ig_id}/media_publish (creation_id = el contenedor del carrusel).
     Si algún hijo falla no se publica nada. (18/11, Franco) Las fotos ya vienen compuestas (frase, firma y logo) desde la API
-    (publicar_rutas._compuestas_carrusel sube cada una a WordPress al mandar a aprobación): acá van como están."""
+    (publicar_rutas._compuestas_carrusel sube cada una a WordPress al mandar a aprobación): acá van como están.
+    (15/12) `alt_text`: un texto alternativo para todas las fotos (str) o uno por foto (lista alineada a `imagenes`; None = esa foto sin
+    alt): va en cada contenedor hijo (is_carousel_item), no en el contenedor del carrusel, que no lo acepta."""
     modo = cfg.modo_ig
     imagenes = [str(u).strip() for u in (imagenes or []) if str(u or "").strip()]
-    pieza = {"imagenes": imagenes, "caption": texto}
+    alts = _alts_por_foto(alt_text, len(imagenes))
+    pieza = {"imagenes": imagenes, "caption": texto, "alt_text": alts}
     base = {"canal": "instagram", "accion": "carrusel", "modo": modo, "quien": quien, "pieza": pieza}
     if modo == "apagado":
         _registrar({**base, "resultado": "no se hizo nada (apagado)"})
@@ -725,7 +757,10 @@ def publicar_instagram_carrusel(cfg, imagenes, texto, quien=""):
 
     hijos = []
     for i, u in enumerate(imagenes, 1):
-        r, err = call(f"{cfg.ig_id}/media", {"image_url": u, "is_carousel_item": "true"})
+        hijo = {"image_url": u, "is_carousel_item": "true"}
+        if alts[i - 1]:
+            hijo["alt_text"] = alts[i - 1]
+        r, err = call(f"{cfg.ig_id}/media", hijo)
         if not r or not r.get("id"):
             _registrar({**base, "resultado": "error foto", "foto": i, "error": err})
             return {"ok": False, "modo": modo, "pieza": pieza,
@@ -756,9 +791,18 @@ def publicar_instagram_carrusel(cfg, imagenes, texto, quien=""):
     return {"ok": True, "modo": modo, "id": r["id"], "permalink": permalink, "pieza": pieza, "aviso": "PUBLICADO el carrusel en Instagram."}
 
 
+def _alts_por_foto(alt_text, n):
+    """(15/12) El alt de un carrusel como lista de n: un texto para todas, una lista (se completa con None) o nada."""
+    if isinstance(alt_text, (list, tuple)):
+        lista = [((a or "")[:ALT_MAX] or None) if isinstance(a, str) else None for a in alt_text]
+        return (lista + [None] * n)[:n]
+    alt = ((alt_text or "")[:ALT_MAX] or None) if isinstance(alt_text, str) else None
+    return [alt] * n
+
+
 # ----------------------------------------------------------------------------- Facebook (posteos, carruseles y, desde el 14/12, historias)
 
-def publicar_facebook(cfg, imagen_url, texto, quien="", fecha=None):
+def publicar_facebook(cfg, imagen_url, texto, quien="", fecha=None, alt_text=None):
     """
     Publica en la página de Facebook de la Fundación (Graph API). Según el modo:
       apagado  -> no hace nada
@@ -767,9 +811,12 @@ def publicar_facebook(cfg, imagen_url, texto, quien="", fecha=None):
                   Con `fecha` futura (ISO): publicación PROGRAMADA por Facebook (published=false +
                   scheduled_publish_time), entre 10 minutos y 30 días. LO VEN LOS SEGUIDORES al publicarse.
     Requiere META_FB_PAGE_ID y META_FB_PAGE_TOKEN (token de página, permisos pages_manage_posts).
+    (15/12) `alt_text`: el texto alternativo de la foto, va como alt_text_custom en POST /{page}/photos (Graph API v27); sin foto no hay
+    dónde ponerlo.
     """
     modo = cfg.modo_fb
-    pieza = {"image_url": imagen_url, "message": texto, "fecha_programada": fecha}
+    alt_text = ((alt_text or "")[:ALT_MAX] or None) if imagen_url else None
+    pieza = {"image_url": imagen_url, "message": texto, "fecha_programada": fecha, "alt_text": alt_text}
     base = {"canal": "facebook", "accion": "post", "modo": modo, "quien": quien, "pieza": pieza}
     if modo == "apagado":
         _registrar({**base, "resultado": "no se hizo nada (apagado)"})
@@ -797,6 +844,8 @@ def publicar_facebook(cfg, imagen_url, texto, quien="", fecha=None):
         if not imagen_url.startswith("https://"):
             return {"ok": False, "modo": modo, "aviso": "Facebook necesita una URL pública https de la imagen.", "pieza": pieza}
         params.update({"url": imagen_url, "caption": texto})
+        if alt_text:
+            params["alt_text_custom"] = alt_text
         path = f"{cfg.fb_page_id}/photos"
     else:
         params.update({"message": texto})
@@ -813,17 +862,19 @@ def publicar_facebook(cfg, imagen_url, texto, quien="", fecha=None):
             "aviso": (f"PROGRAMADO en Facebook para {fecha}." if fecha else "PUBLICADO en Facebook.")}
 
 
-def publicar_facebook_fotos(cfg, imagenes, texto, quien="", fecha=None):
+def publicar_facebook_fotos(cfg, imagenes, texto, quien="", fecha=None, alt_text=None):
     """(5/11, Franco) Carrusel de fotos en la página de Facebook: un posteo con varias fotos. Mismos modos que publicar_facebook.
     Graph API, en real:
       1) por cada foto POST /{page}/photos con `url` y published=false (la foto queda subida pero sin salir) → un id por foto;
       2) POST /{page}/feed con `message` y attached_media[0..n] = {"media_fbid": id}, un parámetro por foto.
     Con `fecha` futura el feed lleva published=false y scheduled_publish_time (10 min a 30 días), como publicar_facebook.
     Si alguna foto falla no se arma el posteo (las ya subidas quedan sin publicar en la página, no las ve nadie).
-    (18/11, Franco) Las fotos ya vienen compuestas desde la API (frase, firma y logo por foto), como en Instagram."""
+    (18/11, Franco) Las fotos ya vienen compuestas desde la API (frase, firma y logo por foto), como en Instagram.
+    (15/12) `alt_text`: uno para todas o uno por foto (lista); va como alt_text_custom en cada POST /{page}/photos."""
     modo = cfg.modo_fb
     imagenes = [str(u).strip() for u in (imagenes or []) if str(u or "").strip()]
-    pieza = {"imagenes": imagenes, "message": texto, "fecha_programada": fecha}
+    alts = _alts_por_foto(alt_text, len(imagenes))
+    pieza = {"imagenes": imagenes, "message": texto, "fecha_programada": fecha, "alt_text": alts}
     base = {"canal": "facebook", "accion": "carrusel", "modo": modo, "quien": quien, "pieza": pieza}
     if modo == "apagado":
         _registrar({**base, "resultado": "no se hizo nada (apagado)"})
@@ -851,7 +902,10 @@ def publicar_facebook_fotos(cfg, imagenes, texto, quien="", fecha=None):
     cab = {"Content-Type": "application/x-www-form-urlencoded"}
     ids = []
     for i, u in enumerate(imagenes, 1):
-        data = urllib.parse.urlencode({"access_token": cfg.fb_token, "url": u, "published": "false"}).encode()
+        foto = {"access_token": cfg.fb_token, "url": u, "published": "false"}
+        if alts[i - 1]:
+            foto["alt_text_custom"] = alts[i - 1]
+        data = urllib.parse.urlencode(foto).encode()
         r, err = _http(f"{FB_HOST}/{cfg.fb_page_id}/photos", "POST", cab, data)
         if not r or not r.get("id"):
             _registrar({**base, "resultado": "error foto", "foto": i, "error": err})
@@ -917,7 +971,7 @@ def _fb_historia_preambulo(cfg, pieza, base, que, url):
     return None
 
 
-def publicar_facebook_historia(cfg, imagen_url, quien="", fecha=None):
+def publicar_facebook_historia(cfg, imagen_url, quien="", fecha=None, alt_text=None):
     """(14/12, weekly: Frase y Práctica del día) HISTORIA de foto en la página de Facebook (Page Stories API; dura 24 h; sin texto: la API
     no acepta caption en historias, la frase va dentro de la imagen, formato 1080×1920). Mismos modos que publicar_facebook.
     En real, dos llamadas (docs/analisis/facebook-historias-api-2026-12.md):
@@ -925,14 +979,19 @@ def publicar_facebook_historia(cfg, imagen_url, quien="", fecha=None):
       2) POST /{page}/photo_stories con photo_id → {"success": true, "post_id"}: ese post_id es el id de la historia, el que lee
          metricas_meta.insights_historia_facebook (las métricas duran meses, no 24 h como en Instagram).
     Facebook NO programa historias (no hay scheduled_publish_time): con `fecha` futura devuelve error; la cola la publica a su hora.
-    Permisos: pages_manage_posts + pages_read_engagement (+ pages_show_list), los mismos del token de página de los posteos."""
+    Permisos: pages_manage_posts + pages_read_engagement (+ pages_show_list), los mismos del token de página de los posteos.
+    (15/12) `alt_text`: la foto de la historia se sube por el mismo POST /{page}/photos, que acepta alt_text_custom: va ahí."""
     modo = cfg.modo_fb
-    pieza = {"image_url": imagen_url, "historia": True, "fecha_programada": fecha}
+    alt_text = (alt_text or "")[:ALT_MAX] or None
+    pieza = {"image_url": imagen_url, "historia": True, "fecha_programada": fecha, "alt_text": alt_text}
     base = {"canal": "facebook", "accion": "historia", "modo": modo, "quien": quien, "pieza": pieza}
     corte = _fb_historia_preambulo(cfg, pieza, base, "", imagen_url)
     if corte:
         return corte
-    r, err = _fb_form(cfg, f"{cfg.fb_page_id}/photos", {"url": imagen_url, "published": "false"})
+    foto = {"url": imagen_url, "published": "false"}
+    if alt_text:
+        foto["alt_text_custom"] = alt_text
+    r, err = _fb_form(cfg, f"{cfg.fb_page_id}/photos", foto)
     if not r or not r.get("id"):
         _registrar({**base, "resultado": "error foto", "error": err})
         return {"ok": False, "modo": modo, "aviso": "Facebook no aceptó la foto de la historia: " + _sin_token(err, cfg), "pieza": pieza}

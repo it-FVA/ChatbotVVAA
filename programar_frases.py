@@ -43,6 +43,7 @@ CANALES_DEFECTO = ["instagram"]
 # satura) y el mail por Perfit (frase_mail.py: custom trigger, 200 por hora, arranca a la hora frase_mail_inicio: de madrugada ese día si es antes que frase_hora, si no la tarde anterior).
 # (3/11) las salidas de la frase salen del registro único canales.SALIDAS_FRASE (historia = Instagram con formato historia)
 import canales as _canales
+from publicar import alt_de as _alt_de     # (15/12) el texto alternativo propuesto (el `publicar` de los parámetros puede ser un doble de prueba)
 CANALES_POSIBLES = {k: s["nombre"] for k, s in _canales.SALIDAS_FRASE.items()}
 # (2/11, reunión) «whatsapp»: prototipo. La pieza lleva la imagen compuesta y el mensaje (publicar.mensaje_whatsapp); la cola la
 # «manda» con publicar.publicar_whatsapp, que hoy solo simula (no hay endpoint para la cuenta común de la fundación).
@@ -199,7 +200,8 @@ def encolar_practica(frase, fecha, cfg, db, publicar, piezas_historia, quien=USU
         canal_cola, _f = _canales.canal_de_salida(salida)
         cuando = un_minuto_despues(p["fecha_programada"]) if p.get("fecha_programada") else None
         extra = {"frase_id": frase["id"], "texto_imagen": texto, "autor": frase.get("autor"), "formato": "historia", "practica": True,
-                 "pieza_frase": pid_frase, "frase_del_dia": fecha.isoformat()}
+                 "pieza_frase": pid_frase, "frase_del_dia": fecha.isoformat(),
+                 "alt": _alt_de(f"Práctica del día: {texto}")}     # (15/12) texto alternativo (Facebook lo acepta en la historia)
         if aviso:
             extra["aviso_imagen"] = aviso
         pid = db.encolar_publicacion(quien, canal_cola, modos.get(canal_cola, ""),
@@ -285,7 +287,8 @@ def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, can
     piezas = {}
     for canal in canales:
         extra = {"frase_id": frase["id"], "texto_imagen": frase.get("texto"), "autor": frase.get("autor"), "formato": "cuadrado",
-                 "foto_fondo": foto, "foto_de": de_donde, "frase_del_dia": fecha.isoformat()}
+                 "foto_fondo": foto, "foto_de": de_donde, "frase_del_dia": fecha.isoformat(),
+                 "alt": _alt_de(frase.get("texto"), frase.get("autor"))}     # (15/12) texto alternativo: frase y autor
         if aviso_img:
             extra["aviso_imagen"] = aviso_img
         if aviso_velo:

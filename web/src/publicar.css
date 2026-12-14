@@ -992,3 +992,71 @@
   max-height: 78vh;
   display: block;
 }
+
+/* (15/12, Beto) varias salidas de una misma pieza: las casillas del paso 1, el encuadre por salida y las versiones en fila */
+.pub-salidas {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 10px 14px 12px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pub-salidas legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+.pub-salidas .casilla.chica {
+  margin: 0;
+}
+.pub-salidas .casilla.apagado {
+  opacity: 0.55;
+}
+.pub-salida-principal {
+  color: var(--verde-oscuro);
+}
+.pub-salidas-encuadre {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--borde);
+}
+.pub-salidas-encuadre input[type="number"] {
+  width: 90px;
+}
+.pub-alt textarea {
+  width: 100%;
+  resize: vertical;
+}
+.pub-salidas-fila {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  align-items: flex-start;
+}
+.pub-salida-previa {
+  margin: 0;
+  flex: 0 0 auto;
+  width: min(260px, 70vw);
+}
+.pub-salida-previa figcaption {
+  margin-bottom: 4px;
+}
+.pub-salida-previa .previa.compacta {
+  width: 100%;
+}
+/* (15/12) un grupo de salidas en Aprobación: las vistas previas en fila y una sola decisión */
+.aprobar-grupo .aprobar-previa {
+  width: 100%;
+}
+.pub-chip-grupo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+  font-size: 0.8rem;
+}

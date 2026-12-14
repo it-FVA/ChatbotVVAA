@@ -16,8 +16,8 @@ import { apiPublicar } from "../apiPublicar";
 import { apiPlantillas } from "../apiPlantillas";
 import type { Plantilla } from "../tiposPlantillas";
 import type { FotoBanco, Pieza } from "../tiposChat";
-import { NOMBRE_TIPO_INSTAGRAM, tipoFacebook, tipoInstagram, tipoInstagramValido, type FotoDiseno, type OpcionesPublicar, type PiezaForm, type RespuestaAprobacion, type RespuestaEnvio, type TipoInstagram } from "../tiposPublicar";
-import { aviso as textoAviso, conHashtags, conPlantilla, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio } from "../util/publicar";
+import { claveSalida, etiquetaSalida, NOMBRE_TIPO_INSTAGRAM, SALIDAS_FOTO, tipoFacebook, tipoInstagram, tipoInstagramValido, type FotoDiseno, type OpcionesPublicar, type PiezaForm, type RespuestaAprobacion, type RespuestaEnvio, type SalidaForm, type TipoInstagram } from "../tiposPublicar";
+import { altPropuesto, aviso as textoAviso, conHashtags, conPlantilla, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio, salidasLimpias } from "../util/publicar";
 import VistaPrevia, { type DatosPrevia } from "../componentes/VistaPrevia";
 import Encuadre from "../componentes/Encuadre";
 import Modal from "../componentes/Modal";
@@ -267,6 +267,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const [ampliada, setAmpliada] = useState(false);
   const [descargando, setDescargando] = useState<1 | 2 | null>(null);
   const [enviando, setEnviando] = useState<"aprobar" | "simulado" | "borrador" | null>(null);
+  // (15/12, Beto) el texto alternativo: se propone solo desde la frase, la firma y la descripción de la foto del banco hasta que la persona lo
+  // escribe a mano (entonces queda lo escrito; «Proponer de nuevo» vuelve al automático)
+  const [altManual, setAltManual] = useState(!!inicial.alt.trim());
   const [error, setError] = useState<string | null>(avisoInicial);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   // (5/11, Franco) paso 2 con dos caminos: si la pieza ya trae video, imagen o una búsqueda del bot, abre directo en el que corresponde
@@ -320,6 +323,18 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const conFrase = !!f.texto_imagen.trim();
   const conLogo = f.logo !== "Sin logo";
   const seCompone = esRed && !conVideo && !enVarias && !!f.imagen_url && (conFrase || conLogo) && f.usar_compuesta;
+  // (15/12, Beto) «una pieza, todos los formatos de una vez»: una pieza de UNA foto en Instagram o Facebook puede salir también por las
+  // otras salidas de foto (posteo o historia de cada red). La principal es el canal y formato de la pieza; las extra viajan en `salidas`
+  // y la API deja una fila por salida, agrupadas. Un video o un carrusel salen por un solo canal.
+  const principal = { canal, formato: esHistoria ? "historia" : f.formato };
+  const permiteSalidas = esRed && !conVideo && !enVarias && tipoRed !== "reel";
+  const salidasPosibles = permiteSalidas ? SALIDAS_FOTO.filter((x) => op.canales[x.canal] && x.clave !== claveSalida(principal)) : [];
+  const salidasExtra: SalidaForm[] = permiteSalidas ? salidasLimpias(f.salidas, principal) : [];
+  const toggleSalida = (x: { canal: string; formato: string | null }, marcada: boolean) =>
+    setF((y) => ({ ...y, salidas: marcada ? [...y.salidas.filter((s) => claveSalida(s) !== claveSalida(x)), { canal: x.canal, formato: x.formato, encuadre: null, acercamiento: null }] : y.salidas.filter((s) => claveSalida(s) !== claveSalida(x)) }));
+  const setSalida = (x: SalidaForm, cambios: Partial<SalidaForm>) => setF((y) => ({ ...y, salidas: y.salidas.map((s) => (claveSalida(s) === claveSalida(x) ? { ...s, ...cambios } : s)) }));
+  // el formato con que se compone cada salida extra: el suyo (historia), o el del posteo principal, o el que sugiere el canal
+  const formatoSalida = (s: SalidaForm) => s.formato ?? (principal.formato !== "historia" ? principal.formato : op.formato_por_canal[s.canal] ?? "cuadrado");
   // (18/11, Franco) carrusel con composición: la misma frase, firma y logo para todas las fotos, y por foto se puede cambiar la frase,
   // sacarla (queda el logo) o dejar la foto tal cual. Cada foto se compone en la API (POST /publicar/componer), de a una.
   const disenoDe = (url: string): FotoDiseno => f.imagenes_diseno?.find((d) => d.url === url) ?? { url, texto: null, compuesta: true, firma: null, logo: null, subtitulo: null };
@@ -453,6 +468,18 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
 
   // (15/12) lo que viaja a POST /publicar/componer para la foto única (la vista previa y la descarga usan lo mismo)
   const datosComposicion = () => ({ imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo, color: f.color, tamano: f.tamano, subtitulo: f.subtitulo.trim(), encuadre: f.encuadre, acercamiento: f.acercamiento, velo_auto: f.velo_auto });
+
+  // (15/12, Beto) la descripción de la foto del banco, si parece una descripción y no un nombre de archivo («amanecer en las sierras» sí,
+  // «IMG_2041» o «amanecer-sierras» no): va al final del texto alternativo propuesto
+  const descripcionFoto = (() => {
+    const t = (f.imagen_url && fotos?.find((x) => x.url === f.imagen_url)?.titulo) || "";
+    return /\s/.test(t.trim()) && !/\.(jpe?g|png|webp)$/i.test(t.trim()) ? t.trim() : "";
+  })();
+  const permiteAlt = esRed && !conVideo && !esReel; // foto sola o carrusel en redes (un reel o un video no llevan alt)
+  const altAuto = permiteAlt ? altPropuesto(f.texto_imagen, conFrase ? f.firma : "", descripcionFoto) : "";
+  useEffect(() => {
+    if (!altManual) setF((x) => (x.alt === altAuto ? x : { ...x, alt: altAuto }));
+  }, [altManual, altAuto]);
 
   // La foto compuesta, en vivo: se pide a la API con un pequeño retardo cada vez que cambia algo del diseño
   useEffect(() => {
@@ -597,6 +624,8 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     if (esReel) pz = { ...pz, formato: "vertical", vfmt: "reel" };
     if (esHistoria) pz = pz.video_url ? { ...pz, vfmt: "historia", formato: "historia" } : { ...pz, formato: "historia" };
     if (esHistoria && que !== "borrador" && !pz.texto.trim()) pz = { ...pz, texto: pz.texto_imagen.trim() || pz.titulo.trim() || `Historia de ${info?.texto_canal || canal}` };
+    // (15/12, Beto) las otras salidas de la misma pieza (solo foto sola en redes); con una historia extra y sin texto, la API pone la frase
+    pz = { ...pz, salidas: salidasExtra, alt: altManual ? pz.alt : altAuto };
     try {
       if (que === "borrador") {
         const r = await apiPublicar.borrador(pz, pisar ? null : version);
@@ -624,7 +653,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     }
   }
 
-  const resumen1 = canal ? [info!.texto_canal, f.titulo ? `«${f.titulo.slice(0, 40)}${f.titulo.length > 40 ? "…" : ""}»` : null, `${f.texto.trim().length} caracteres`].filter(Boolean).join(" · ") : "Sin canal todavía";
+  const resumen1 = canal ? [info!.texto_canal, f.titulo ? `«${f.titulo.slice(0, 40)}${f.titulo.length > 40 ? "…" : ""}»` : null, `${f.texto.trim().length} caracteres`, salidasExtra.length ? `${salidasExtra.length + 1} salidas` : null].filter(Boolean).join(" · ") : "Sin canal todavía";
   // (5/11, Franco) el resumen dice qué se eligió; el nombre sale del banco o del recorte, si se sabe
   const fotoBanco = f.imagen_url ? fotos?.find((x) => x.url === f.imagen_url) : undefined;
   const queFoto = !f.imagen_url ? "" : fuenteFoto === "subida" ? "Foto subida de tu compu" : fuenteFoto === "link" && !fotoBanco ? "Foto de un link" : fotoBanco?.titulo ? `Foto del banco «${fotoBanco.titulo}»` : "Foto del banco";
@@ -803,6 +832,57 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                 <input value={f.hashtags} onChange={(e) => set("hashtags", e.target.value)} maxLength={300} placeholder="#Gratitud #VivirAgradecidos" />
                 <span className="suave chico">Van al final del texto en Instagram y Facebook, en un párrafo aparte. Si falta el #, se agrega solo.</span>
               </label>
+            )}
+            {/* (15/12, Beto) texto alternativo: lo lee el lector de pantalla y lo usa la red para entender la foto. Se propone solo con la frase,
+                la firma y la descripción de la foto del banco; se puede escribir a mano. Instagram lo acepta en posteos y carruseles (no en
+                historias ni reels); Facebook en todas las fotos. */}
+            {permiteAlt && (
+              <label className="pub-alt">
+                Texto alternativo de la foto <span className="suave">(accesibilidad; se propone solo)</span>
+                <textarea
+                  value={f.alt}
+                  rows={2}
+                  maxLength={1000}
+                  placeholder="ej. Frase de Br. David: “La gratitud es la llave” sobre un amanecer en las sierras"
+                  onChange={(e) => {
+                    setAltManual(true);
+                    set("alt", e.target.value);
+                  }}
+                />
+                <span className="suave chico">
+                  Lo lee quien usa lector de pantalla y ayuda al alcance. Va a Instagram en posteos y carruseles (no en historias ni reels) y a Facebook en todas las fotos.
+                  {altManual && (
+                    <>
+                      {" "}
+                      <button type="button" className="boton sutil chico" onClick={() => setAltManual(false)}>
+                        Proponer de nuevo
+                      </button>
+                    </>
+                  )}
+                </span>
+              </label>
+            )}
+            {/* (15/12, Beto) «una pieza, todos los formatos de una vez»: casillas para las otras salidas de foto; la API compone cada una con su
+                formato y deja una pieza por salida, agrupadas en Aprobación */}
+            {permiteSalidas && salidasPosibles.length > 0 && (
+              <fieldset className="pub-salidas">
+                <legend>
+                  Más salidas de esta misma pieza <span className="suave chico">(la misma foto y frase, compuesta en cada formato; una pieza por salida, juntas en Aprobación)</span>
+                </legend>
+                <label className="casilla chica pub-salida-principal">
+                  <input type="checkbox" checked disabled readOnly /> {etiquetaSalida(principal)} <span className="suave chico">(esta)</span>
+                </label>
+                {salidasPosibles.map((x) => {
+                  const puede = !!op.canales[x.canal]?.a_aprobar;
+                  return (
+                    <label key={x.clave} className={"casilla chica" + (puede ? "" : " apagado")} title={puede ? undefined : `${op.canales[x.canal].texto_canal} todavía no está habilitado para mandar a aprobación.`}>
+                      <input type="checkbox" checked={salidasExtra.some((s) => claveSalida(s) === x.clave)} disabled={!puede} onChange={(e) => toggleSalida(x, e.target.checked)} /> {x.texto}
+                      {x.formato === "historia" && <span className="suave chico"> · 1080×1920, sin texto debajo</span>}
+                    </label>
+                  );
+                })}
+                {salidasExtra.length > 0 && <p className="suave chico">Cada salida sale con su propio encuadre (en «Avanzado» del paso 2 se ajusta una por una) y todas con la misma fecha y hora.</p>}
+              </fieldset>
             )}
             <div className="acciones">
               <button type="button" className="boton primario" onClick={() => setPaso(2)} disabled={!canal}>
@@ -1101,7 +1181,32 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                           </label>
                         </div>
                         {/* (15/12, Beto) encuadre con grilla de nueve y acercamiento: qué parte de la foto queda al recortarla al formato */}
-                        <Encuadre valor={f.encuadre} acercamiento={f.acercamiento} encuadres={op.encuadres} max={op.acercamiento_max} nota={enVarias ? "vale para todas las fotos del carrusel" : undefined} onEncuadre={(v) => setCtrl("encuadre", v)} onAcercamiento={(z) => setCtrl("acercamiento", z)} />
+                        <Encuadre valor={f.encuadre} acercamiento={f.acercamiento} encuadres={op.encuadres} max={op.acercamiento_max} nota={enVarias ? "vale para todas las fotos del carrusel" : salidasExtra.length ? "el de la salida principal; abajo, uno por salida" : undefined} onEncuadre={(v) => setCtrl("encuadre", v)} onAcercamiento={(z) => setCtrl("acercamiento", z)} />
+                        {/* (15/12, Beto) encuadre propio por salida extra: la historia suele necesitar más aire arriba que el cuadrado */}
+                        {salidasExtra.length > 0 && (
+                          <div className="pub-salidas-encuadre">
+                            <p className="suave chico">Encuadre por salida (si no se toca, el mismo de arriba):</p>
+                            {salidasExtra.map((s) => (
+                              <div key={claveSalida(s)} className="pub-fila">
+                                <label>
+                                  {etiquetaSalida(s)} · encuadre
+                                  <select aria-label={`Encuadre de ${etiquetaSalida(s)}`} value={s.encuadre ?? ""} onChange={(e) => setSalida(s, { encuadre: e.target.value || null })}>
+                                    <option value="">igual que la principal</option>
+                                    {(op.encuadres ?? []).map((k) => (
+                                      <option key={k} value={k}>
+                                        {k}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </label>
+                                <label>
+                                  Acercamiento
+                                  <input type="number" aria-label={`Acercamiento de ${etiquetaSalida(s)}`} min={1} max={op.acercamiento_max ?? 3} step={0.1} value={s.acercamiento ?? ""} placeholder="igual" onChange={(e) => setSalida(s, { acercamiento: e.target.value === "" ? null : Math.max(1, Math.min(op.acercamiento_max ?? 3, Number(e.target.value))) })} />
+                                </label>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                         {conFrase && (
                           <div className="pub-fila">
                             {!(plantilla && esVariable("firma")) && (
@@ -1300,7 +1405,21 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
               </button>
             </div>
           )}
-          {solapaPrevia === "grilla" && esRed && imagenSola ? <PreviaGrilla src={imagenSola} formato={f.formato} textoImagen={f.texto_imagen} /> : <VistaPrevia d={previa} />}
+          {solapaPrevia === "grilla" && esRed && imagenSola ? (
+            <PreviaGrilla src={imagenSola} formato={f.formato} textoImagen={f.texto_imagen} />
+          ) : salidasExtra.length > 0 && !!f.imagen_url ? (
+            /* (15/12, Beto) con varias salidas, las versiones en fila: la principal (la compuesta de siempre) y cada salida extra compuesta
+               con su formato y su encuadre */
+            <PreviasSalidas
+              previa={previa}
+              items={[
+                { clave: claveSalida(principal), etiqueta: etiquetaSalida(principal), canal, formato: principal.formato, datos: null, imagenSrc: previa.imagenSrc, componiendo: !!previa.componiendo },
+                ...salidasExtra.map((s) => ({ clave: claveSalida(s), etiqueta: etiquetaSalida(s), canal: s.canal, formato: formatoSalida(s), datos: seCompone ? { ...datosComposicion(), formato: formatoSalida(s), encuadre: s.encuadre ?? f.encuadre, acercamiento: s.acercamiento ?? f.acercamiento } : null, imagenSrc: f.imagen_url, componiendo: false })),
+              ]}
+            />
+          ) : (
+            <VistaPrevia d={previa} />
+          )}
           {avisoVelo && seCompone && (
             <p className="aviso chico pub-aviso-velo" role="status">
               <Icono nombre="info" tam={14} /> {avisoVelo}
@@ -1341,6 +1460,54 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
           <p className="suave chico">Sin el marco de {info?.texto_canal || canal}: lo que se publica, tal cual. {op.formatos[f.formato] ? `${op.formatos[f.formato][0]}×${op.formatos[f.formato][1]} px.` : ""}</p>
         </Modal>
       )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+/** (15/12, Beto) Las versiones de una misma pieza en fila: la principal (ya compuesta) y cada salida extra, que se compone acá con su formato
+ *  y su encuadre (POST /publicar/componer, de a una, con un pequeño retardo). `datos` null = no se compone: se muestra la foto tal cual. */
+export function PreviasSalidas({ items, previa }: { items: { clave: string; etiqueta: string; canal: string; formato: string | null; datos: Record<string, unknown> | null; imagenSrc: string | null; componiendo: boolean }[]; previa: DatosPrevia }) {
+  const [imgs, setImgs] = useState<Record<string, string>>({});
+  const clave = JSON.stringify(items.map((i) => [i.clave, i.datos]));
+  useEffect(() => {
+    const ctl = new AbortController();
+    const urls: string[] = [];
+    const t = window.setTimeout(async () => {
+      const salida: Record<string, string> = {};
+      for (const it of items) {
+        if (!it.datos || ctl.signal.aborted) continue;
+        try {
+          const u = await apiPublicar.componer(it.datos, ctl.signal);
+          if (ctl.signal.aborted) {
+            URL.revokeObjectURL(u);
+            return;
+          }
+          urls.push(u);
+          salida[it.clave] = u;
+          setImgs({ ...salida });
+        } catch {
+          if (ctl.signal.aborted) return;
+        }
+      }
+    }, 600);
+    return () => {
+      window.clearTimeout(t);
+      ctl.abort();
+      urls.forEach((u) => URL.revokeObjectURL(u));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clave]);
+  return (
+    <div className="pub-salidas-fila" data-testid="previas-salidas">
+      {items.map((it) => (
+        <figure key={it.clave} className="pub-salida-previa">
+          <figcaption className="chico">
+            <strong>{it.etiqueta}</strong>
+          </figcaption>
+          <VistaPrevia d={{ ...previa, canal: it.canal, formato: it.formato, imagenSrc: it.datos ? imgs[it.clave] ?? null : it.imagenSrc, imagenes: null, componiendo: it.datos ? !imgs[it.clave] : it.componiendo, zonas: null }} compacta />
+        </figure>
+      ))}
     </div>
   );
 }
@@ -1535,6 +1702,8 @@ function ResultadoPanel({ resultado, previa, canal, info, ajena = false, onVolve
   let mostrarPrevia = false;
   let imagenFinal: string | null = null;
   let imagenesFinal: string[] | null = null;
+  // (15/12, Beto) varias salidas: una vista previa por salida, en fila
+  let fila: { clave: string; etiqueta: string; canal: string; formato: string | null; imagenSrc: string | null }[] = [];
   if (resultado.tipo === "borrador") {
     titulo = resultado.cambios ? "Cambios guardados" : "Borrador guardado";
     detalle = resultado.mensaje;
@@ -1544,6 +1713,7 @@ function ResultadoPanel({ resultado, previa, canal, info, ajena = false, onVolve
     avisos = resultado.r.avisos;
     imagenFinal = resultado.r.imagen_url;
     mostrarPrevia = true;
+    fila = (resultado.r.piezas ?? []).map((x) => ({ clave: x.id, etiqueta: x.etiqueta, canal: x.canal, formato: x.formato, imagenSrc: x.imagen_url || previa.imagenSrc }));
   } else {
     const r = resultado.r;
     ok = r.ok;
@@ -1553,6 +1723,7 @@ function ResultadoPanel({ resultado, previa, canal, info, ajena = false, onVolve
     imagenFinal = r.imagen_url;
     imagenesFinal = r.imagenes ?? null;
     mostrarPrevia = r.simulado || !!r.pieza;
+    fila = (r.salidas_resultado ?? []).map((x, i) => ({ clave: `${x.canal}:${x.formato}:${i}`, etiqueta: x.etiqueta, canal: x.canal, formato: x.formato, imagenSrc: x.imagen_url || previa.imagenSrc }));
     if (r.link_editar) links.push({ texto: "Abrir el borrador en WordPress", url: r.link_editar });
     if (r.link && canal === "youtube") links.push({ texto: "Ver el video en YouTube", url: r.link });
     if (r.link && canal === "wordpress" && !r.link_editar) links.push({ texto: "Ver la entrada", url: r.link });
@@ -1605,7 +1776,22 @@ function ResultadoPanel({ resultado, previa, canal, info, ajena = false, onVolve
           </button>
         </div>
       </div>
-      {mostrarPrevia && (
+      {mostrarPrevia && fila.length > 1 && (
+        <div className="pub-resultado-previa">
+          <h3 className="suave">Las {fila.length} salidas</h3>
+          <div className="pub-salidas-fila" data-testid="resultado-salidas">
+            {fila.map((x) => (
+              <figure key={x.clave} className="pub-salida-previa">
+                <figcaption className="chico">
+                  <strong>{x.etiqueta}</strong>
+                </figcaption>
+                <VistaPrevia d={{ ...previa, canal: x.canal, formato: x.formato, imagenSrc: x.imagenSrc, imagenes: null, componiendo: false }} compacta />
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+      {mostrarPrevia && fila.length <= 1 && (
         <div className="pub-resultado-previa">
           <h3 className="suave">Así quedaría en {nombre}</h3>
           <VistaPrevia d={{ ...previa, imagenSrc: previa.imagenSrc || imagenFinal, imagenes: previa.imagenes ?? imagenesFinal }} compacta />

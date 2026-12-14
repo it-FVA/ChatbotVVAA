@@ -562,6 +562,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/aprobacion/grupo/{grupo}/aprobar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Aprobar Grupo
+         * @description (15/12, documento de Beto) = «Aprobar las N»: una pieza mandada a varias salidas de una vez se aprueba de una vez, todas con la
+         *     misma fecha y hora. Devuelve lo de cada una (`piezas`) y cuántas quedaron programadas.
+         */
+        post: operations["aprobar_grupo_aprobacion_grupo__grupo__aprobar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aprobacion/grupo/{grupo}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rechazar Grupo
+         * @description (15/12) = «Rechazar las N» con una sola nota para todas las salidas del grupo.
+         */
+        post: operations["rechazar_grupo_aprobacion_grupo__grupo__rechazar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/aprobacion/papelera": {
         parameters: {
             query?: never;
@@ -2206,6 +2247,9 @@ export interface paths {
          * Enviar A Aprobacion
          * @description = «📨 Enviar a aprobación» sube la imagen compuesta a WordPress (si hay frase o
          *     logo y WordPress está en borrador/real) y deja la pieza 'a_aprobar' con texto_imagen, formato y video_url para la cola.
+         *     (15/12, documento de Beto) Con `salidas` (otras salidas de la misma foto: Instagram historia, Facebook posteo…) deja UNA pieza por
+         *     salida, cada una compuesta con su formato y encuadre, todas con la misma fecha y hora y enlazadas por resultado.grupo (Aprobación las
+         *     muestra juntas y las aprueba de una vez). La respuesta es la de la principal más `ids`, `grupo` y `piezas` (una por salida).
          */
         post: operations["enviar_a_aprobacion_publicar_a_aprobar_post"];
         delete?: never;
@@ -2273,6 +2317,8 @@ export interface paths {
          * @description = «Enviar a <canal>» (modo real, 403 siempre: nadie publica directo desde el 5/11) y «👁 Ver simulado» (modo simulado: arma la pieza tal cual
          *     saldría y la muestra; no manda nada y queda como 'prueba' en el registro). Sube la imagen compuesta
          *     a WordPress, encola si hay fecha y el canal no programa solo, o llama al conector. Devuelve el resultado del conector.
+         *     (15/12) Con `salidas` arma cada salida por separado (una prueba por salida en el registro) y devuelve la de la principal más
+         *     `salidas_resultado`, una por salida, con su imagen y su aviso.
          */
         post: operations["enviar_publicar_enviar_post"];
         delete?: never;
@@ -3131,6 +3177,8 @@ export interface components {
             acercamiento?: number | null;
             /** Alineacion */
             alineacion?: string | null;
+            /** Alt */
+            alt?: string | null;
             /** Borrador Id */
             borrador_id?: string | null;
             /** Canal */
@@ -3172,6 +3220,8 @@ export interface components {
             posicion?: string | null;
             /** Posicion Logo */
             posicion_logo?: string | null;
+            /** Salidas */
+            salidas?: components["schemas"]["Salida"][] | null;
             /** Subtitulo */
             subtitulo?: string | null;
             /** Tamano */
@@ -3555,6 +3605,8 @@ export interface components {
             acercamiento?: number | null;
             /** Alineacion */
             alineacion?: string | null;
+            /** Alt */
+            alt?: string | null;
             /** Borrador Id */
             borrador_id?: string | null;
             /** Canal */
@@ -3591,6 +3643,8 @@ export interface components {
             posicion?: string | null;
             /** Posicion Logo */
             posicion_logo?: string | null;
+            /** Salidas */
+            salidas?: components["schemas"]["Salida"][] | null;
             /** Subtitulo */
             subtitulo?: string | null;
             /** Tamano */
@@ -3629,6 +3683,8 @@ export interface components {
             acercamiento?: number | null;
             /** Alineacion */
             alineacion?: string | null;
+            /** Alt */
+            alt?: string | null;
             /** Borrador Id */
             borrador_id?: string | null;
             /** Canal */
@@ -3665,6 +3721,8 @@ export interface components {
             posicion?: string | null;
             /** Posicion Logo */
             posicion_logo?: string | null;
+            /** Salidas */
+            salidas?: components["schemas"]["Salida"][] | null;
             /** Subtitulo */
             subtitulo?: string | null;
             /** Tamano */
@@ -4076,6 +4134,22 @@ export interface components {
             ref: string;
             /** Texto */
             texto: string;
+        };
+        /**
+         * Salida
+         * @description (15/12, documento de Beto: «una pieza, todos los formatos de una vez») Una salida más de la misma pieza, además de la principal
+         *     (el canal y formato de la pieza): canal (instagram | facebook), formato (cuadrado | vertical | retrato | historia; None = el del
+         *     canal) y, si se quiere, un encuadre y acercamiento propios (None = los de la pieza; la historia necesita más aire arriba).
+         */
+        Salida: {
+            /** Acercamiento */
+            acercamiento?: number | null;
+            /** Canal */
+            canal: string;
+            /** Encuadre */
+            encuadre?: string | null;
+            /** Formato */
+            formato?: string | null;
         };
         /** SerieResp */
         SerieResp: {
@@ -5233,6 +5307,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    aprobar_grupo_aprobacion_grupo__grupo__aprobar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grupo: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Aprobar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rechazar_grupo_aprobacion_grupo__grupo__rechazar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grupo: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Rechazar"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

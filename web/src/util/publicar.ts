@@ -2,7 +2,7 @@
 // (3/11) Las listas de canales, los nombres y el aviso de qué va a pasar al enviar ya NO viven acá: vienen de la API (registro canales.py):
 // GET /yo → `canales`, GET /publicar/opciones → `canales[clave]` con `aviso_sin_fecha` / `aviso_con_fecha`.
 import type { CanalInfo } from "../tipos";
-import type { CanalOpcion, OpcionesPublicar, PiezaForm, PiezaGuardada } from "../tiposPublicar";
+import { claveSalida, SALIDAS_FOTO, type CanalOpcion, type OpcionesPublicar, type PiezaForm, type PiezaGuardada, type SalidaForm } from "../tiposPublicar";
 import type { Pieza } from "../tiposChat";
 import type { Plantilla } from "../tiposPlantillas";
 
@@ -57,6 +57,31 @@ export function conHashtags(texto: string, hashtags: string | null | undefined, 
   return t ? t + "\n\n" + tags.join(" ") : tags.join(" ");
 }
 
+/** (15/12, Beto) El texto alternativo propuesto, sin IA (= publicar.alt_de de la API): «Frase de {autor}: “{frase}” sobre {foto}», con lo
+ *  que haya. La firma puede venir con la raya («— Br. David»). Sin frase: «Foto: {foto}» si el banco describe la foto, o ''. */
+export function altPropuesto(textoImagen: string | null | undefined, firma: string | null | undefined, foto?: string | null): string {
+  const texto = (textoImagen || "").split(/\s+/).filter(Boolean).join(" ");
+  const autor = (firma || "").split(/\s+/).filter(Boolean).join(" ").replace(/^[—–\-\s]+/, "").trim();
+  const f = (foto || "").split(/\s+/).filter(Boolean).join(" ");
+  if (!texto) return f ? `Foto: ${f}`.slice(0, 1000) : "";
+  let base = autor ? `Frase de ${autor}: “${texto}”` : `Frase: “${texto}”`;
+  if (f) base += ` sobre ${f}`;
+  return base.slice(0, 1000);
+}
+
+/** (15/12) Las salidas extra tal como viajan: sin repetidas, sin la principal (el canal y formato de la pieza) y solo salidas de foto conocidas. */
+export function salidasLimpias(lista: SalidaForm[] | null | undefined, principal: { canal: string; formato: string | null }): SalidaForm[] {
+  const vistas = new Set([claveSalida(principal)]);
+  const salida: SalidaForm[] = [];
+  for (const s of lista || []) {
+    const k = claveSalida(s);
+    if (vistas.has(k) || !SALIDAS_FOTO.some((x) => x.clave === k)) continue;
+    vistas.add(k);
+    salida.push({ canal: s.canal, formato: s.formato ?? null, encuadre: s.encuadre ?? null, acercamiento: s.acercamiento ?? null });
+  }
+  return salida;
+}
+
 export function formularioVacio(op?: OpcionesPublicar | null): PiezaForm {
   return {
     canal: "",
@@ -90,6 +115,8 @@ export function formularioVacio(op?: OpcionesPublicar | null): PiezaForm {
     vfmt: "reel",
     borrador_id: null,
     plantilla_id: null,
+    alt: "",
+    salidas: [],
   };
 }
 
@@ -135,6 +162,8 @@ export function desdeGuardada(g: PiezaGuardada, op: OpcionesPublicar | null): Pi
     vfmt: g.vfmt || base.vfmt,
     borrador_id: g.borrador_id || null,
     plantilla_id: g.plantilla_id || null,
+    alt: g.alt || "",
+    salidas: salidasLimpias(g.salidas?.map((s) => ({ canal: s.canal, formato: s.formato ?? null, encuadre: s.encuadre ?? null, acercamiento: s.acercamiento == null ? null : Number(s.acercamiento) })), { canal, formato: g.formato || null }),
   };
 }
 

@@ -11,6 +11,8 @@ from typing import Optional
 from fastapi import HTTPException
 from pydantic import BaseModel, field_validator
 
+import publicar      # noqa: E402  (api/__init__ pone la raíz del repo en sys.path): alt_de, el texto alternativo propuesto
+
 ZONA_HORARIA = "-03:00"            # las fechas del formulario son hora de Argentina
 CANALES_CON_HASHTAGS = ("instagram", "facebook")     # (2/12, Julián) los hashtags van al final del copy solo en estos canales
 
@@ -48,6 +50,14 @@ CLAVES_CORTAS = {"imagen_url": "url", "imagen_busqueda": "busq", "formato": "fmt
                  "posicion": "pos", "alineacion": "ali", "usar_compuesta": "usar_comp"}
 # Campos que NO van al dict guardado (se derivan o viajan aparte)
 NO_SE_GUARDAN = ("borrador_id", "fecha", "hora", "canal")
+# (15/12, documento de Beto) salidas de foto que se pueden marcar de a varias en Diseñar: canal y formato. Una historia es la misma
+# foto en 1080×1920 (sin texto debajo); el posteo lleva el formato de la pieza (cuadrado, vertical o retrato).
+SALIDAS_FOTO = {
+    "instagram:posteo": {"canal": "instagram", "formato": None, "texto": "Instagram · Posteo"},
+    "instagram:historia": {"canal": "instagram", "formato": "historia", "texto": "Instagram · Historia"},
+    "facebook:posteo": {"canal": "facebook", "formato": None, "texto": "Facebook · Posteo"},
+    "facebook:historia": {"canal": "facebook", "formato": "historia", "texto": "Facebook · Historia"},
+}
 
 
 class FotoDiseno(BaseModel):
@@ -63,6 +73,26 @@ class FotoDiseno(BaseModel):
     firma: Optional[str] = None
     subtitulo: Optional[str] = None
     logo: Optional[str] = None      # (2/12, Julián) None = el logo de la pieza, "Sin logo" = esta foto sin logo (para que no se repita en todas las placas)
+
+
+class Salida(BaseModel):
+    """(15/12, documento de Beto: «una pieza, todos los formatos de una vez») Una salida más de la misma pieza, además de la principal
+    (el canal y formato de la pieza): canal (instagram | facebook), formato (cuadrado | vertical | retrato | historia; None = el del
+    canal) y, si se quiere, un encuadre y acercamiento propios (None = los de la pieza; la historia necesita más aire arriba)."""
+    canal: str
+    formato: Optional[str] = None
+    encuadre: Optional[str] = None
+    acercamiento: Optional[float] = None
+
+    def clave(self):
+        """'instagram:historia' | 'facebook:posteo'…: lo que identifica la salida (una por canal y formato)."""
+        c = (self.canal or "").strip().lower()
+        return f"{c}:{'historia' if self.formato == 'historia' else 'posteo'}"
+
+    def etiqueta(self):
+        """«Instagram · Historia», «Facebook · Posteo (vertical)»: para las tarjetas de Aprobación y Mis publicaciones."""
+        base = SALIDAS_FOTO.get(self.clave(), {}).get("texto") or self.canal
+        return base + (f" ({self.formato})" if self.formato and self.formato not in ("historia", "cuadrado") else "")
 
 
 class Pieza(BaseModel):
@@ -109,6 +139,13 @@ class Pieza(BaseModel):
     # (14/12, weekly: plantillas de campaña) La plantilla con la que se diseñó (api/plantillas.py). Al guardar o mandar la pieza la API
     # vuelve a aplicar sus valores fijos (publicar_rutas._con_plantilla): la identidad de la campaña no depende de la pantalla.
     plantilla_id: Optional[str] = None
+    # (15/12, documento de Beto) Texto alternativo de la foto (accesibilidad y alcance): va como alt_text al contenedor de imagen de
+    # Instagram (posteo y cada foto del carrusel; Instagram no lo acepta en historias ni reels) y como alt_text_custom a la foto de
+    # Facebook (posteo, carrusel e historia). None = se propone solo desde la frase y la firma (publicar.alt_de).
+    alt: Optional[str] = None
+    # (15/12, documento de Beto) Las OTRAS salidas de esta misma pieza (además del canal y formato de la pieza): al mandar a aprobación
+    # se crea una fila de `publicaciones` por salida, todas con el mismo resultado.grupo. Solo piezas de una foto en Instagram o Facebook.
+    salidas: Optional[list[Salida]] = None
 
     @field_validator("hashtags", mode="before")
     @classmethod
@@ -184,6 +221,43 @@ class Pieza(BaseModel):
     def canal_clave(self):
         return (self.canal or "").strip().lower()
 
+    def salida_principal(self):
+        """La salida que es la pieza misma: su canal y su formato (historia si es una historia de foto)."""
+        return Salida(canal=self.canal_clave(), formato=self.formato, encuadre=self.encuadre, acercamiento=self.acercamiento)
+
+    def salidas_extra(self):
+        """(15/12) Las salidas marcadas además de la principal, sin repetidas ni la principal misma, en orden. Vacía si no hay o si la
+        pieza no es una foto sola (un video o un carrusel salen por un solo canal). 400 si alguna no es una salida de foto conocida."""
+        if not self.salidas or self.video_url or (self.imagenes and len(self.imagenes) >= 2):
+            return []
+        vistas, salida = {self.salida_principal().clave()}, []
+        for s in self.salidas:
+            s.canal = (s.canal or "").strip().lower()
+            if s.clave() not in SALIDAS_FOTO:
+                raise HTTPException(400, f"«{s.canal}» no es una salida de foto: las posibles son Instagram o Facebook, posteo o historia.")
+            if s.clave() in vistas:
+                continue
+            vistas.add(s.clave())
+            salida.append(s)
+        return salida
+
+    def alt_efectivo(self, firma_defecto=""):
+        """(15/12) El texto alternativo que viaja: el escrito en la pieza o, si no hay, el propuesto desde la frase y la firma."""
+        alt = " ".join((self.alt or "").split())
+        if alt:
+            return alt[:publicar.ALT_MAX]
+        return publicar.alt_de(self.texto_imagen, self.firma if self.firma is not None else firma_defecto)
+
+    def alts_carrusel(self, firma_defecto=""):
+        """(15/12) Un texto alternativo por foto del carrusel: el de la pieza si lo escribió la persona; si no, el propuesto con la frase y la
+        firma de cada foto (o None para la foto que va tal cual sin frase)."""
+        if not self.imagenes:
+            return None
+        alt = " ".join((self.alt or "").split())
+        if alt:
+            return [alt[:publicar.ALT_MAX]] * len(self.imagenes)
+        return [publicar.alt_de(self.diseno_foto(i)[0], self.firma_foto(i, firma_defecto)) for i in range(len(self.imagenes))]
+
     def fecha_iso(self):
         """'YYYY-MM-DDTHH:MM:SS' como arma el formulario (hora 09:00 si falta), o None si no se programa. 400 si está mal escrita."""
         if not self.fecha:
@@ -251,4 +325,4 @@ class Pieza(BaseModel):
         # está dentro de la foto): al corregirla no se vuelve a poner la frase encima, va la imagen tal cual
         if not g and res.get("texto_imagen") and fila.get("estado") not in ("borrador", "prueba"):
             limpio["usar_compuesta"] = False
-        return cls(**{k: (str(v) if v is not None and k not in ("usar_compuesta", "imagenes", "imagenes_diseno", "acercamiento", "velo_auto") else v) for k, v in limpio.items()})
+        return cls(**{k: (str(v) if v is not None and k not in ("usar_compuesta", "imagenes", "imagenes_diseno", "acercamiento", "velo_auto", "salidas") else v) for k, v in limpio.items()})

@@ -50,6 +50,19 @@ def _historia(p):
     return _extra(p).get("formato") == "historia"
 
 
+def _alt(p):
+    """(15/12, documento de Beto) El texto alternativo guardado en la pieza (resultado.alt, lo deja publicar_rutas o programar_frases), como
+    argumento `alt_text` para el conector; sin alt, nada (así los conectores reemplazados en las pruebas siguen valiendo)."""
+    a = _extra(p).get("alt") or None
+    return {"alt_text": a} if a else {}
+
+
+def _alts(p):
+    """(15/12) Para un carrusel: uno por foto (resultado.alts) o el común (resultado.alt)."""
+    a = _extra(p).get("alts") or _extra(p).get("alt") or None
+    return {"alt_text": a} if a else {}
+
+
 def _wordpress(cfg, p, quien, fecha):
     import publicar
     video_url = _extra(p).get("video_url")
@@ -62,7 +75,7 @@ def _wordpress(cfg, p, quien, fecha):
 
 def _instagram(cfg, p, quien, fecha):
     import publicar
-    return publicar.publicar_instagram(cfg, p.get("imagen_url") or "", _texto(p), quien=quien, historia=_historia(p))
+    return publicar.publicar_instagram(cfg, p.get("imagen_url") or "", _texto(p), quien=quien, historia=_historia(p), **_alt(p))
 
 
 def _portada_reel(video_url):
@@ -94,8 +107,8 @@ def _instagram_video(cfg, p, quien, fecha):
 def _facebook(cfg, p, quien, fecha):
     import publicar
     if _historia(p):      # (14/12) historia de página: sin texto, no se programa (la cola la publica a su hora)
-        return publicar.publicar_facebook_historia(cfg, p.get("imagen_url") or "", quien=quien, fecha=fecha)
-    return publicar.publicar_facebook(cfg, p.get("imagen_url"), _texto(p), quien=quien, fecha=fecha)
+        return publicar.publicar_facebook_historia(cfg, p.get("imagen_url") or "", quien=quien, fecha=fecha, **_alt(p))
+    return publicar.publicar_facebook(cfg, p.get("imagen_url"), _texto(p), quien=quien, fecha=fecha, **_alt(p))
 
 
 def _facebook_video(cfg, p, quien, fecha):
@@ -107,12 +120,12 @@ def _facebook_video(cfg, p, quien, fecha):
 
 def _instagram_carrusel(cfg, p, quien, fecha):
     import publicar
-    return publicar.publicar_instagram_carrusel(cfg, _extra(p).get("imagenes") or [], _texto(p), quien=quien)
+    return publicar.publicar_instagram_carrusel(cfg, _extra(p).get("imagenes") or [], _texto(p), quien=quien, **_alts(p))
 
 
 def _facebook_carrusel(cfg, p, quien, fecha):
     import publicar
-    return publicar.publicar_facebook_fotos(cfg, _extra(p).get("imagenes") or [], _texto(p), quien=quien, fecha=fecha)
+    return publicar.publicar_facebook_fotos(cfg, _extra(p).get("imagenes") or [], _texto(p), quien=quien, fecha=fecha, **_alts(p))
 
 
 def _youtube(cfg, p, quien, fecha):

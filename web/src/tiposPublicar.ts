@@ -61,6 +61,34 @@ export interface FotoDiseno {
   subtitulo: string | null; // (2/12, Julián) texto aparte debajo del título de esta placa; null = sin texto (no hereda el de la pieza)
 }
 
+/** (15/12, documento de Beto) Una salida más de la misma pieza (= Salida de la API): canal, formato (null = el del canal; "historia" = la
+ *  historia) y, si se quiere, un encuadre y acercamiento propios (null = los de la pieza). */
+export interface SalidaForm {
+  canal: string;
+  formato: string | null;
+  encuadre: string | null;
+  acercamiento: number | null;
+}
+
+/** (15/12) Las salidas de foto que se marcan de a varias en Diseñar (= api/pieza.SALIDAS_FOTO), con su etiqueta. */
+export const SALIDAS_FOTO: { clave: string; canal: string; formato: string | null; texto: string }[] = [
+  { clave: "instagram:posteo", canal: "instagram", formato: null, texto: "Instagram · Posteo" },
+  { clave: "instagram:historia", canal: "instagram", formato: "historia", texto: "Instagram · Historia" },
+  { clave: "facebook:posteo", canal: "facebook", formato: null, texto: "Facebook · Posteo" },
+  { clave: "facebook:historia", canal: "facebook", formato: "historia", texto: "Facebook · Historia" },
+];
+
+/** 'instagram:historia' | 'facebook:posteo': lo que identifica una salida (una por canal y formato). */
+export function claveSalida(s: { canal: string; formato?: string | null }): string {
+  return `${s.canal}:${s.formato === "historia" ? "historia" : "posteo"}`;
+}
+
+/** «Instagram · Historia», «Facebook · Posteo (vertical)» (= Salida.etiqueta de la API). */
+export function etiquetaSalida(s: { canal: string; formato?: string | null }): string {
+  const base = SALIDAS_FOTO.find((x) => x.clave === claveSalida(s))?.texto || s.canal;
+  return base + (s.formato && s.formato !== "historia" && s.formato !== "cuadrado" ? ` (${s.formato})` : "");
+}
+
 /** El estado del formulario de Publicar (= los campos de PiezaApi, con strings en vez de null para los controles).
  *  Si la API suma un campo, `cuerpo()` en apiPublicar.ts deja de compilar hasta que se agregue acá. */
 export interface PiezaForm {
@@ -95,6 +123,8 @@ export interface PiezaForm {
   vfmt: string; // reel | historia
   borrador_id: string | null;
   plantilla_id: string | null; // (14/12) la plantilla de campaña elegida: la API vuelve a aplicar sus valores fijos al guardar
+  alt: string; // (15/12, Beto) texto alternativo de la foto ('' = la API propone uno desde la frase y la firma)
+  salidas: SalidaForm[]; // (15/12, Beto) las OTRAS salidas de la misma pieza (además del canal y formato de la pieza); vacío = una sola
 }
 
 /** (3/11) La pieza tal como la define la API (api/pieza.py → OpenAPI → tiposApi.d.ts, `npm run tipos`). Es lo que se manda a
@@ -118,6 +148,10 @@ export interface RespuestaAprobacion {
   imagen_url: string | null;
   avisos: string[];
   mensaje: string;
+  // (15/12, Beto) con varias salidas: una pieza por salida, todas en el mismo grupo
+  ids?: string[];
+  grupo?: string;
+  piezas?: { id: string; canal: string; formato: string | null; etiqueta: string; imagen_url: string | null }[];
 }
 
 export interface RespuestaEnvio {
@@ -139,6 +173,8 @@ export interface RespuestaEnvio {
   formato: string | null;
   video_url: string | null;
   imagenes?: string[] | null; // (5/11) carrusel
+  // (15/12, Beto) «Ver cómo quedaría» con varias salidas: una por salida (la principal primero)
+  salidas_resultado?: { ok: boolean; modo: string; aviso?: string; canal: string; etiqueta: string; imagen_url: string | null; formato: string | null; texto_final: string; simulado: boolean }[];
 }
 
 export interface SubidaBanco {
@@ -200,6 +236,12 @@ export interface Publicacion {
   editada_por?: string | null; // (4/11) quién la guardó por última vez, si no fue la dueña
   plantilla_id?: string | null; // (14/12) con qué plantilla de campaña se diseñó (resultado.plantilla_id)
   plantilla_sugerida?: { id: string; nombre: string } | null; // (14/12) la plantilla por defecto de su campaña, si no tiene una puesta
+  // (15/12, Beto) una pieza mandada a varias salidas de una vez: el grupo, cuál es esta («Instagram · Historia») y cuántas son
+  grupo?: string | null;
+  grupo_salida?: string | null;
+  grupo_n?: number | null;
+  grupo_total?: number | null;
+  alt?: string | null; // (15/12) el texto alternativo que viaja a Instagram y Facebook
 }
 
 export interface MisPublicaciones {

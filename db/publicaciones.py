@@ -141,6 +141,16 @@ def listar_a_aprobar(limite=50):
     return _db._req("GET", q, tabla="publicaciones")
 
 
+def listar_grupo(grupo):
+    """(15/12, documento de Beto) Las piezas de un mismo grupo (resultado.grupo: una pieza mandada a varias salidas de una vez), en el
+    orden en que se crearon, cualquiera sea su estado."""
+    if not _db.disponible() or not grupo:
+        return []
+    q = (f"?resultado->>grupo=eq.{urllib.parse.quote(str(grupo))}"
+         f"&select=id,creado,usuario,canal,modo,titulo,texto,imagen_url,estado,fecha_programada,procesado_en,resultado,compartido&order=creado.asc&limit=20")
+    return _db._req("GET", q, tabla="publicaciones") or []
+
+
 def _resultado_actual(pid):
     r = _db._req("GET", f"?id=eq.{_q(pid)}&select=resultado", tabla="publicaciones")
     return (r[0].get("resultado") or {}) if r else {}

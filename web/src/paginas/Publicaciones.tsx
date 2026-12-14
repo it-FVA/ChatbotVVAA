@@ -273,6 +273,12 @@ export function TarjetaPublicacion({ p, mostrarUsuario = false, onEliminar, onRe
             {p.formato && p.formato !== "cuadrado" && (!tipoInstagram(p) || tipoInstagram(p) === "posteo") ? ` · ${p.formato}` : ""}
           </span>
           <span className="suave">creada {fechaCreacion(p.creado)}</span>
+          {/* (15/12, Beto) una de varias salidas de la misma pieza: las filas del grupo van seguidas en la lista */}
+          {p.grupo && p.grupo_total && p.grupo_total > 1 && (
+            <span className="pub-chip-grupo" title="La misma pieza mandada a varias salidas de una vez: se aprueban juntas">
+              <Icono nombre="grilla" tam={12} /> misma pieza · {p.grupo_n} de {p.grupo_total}
+            </span>
+          )}
           {mostrarUsuario && (
             <span>
               por <strong>{p.propuesta_por || p.usuario}</strong>

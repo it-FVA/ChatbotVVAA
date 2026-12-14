@@ -254,7 +254,21 @@ export default function PiezaVer() {
               Sobre la imagen: <strong>{p.texto_imagen}</strong>
             </p>
           )}
+          {/* (15/12, Beto) el texto alternativo que viaja a Instagram (posteo y carrusel) y a Facebook; se edita al retomar la pieza, en el paso 1 */}
+          {p.alt && (
+            <p className="suave chico">
+              Texto alternativo: <strong>{p.alt}</strong>
+            </p>
+          )}
           <dl className="detalle-datos">
+            {p.grupo && p.grupo_total && p.grupo_total > 1 && (
+              <>
+                <dt>Salidas</dt>
+                <dd>
+                  {p.grupo_salida || etiquetaCanal(p)}, la {p.grupo_n} de {p.grupo_total} de la misma pieza (se aprueban juntas)
+                </dd>
+              </>
+            )}
             <dt>De</dt>
             <dd>{propia ? "vos" : autor}</dd>
             {p.editada_por && (
