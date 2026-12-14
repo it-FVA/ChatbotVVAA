@@ -1099,11 +1099,13 @@ def bajar_bytes(url, timeout=300):
         return None, str(e)[:200]
 
 
-def publicar_instagram_video(cfg, video_url, texto, quien="", historia=False):
+def publicar_instagram_video(cfg, video_url, texto, quien="", historia=False, cover_url=None):
     """Publica un video como REEL (sale en el feed y en Reels) o como HISTORIA (24 h, sin caption).
-    Mismos modos que publicar_instagram. Instagram procesa el video del lado de ellos: se espera hasta ~4 min."""
+    Mismos modos que publicar_instagram. Instagram procesa el video del lado de ellos: se espera hasta ~4 min.
+    (14/12) cover_url: la portada del reel (JPEG público; la elegida en «Mis recortes» o el cuadro del medio de la tira, la manda
+    canales._instagram_video). En historia no se usa."""
     modo = cfg.modo_ig
-    pieza = {"video_url": video_url, "caption": "" if historia else texto, "historia": bool(historia)}
+    pieza = {"video_url": video_url, "caption": "" if historia else texto, "historia": bool(historia), "cover_url": None if historia else cover_url}
     base = {"canal": "instagram", "accion": "historia-video" if historia else "reel", "modo": modo, "quien": quien, "pieza": pieza}
     if modo == "apagado":
         _registrar({**base, "resultado": "no se hizo nada (apagado)"})
@@ -1130,6 +1132,8 @@ def publicar_instagram_video(cfg, video_url, texto, quien="", historia=False):
 
     params_media = ({"media_type": "STORIES", "video_url": video_url} if historia else
                     {"media_type": "REELS", "video_url": video_url, "caption": texto, "share_to_feed": "true"})
+    if cover_url and not historia:
+        params_media["cover_url"] = cover_url      # (14/12) la portada del reel; Meta la recorta a 9:16 si hace falta
     r, err = call(f"{cfg.ig_id}/media", params_media)
     if not r:
         _registrar({**base, "resultado": "error contenedor", "error": err})

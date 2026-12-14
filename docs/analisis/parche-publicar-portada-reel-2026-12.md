@@ -1,3 +1,5 @@
+> **Aplicado el 15/12** en `publicar.py` (commit en `main`, entrada «15/12 · Medición según el documento de Beto» del HANDOFF). Queda como registro.
+
 # Parche pendiente: `cover_url` en `publicar.publicar_instagram_video` (portada del reel)
 
 **Fecha:** 14/12/2026. **Por qué está acá y no aplicado:** la sesión que hizo la portada del reel y el encuadre del vertical no

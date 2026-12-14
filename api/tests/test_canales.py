@@ -136,3 +136,38 @@ def test_simular_cubre_todos_los_canales(monkeypatch):
     procesar_cola.main()
     import os
     assert all(os.environ[v] == "simulado" for v in canales.variables())
+
+
+def test_reel_con_portada_cover_url(monkeypatch):
+    """(15/12, parche de docs/analisis/parche-publicar-portada-reel-2026-12.md) cover_url va en el contenedor del reel, no en la historia."""
+    monkeypatch.setattr(publicar, "_registrar", lambda e: e)
+    cfg = _cfg()
+    cfg.modo_ig = "simulado"
+    r = publicar.publicar_instagram_video(cfg, "https://wp/clip.mp4", "Hola", quien="u", cover_url="https://wp/cuadro-4.jpg")
+    assert r["ok"] and r["pieza"]["cover_url"] == "https://wp/cuadro-4.jpg"
+    r = publicar.publicar_instagram_video(cfg, "https://wp/clip.mp4", "Hola", quien="u", historia=True, cover_url="https://wp/cuadro-4.jpg")
+    assert r["ok"] and r["pieza"]["cover_url"] is None
+    assert publicar.publicar_instagram_video(cfg, "https://wp/clip.mp4", "Hola", quien="u")["pieza"]["cover_url"] is None
+    # en real, el parámetro llega al POST /{ig-user-id}/media del reel y no al de la historia
+    pedidos = []
+
+    def http(url, method="GET", headers=None, data=None):
+        pedidos.append((url, data.decode() if data else ""))
+        if url.endswith("/media") or "/media?" in url:
+            return {"id": "cont-1"}, None
+        if "status_code" in url:
+            return {"status_code": "FINISHED"}, None
+        if url.endswith("/media_publish"):
+            return {"id": "ig-9"}, None
+        return {"permalink": "https://instagram.com/reel/9"}, None
+    monkeypatch.setattr(publicar, "_http", http)
+    monkeypatch.setattr(publicar.time, "sleep", lambda s: None)
+    cfg.modo_ig = "real"
+    cfg.ig_token, cfg.ig_id = "TOK", "17841"
+    publicar.publicar_instagram_video(cfg, "https://wp/clip.mp4", "Hola", quien="u", cover_url="https://wp/cuadro-4.jpg")
+    contenedor = next(d for u, d in pedidos if u.endswith("/17841/media"))
+    assert "media_type=REELS" in contenedor and "cover_url=https%3A%2F%2Fwp%2Fcuadro-4.jpg" in contenedor
+    pedidos.clear()
+    publicar.publicar_instagram_video(cfg, "https://wp/clip.mp4", "", quien="u", historia=True, cover_url="https://wp/cuadro-4.jpg")
+    contenedor = next(d for u, d in pedidos if u.endswith("/17841/media"))
+    assert "media_type=STORIES" in contenedor and "cover_url" not in contenedor
