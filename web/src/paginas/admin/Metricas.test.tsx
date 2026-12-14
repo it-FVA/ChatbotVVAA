@@ -455,6 +455,46 @@ describe("Métricas v4: la tarjeta cuenta algo", () => {
   });
 });
 
+// (14/12, weekly: Beto) la tablita de piezas por tipo en cada tarjeta, con el período del selector
+describe("Métricas: piezas por tipo en cada canal", () => {
+  const tipos = (xs: [string, string, number][]) => xs.map(([tipo, texto, cantidad]) => ({ tipo, texto, cantidad }));
+  it("muestra cuántas salieron por tipo con los ceros, y el período que se eligió abajo", async () => {
+    const u = userEvent.setup();
+    const api = abrir({
+      "GET /admin/metricas/canales": (_c: unknown, url: URL) => ({
+        actualizado: ahora,
+        periodo: { tipo: "dias", dias: Number(url.searchParams.get("dias") ?? 28), desde: "2026-11-16T00:00:00Z", hasta: null, texto: `últimos ${url.searchParams.get("dias") ?? 28} días` },
+        canales: [
+          canal("instagram", "Instagram", { ultima: fila({ alcance: 3360, vistas: 17195 }), piezas_por_tipo: tipos([["historia", "historias", 43], ["posteo", "posteos", 2], ["carrusel", "carruseles", 6], ["reel", "reels", 0]]) }),
+          canal("mail", "Mail (Newsletter y Frase del día)", { piezas_por_tipo: tipos([["frase", "mails de la Frase del día", 42], ["newsletter", "newsletters", 0]]) }),
+          canal("youtube", "YouTube", { piezas_por_tipo: tipos([["video", "videos", 0]]) }),
+        ],
+      }),
+    });
+    const ig = await screen.findByRole("article", { name: "Instagram" });
+    expect(within(ig).getByText("Qué salió · últimos 90 días")).toBeInTheDocument(); // el período de la pantalla arranca en 90 días
+    expect(within(ig).getByText("· 51 piezas")).toBeInTheDocument();
+    const tabla = within(ig).getByRole("table", { name: "Piezas por tipo de Instagram" });
+    const filas = within(tabla).getAllByRole("row").map((r) => r.textContent);
+    expect(filas).toEqual(["historias43", "posteos2", "carruseles6", "reels0"]);
+    expect(within(screen.getByRole("article", { name: "Mail (Newsletter y Frase del día)" })).getByText("mails de la Frase del día")).toBeInTheDocument();
+    const yt = screen.getByRole("article", { name: "YouTube" });
+    expect(within(yt).getByText("No salió nada por acá en ese período.")).toBeInTheDocument();
+    // la primera lectura va con dias=90; al tocar «7 días» se vuelven a pedir las tarjetas con dias=7 y el título lo dice
+    expect(api.de("GET", "/admin/metricas/canales")[0].consulta.get("dias")).toBe("90");
+    await u.click(screen.getByRole("button", { name: "7 días" }));
+    await waitFor(() => expect(within(screen.getByRole("article", { name: "Instagram" })).getByText("Qué salió · últimos 7 días")).toBeInTheDocument());
+    const llamadas = api.de("GET", "/admin/metricas/canales");
+    expect(llamadas[llamadas.length - 1].consulta.get("dias")).toBe("7");
+  });
+
+  it("sin la tablita (API vieja) la tarjeta sale igual", async () => {
+    abrir();
+    const fb = await screen.findByRole("article", { name: "Facebook" });
+    expect(within(fb).queryByText(/Qué salió/)).toBeNull();
+  });
+});
+
 describe("Métricas v4: números en las piezas de las campañas", () => {
   const pz = (i: number, extra: Record<string, unknown> = {}) => ({ id: `q${i}`, canal: "instagram", canal_texto: "Instagram", titulo: `Pieza número ${i}`, estado: "publicada", estado_grupo: "publicada", fecha: "2026-11-10T12:00:00+00:00", ver_url: null, formato: null, usuario: "pato", modo: "real", metricas: null, ...extra });
 

@@ -537,6 +537,14 @@
       "title": "Nota Api",
       "type": "string"
      },
+     "piezas_por_tipo": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/ConteoTipo"
+      },
+      "title": "Piezas Por Tipo",
+      "type": "array"
+     },
      "tasas": {
       "additionalProperties": {
        "anyOf": [
@@ -622,6 +630,16 @@
       },
       "title": "Canales",
       "type": "array"
+     },
+     "periodo": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Periodo"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -809,6 +827,30 @@
      }
     },
     "title": "Contenido",
+    "type": "object"
+   },
+   "ConteoTipo": {
+    "description": "(14/12, Beto) Una fila de la tablita de piezas por tipo de la tarjeta de canal: historias, posteos, carruseles, reels, mails…",
+    "properties": {
+     "cantidad": {
+      "title": "Cantidad",
+      "type": "integer"
+     },
+     "texto": {
+      "title": "Texto",
+      "type": "string"
+     },
+     "tipo": {
+      "title": "Tipo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tipo",
+     "texto",
+     "cantidad"
+    ],
+    "title": "ConteoTipo",
     "type": "object"
    },
    "EdicionUsuario": {
@@ -4676,8 +4718,42 @@
   },
   "/admin/metricas/canales": {
    "get": {
-    "description": "Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.",
+    "description": "Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.\n(14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días.",
     "operationId": "ver_canales_admin_metricas_canales_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "dias",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dias"
+      }
+     },
+     {
+      "in": "query",
+      "name": "mes",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Mes"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "content": {
@@ -4688,6 +4764,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
      }
     },
     "summary": "Ver Canales",
@@ -7346,7 +7432,7 @@
   },
   "/frases/{fid}/previa.jpg": {
    "get": {
-    "description": "La imagen compuesta chica (frase + autor + logo sobre la foto), como va a salir (frases_ui._vista_previa).\nCon ?foto=<url> la compone con esa foto en vez de la guardada (2/11 tarde: ver cómo quedaría una propuesta).",
+    "description": "La imagen compuesta chica (frase + autor + logo sobre la foto), como va a salir (frases_ui._vista_previa).\nCon ?foto=<url> la compone con esa foto en vez de la guardada (2/11 tarde: ver cómo quedaría una propuesta).\nCon ?formato=historia la arma en 1080×1920, como sale la historia de Instagram (14/12, weekly: Julián quiere ver el recorte\nde cada foto apaisada); sin formato (o cuadrado) es la de 1080×1080 del mail y el posteo. Mismo programar_frases.componer\nque usa el envío real, así la vista previa es lo que sale.",
     "operationId": "previa_frases__fid__previa_jpg_get",
     "parameters": [
      {
@@ -7365,6 +7451,16 @@
       "schema": {
        "default": "",
        "title": "Foto",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "formato",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Formato",
        "type": "string"
       }
      }

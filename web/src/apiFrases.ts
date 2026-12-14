@@ -166,9 +166,10 @@ export const apiFrases = {
   backlog: (q = "") => pedir<Backlog>("/frases/backlog?q=" + encodeURIComponent(q)),
   mes: (anio: number, mes: number) => pedir<Mes>(`/frases/mes/${anio}/${mes}`),
   dia: (fecha: string) => pedir<Dia>(`/frases/dia/${fecha}`),
-  /** La imagen compuesta; con `foto` la arma con esa otra foto sin guardarla (2/11 tarde). */
-  previaUrl: (id: string, v: string | number = "", foto?: string | null) =>
-    `${BASE}/frases/${encodeURIComponent(id)}/previa.jpg?v=${encodeURIComponent(String(v))}` + (foto ? `&foto=${encodeURIComponent(foto)}` : ""),
+  /** La imagen compuesta; con `foto` la arma con esa otra foto sin guardarla (2/11 tarde). `formato` (14/12): "historia" es la vertical
+   *  1080×1920 de Instagram; sin formato o "cuadrado", la 1080×1080 del mail y el posteo. */
+  previaUrl: (id: string, v: string | number = "", foto?: string | null, formato?: "historia" | "cuadrado") =>
+    `${BASE}/frases/${encodeURIComponent(id)}/previa.jpg?v=${encodeURIComponent(String(v))}` + (foto ? `&foto=${encodeURIComponent(foto)}` : "") + (formato ? `&formato=${formato}` : ""),
   crear: (texto: string, autor: string) => pedir<{ ok: boolean; id: string; frase: Frase }>("/frases", { method: "POST", body: JSON.stringify({ texto, autor }) }),
   editar: (id: string, datos: { texto?: string; autor?: string; imagen_url?: string; quitar_imagen?: boolean; estado?: string; estilo?: Record<string, string>; quitar_estilo?: boolean }) =>
     pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(datos) }),

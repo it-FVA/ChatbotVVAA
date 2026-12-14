@@ -15,10 +15,18 @@ log = logging.getLogger("api")
 router = APIRouter()
 
 
+FORMATOS_PREVIA = ("cuadrado", "historia")      # (14/12, Julián) la cuadrada del mail y el posteo, o la historia vertical de Instagram
+
+
 @router.get("/{fid}/previa.jpg")
-def previa(fid: str, foto: str = "", usuario=Depends(auth.usuario_actual)):
+def previa(fid: str, foto: str = "", formato: str = "", usuario=Depends(auth.usuario_actual)):
     """La imagen compuesta chica (frase + autor + logo sobre la foto), como va a salir (frases_ui._vista_previa).
-    Con ?foto=<url> la compone con esa foto en vez de la guardada (2/11 tarde: ver cómo quedaría una propuesta)."""
+    Con ?foto=<url> la compone con esa foto en vez de la guardada (2/11 tarde: ver cómo quedaría una propuesta).
+    Con ?formato=historia la arma en 1080×1920, como sale la historia de Instagram (14/12, weekly: Julián quiere ver el recorte
+    de cada foto apaisada); sin formato (o cuadrado) es la de 1080×1080 del mail y el posteo. Mismo programar_frases.componer
+    que usa el envío real, así la vista previa es lo que sale."""
+    if formato and formato not in FORMATOS_PREVIA:
+        raise HTTPException(400, "formato tiene que ser cuadrado o historia.")
     f = c._frase(fid)
     cfg, publicar = c._cfg()
     if c._url_foto(foto):
@@ -28,7 +36,7 @@ def previa(fid: str, foto: str = "", usuario=Depends(auth.usuario_actual)):
     if not foto:
         raise HTTPException(404, "Sin foto para la vista previa: elegí una para la frase o cargá una por defecto en Configuración.")
     try:
-        jpg = pf.componer(f, foto, pf.estilo_de(f, db))
+        jpg = pf.componer(f, foto, pf.estilo_de(f, db), formato=formato or None)
     except Exception as e:
         raise HTTPException(502, f"No pude armar la vista previa: {e}")
     return Response(jpg, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=300", "X-Foto-De": de_donde.encode("ascii", "ignore").decode()})

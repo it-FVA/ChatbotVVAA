@@ -4,6 +4,7 @@ metricas.py (campañas, canales, captura), metricas_meta.py (HTTP contra Meta) y
 
   GET  /admin/metricas/campanas?dias=90 | mes=AAAA-MM   campañas (Proyectos) con sus piezas por canal y por estado, y las métricas de cada pieza
   GET  /admin/metricas/canales                           una tarjeta por canal: estado de la conexión, últimos números, enlace y lo anotado a mano, últimas piezas y la mejor (12/11)
+                                                         y cuántas piezas salieron por tipo en el período ?dias= o ?mes= (14/12, Beto)
   GET  /admin/metricas/serie?canal=instagram&dias=28     (12/11) un punto por día de los números del canal: la tendencia de la tarjeta
   POST /admin/metricas/actualizar                        captura ahora Instagram, Facebook, YouTube, el sitio y el mail (Perfit) (cuenta de 28 días + piezas de los últimos 60); nunca 500 por las plataformas
   GET  /admin/metricas/wordpress/autorizar               (8/11) redirige (302) a WordPress.com para conectar el sitio; el `state` va firmado y vence a los 10 minutos
@@ -146,6 +147,13 @@ class FilaManual(FilaMetrica):
     por: Optional[str] = None
 
 
+class ConteoTipo(BaseModel):
+    """(14/12, Beto) Una fila de la tablita de piezas por tipo de la tarjeta de canal: historias, posteos, carruseles, reels, mails…"""
+    tipo: str
+    texto: str
+    cantidad: int
+
+
 class CanalMetricas(BaseModel):
     clave: str
     texto: str
@@ -164,10 +172,12 @@ class CanalMetricas(BaseModel):
     ultimas_piezas: list[PiezaCanal] = []         # (12/11) hasta 3 piezas publicadas, las más recientes (sin los usuarios excluidos)
     mejor_pieza: Optional[PiezaCanal] = None      # (12/11) la de mayor alcance (si no, vistas, si no, aperturas) de los últimos 28 días; null si ninguna tiene números
     tasas: dict[str, Optional[float]] = {}        # (12/11) cocientes con 3 decimales o null: alcance_sobre_seguidores, interacciones_sobre_alcance, aperturas_sobre_enviados, clics_sobre_enviados, visitas_por_dia
+    piezas_por_tipo: list[ConteoTipo] = []        # (14/12, Beto) cuántas piezas salieron de verdad en el período, por tipo, con los ceros (ver metricas.TIPOS_DE_CANAL)
 
 
 class CanalesResp(BaseModel):
     actualizado: Optional[str] = None
+    periodo: Optional[Periodo] = None             # (14/12) el período de piezas_por_tipo (?dias= o ?mes=; 28 días si no se pide)
     canales: list[CanalMetricas]
 
 
@@ -280,9 +290,11 @@ def ver_campanas(dias: Optional[int] = None, mes: Optional[str] = None, quien=De
 
 
 @router.get("/canales", response_model=CanalesResp)
-def ver_canales(quien=Depends(auth.aprobador_o_admin)):
-    """Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano."""
-    return _leer(metricas.canales_estado, _config())
+def ver_canales(dias: Optional[int] = None, mes: Optional[str] = None, quien=Depends(auth.aprobador_o_admin)):
+    """Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.
+    (14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días."""
+    p = periodo(metricas.DIAS_CUENTA if (dias is None and not mes) else dias, mes)
+    return _leer(metricas.canales_estado, _config(), p)
 
 
 @router.get("/serie", response_model=SerieResp)

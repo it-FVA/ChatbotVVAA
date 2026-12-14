@@ -823,3 +823,39 @@
 }
 
 /* (3/11, revisión 5.3 punto 23) Estilos de la pantalla «frases» que antes vivían en estilos.css y publicar.css y solo usa esta pantalla. */
+
+/* (14/12, Julián) vista previa en los dos formatos: historia vertical (9:16) o cuadrada; el selector va con la imagen */
+.fd-formato {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fd-formato .boton {
+  min-height: 0;
+  padding: 3px 9px;
+}
+.fd-manana-previa {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.fd-manana-img img.fd-previa-historia {
+  height: 213px;
+}
+.fd-previa img.fd-previa-historia {
+  aspect-ratio: 9 / 16;
+}
+.fd-foto-previa img.fd-previa-historia {
+  width: 160px;
+}
+.fd-solicitud-foto img.fd-previa-historia {
+  height: 213px;
+}
+@media (max-width: 700px) {
+  .fd-manana-img img.fd-previa-historia {
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+}

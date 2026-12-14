@@ -455,12 +455,73 @@ def _piezas_por_canal_seguro():
         return {}
 
 
-def canales_estado(cfg):
-    """La respuesta de GET /canales: los seis canales siempre, en orden, con la última captura por API y la última carga a mano."""
+# ---------------- (14/12, Beto en la weekly) cuántas piezas salieron por tipo en cada canal ----------------
+# Tarjeta → tipos que muestra la tablita, en este orden (con cero incluido, para que se vea que no salió ninguno).
+TIPOS_DE_CANAL = {"instagram": ("historia", "posteo", "carrusel", "reel"), "facebook": ("posteo", "carrusel", "historia"), "youtube": ("video",),
+                  "mail": ("frase", "newsletter"), "sitio": ("entrada", "home"), "whatsapp": ("mensaje",)}
+TEXTO_TIPO = {"historia": "historias", "posteo": "posteos", "carrusel": "carruseles", "reel": "reels", "video": "videos",
+              "frase": "mails de la Frase del día", "newsletter": "newsletters", "entrada": "entradas del blog", "home": "frase en la portada",
+              "mensaje": "mensajes"}
+_TARJETA_DE_CANAL = {canal: clave for clave, canales in {**CANALES_DE_PUBLICACION, "whatsapp": ("whatsapp",)}.items() for canal in canales}
+
+
+def tipo_de_pieza(p):
+    """El tipo de una pieza para la tablita: por el canal (mail → frase, newsletter, wordpress → entrada, home, youtube → video, whatsapp → mensaje)
+    y, en Instagram y Facebook, por cómo la despacha publicar.enviar_pieza: resultado.formato historia → historia; video_url → reel;
+    dos o más imágenes → carrusel; lo demás es un posteo (cuadrado, vertical, retrato o sin formato)."""
+    canal = (p.get("canal") or "").strip().lower()
+    fijo = {"mail": "frase", "newsletter": "newsletter", "wordpress": "entrada", "home": "home", "youtube": "video", "whatsapp": "mensaje"}
+    if canal in fijo:
+        return fijo[canal]
+    r = _res(p)
+    if r.get("formato") == "historia":
+        return "historia"
+    if r.get("video_url"):
+        return "reel"
+    imagenes = r.get("imagenes")
+    if isinstance(imagenes, list) and len([u for u in imagenes if u]) >= 2:
+        return "carrusel"
+    return "posteo"
+
+
+def piezas_por_tipo(periodo):
+    """{clave de tarjeta: [{"tipo", "texto", "cantidad"}]} con las piezas que salieron de verdad en el período: estado del grupo «publicada»,
+    modo real (las simuladas no), de cualquier usuario menos los de metricas_excluir_usuarios. La Frase del día cuenta como una más."""
+    excluidos = usuarios_excluidos()
+    cuenta = {clave: {t: 0 for t in tipos} for clave, tipos in TIPOS_DE_CANAL.items()}
+    for p in db.publicaciones_para_metricas(periodo["desde"]):
+        if grupo_de(p.get("estado")) != "publicada" or (p.get("modo") or "real") != "real" or p.get("usuario") in excluidos:
+            continue
+        if not _en_periodo(fecha_efectiva(p), periodo):
+            continue
+        clave = _TARJETA_DE_CANAL.get((p.get("canal") or "").strip().lower())
+        if clave:
+            t = tipo_de_pieza(p)
+            cuenta[clave][t] = cuenta[clave].get(t, 0) + 1
+    return {clave: [{"tipo": t, "texto": TEXTO_TIPO.get(t, t), "cantidad": n} for t, n in d.items()] for clave, d in cuenta.items()}
+
+
+def _periodo_defecto():
+    return {"tipo": "dias", "dias": DIAS_CUENTA, "desde": _iso(_ahora() - dt.timedelta(days=DIAS_CUENTA)), "hasta": None, "texto": f"últimos {DIAS_CUENTA} días"}
+
+
+def _piezas_por_tipo_seguro(periodo):
+    """La tablita es un extra de la tarjeta: si la base falla, la tarjeta sale igual sin ella."""
+    try:
+        return piezas_por_tipo(periodo)
+    except Exception:
+        return {}
+
+
+def canales_estado(cfg, periodo=None):
+    """La respuesta de GET /canales: los seis canales siempre, en orden, con la última captura por API y la última carga a mano.
+    (14/12) `periodo` (api.admin_rutas.periodo) es el de la tablita de piezas por tipo; sin él, los últimos DIAS_CUENTA días."""
+    periodo = periodo or _periodo_defecto()
     api = db.ultimas_metricas("canal", refs=list(CLAVES_CANAL), fuente="api")
     man = db.ultimas_metricas("canal", refs=list(CLAVES_CANAL), fuente="manual")
     modo = lambda c: cfg.modo(c)
     piezas = _piezas_por_canal_seguro()
+    tipos = _piezas_por_tipo_seguro(periodo)
     out, actualizado = [], None
     for clave in CLAVES_CANAL:
         fa, fm = api.get((clave, "api")), man.get((clave, "manual"))
@@ -490,8 +551,9 @@ def canales_estado(cfg):
                     "nota_api": nota, "enlace": url, "enlace_texto": url_texto, "conectado": conectado, "conectar_url": conectar_url, "ultima": _fila_publica(fa),
                     "manual": _fila_publica(fm, con_nota=True), "anterior": _anterior(clave, fa) if fa else None,
                     "tasas": _tasas(clave, fa) if fa else {},
-                    "ultimas_piezas": piezas.get(clave, {}).get("ultimas_piezas", []), "mejor_pieza": piezas.get(clave, {}).get("mejor_pieza")})
-    return {"actualizado": actualizado, "canales": out}
+                    "ultimas_piezas": piezas.get(clave, {}).get("ultimas_piezas", []), "mejor_pieza": piezas.get(clave, {}).get("mejor_pieza"),
+                    "piezas_por_tipo": tipos.get(clave, [])})
+    return {"actualizado": actualizado, "periodo": periodo, "canales": out}
 
 
 # ---------------- carga a mano ----------------
@@ -560,7 +622,9 @@ def _captura_canal(cfg, clave, por, todas, ahora, desde_pub):
         for p in desde_pub:
             if p.get("canal") != clave:
                 continue
-            res = (mm.insights_pieza_instagram(cfg, id_plataforma(p), historia=_formato(p) == "historia") if clave == "instagram"
+            historia = _formato(p) == "historia"
+            res = (mm.insights_pieza_instagram(cfg, id_plataforma(p), historia=historia) if clave == "instagram"
+                   else mm.insights_historia_facebook(cfg, id_plataforma(p)) if historia      # (14/12) la historia de página tiene sus métricas propias
                    else mm.insights_posteo_facebook(cfg, id_plataforma(p)))
             db.guardar_metrica({"ambito": "pieza", "ref": str(p["id"]), "canal": clave, "fuente": "api", "datos": res, "por": por})
             n += 1
@@ -739,7 +803,7 @@ def _captura_mail(por, ahora, desde_pub, fuente_env=None):
 
 def _piezas_a_capturar(todas, ahora):
     """Las publicadas en modo real de los últimos DIAS_PIEZAS días con id de la plataforma. Sin `todas` (la pasada de la cola)
-    se saltean las que ya se capturaron hace menos de 20 h, salvo las historias (vencen a las 24 h: se piden cada hora mientras duren)."""
+    se saltean las que ya se capturaron hace menos de 20 h, salvo las historias de Instagram (vencen a las 24 h: se piden cada hora mientras duren)."""
     desde = _iso(ahora - dt.timedelta(days=DIAS_PIEZAS))
     cand = []
     for p in db.publicaciones_para_metricas(desde):
@@ -749,8 +813,8 @@ def _piezas_a_capturar(todas, ahora):
         d = _fecha(fecha_efectiva(p))
         if (p.get("canal") != "mail" and not id_plataforma(p)) or not d or d < ahora - dt.timedelta(days=DIAS_PIEZAS):
             continue
-        if _formato(p) == "historia" and d < ahora - dt.timedelta(hours=26):
-            continue                                            # Instagram ya borró sus métricas
+        if _formato(p) == "historia" and p.get("canal") == "instagram" and d < ahora - dt.timedelta(hours=26):
+            continue                                            # Instagram ya borró sus métricas (14/12: las de Facebook duran meses)
         cand.append(p)
     if todas:
         return cand
@@ -761,7 +825,7 @@ def _piezas_a_capturar(todas, ahora):
     for p in cand:
         f = previas.get((str(p["id"]), "api"))
         c = _fecha(f.get("capturado")) if f else None
-        if _formato(p) == "historia" or not c or c < ahora - dt.timedelta(hours=20):
+        if (_formato(p) == "historia" and p.get("canal") == "instagram") or not c or c < ahora - dt.timedelta(hours=20):
             out.append(p)
     return out
 

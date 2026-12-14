@@ -164,9 +164,15 @@ def test_editar_crear_repartir_vaciar_activa(logueado, tabla):
 
 
 def test_previa(logueado, tabla, monkeypatch):
-    monkeypatch.setattr(pf, "componer", lambda f, foto, estilo=None: b"\xff\xd8jpg")
+    pedidos = []
+    monkeypatch.setattr(pf, "componer", lambda f, foto, estilo=None, formato=None: (pedidos.append(formato), b"\xff\xd8jpg")[1])
     r = logueado.get("/frases/f1/previa.jpg")
     assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg" and r.content.startswith(b"\xff\xd8")
+    # (14/12, Julián) ?formato=historia arma la vertical de Instagram; sin formato, la cuadrada del mail; otro formato es un 400
+    assert logueado.get("/frases/f1/previa.jpg?formato=historia").status_code == 200
+    assert logueado.get("/frases/f1/previa.jpg?formato=cuadrado").status_code == 200
+    assert pedidos == [None, "historia", "cuadrado"]
+    assert logueado.get("/frases/f1/previa.jpg?formato=reel").status_code == 400
     monkeypatch.setattr(db, "obtener_config", lambda k, d=None: None)
     monkeypatch.setattr(fr, "_cfg", lambda: (None, type("P", (), {"buscar_imagenes_banco": staticmethod(lambda *a, **k: [])})))
     assert logueado.get("/frases/f1/previa.jpg").status_code == 404

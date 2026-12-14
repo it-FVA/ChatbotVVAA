@@ -4,6 +4,7 @@ import { type CanalManana, type Resumen, apiFrases } from "../../../apiFrases";
 import { Icono } from "../../../componentes/Iconos";
 import { CANAL_CORTO, recortar } from "../comun";
 import type { Solapa } from "../solapas";
+import { SelectorFormato, TEXTO_FORMATO, useFormatoPrevia } from "./PreviaFormato";
 
 // ---------------- (2/11) Ver el mail de un día ----------------
 /** (2/11, Franco) La tarjeta «Mañana»: qué sale mañana y por dónde. Para aprobadores con interruptores y acciones; los creadores
@@ -24,6 +25,8 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
   onProbarMail: () => void;
   onDetallesMail: () => void;
 }) {
+  // (14/12, Julián) la miniatura es la historia vertical, lo que sale a Instagram cada día; se puede pasar a la cuadrada del mail
+  const [formato, elegirFormato] = useFormatoPrevia();
   const m = resumen.manana;
   if (!m) return null;
   const f = m.frase;
@@ -73,9 +76,12 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
 
       {f ? (
         <div className="fd-manana-frase">
-          <button type="button" className="fd-manana-img" onClick={() => onVerDia(m.fecha)} title="Ver la imagen grande y el detalle del día">
-            <img src={apiFrases.previaUrl(f.id, `${version}-${f.imagen_url || ""}`)} alt="Así saldría la imagen de mañana" />
-          </button>
+          <div className="fd-manana-previa">
+            <button type="button" className="fd-manana-img" onClick={() => onVerDia(m.fecha)} title={`Ver la imagen grande y el detalle del día (${TEXTO_FORMATO[formato]})`}>
+              <img className={"fd-previa-" + formato} src={apiFrases.previaUrl(f.id, `${version}-${f.imagen_url || ""}`, undefined, formato)} alt={formato === "historia" ? "Así saldría la historia de mañana" : "Así saldría la imagen cuadrada de mañana"} />
+            </button>
+            <SelectorFormato valor={formato} onElegir={elegirFormato} />
+          </div>
           <div className="fd-manana-texto">
             <blockquote className="fd-cita chico">{recortar(f.texto, 260)}</blockquote>
             <p className="chico suave">
@@ -170,7 +176,7 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
                       <Icono nombre="celular" tam={13} /> Ver
                     </button>
                   )}
-                  {f && (x.canal === "historia" || x.canal === "instagram" || x.canal === "facebook" || x.canal === "home") && (
+                  {f && (x.canal === "historia" || x.canal === "historia_facebook" || x.canal === "instagram" || x.canal === "facebook" || x.canal === "home") && (
                     <button type="button" className="boton sutil chico" onClick={() => onVerDia(m.fecha)}>
                       <Icono nombre="imagen" tam={13} /> Ver
                     </button>

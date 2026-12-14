@@ -1165,6 +1165,10 @@ h2 .estado-chip {
 .met-lista-piezas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .met-lista-piezas li { min-width: 0; overflow-wrap: anywhere; }
 .met-lista-piezas a { font-weight: 600; }
+/* (14/12, Beto) la tablita de piezas por tipo de cada canal, al lado de los números */
+.met-tipos-tabla { border-collapse: collapse; width: auto; }
+.met-tipos-tabla td { padding: 1px 12px 1px 0; }
+.met-tipos-n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; padding-right: 0 !important; }
 .met-pieza-nums { font-size: 0.85rem; color: var(--suave); font-variant-numeric: tabular-nums; }
 .met-pieza-titulo { font-weight: 600; }
 .met-mas-piezas { margin-top: 8px; }

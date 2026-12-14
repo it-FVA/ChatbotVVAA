@@ -7,9 +7,11 @@ import { useToast } from "../../../componentes/Toasts";
 import { mensajeDe, recortar } from "../comun";
 import { Buscador } from "./Buscador";
 import { ElegirFoto } from "./ElegirFoto";
+import { useFormatoPrevia } from "./PreviaFormato";
 
 // ---------------- (2/11) Solicitudes de cambio: los creadores piden, los aprobadores resuelven ----------------
 export function SolicitarCambio({ fecha, actual, onHecho }: { fecha: string; actual: Frase | null; onHecho: () => void }) {
+  const [formatoPrevia] = useFormatoPrevia();     // (14/12) la propuesta se ve en el formato elegido (historia por defecto)
   const { avisar } = useToast();
   const [modo, setModo] = useState<"existente" | "nueva" | "foto">("existente");
   const [texto, setTexto] = useState("");
@@ -74,7 +76,7 @@ export function SolicitarCambio({ fecha, actual, onHecho }: { fecha: string; act
           <ElegirFoto actual={foto} ocupado={ocupado} textoQuitar="Sacar esta foto" onElegir={setFoto} />
           {foto && (
             <div className="fd-foto-previa">
-              <img src={apiFrases.previaUrl(actual.id, "", foto)} alt="Así saldría con esa foto" />
+              <img className={"fd-previa-" + formatoPrevia} src={apiFrases.previaUrl(actual.id, "", foto, formatoPrevia)} alt="Así saldría con esa foto" />
               <span className="suave chico">Así saldría con esa foto.</span>
             </div>
           )}
@@ -110,12 +112,13 @@ export function SolicitarCambio({ fecha, actual, onHecho }: { fecha: string; act
 
 /** (2/11 tarde) La foto propuesta en una solicitud, compuesta sobre la frase cuando hay una con id (la pedida o la del día). */
 export function FotoDeSolicitud({ s }: { s: Solicitud }) {
+  const [formatoPrevia] = useFormatoPrevia();
   if (!s.imagen_url) return null;
   const fid = s.frase?.id ?? (s.solo_foto ? s.actual?.id : undefined);
-  const src = fid ? apiFrases.previaUrl(fid, "", s.imagen_url) : s.imagen_url;
+  const src = fid ? apiFrases.previaUrl(fid, "", s.imagen_url, formatoPrevia) : s.imagen_url;
   return (
     <a className="fd-solicitud-foto" href={s.imagen_url} target="_blank" rel="noreferrer" title="La foto de fondo propuesta (abre la original)">
-      <img src={src} alt="Foto de fondo propuesta" loading="lazy" />
+      <img className={fid ? "fd-previa-" + formatoPrevia : ""} src={src} alt="Foto de fondo propuesta" loading="lazy" />
       <span className="suave chico">{fid ? "así saldría con la foto propuesta" : "foto de fondo propuesta"}</span>
     </a>
   );

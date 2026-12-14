@@ -215,14 +215,15 @@ export default function Metricas() {
   const [charla, setCharla] = useState<Turno[]>([]);
   const agregarCharla = useCallback((...t: Turno[]) => setCharla((c) => [...c, ...t]), []);
 
+  // (14/12, Beto) las tarjetas se vuelven a pedir con el período elegido: la tablita de piezas por tipo lo sigue
   const cargarCanales = useCallback(async () => {
     try {
-      setCanales(await adminApi.canalesMetricas());
+      setCanales(await adminApi.canalesMetricas(periodo.dias, periodo.mes));
       setErrorCanales(null);
     } catch (e) {
       setErrorCanales(mensaje(e, "No pude leer los canales."));
     }
-  }, []);
+  }, [periodo.dias, periodo.mes]);
 
   useEffect(() => {
     cargarCanales();
@@ -320,7 +321,7 @@ export default function Metricas() {
         canales && (
           <div className="met-canales">
             {canales.canales.map((c) => (
-              <TarjetaCanal key={c.clave} canal={c} alGuardar={cargarCanales} alDesconectar={desconectarSitio} />
+              <TarjetaCanal key={c.clave} canal={c} periodoTexto={canales.periodo?.texto} alGuardar={cargarCanales} alDesconectar={desconectarSitio} />
             ))}
           </div>
         )
@@ -386,8 +387,10 @@ export default function Metricas() {
 
 const NOTA_CARGA = "Para lo que la plataforma no nos deja leer solo: copiá acá lo que ves en sus estadísticas, con el período.";
 
-function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: CanalMetricas; alGuardar: () => Promise<void>; alDesconectar: () => void }) {
+function TarjetaCanal({ canal, periodoTexto, alGuardar, alDesconectar }: { canal: CanalMetricas; periodoTexto?: string | null; alGuardar: () => Promise<void>; alDesconectar: () => void }) {
   const [abierto, setAbierto] = useState(false);
+  const tipos = canal.piezas_por_tipo ?? [];
+  const totalTipos = tipos.reduce((n, t) => n + t.cantidad, 0);
   const chip = API_CHIP[canal.api] ?? API_CHIP.error;
   const nums = canal.ultima ? grandes(canal.ultima.datos, canal.clave) : [];
   const tasa = tasaPrincipal(canal);
@@ -450,6 +453,25 @@ function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: CanalMetrica
           </div>
           {principal && <Tendencia serie={serie} clave={principal} dias={diasDelPeriodo(canal.ultima.periodo_desde, canal.ultima.periodo_hasta)} />}
         </>
+      )}
+      {tipos.length > 0 && (
+        <div className="met-bloque met-tipos">
+          <h4>
+            Qué salió{periodoTexto ? ` · ${periodoTexto}` : ""}
+            {totalTipos > 0 && <span className="suave"> · {miles(totalTipos)} {totalTipos === 1 ? "pieza" : "piezas"}</span>}
+          </h4>
+          <table className="met-tipos-tabla chico" aria-label={`Piezas por tipo de ${canal.texto}`}>
+            <tbody>
+              {tipos.map((t) => (
+                <tr key={t.tipo} className={t.cantidad === 0 ? "suave" : ""}>
+                  <td>{t.texto}</td>
+                  <td className="met-tipos-n">{miles(t.cantidad)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {totalTipos === 0 && <p className="suave chico met-nota">No salió nada por acá en ese período.</p>}
+        </div>
       )}
       {ultimas.length > 0 && (
         <div className="met-bloque">

@@ -109,6 +109,23 @@ describe("Tarjeta Mañana", () => {
   it("sin frase asignada avisa y no muestra la imagen", () => {
     tarjeta(resumen({}, { frase: null }));
     expect(screen.getByText(/Mañana no tiene frase asignada/)).toBeInTheDocument();
-    expect(screen.queryByAltText("Así saldría la imagen de mañana")).not.toBeInTheDocument();
+    expect(screen.queryByAltText(/Así saldría la (historia|imagen cuadrada) de mañana/)).not.toBeInTheDocument();
+  });
+
+  // (14/12, weekly: Julián) la miniatura es la historia vertical de Instagram; se puede pasar a la cuadrada del mail
+  it("la miniatura es la historia vertical y el selector la pasa a la cuadrada del mail", async () => {
+    localStorage.removeItem("fd-previa-formato");
+    const u = userEvent.setup();
+    tarjeta(resumen());
+    const historia = screen.getByAltText("Así saldría la historia de mañana") as HTMLImageElement;
+    expect(historia.src).toContain("/frases/f1/previa.jpg");
+    expect(historia.src).toContain("formato=historia");
+    expect(historia).toHaveClass("fd-previa-historia");
+    expect(screen.getByRole("button", { name: "Historia" })).toHaveAttribute("aria-pressed", "true");
+    await u.click(screen.getByRole("button", { name: "Cuadrada" }));
+    const cuadrada = screen.getByAltText("Así saldría la imagen cuadrada de mañana") as HTMLImageElement;
+    expect(cuadrada.src).toContain("formato=cuadrado");
+    expect(localStorage.getItem("fd-previa-formato")).toBe("cuadrado");
+    localStorage.removeItem("fd-previa-formato");
   });
 });

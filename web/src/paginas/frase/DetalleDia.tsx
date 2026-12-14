@@ -7,6 +7,7 @@ import Modal from "../../componentes/Modal";
 import { useToast } from "../../componentes/Toasts";
 import { mensajeDe } from "./comun";
 import { Buscador } from "./paneles/Buscador";
+import { SelectorFormato, TEXTO_FORMATO, useFormatoPrevia } from "./paneles/PreviaFormato";
 import { SolicitarCambio } from "./paneles/Solicitudes";
 import { SOLAPAS, type Solapa } from "./solapas";
 
@@ -21,6 +22,7 @@ export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpcion
   const [ocupado, setOcupado] = useState(false);
   const [previaOk, setPreviaOk] = useState<boolean | null>(null);
   const [v, setV] = useState(0);
+  const [formato, elegirFormato] = useFormatoPrevia();     // (14/12, Julián) historia vertical o cuadrada del mail
 
   const cargar = useCallback(() => {
     apiFrases
@@ -123,12 +125,17 @@ export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpcion
           </div>
           <div className="fd-detalle-der">
             <div className="fd-previa">
+              <SelectorFormato valor={formato} onElegir={elegirFormato} />
               {previaOk === false ? (
                 <p className="suave chico">Sin foto para la vista previa: elegí una en «Foto de fondo» o cargá una por defecto en Configuración.</p>
               ) : (
-                <img src={apiFrases.previaUrl(f.id, `${v}-${f.imagen_url || ""}`)} alt="Así saldría la imagen" onLoad={() => setPreviaOk(true)} onError={() => setPreviaOk(false)} />
+                <img className={"fd-previa-" + formato} src={apiFrases.previaUrl(f.id, `${v}-${f.imagen_url || ""}`, undefined, formato)} alt={formato === "historia" ? "Así saldría la historia" : "Así saldría la imagen cuadrada"} onLoad={() => setPreviaOk(true)} onError={() => setPreviaOk(false)} />
               )}
-              {d.foto?.url && previaOk !== false && <span className="suave chico">Así saldría (foto: {d.foto.de_donde})</span>}
+              {d.foto?.url && previaOk !== false && (
+                <span className="suave chico">
+                  {TEXTO_FORMATO[formato]} · foto: {d.foto.de_donde}
+                </span>
+              )}
               <div className="fd-previa-botones">
                 <button type="button" className="boton chico" onClick={onVerMail} title="El mail de ese día, armado con la plantilla">
                   <Icono nombre="sobre" tam={15} /> Ver el mail

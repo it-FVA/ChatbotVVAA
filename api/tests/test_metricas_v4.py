@@ -121,3 +121,58 @@ def test_si_las_piezas_fallan_la_tarjeta_sale_igual(logueado, mundo, monkeypatch
     monkeypatch.setattr(db, "publicaciones_para_metricas", cae)
     ig = _por_canal(logueado)["instagram"]
     assert ig["ultima"]["datos"]["alcance"] == 10 and ig["ultimas_piezas"] == [] and ig["mejor_pieza"] is None
+
+
+# ---------------- (14/12, Beto en la weekly) la tablita de piezas por tipo ----------------
+def test_tipo_de_pieza():
+    t = metricas.tipo_de_pieza
+    assert t({"canal": "instagram", "resultado": {"formato": "historia"}}) == "historia"
+    assert t({"canal": "instagram", "resultado": {"formato": "cuadrado"}}) == "posteo"
+    assert t({"canal": "instagram", "resultado": {"formato": "retrato", "imagenes": ["a", "b", "c"]}}) == "carrusel"
+    assert t({"canal": "instagram", "resultado": {"formato": "cuadrado", "imagenes": ["a"]}}) == "posteo"      # una sola foto no es carrusel
+    assert t({"canal": "instagram", "resultado": {"video_url": "https://x/v.mp4"}}) == "reel"
+    assert t({"canal": "facebook", "resultado": None}) == "posteo"
+    assert t({"canal": "mail", "resultado": {"formato": "cuadrado"}}) == "frase"
+    assert t({"canal": "newsletter"}) == "newsletter"
+    assert t({"canal": "wordpress"}) == "entrada" and t({"canal": "home"}) == "home"
+    assert t({"canal": "youtube"}) == "video" and t({"canal": "whatsapp"}) == "mensaje"
+
+
+def test_piezas_por_tipo_en_las_tarjetas(logueado, mundo):
+    mundo["pubs"] += [
+        pub(20, "instagram", "publicada", 2, formato="historia"),                               # la Frase del día de anteayer
+        pub(21, "instagram", "publicada", 10, formato="retrato", imagenes=["a", "b", "c"]),     # carrusel, hace 10 días
+        pub(22, "instagram", "publicada", 40, video_url="https://x/v.mp4"),                     # reel, fuera de los 28 días
+        pub(23, "instagram", "publicada", 1, modo="simulado", formato="cuadrado"),              # simulada: no cuenta
+        pub(24, "instagram", "cancelada", 1, formato="historia"),                               # cancelada: no cuenta
+        pub(25, "facebook", "publicada", 3, formato="cuadrado"),
+        pub(26, "mail", "publicada", 2, formato="cuadrado"),
+        pub(27, "newsletter", "publicada", 5),
+        pub(28, "wordpress", "subida", 2),                                                      # imagen subida a WordPress: no es una entrada
+    ]
+    mundo["pubs"][-4]["usuario"] = "frase_del_dia"            # la Frase del día cuenta como una más
+    d = logueado.get("/admin/metricas/canales").json()        # sin período: 28 días
+    assert d["periodo"]["dias"] == 28 and d["periodo"]["texto"] == "últimos 28 días"
+    por = {c["clave"]: {t["tipo"]: t["cantidad"] for t in c["piezas_por_tipo"]} for c in d["canales"]}
+    assert por["instagram"] == {"historia": 2, "posteo": 0, "carrusel": 1, "reel": 0}         # pub-1 (historia, hace 3 días) + pub-20
+    assert por["facebook"] == {"posteo": 1, "carrusel": 0, "historia": 0}
+    assert por["mail"] == {"frase": 1, "newsletter": 1}
+    assert por["sitio"] == {"entrada": 0, "home": 0} and por["youtube"] == {"video": 0} and por["whatsapp"] == {"mensaje": 0}
+    textos = {t["tipo"]: t["texto"] for c in d["canales"] for t in c["piezas_por_tipo"]}
+    assert textos["historia"] == "historias" and textos["frase"] == "mails de la Frase del día" and textos["entrada"] == "entradas del blog"
+    # con ?dias=90 entra el reel; con ?dias=7 solo lo de la semana
+    por = {c["clave"]: {t["tipo"]: t["cantidad"] for t in c["piezas_por_tipo"]} for c in logueado.get("/admin/metricas/canales?dias=90").json()["canales"]}
+    assert por["instagram"]["reel"] == 1
+    d = logueado.get("/admin/metricas/canales?dias=7").json()
+    por = {c["clave"]: {t["tipo"]: t["cantidad"] for t in c["piezas_por_tipo"]} for c in d["canales"]}
+    assert d["periodo"]["dias"] == 7 and por["instagram"]["carrusel"] == 0 and por["instagram"]["historia"] == 2
+    assert logueado.get("/admin/metricas/canales?dias=0").status_code == 400
+
+
+def test_piezas_por_tipo_excluye_usuarios_y_tolera_fallas(logueado, mundo, monkeypatch):
+    mundo["config"]["metricas_excluir_usuarios"] = ["pato"]
+    por = {c["clave"]: {t["tipo"]: t["cantidad"] for t in c["piezas_por_tipo"]} for c in logueado.get("/admin/metricas/canales").json()["canales"]}
+    assert por["instagram"]["historia"] == 0
+    monkeypatch.setattr(metricas, "piezas_por_tipo", lambda periodo: 1 / 0)
+    d = logueado.get("/admin/metricas/canales")
+    assert d.status_code == 200 and all(c["piezas_por_tipo"] == [] for c in d.json()["canales"])

@@ -339,7 +339,7 @@ export const adminApi = {
   config: () => pedir<Config>("/admin/config"),
   guardarConfig: (cambios: Record<string, unknown>) => pedir<{ ok: boolean; guardadas: Record<string, unknown> }>("/admin/config", { method: "PUT", body: JSON.stringify({ cambios }) }),
   campanas: (dias?: number, mes?: string) => pedir<Campanas>("/admin/metricas/campanas" + q(dias, mes)),
-  canalesMetricas: () => pedir<CanalesMetricas>("/admin/metricas/canales"),
+  canalesMetricas: (dias?: number, mes?: string) => pedir<CanalesMetricas>("/admin/metricas/canales" + q(dias, mes)),     // (14/12) el período de la tablita por tipo
   serieMetricas: (canal: string, dias = 28) => pedir<SerieCanal>(`/admin/metricas/serie?canal=${encodeURIComponent(canal)}&dias=${dias}`),
   actualizarMetricas: () => pedir<ResultadoActualizar>("/admin/metricas/actualizar", { method: "POST" }),
   desconectarWordpress: () => pedir<{ ok: boolean }>("/admin/metricas/wordpress", { method: "DELETE" }),

@@ -253,6 +253,7 @@ export interface paths {
         /**
          * Ver Canales
          * @description Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.
+         *     (14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días.
          */
         get: operations["ver_canales_admin_metricas_canales_get"];
         put?: never;
@@ -1482,6 +1483,9 @@ export interface paths {
          * Previa
          * @description La imagen compuesta chica (frase + autor + logo sobre la foto), como va a salir (frases_ui._vista_previa).
          *     Con ?foto=<url> la compone con esa foto en vez de la guardada (2/11 tarde: ver cómo quedaría una propuesta).
+         *     Con ?formato=historia la arma en 1080×1920, como sale la historia de Instagram (14/12, weekly: Julián quiere ver el recorte
+         *     de cada foto apaisada); sin formato (o cuadrado) es la de 1080×1080 del mail y el posteo. Mismo programar_frases.componer
+         *     que usa el envío real, así la vista previa es lo que sale.
          */
         get: operations["previa_frases__fid__previa_jpg_get"];
         put?: never;
@@ -2633,6 +2637,11 @@ export interface components {
             /** Nota Api */
             nota_api: string;
             /**
+             * Piezas Por Tipo
+             * @default []
+             */
+            piezas_por_tipo: components["schemas"]["ConteoTipo"][];
+            /**
              * Tasas
              * @default {}
              */
@@ -2659,6 +2668,7 @@ export interface components {
             actualizado?: string | null;
             /** Canales */
             canales: components["schemas"]["CanalMetricas"][];
+            periodo?: components["schemas"]["Periodo"] | null;
         };
         /** CompartirPieza */
         CompartirPieza: {
@@ -2743,6 +2753,18 @@ export interface components {
              * @default mensual
              */
             plantilla: string;
+        };
+        /**
+         * ConteoTipo
+         * @description (14/12, Beto) Una fila de la tablita de piezas por tipo de la tarjeta de canal: historias, posteos, carruseles, reels, mails…
+         */
+        ConteoTipo: {
+            /** Cantidad */
+            cantidad: number;
+            /** Texto */
+            texto: string;
+            /** Tipo */
+            tipo: string;
         };
         /** EdicionUsuario */
         EdicionUsuario: {
@@ -4176,7 +4198,10 @@ export interface operations {
     };
     ver_canales_admin_metricas_canales_get: {
         parameters: {
-            query?: never;
+            query?: {
+                dias?: number | null;
+                mes?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -4190,6 +4215,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CanalesResp"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -6244,6 +6278,7 @@ export interface operations {
         parameters: {
             query?: {
                 foto?: string;
+                formato?: string;
             };
             header?: never;
             path: {
