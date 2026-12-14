@@ -880,3 +880,11 @@
   gap: 6px;
   margin: 10px 0 2px;
 }
+
+/* (15/12, Beto) el aviso del velo automático debajo de la vista previa (tarjeta Mañana y detalle del día) */
+.fd-aviso-velo {
+  margin: 6px 0 8px;
+}
+.fd-diseno + .encuadre {
+  margin-top: 12px;
+}

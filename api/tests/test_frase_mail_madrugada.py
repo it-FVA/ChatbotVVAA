@@ -25,7 +25,7 @@ def test_encolar_con_mail_a_la_una(monkeypatch):
     monkeypatch.setattr(db, "obtener_config", lambda k, d=None: config.get(k, d))
     monkeypatch.setattr(db, "encolar_publicacion", lambda u, canal, modo, titulo, texto, img, cuando, extra=None: encoladas.append((canal, titulo, cuando)) or f"p{len(encoladas)}")
     monkeypatch.setattr(db, "actualizar_frase", lambda fid, campos: None)
-    monkeypatch.setattr(pf, "componer", lambda f, foto, estilo=None, formato=None: b"jpg")
+    monkeypatch.setattr(pf, "componer_detalle", lambda f, foto, estilo=None, formato=None: (b"jpg", {}))   # (15/12) la cola usa componer_detalle
 
     class Pub:
         @staticmethod

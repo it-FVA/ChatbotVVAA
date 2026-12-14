@@ -22,6 +22,9 @@ export interface DatosPrevia {
   textoImagen?: string | null;
   fechaIso?: string | null;
   componiendo?: boolean;
+  /** (15/12, Beto) dibujar las zonas que tapa Instagram en una historia (arriba y abajo) o un reel (más la franja derecha), en px
+   *  sobre 1080×1920; null = no dibujar */
+  zonas?: { tipo: "historia" | "reel"; arriba: number; abajo: number; derecha_reel: number } | null;
 }
 
 const CUENTA = "vivir.agradecidos";
@@ -66,6 +69,14 @@ function Medio({ d, ratio }: { d: DatosPrevia; ratio: string }) {
         </div>
       )}
       {d.componiendo && <span className="previa-componiendo chico">Armando la foto…</span>}
+      {d.zonas && ratio === "9 / 16" && (
+        // (15/12, Beto) lo que tapa Instagram: cabecera arriba, barra de respuesta abajo y, en un reel, los botones a la derecha
+        <div className="previa-zonas" aria-hidden="true" data-testid="previa-zonas">
+          <div className="previa-zona" style={{ top: 0, left: 0, right: 0, height: `${(d.zonas.arriba / 1920) * 100}%` }} />
+          <div className="previa-zona" style={{ bottom: 0, left: 0, right: 0, height: `${(d.zonas.abajo / 1920) * 100}%` }} />
+          {d.zonas.tipo === "reel" && <div className="previa-zona" style={{ top: `${(d.zonas.arriba / 1920) * 100}%`, bottom: `${(d.zonas.abajo / 1920) * 100}%`, right: 0, width: `${(d.zonas.derecha_reel / 1080) * 100}%` }} />}
+        </div>
+      )}
     </div>
   );
 }

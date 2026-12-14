@@ -103,7 +103,8 @@ def foto_de_fondo(frase, cfg, db, publicar):
     return None, "no hay foto: ni elegida para la frase, ni por defecto (Panel admin → Frase del día → Cómo sale cada día), ni en el banco etiquetada «cuadrado»"
 
 
-CLAVES_ESTILO = ("logo", "posicion_logo", "tipografia", "peso", "posicion", "alineacion", "color", "tamano")
+CLAVES_ESTILO = ("logo", "posicion_logo", "tipografia", "peso", "posicion", "alineacion", "color", "tamano",
+                 "encuadre", "acercamiento")     # (15/12, Beto) qué parte de la foto queda: grilla de nueve y acercamiento
 
 
 def estilo_de(frase, db):
@@ -116,17 +117,23 @@ def estilo_de(frase, db):
     return e
 
 
-def componer(frase, foto, estilo=None, formato=None):
+def componer_detalle(frase, foto, estilo=None, formato=None):
+    """(15/12) La imagen compuesta y el detalle del velo automático: (bytes JPEG, info con «aviso», «contraste», «velo»)."""
     import imagen
     e = dict(ESTILO_DEFECTO, **(estilo or {}))
     if formato:
         e["formato"] = formato
-    return imagen.componer_imagen(foto, frase.get("texto") or "", firma=firma_de(frase), formato=e.get("formato") or "cuadrado",
-                                  tipografia=e.get("tipografia"), posicion=e.get("posicion") or "centro",
-                                  alineacion=e.get("alineacion") or "centro", peso=e.get("peso") or "normal", color=e.get("color") or "blanco",
-                                  tamano=e.get("tamano") or "automático",     # (2/12) la frase del día no lleva subtítulo
-                                  logo=e.get("logo") if e.get("logo") != "Sin logo" else None,
-                                  posicion_logo=e.get("posicion_logo") or "abajo derecha")
+    return imagen.componer_detalle(foto, frase.get("texto") or "", firma=firma_de(frase), formato=e.get("formato") or "cuadrado",
+                                   tipografia=e.get("tipografia"), posicion=e.get("posicion") or "centro",
+                                   alineacion=e.get("alineacion") or "centro", peso=e.get("peso") or "normal", color=e.get("color") or "blanco",
+                                   tamano=e.get("tamano") or "automático",     # (2/12) la frase del día no lleva subtítulo
+                                   logo=e.get("logo") if e.get("logo") != "Sin logo" else None,
+                                   posicion_logo=e.get("posicion_logo") or "abajo derecha",
+                                   encuadre=e.get("encuadre") or "centro", acercamiento=e.get("acercamiento") or 1.0)   # (15/12, Beto)
+
+
+def componer(frase, foto, estilo=None, formato=None):
+    return componer_detalle(frase, foto, estilo, formato)[0]
 
 
 def practica_de(frase):
@@ -243,9 +250,11 @@ def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, can
         if not foto:
             return {}, de_donde
     estilo = estilo_de(frase, db)      # (2/11) el global pisado por el de la frase
+    aviso_velo = None
     if not solo_texto:
         try:
-            jpg = componer(frase, foto, estilo)
+            jpg, info_img = componer_detalle(frase, foto, estilo)
+            aviso_velo = (info_img or {}).get("aviso")     # (15/12) «esta foto es clara, le puse más velo»: queda en la pieza
         except Exception as e:
             return {}, f"no pude componer la imagen: {e}"
         nombre = f"frase-del-dia-{fecha.isoformat()}.jpg"
@@ -279,6 +288,8 @@ def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, can
                  "foto_fondo": foto, "foto_de": de_donde, "frase_del_dia": fecha.isoformat()}
         if aviso_img:
             extra["aviso_imagen"] = aviso_img
+        if aviso_velo:
+            extra["aviso_velo"] = aviso_velo
         canal_cola, imagen_pieza, cuando = canal, imagen_url, fecha_iso
         texto_pieza = caption
         if canal == "whatsapp":

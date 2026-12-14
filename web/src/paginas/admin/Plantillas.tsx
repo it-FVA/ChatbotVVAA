@@ -33,8 +33,9 @@ const ETIQUETA: Record<string, string> = {
   alineacion: "Alineación",
   logo: "Logo",
   posicion_logo: "Posición del logo",
+  encuadre: "Encuadre de la foto", // (15/12, Beto)
 };
-const CLAVES_SELECT = ["tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo"] as const;
+const CLAVES_SELECT = ["tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo", "encuadre"] as const;
 
 type Form = {
   nombre: string;
@@ -70,6 +71,9 @@ function formDe(pl: Plantilla | null, v: VariablesPlantilla | null): Form {
       firma: pl?.parametros.firma ?? "— Br. David",
       usar_compuesta: pl?.parametros.usar_compuesta ?? true,
       subtitulo: pl?.parametros.subtitulo ?? "",
+      encuadre: pl?.parametros.encuadre ?? "centro", // (15/12, Beto)
+      acercamiento: pl?.parametros.acercamiento ?? 1,
+      velo_auto: pl?.parametros.velo_auto ?? true,
     },
     desde_pieza: "",
   };
@@ -347,6 +351,16 @@ function ModalPlantilla({ inicial, variables, proyectos, onCerrar, onGuardada }:
               <label>
                 Bajada fija {f.variables.includes("bajada") && <span className="suave chico">(es variable: no se usa)</span>}
                 <input value={f.parametros.subtitulo ?? ""} onChange={(e) => setPar("subtitulo", e.target.value)} maxLength={200} aria-label="Bajada fija" />
+              </label>
+            </div>
+            {/* (15/12, Beto) acercamiento de la foto y velo automático, fijos por plantilla como los demás */}
+            <div className="pub-fila">
+              <label>
+                Acercamiento de la foto <span className="suave chico">(1 = entera, hasta {variables.acercamiento_max ?? 3})</span>
+                <input type="number" min={1} max={variables.acercamiento_max ?? 3} step={0.1} value={f.parametros.acercamiento ?? 1} onChange={(e) => setPar("acercamiento", Math.min(Math.max(Number(e.target.value) || 1, 1), variables.acercamiento_max ?? 3))} aria-label="Acercamiento de la foto" />
+              </label>
+              <label className="casilla">
+                <input type="checkbox" checked={f.parametros.velo_auto ?? true} onChange={(e) => setPar("velo_auto", e.target.checked)} /> Velo automático (si la foto es clara, sube el velo hasta que la frase se lea)
               </label>
             </div>
             <label className="casilla">

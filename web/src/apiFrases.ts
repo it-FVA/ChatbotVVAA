@@ -10,7 +10,7 @@ export interface Frase {
   estado_texto: string;
   validada: boolean;
   imagen_url: string | null;
-  estilo?: Record<string, string> | null; // (2/11 noche) diseño propio de la frase (pisa el global)
+  estilo?: Record<string, string | number> | null; // (2/11 noche) diseño propio de la frase (pisa el global). (15/12) acercamiento es un número
   publicacion_id: string | null;
   fuente: string | null;
   tema: string | null;
@@ -44,8 +44,8 @@ export interface Resumen {
   hora?: string;
   canales?: string[];
   canales_posibles?: Record<string, string>; // (2/11) clave → nombre, para el checklist de la cabecera
-  estilo_opciones?: { logos: string[]; posiciones_logo: string[]; tipografias: string[]; pesos: string[]; posiciones: string[]; alineaciones: string[]; colores?: string[]; tamanos?: string[] };
-  estilo_global?: Record<string, string | null>; // el de Configuración → Estilo, ya con los defaults
+  estilo_opciones?: { logos: string[]; posiciones_logo: string[]; tipografias: string[]; pesos: string[]; posiciones: string[]; alineaciones: string[]; colores?: string[]; tamanos?: string[]; encuadres?: string[]; acercamiento_max?: number };
+  estilo_global?: Record<string, string | number | null>; // el de Configuración → Estilo, ya con los defaults
   foto_defecto?: string | null;
   frases_nuevas_hasta?: string | null;
   nuevas_sin_dia?: number;
@@ -174,10 +174,13 @@ export const apiFrases = {
    *  1080×1920 de Instagram; sin formato o "cuadrado", la 1080×1080 del mail y el posteo. */
   previaUrl: (id: string, v: string | number = "", foto?: string | null, formato?: "historia" | "cuadrado") =>
     `${BASE}/frases/${encodeURIComponent(id)}/previa.jpg?v=${encodeURIComponent(String(v))}` + (foto ? `&foto=${encodeURIComponent(foto)}` : "") + (formato ? `&formato=${formato}` : ""),
+  /** (15/12, Beto) Lo que la imagen no dice: el aviso del velo automático de esa vista previa («esta foto es clara, le puse más velo»). */
+  previaInfo: (id: string, formato?: "historia" | "cuadrado", foto?: string | null) =>
+    pedir<{ aviso: string | null; contraste: number | null; velo: number | null; sin_foto: boolean; foto_de: string; formato: string }>(`/frases/${encodeURIComponent(id)}/previa-info?formato=${formato || ""}` + (foto ? `&foto=${encodeURIComponent(foto)}` : "")),
   /** (14/12, weekly) La segunda historia: la práctica del día sobre la placa de color, como la compone la cola (404 si la frase no tiene práctica). */
   practicaUrl: (id: string, v: string | number = "", formato?: "historia" | "cuadrado") => `${BASE}/frases/${encodeURIComponent(id)}/practica.jpg?v=${encodeURIComponent(String(v))}` + (formato ? `&formato=${formato}` : ""),
   crear: (texto: string, autor: string) => pedir<{ ok: boolean; id: string; frase: Frase }>("/frases", { method: "POST", body: JSON.stringify({ texto, autor }) }),
-  editar: (id: string, datos: { texto?: string; autor?: string; imagen_url?: string; quitar_imagen?: boolean; estado?: string; estilo?: Record<string, string>; quitar_estilo?: boolean; practica?: string; quitar_practica?: boolean }) =>
+  editar: (id: string, datos: { texto?: string; autor?: string; imagen_url?: string; quitar_imagen?: boolean; estado?: string; estilo?: Record<string, string | number>; quitar_estilo?: boolean; practica?: string; quitar_practica?: boolean }) =>
     pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(datos) }),
   mover: (id: string, fecha: string) => pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}/mover`, { method: "POST", body: JSON.stringify({ fecha }) }),
   sacar: (id: string) => pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}/sacar`, { method: "POST" }),

@@ -284,6 +284,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/metricas/piezas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ver Piezas
+         * @description (15/12, Beto) La tabla de piezas publicadas de verdad en el período (90 días por defecto): atributos derivados, números de la plataforma,
+         *     tasa de cabecera (guardados + compartidos por 100 de alcance) y visitas al sitio atribuidas por utm_content. La web la ordena por columna.
+         */
+        get: operations["ver_piezas_admin_metricas_piezas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/metricas/resumen": {
         parameters: {
             query?: never;
@@ -1515,6 +1536,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frases/{fid}/previa-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Previa Info
+         * @description (15/12, Beto) Lo que la imagen no puede decir: el aviso del velo automático («esta foto es clara, le puse más velo»), el
+         *     contraste medido y el velo final de la vista previa de previa.jpg (mismos parámetros). Sin foto, aviso None y `sin_foto`.
+         */
+        get: operations["previa_info_frases__fid__previa_info_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frases/{fid}/previa.jpg": {
         parameters: {
             query?: never;
@@ -2206,7 +2248,9 @@ export interface paths {
         /**
          * Componer
          * @description La vista previa de la foto con la frase (imagen.componer_imagen, mismos parámetros que el formulario).
-         *     Devuelve el JPEG. Sin frase ni logo, devuelve la foto recortada al formato.
+         *     Devuelve el JPEG. Sin frase ni logo, devuelve la foto recortada al formato. (15/12) El aviso del velo automático («esta foto es
+         *     clara, le puse más velo») va en la cabecera X-Aviso, codificada como URL (las cabeceras no llevan acentos); con escala=2 la
+         *     pieza sale a 2160 px (para «Descargar»).
          */
         post: operations["componer_publicar_componer_post"];
         delete?: never;
@@ -2439,6 +2483,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/recortes/{cid}/portada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Elegir Portada
+         * @description Un clic en un cuadro de la tira lo deja como portada del reel (clips.portada_url); null la saca (al publicar va el del medio).
+         *     No regenera nada: la portada es un dato aparte del video. Mismos permisos que editar, sobre un recorte listo.
+         */
+        post: operations["elegir_portada_recortes__cid__portada_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/recortes/{cid}/portada/subir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Subir Portada
+         * @description «Subir una portada»: una imagen propia (jpg/png/webp, hasta 5 MB). Se pasa a JPEG (Instagram pide JPEG para cover_url) de
+         *     hasta 1080×1920, se sube a WordPress y queda elegida.
+         */
+        post: operations["subir_portada_recortes__cid__portada_subir_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/recortes/{cid}/reintentar": {
         parameters: {
             query?: never;
@@ -2624,6 +2710,11 @@ export interface components {
         };
         /** ActualizarResp */
         ActualizarResp: {
+            /**
+             * Atributos
+             * @default 0
+             */
+            atributos: number;
             /** Capturado */
             capturado: string;
             facebook: components["schemas"]["ResultadoCanal"];
@@ -2631,6 +2722,24 @@ export interface components {
             mail: components["schemas"]["ResultadoCanal"];
             sitio: components["schemas"]["ResultadoCanal"];
             youtube: components["schemas"]["ResultadoCanal"];
+        };
+        /**
+         * Agregado
+         * @description (15/12, Beto) Lo que suman las piezas publicadas con números de una campaña (o de las sueltas, para comparar).
+         */
+        Agregado: {
+            /** Alcance */
+            alcance?: number | null;
+            /** Alcance Promedio */
+            alcance_promedio?: number | null;
+            /** Compartidos */
+            compartidos?: number | null;
+            /** Guardados */
+            guardados?: number | null;
+            /** Piezas */
+            piezas: number;
+            /** Tasa Cabecera */
+            tasa_cabecera?: number | null;
         };
         /** AperturaOut */
         AperturaOut: {
@@ -2676,6 +2785,36 @@ export interface components {
             /** Texto */
             texto: string;
         };
+        /**
+         * AtributosPieza
+         * @description (15/12, Beto) Los atributos derivados de una pieza (metricas.atributos_de): nada se carga a mano.
+         */
+        AtributosPieza: {
+            /** Autor */
+            autor?: string | null;
+            /** Campana */
+            campana?: string | null;
+            /** Campana Id */
+            campana_id?: string | null;
+            /** Canal */
+            canal?: string | null;
+            /** Fondo */
+            fondo?: string | null;
+            /** Formato */
+            formato?: string | null;
+            /** Hora */
+            hora?: number | null;
+            /** Largo */
+            largo?: string | null;
+            /** Palabras */
+            palabras?: number | null;
+            /** Plantilla */
+            plantilla?: string | null;
+            /** Tema */
+            tema?: string | null;
+            /** Tipo */
+            tipo?: string | null;
+        };
         /** Body_subir_al_banco_banco_subir_post */
         Body_subir_al_banco_banco_subir_post: {
             /** Archivo */
@@ -2690,6 +2829,11 @@ export interface components {
              * @default
              */
             titulo: string;
+        };
+        /** Body_subir_portada_recortes__cid__portada_subir_post */
+        Body_subir_portada_recortes__cid__portada_subir_post: {
+            /** Archivo */
+            archivo: string;
         };
         /** Body_subir_recortes_subir_post */
         Body_subir_recortes_subir_post: {
@@ -2734,8 +2878,10 @@ export interface components {
         };
         /** Campana */
         Campana: {
+            agregado?: components["schemas"]["Agregado"] | null;
             /** Color */
             color?: string | null;
+            comparacion?: components["schemas"]["Agregado"] | null;
             /** Creado */
             creado?: string | null;
             /** Descripcion */
@@ -2744,10 +2890,16 @@ export interface components {
             dueno?: string | null;
             /** Emoji */
             emoji?: string | null;
+            /** Fin */
+            fin?: string | null;
             /** Id */
             id: string;
+            /** Inicio */
+            inicio?: string | null;
             /** Nombre */
             nombre?: string | null;
+            /** Objetivo */
+            objetivo?: string | null;
             /** Piezas */
             piezas: components["schemas"]["PiezaCampana"][];
             /** Piezas Total */
@@ -2844,6 +2996,8 @@ export interface components {
         };
         /** Componer */
         Componer: {
+            /** Acercamiento */
+            acercamiento?: number | null;
             /**
              * Alineacion
              * @default centro
@@ -2851,6 +3005,13 @@ export interface components {
             alineacion: string;
             /** Color */
             color?: string | null;
+            /** Encuadre */
+            encuadre?: string | null;
+            /**
+             * Escala
+             * @default 1
+             */
+            escala: number;
             /**
              * Firma
              * @default — Br. David
@@ -2891,6 +3052,8 @@ export interface components {
             texto_imagen: string;
             /** Tipografia */
             tipografia?: string | null;
+            /** Velo Auto */
+            velo_auto?: boolean | null;
         };
         /**
          * ConfigCapacidad
@@ -2964,6 +3127,8 @@ export interface components {
         };
         /** Envio */
         Envio: {
+            /** Acercamiento */
+            acercamiento?: number | null;
             /** Alineacion */
             alineacion?: string | null;
             /** Borrador Id */
@@ -2972,6 +3137,8 @@ export interface components {
             canal: string;
             /** Color */
             color?: string | null;
+            /** Encuadre */
+            encuadre?: string | null;
             /** Fecha */
             fecha?: string | null;
             /** Firma */
@@ -3028,6 +3195,8 @@ export interface components {
              * @default true
              */
             usar_compuesta: boolean;
+            /** Velo Auto */
+            velo_auto?: boolean | null;
             /** Vfmt */
             vfmt?: string | null;
             /** Video Formato */
@@ -3279,6 +3448,8 @@ export interface components {
             me_gusta?: number | null;
             /** Respuestas */
             respuestas?: number | null;
+            /** Tasa Cabecera */
+            tasa_cabecera?: number | null;
             /** Vistas */
             vistas?: number | null;
         } & {
@@ -3380,6 +3551,8 @@ export interface components {
          * @description Todo lo que deja el formulario de Diseñar (= los campos) o el recuadro «Publicar esta pieza» del chat (que manda menos).
          */
         Pieza: {
+            /** Acercamiento */
+            acercamiento?: number | null;
             /** Alineacion */
             alineacion?: string | null;
             /** Borrador Id */
@@ -3388,6 +3561,8 @@ export interface components {
             canal: string;
             /** Color */
             color?: string | null;
+            /** Encuadre */
+            encuadre?: string | null;
             /** Fecha */
             fecha?: string | null;
             /** Firma */
@@ -3439,6 +3614,8 @@ export interface components {
              * @default true
              */
             usar_compuesta: boolean;
+            /** Velo Auto */
+            velo_auto?: boolean | null;
             /** Vfmt */
             vfmt?: string | null;
             /** Video Formato */
@@ -3448,6 +3625,8 @@ export interface components {
         };
         /** PiezaBorrador */
         PiezaBorrador: {
+            /** Acercamiento */
+            acercamiento?: number | null;
             /** Alineacion */
             alineacion?: string | null;
             /** Borrador Id */
@@ -3456,6 +3635,8 @@ export interface components {
             canal: string;
             /** Color */
             color?: string | null;
+            /** Encuadre */
+            encuadre?: string | null;
             /** Fecha */
             fecha?: string | null;
             /** Firma */
@@ -3507,6 +3688,8 @@ export interface components {
              * @default true
              */
             usar_compuesta: boolean;
+            /** Velo Auto */
+            velo_auto?: boolean | null;
             /** Version */
             version?: string | null;
             /** Vfmt */
@@ -3560,6 +3743,38 @@ export interface components {
             titulo: string;
             /** Ver Url */
             ver_url?: string | null;
+        };
+        /**
+         * PiezaTabla
+         * @description (15/12, Beto) Una fila de la tabla de piezas de Métricas.
+         */
+        PiezaTabla: {
+            atributos: components["schemas"]["AtributosPieza"];
+            /** Canal */
+            canal?: string | null;
+            /** Canal Texto */
+            canal_texto: string;
+            /** Fecha */
+            fecha?: string | null;
+            /** Id */
+            id: string;
+            metricas?: components["schemas"]["MetricasPieza"] | null;
+            /** Tasa Cabecera */
+            tasa_cabecera?: number | null;
+            /** Titulo */
+            titulo: string;
+            /** Ver Url */
+            ver_url?: string | null;
+            /** Visitas Sitio */
+            visitas_sitio?: number | null;
+        };
+        /** PiezasResp */
+        PiezasResp: {
+            periodo: components["schemas"]["Periodo"];
+            /** Piezas */
+            piezas: components["schemas"]["PiezaTabla"][];
+            /** Tasa Promedio */
+            tasa_promedio?: number | null;
         };
         /** PlantillaCambios */
         PlantillaCambios: {
@@ -3615,6 +3830,11 @@ export interface components {
             fragmentos: number;
             /** Nombre */
             nombre: string;
+        };
+        /** Portada */
+        Portada: {
+            /** Url */
+            url?: string | null;
         };
         /** Practica */
         Practica: {
@@ -3720,8 +3940,14 @@ export interface components {
             descripcion?: string | null;
             /** Emoji */
             emoji?: string | null;
+            /** Fin */
+            fin?: string | null;
+            /** Inicio */
+            inicio?: string | null;
             /** Nombre */
             nombre?: string | null;
+            /** Objetivo */
+            objetivo?: string | null;
             /** Padre Id */
             padre_id?: string | null;
         };
@@ -3733,8 +3959,14 @@ export interface components {
             descripcion?: string | null;
             /** Emoji */
             emoji?: string | null;
+            /** Fin */
+            fin?: string | null;
+            /** Inicio */
+            inicio?: string | null;
             /** Nombre */
             nombre: string;
+            /** Objetivo */
+            objetivo?: string | null;
             /** Padre Id */
             padre_id?: string | null;
         };
@@ -4040,6 +4272,8 @@ export interface components {
              * @default true
              */
             descartar_srt: boolean;
+            /** Encuadre */
+            encuadre?: unknown | null;
             /** Estilo */
             estilo?: {
                 [key: string]: unknown;
@@ -4497,6 +4731,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ManualOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ver_piezas_admin_metricas_piezas_get: {
+        parameters: {
+            query?: {
+                dias?: number | null;
+                mes?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PiezasResp"];
                 };
             };
             /** @description Validation Error */
@@ -6589,6 +6855,40 @@ export interface operations {
             };
         };
     };
+    previa_info_frases__fid__previa_info_get: {
+        parameters: {
+            query?: {
+                foto?: string;
+                formato?: string;
+            };
+            header?: never;
+            path: {
+                fid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     previa_frases__fid__previa_jpg_get: {
         parameters: {
             query?: {
@@ -8281,6 +8581,76 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["api__recortes__Edicion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    elegir_portada_recortes__cid__portada_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Portada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    subir_portada_recortes__cid__portada_subir_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                cid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_subir_portada_recortes__cid__portada_subir_post"];
             };
         };
         responses: {

@@ -20,12 +20,22 @@ Tipografías en `fuentes/` (licencia OFL). `tipografia`: "Lora" (serif, la de si
 (como siempre), "arriba" o "abajo"; el degradado oscuro acompaña a la posición. `alineacion`:
 "centro" o "izquierda". (8/10, pedido de Julián tras la primera prueba real.)
 (2/12, pedido de Julián) placas tipo carátula: `tamano` (tamaño del título, TAMANOS) y `subtitulo` (texto aparte debajo del título).
+(15/12, documento de Beto del 12/12) cuatro cosas más:
+  · `encuadre` (ENCUADRES: grilla de nueve, «centro» como siempre) y `acercamiento` (1 = la foto entera, hasta ACERCAMIENTO_MAX): qué
+    parte de la foto queda en el lienzo.
+  · velo automático (`velo_auto=True`): se mide el brillo promedio del rectángulo exacto donde cae el texto y, si el contraste contra el
+    color del texto queda por debajo de CONTRASTE_MINIMO (4,5:1, WCAG AA), el velo (o el aclarado, si el texto es oscuro) sube de a
+    0,05 hasta alcanzarlo. El degradado de siempre queda como base. `componer_detalle` devuelve además el aviso en castellano («esta
+    foto es clara, le puse más velo») y el contraste medido. La sombra del texto se dibuja solo si el contraste no alcanza.
+  · zonas seguras de la historia (ZONA_SEGURA_HISTORIA): en 1080×1920 el texto y el logo no entran en los 250 px de arriba ni de abajo
+    (Instagram los tapa con la cabecera y la barra de respuesta).
+  · `escala=2` compone a 2160 px (para descargar la pieza en grande): mismas proporciones, mismos cortes de línea.
 """
 import io
 import os
 import textwrap
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTES = os.path.join(AQUI, "fuentes")
@@ -60,6 +70,19 @@ TAMANOS = {"automático": None, "chico": 48, "mediano": 72, "grande": 96}
 TAMANO_DEFAULT = "automático"
 POSICIONES = ("centro", "arriba", "abajo")
 ALINEACIONES = ("centro", "izquierda")
+# (15/12, Beto) Encuadre: qué parte de la foto queda cuando se recorta al formato. Grilla de nueve; «centro» es el recorte de siempre.
+ENCUADRES = ("centro", "arriba izquierda", "arriba centro", "arriba derecha", "centro izquierda", "centro derecha",
+             "abajo izquierda", "abajo centro", "abajo derecha")
+ENCUADRE_DEFAULT = "centro"
+ACERCAMIENTO_MIN, ACERCAMIENTO_MAX = 1.0, 3.0     # 1 = la foto entera (recortada al formato); 3 = se ve un tercio del ancho
+# (15/12, Beto) Velo automático: contraste mínimo texto/fondo (WCAG AA para texto grande es 3:1; se pide 4,5:1 porque la foto no es
+# un fondo plano) y hasta dónde puede subir el velo solo.
+CONTRASTE_MINIMO = 4.5
+VELO_MAX = 0.92
+VELO_PASO = 0.05
+# (15/12, Beto) Lo que Instagram tapa en una historia o reel de 1080×1920: píxeles arriba (cabecera), abajo (barra de respuesta) y a la
+# derecha (los botones del reel; no aplica a la foto compuesta, sí a la vista previa de un reel).
+ZONA_SEGURA_HISTORIA = {"arriba": 250, "abajo": 250, "derecha_reel": 200}
 # (13/10) Logos que Julián subió a la biblioteca de WordPress (reunión 13/10: "qué logo querés" +
 # tamaño estándar por formato). nombre visible → URL. Tamaño: los apaisados ocupan el 22 % del ancho,
 # los cuadrados (la flor) el 10 % del alto; margen 5 % (8 % arriba/abajo en historias, por la interfaz de IG).
@@ -87,26 +110,154 @@ def _logo_png(logo):
     return _LOGO_CACHE[k]
 
 
-def _pegar_logo(img, logo, posicion_logo, formato):
-    """Pega el logo con tamaño estándar. Devuelve (img, alto_ocupado_arriba, alto_ocupado_abajo)."""
+def _logo_listo(logo, posicion_logo, formato, ancho, alto):
+    """El logo a tamaño estándar y dónde va: (Image RGBA, x, y, alto_ocupado_arriba, alto_ocupado_abajo), o None si no hay logo.
+    (15/12) En una historia el margen vertical es el de la zona segura (ZONA_SEGURA_HISTORIA, 250 px en 1920): antes era el 8 % y el
+    logo quedaba debajo de la barra de respuesta de Instagram."""
     lg = _logo_png(logo)
     if lg is None:
-        return img, 0, 0
-    ancho, alto = img.size
+        return None
     if lg.width / max(lg.height, 1) > 1.5:
         w = int(ancho * 0.22); h = int(lg.height * w / lg.width)
     else:
         h = int(alto * 0.10); w = int(lg.width * h / lg.height)
     lg = lg.resize((max(w, 1), max(h, 1)), Image.LANCZOS)
     mx = int(ancho * 0.05)
-    my = int(alto * (0.08 if formato == "historia" else 0.05))
+    my = int(alto * ZONA_SEGURA_HISTORIA["arriba"] / 1920) if formato == "historia" else int(alto * 0.05)
     pos = posicion_logo if posicion_logo in POSICIONES_LOGO else "abajo derecha"
     vert, horiz = pos.split(" ", 1)
     x = {"derecha": ancho - mx - w, "izquierda": mx, "centro": (ancho - w) // 2}[horiz]
     y = alto - my - h if vert == "abajo" else my
-    img.paste(lg, (x, y), lg)
     ocupado = my + h
-    return img, (ocupado if vert == "arriba" else 0), (ocupado if vert == "abajo" else 0)
+    return lg, x, y, (ocupado if vert == "arriba" else 0), (ocupado if vert == "abajo" else 0)
+
+
+def _pegar_logo(img, logo, posicion_logo, formato):
+    """Pega el logo con tamaño estándar. Devuelve (img, alto_ocupado_arriba, alto_ocupado_abajo)."""
+    listo = _logo_listo(logo, posicion_logo, formato, *img.size)
+    if listo is None:
+        return img, 0, 0
+    lg, x, y, arriba, abajo = listo
+    img.paste(lg, (x, y), lg)
+    return img, arriba, abajo
+
+
+# ---------------- (15/12, Beto) Encuadre, velo automático y contraste ----------------
+def _anclaje(encuadre):
+    """(cx, cy) entre 0 y 1: qué punto de la foto se conserva al recortar. «centro» = (0.5, 0.5), el recorte de siempre."""
+    enc = encuadre if encuadre in ENCUADRES else ENCUADRE_DEFAULT
+    if enc == "centro":
+        return 0.5, 0.5
+    vert, horiz = enc.split(" ", 1)
+    return {"izquierda": 0.0, "centro": 0.5, "derecha": 1.0}[horiz], {"arriba": 0.0, "centro": 0.5, "abajo": 1.0}[vert]
+
+
+def acercamiento_valido(z):
+    """El acercamiento como número entre ACERCAMIENTO_MIN y ACERCAMIENTO_MAX; cualquier cosa rara → 1 (la foto entera)."""
+    try:
+        z = float(z)
+    except (TypeError, ValueError):
+        return ACERCAMIENTO_MIN
+    if z != z:      # NaN
+        return ACERCAMIENTO_MIN
+    return round(min(max(z, ACERCAMIENTO_MIN), ACERCAMIENTO_MAX), 2)
+
+
+def _encuadrar(img, ancho, alto, encuadre="centro", acercamiento=1.0):
+    """Recorta la foto al formato sin deformarla. Con encuadre «centro» y acercamiento 1 es exactamente ImageOps.fit centrado (lo de
+    siempre); el encuadre elige qué borde de la foto se conserva y el acercamiento achica el rectángulo recortado (más zoom)."""
+    cx, cy = _anclaje(encuadre)
+    z = acercamiento_valido(acercamiento)
+    w, h = img.size
+    if w / h > ancho / alto:          # la foto es más apaisada que el lienzo: se recorta a los costados
+        bh = float(h); bw = h * ancho / alto
+    else:                              # más alta: se recorta arriba/abajo
+        bw = float(w); bh = w * alto / ancho
+    bw, bh = bw / z, bh / z
+    izq, arr = (w - bw) * cx, (h - bh) * cy
+    return img.resize((ancho, alto), Image.LANCZOS, box=(izq, arr, izq + bw, arr + bh))
+
+
+def _perfil_velo(ancho, alto, posicion):
+    """La forma del degradado (máscara L a fuerza 1): más fuerte donde va el texto (desde el 35 % hacia la posición), 0,55 en el extremo
+    lejano. El velo real es este perfil multiplicado por la fuerza (`oscurecer`)."""
+    velo = Image.new("L", (1, alto))
+    for y in range(alto):
+        t = y / max(alto - 1, 1)
+        if posicion == "arriba":
+            t = 1.0 - t   # el texto va arriba: ahí va lo más oscuro
+        velo.putpixel((0, y), int(255 * (0.55 + 0.45 * min(t / 0.35, 1.0))))
+    return velo.resize((ancho, alto))
+
+
+def _con_velo(base, perfil, fuerza, aclarar):
+    """La foto con el velo a esa fuerza: negro (o blanco si el texto es oscuro) compuesto con la máscara perfil·fuerza."""
+    mascara = perfil.point(lambda v: int(v * min(max(fuerza, 0.0), 1.0)))
+    capa = Image.new("RGB", base.size, (255, 255, 255) if aclarar else (0, 0, 0))
+    return Image.composite(capa, base, mascara)
+
+
+def luminancia_relativa(rgb):
+    """0 (negro) a 1 (blanco), como la define WCAG (sRGB linealizado)."""
+    def canal(v):
+        v = v / 255.0
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb[:3]
+    return 0.2126 * canal(r) + 0.7152 * canal(g) + 0.0722 * canal(b)
+
+
+def contraste(rgb_a, rgb_b):
+    """Relación de contraste WCAG entre dos colores: 1 (iguales) a 21 (blanco sobre negro)."""
+    la, lb = luminancia_relativa(rgb_a), luminancia_relativa(rgb_b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _color_medio(img):
+    return tuple(ImageStat.Stat(img.convert("RGB")).mean)
+
+
+def _velo_necesario(base, perfil, caja, fuerza, aclarar, color_texto, velo_auto=True):
+    """Mide el contraste del texto contra el fondo (promedio del rectángulo `caja`, ya con el velo a `fuerza`) y, con velo_auto, sube la
+    fuerza de a VELO_PASO hasta CONTRASTE_MINIMO o VELO_MAX. Devuelve (fuerza final, contraste final, contraste con la fuerza de
+    partida). Se mide sobre un recorte chico (hasta 96 px) para que las pasadas no cuesten nada."""
+    x0, y0, x1, y1 = caja
+    recorte = base.crop((x0, y0, x1, y1))
+    mascara = perfil.crop((x0, y0, x1, y1))
+    w, h = recorte.size
+    if max(w, h) > 96:
+        esc = 96 / max(w, h)
+        tam = (max(int(w * esc), 1), max(int(h * esc), 1))
+        recorte, mascara = recorte.resize(tam), mascara.resize(tam)
+
+    def medir(f):
+        return contraste(_color_medio(_con_velo(recorte, mascara, f, aclarar)), color_texto)
+
+    inicial = medir(fuerza)
+    c = inicial
+    f = fuerza
+    if velo_auto:
+        while c < CONTRASTE_MINIMO and f < VELO_MAX - 1e-9:
+            f = min(round(f + VELO_PASO, 2), VELO_MAX)
+            c = medir(f)
+    return f, c, inicial
+
+
+def _aviso_velo(subio, fuerza, c, aclarar, color, velo_auto):
+    """El texto que ve la persona (Diseñar y la tarjeta «Mañana» de la Frase del día). None si no hay nada que decir."""
+    pct = int(round(fuerza * 100))
+    otros = [k for k, v in COLORES.items() if v[3] != aclarar]
+    otro = f" o el texto en {otros[0]}" if otros else ""
+    if subio and c >= CONTRASTE_MINIMO:
+        if aclarar:
+            return f"Esta foto es oscura: la aclaré más detrás de la frase para que se lea (aclarado {pct} %)."
+        return f"Esta foto es clara: le puse más velo para que la frase se lea (velo {pct} %)."
+    if c < CONTRASTE_MINIMO and velo_auto:
+        que = "aclarado" if aclarar else "velo"
+        return (f"Aun con el {que} al máximo la frase queda justa sobre esta foto (contraste {c:.1f}:1; se recomienda 4,5:1): "
+                f"probá otra foto{otro}.")
+    if c < CONTRASTE_MINIMO:
+        return f"La frase puede leerse mal sobre esta foto (contraste {c:.1f}:1; se recomienda 4,5:1): prendé el velo automático{otro}."
+    return None
 
 
 def _fuente(nombre, tam, peso=400):
@@ -214,60 +365,72 @@ def _ajustar(texto, draw, ancho_max, alto_max, fuente_nombre, tam_max=64, tam_mi
 
 def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscurecer=0.45, calidad=90,
                     tipografia=None, posicion="centro", alineacion="centro", logo=None, posicion_logo="abajo derecha",
-                    peso="normal", color=None, tamano=None, subtitulo=None):
+                    peso="normal", color=None, tamano=None, subtitulo=None, encuadre="centro", acercamiento=1.0,
+                    velo_auto=True, escala=1, detalle=False):
     """Devuelve bytes JPEG: la foto recortada al formato, oscurecida (o aclarada si el texto es oscuro), con el texto y la firma.
     (2/12, pedido de Julián) placas tipo carátula: `tamano` (TAMANOS: automático | chico | mediano | grande) fija el tamaño máximo del
     título y `subtitulo` es un texto aparte debajo del título (misma tipografía sin cursiva, peso normal, 0,6× el título, mínimo 30 px);
-    la firma, si hay, va debajo del subtítulo. Sin los dos, la placa sale igual que siempre."""
+    la firma, si hay, va debajo del subtítulo. Sin los dos, la placa sale igual que siempre.
+    (15/12, Beto) `encuadre` (ENCUADRES) y `acercamiento` (1 a ACERCAMIENTO_MAX) eligen qué parte de la foto queda; `oscurecer` es el
+    velo base y con `velo_auto` sube solo hasta que el texto tenga CONTRASTE_MINIMO contra el fondo (la sombra del texto se dibuja
+    solo si no alcanza); `escala=2` compone a 2160 px. Con `detalle=True` devuelve (bytes, info): info = {"aviso", "contraste",
+    "velo", "velo_subido", "sombra"} (usá componer_detalle, que además tolera las pruebas que reemplazan esta función)."""
     tipografia = tipografia or TIPOGRAFIA_DEFAULT
-    tam_max = TAMANOS.get(tamano or TAMANO_DEFAULT, None) or 64
+    try:
+        escala = 2 if int(float(escala)) >= 2 else 1
+    except (TypeError, ValueError):
+        escala = 1
+    tam_max = int((TAMANOS.get(tamano or TAMANO_DEFAULT, None) or 64) * escala)
+    tam_min = 34 * escala
     subtitulo = (subtitulo or "").strip()
     fill_cita, fill_firma, sombra, aclarar = COLORES.get(color or COLOR_DEFAULT, COLORES[COLOR_DEFAULT])
     wght = PESOS.get(peso, 400)
     ancho, alto = FORMATOS.get(formato, FORMATOS["cuadrado"])
+    ancho, alto = ancho * escala, alto * escala
     f_cita_nombre, f_firma_nombre = TIPOGRAFIAS.get(tipografia, TIPOGRAFIAS[TIPOGRAFIA_DEFAULT])
     posicion = posicion if posicion in POSICIONES else "centro"
     alineacion = alineacion if alineacion in ALINEACIONES else "centro"
+    try:
+        fuerza = float(oscurecer)
+    except (TypeError, ValueError):
+        fuerza = 0.45
+    fuerza = min(max(fuerza, 0.0), 1.0)
     img = _abrir(foto)
     img = ImageOps.exif_transpose(img).convert("RGB")
-    img = ImageOps.fit(img, (ancho, alto), method=Image.LANCZOS, centering=(0.5, 0.5))
+    base = _encuadrar(img, ancho, alto, encuadre, acercamiento)
+    perfil = _perfil_velo(ancho, alto, posicion)
+    info = {"aviso": None, "contraste": None, "velo": fuerza, "velo_subido": False, "sombra": False}
 
-    # Degradado: más oscuro en el centro-abajo donde va el texto, más suave arriba.
-    velo = Image.new("L", (1, alto))
-    for y in range(alto):
-        t = y / max(alto - 1, 1)
-        if posicion == "arriba":
-            t = 1.0 - t   # el texto va arriba: ahí va lo más oscuro
-        # 0.55·oscurecer en el extremo lejano → oscurecer pleno desde el 35% hacia el texto
-        peso = oscurecer * (0.55 + 0.45 * min(t / 0.35, 1.0))
-        velo.putpixel((0, y), int(255 * peso))
-    velo = velo.resize((ancho, alto))
-    negro = Image.new("RGB", (ancho, alto), (255, 255, 255) if aclarar else (0, 0, 0))   # (2/12) texto oscuro: se aclara el fondo
-    img = Image.composite(negro, img, velo)
-
-    img, logo_arriba, logo_abajo = _pegar_logo(img, logo, posicion_logo, formato)
-
-    draw = ImageDraw.Draw(img)
-    margen = int(ancho * 0.09)
-    ancho_caja = ancho - 2 * margen
-    alto_caja = int(alto * 0.62)
+    def _salida(im):
+        s = io.BytesIO()
+        im.save(s, format="JPEG", quality=calidad, optimize=True)
+        return (s.getvalue(), info) if detalle else s.getvalue()
 
     texto = (texto or "").strip()
     if not texto:
-        # (13/10) foto + logo, sin frase
-        salida = io.BytesIO()
-        img.save(salida, format="JPEG", quality=calidad, optimize=True)
-        return salida.getvalue()
+        # (13/10) foto + logo, sin frase: el velo base de siempre (no hay texto que medir)
+        img = _con_velo(base, perfil, fuerza, aclarar)
+        img, _, _ = _pegar_logo(img, logo, posicion_logo, formato)
+        return _salida(img)
+
+    # --- 1. la disposición del texto: no depende de la foto, así que se calcula antes del velo (hace falta para medir el contraste)
+    listo = _logo_listo(logo, posicion_logo, formato, ancho, alto)
+    logo_arriba, logo_abajo = (listo[3], listo[4]) if listo else (0, 0)
+    medidor = ImageDraw.Draw(base)
+    margen = int(ancho * 0.09)
+    ancho_caja = ancho - 2 * margen
+    alto_caja = int(alto * 0.62)
     # (2/12) con subtítulo, el título se ajusta en lo que queda de la caja después del subtítulo y la firma (dos o tres pasadas:
     # el tamaño del subtítulo depende del del título). Sin subtítulo, el ajuste es el de siempre.
     reservado = 0
     for _ in range(3):
-        f_cita, lineas, inter = _ajustar(texto, draw, ancho_caja, max(alto_caja - reservado, int(alto * 0.15)), f_cita_nombre, tam_max=tam_max, peso=wght)
-        f_firma = _fuente(f_firma_nombre, max(int(f_cita.size * 0.72), 34), 400)   # (2/12, Julián) firma más grande: era 0.55 / 26
+        f_cita, lineas, inter = _ajustar(texto, medidor, ancho_caja, max(alto_caja - reservado, int(alto * 0.15)), f_cita_nombre,
+                                         tam_max=tam_max, tam_min=tam_min, peso=wght)
+        f_firma = _fuente(f_firma_nombre, max(int(f_cita.size * 0.72), 34 * escala), 400)   # (2/12, Julián) firma más grande: era 0.55 / 26
         alto_firma = int(f_firma.size * 1.3) if firma else 0
         if subtitulo:
-            f_sub = _fuente(f_cita_nombre, max(int(f_cita.size * 0.6), 30), 400)
-            lineas_sub = _partir(subtitulo, f_sub, ancho_caja, draw)[:4]
+            f_sub = _fuente(f_cita_nombre, max(int(f_cita.size * 0.6), 30 * escala), 400)
+            lineas_sub = _partir(subtitulo, f_sub, ancho_caja, medidor)[:4]
             inter_sub = int(f_sub.size * 1.32)
             sep_sub = int(inter * 1.1)
             alto_sub = inter_sub * len(lineas_sub)
@@ -288,14 +451,44 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         y = alto - bloque - max(int(alto * 0.10), logo_abajo + int(alto * 0.03))
     else:
         y = (alto - bloque) // 2 + int(alto * 0.03)
+    if formato == "historia":
+        # (15/12, Beto) zonas seguras: el texto no entra en lo que Instagram tapa arriba (cabecera) ni abajo (barra de respuesta)
+        zs_arriba = int(alto * ZONA_SEGURA_HISTORIA["arriba"] / 1920) + int(alto * 0.02)
+        zs_abajo = int(alto * ZONA_SEGURA_HISTORIA["abajo"] / 1920) + int(alto * 0.02)
+        y = min(max(y, zs_arriba), alto - zs_abajo - bloque)
 
     def _x(w):
         return margen if alineacion == "izquierda" else (ancho - w) / 2
 
+    # el rectángulo exacto del texto (todas las líneas, subtítulo y firma), para medir el fondo
+    anchos = [medidor.textlength(l, font=f_cita) for l in lineas] + [medidor.textlength(l, font=f_sub) for l in lineas_sub]
+    if firma:
+        anchos.append(medidor.textlength(firma, font=f_firma))
+    x0 = int(min(_x(w) for w in anchos)) if anchos else margen
+    x1 = int(max(_x(w) + w for w in anchos)) if anchos else ancho - margen
+    aire = int(f_cita.size * 0.4)
+    caja = (max(x0 - aire, 0), max(y - aire, 0), min(x1 + aire, ancho), min(y + bloque + aire, alto))
+    if caja[2] - caja[0] < 4 or caja[3] - caja[1] < 4:
+        caja = (margen, max(y, 0), ancho - margen, min(y + max(bloque, 10), alto))
+
+    # --- 2. el velo: el degradado de siempre y, si hace falta y está permitido, más fuerte hasta que el texto se lea
+    fuerza_final, c, _inicial = _velo_necesario(base, perfil, caja, fuerza, aclarar, fill_cita, velo_auto=velo_auto)
+    subio = fuerza_final > fuerza + 1e-9
+    info.update(velo=fuerza_final, contraste=round(c, 2), velo_subido=subio, sombra=c < CONTRASTE_MINIMO,
+                aviso=_aviso_velo(subio, fuerza_final, c, aclarar, color, velo_auto))
+    img = _con_velo(base, perfil, fuerza_final, aclarar)
+    img, _, _ = _pegar_logo(img, logo, posicion_logo, formato)
+    draw = ImageDraw.Draw(img)
+
+    # --- 3. el texto: con sombra solo si el contraste no alcanza (15/12: antes iba siempre)
+    con_sombra = info["sombra"]
+    d2, d1 = 2 * escala, max(1, escala)
+
     for linea in lineas:
         w = draw.textlength(linea, font=f_cita)
         x = _x(w)
-        draw.text((x + 2, y + 2), linea, font=f_cita, fill=sombra, stroke_width=trazo, stroke_fill=sombra)
+        if con_sombra:
+            draw.text((x + d2, y + d2), linea, font=f_cita, fill=sombra, stroke_width=trazo, stroke_fill=sombra)
         draw.text((x, y), linea, font=f_cita, fill=fill_cita, stroke_width=trazo, stroke_fill=fill_cita)
         y += inter
 
@@ -304,7 +497,8 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         for linea in lineas_sub:
             w = draw.textlength(linea, font=f_sub)
             x = _x(w)
-            draw.text((x + 2, y + 2), linea, font=f_sub, fill=sombra)
+            if con_sombra:
+                draw.text((x + d2, y + d2), linea, font=f_sub, fill=sombra)
             draw.text((x, y), linea, font=f_sub, fill=fill_cita)
             y += inter_sub
 
@@ -312,12 +506,20 @@ def componer_imagen(foto, texto, firma="— Br. David", formato="cuadrado", oscu
         y += sep_firma
         w = draw.textlength(firma, font=f_firma)
         x = _x(w)
-        draw.text((x + 1, y + 1), firma, font=f_firma, fill=sombra)
+        if con_sombra:
+            draw.text((x + d1, y + d1), firma, font=f_firma, fill=sombra)
         draw.text((x, y), firma, font=f_firma, fill=fill_firma)
 
-    salida = io.BytesIO()
-    img.save(salida, format="JPEG", quality=calidad, optimize=True)
-    return salida.getvalue()
+    return _salida(img)
+
+
+def componer_detalle(foto, texto, **k):
+    """(15/12) Como componer_imagen pero devuelve (bytes JPEG, info) con el aviso del velo automático. Pasa por el nombre del módulo,
+    así las pruebas que reemplazan componer_imagen por una función que devuelve solo bytes siguen andando (info vacía)."""
+    res = componer_imagen(foto, texto, detalle=True, **k)
+    if isinstance(res, tuple):
+        return res
+    return res, {"aviso": None, "contraste": None, "velo": None, "velo_subido": False, "sombra": False}
 
 
 if __name__ == "__main__":

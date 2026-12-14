@@ -13,7 +13,10 @@ import canales    # noqa: E402
 
 # Lo que fija una plantilla (claves = campos de Pieza). `formato` es por canal: {"instagram": "vertical", "facebook": "cuadrado"}.
 CLAVES_PARAMETROS = ("formato", "tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo", "firma",
-                     "usar_compuesta", "subtitulo")
+                     "usar_compuesta", "subtitulo", "encuadre", "acercamiento", "velo_auto")   # (15/12, Beto) los tres últimos
+# los parámetros que se copian tal cual a la pieza (los demás tienen regla propia en `aplicar`)
+CLAVES_DIRECTAS = ("tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo", "usar_compuesta",
+                   "encuadre", "acercamiento", "velo_auto")
 # Lo que la persona puede tocar aunque haya plantilla, en el orden en que se muestran. Lo que no esté acá lo fija la plantilla.
 VARIABLES = {
     "foto": "La foto (o las fotos del carrusel)",
@@ -32,7 +35,7 @@ NOMBRE_MAX = 80
 def _opciones(clave):
     return {"tipografia": imagen.TIPOGRAFIAS, "peso": imagen.PESOS, "tamano": imagen.TAMANOS, "color": imagen.COLORES,
             "posicion": imagen.POSICIONES, "alineacion": imagen.ALINEACIONES, "logo": imagen.LOGOS,
-            "posicion_logo": imagen.POSICIONES_LOGO}.get(clave)
+            "posicion_logo": imagen.POSICIONES_LOGO, "encuadre": imagen.ENCUADRES}.get(clave)
 
 
 def validar_canales(lista):
@@ -82,8 +85,16 @@ def validar_parametros(par):
                     raise HTTPException(400, f"El formato «{f}» no existe (o es historia, que no se fija por plantilla).")
                 fmts[str(c).lower()] = f
             out[k] = fmts
-        elif k == "usar_compuesta":
+        elif k in ("usar_compuesta", "velo_auto"):
             out[k] = bool(v)
+        elif k == "acercamiento":
+            try:
+                z = float(v)
+            except (TypeError, ValueError):
+                raise HTTPException(400, "El acercamiento tiene que ser un número (1 = la foto entera, hasta 3).")
+            if not (imagen.ACERCAMIENTO_MIN <= z <= imagen.ACERCAMIENTO_MAX):
+                raise HTTPException(400, f"El acercamiento va de {imagen.ACERCAMIENTO_MIN:g} a {imagen.ACERCAMIENTO_MAX:g}.")
+            out[k] = imagen.acercamiento_valido(z)
         elif k in ("firma", "subtitulo"):
             out[k] = str(v).strip()
         else:
@@ -106,7 +117,7 @@ def parametros_de_pieza(p, canal):
     return {"formato": formato, "tipografia": d["tipografia"], "peso": d["peso"], "tamano": d["tamano"], "color": d["color"],
             "posicion": d["posicion"], "alineacion": d["alineacion"], "logo": d["logo"], "posicion_logo": d["posicion_logo"],
             "firma": (p.firma if p.firma is not None else pr.FIRMA_DEFECTO).strip(), "usar_compuesta": bool(p.usar_compuesta),
-            "subtitulo": ""}
+            "subtitulo": "", "encuadre": d["encuadre"], "acercamiento": d["acercamiento"], "velo_auto": d["velo_auto"]}
 
 
 def aplicar(p, pl, canal=None):
@@ -120,7 +131,7 @@ def aplicar(p, pl, canal=None):
         raise HTTPException(400, f"La plantilla «{pl.get('nombre')}» es para {nombres}, no para {canales.textos().get(canal, canal)}.")
     par = pl.get("parametros") or {}
     variables = set(pl.get("variables") or [])
-    for k in ("tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo", "usar_compuesta"):
+    for k in CLAVES_DIRECTAS:
         if par.get(k) is not None:
             setattr(p, k, par[k])
     if "firma" not in variables and par.get("firma") is not None:

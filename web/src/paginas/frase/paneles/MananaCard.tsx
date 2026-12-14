@@ -1,4 +1,5 @@
 // La tarjeta «Mañana»: qué sale mañana y por dónde, con los interruptores y la vista previa por canal.
+import { useEffect, useState } from "react";
 import { horaArgentina } from "../../../util/fechas";
 import { type CanalManana, type Resumen, apiFrases } from "../../../apiFrases";
 import { Icono } from "../../../componentes/Iconos";
@@ -30,8 +31,26 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
   // (14/12, Julián) la miniatura es la historia vertical, lo que sale a Instagram cada día; se puede pasar a la cuadrada del mail
   const [formato, elegirFormato] = useFormatoPrevia();
   const m = resumen.manana;
+  const f = m?.frase ?? null;
+  // (15/12, Beto) el aviso del velo automático de la vista previa («esta foto es clara, le puse más velo»): la imagen sola no lo dice
+  const [avisoImagen, setAvisoImagen] = useState<string | null>(null);
+  const fid = f?.id ?? null;
+  const foto = f?.imagen_url ?? null;
+  useEffect(() => {
+    if (!fid) {
+      setAvisoImagen(null);
+      return;
+    }
+    let vivo = true;
+    apiFrases
+      .previaInfo(fid, formato)
+      .then((i) => vivo && setAvisoImagen(i.aviso))
+      .catch(() => vivo && setAvisoImagen(null));
+    return () => {
+      vivo = false;
+    };
+  }, [fid, foto, version, formato]);
   if (!m) return null;
-  const f = m.frase;
   const filas = m.canales ?? [];
   const prendidos = filas.filter((x) => x.prendido).map((x) => x.canal);
   const hora = resumen.hora ?? "07:00";
@@ -114,6 +133,11 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
               <strong>{f.autor || "(sin autor)"}</strong> · {f.estado === "saltada" ? "salteada: no sale nada" : f.estado_texto}
               {f.repetida ? ` · ya salió ${f.veces_publicada} ${f.veces_publicada === 1 ? "vez" : "veces"}` : ""}
             </p>
+            {avisoImagen && (
+              <p className="aviso chico fd-aviso-velo" role="status">
+                <Icono nombre="info" tam={14} /> {avisoImagen}
+              </p>
+            )}
             <div className="fd-manana-acciones">
               <button type="button" className="boton chico" onClick={() => onVerDia(m.fecha)}>
                 <Icono nombre="imagen" tam={14} /> Ver la imagen

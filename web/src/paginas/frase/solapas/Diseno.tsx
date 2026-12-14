@@ -1,5 +1,6 @@
 // Solapa «Diseño» del detalle del día (2/11 noche): las herramientas de imagen de Diseñar, guardadas por frase.
 import { type Frase, type Resumen, apiFrases } from "../../../apiFrases";
+import Encuadre from "../../../componentes/Encuadre";
 import { Icono } from "../../../componentes/Iconos";
 import type { PropsSolapa } from "./index";
 
@@ -11,11 +12,14 @@ export function DisenoFrase({ f, opciones, global, ocupado, correr }: { f: Frase
   if (!opciones) return <p className="suave chico">Cargando las opciones de diseño…</p>;
   const listas: Record<string, string[]> = { logo: opciones.logos, posicion_logo: opciones.posiciones_logo, tipografia: opciones.tipografias, peso: opciones.pesos, tamano: opciones.tamanos ?? ["automático"], color: opciones.colores ?? ["blanco"], posicion: opciones.posiciones, alineacion: opciones.alineaciones };
   const propio = f.estilo ?? {};
-  const valor = (k: string) => propio[k] ?? global?.[k] ?? listas[k][0];
+  const valor = (k: string) => String(propio[k] ?? global?.[k] ?? listas[k]?.[0] ?? "");
   const conLogo = valor("logo") !== "Sin logo";
-  function cambiar(k: string, v: string) {
+  function cambiar(k: string, v: string | number) {
     correr(async () => ((await apiFrases.editar(f.id, { estilo: { ...propio, [k]: v } })), "Diseño guardado: la imagen se vuelve a armar."));
   }
+  // (15/12, Beto) encuadre y acercamiento: propios de la frase o los del estilo general; «centro» y 1 son el recorte de siempre
+  const encuadre = String(propio.encuadre ?? global?.encuadre ?? "centro");
+  const acercamiento = Number(propio.acercamiento ?? global?.acercamiento ?? 1) || 1;
   return (
     <div className="fd-form">
       <p className="suave chico">
@@ -39,6 +43,7 @@ export function DisenoFrase({ f, opciones, global, ocupado, correr }: { f: Frase
           </label>
         ))}
       </div>
+      <Encuadre valor={encuadre} acercamiento={acercamiento} encuadres={opciones.encuadres} max={opciones.acercamiento_max} deshabilitado={ocupado} alSoltar nota="vale para la cuadrada y la historia" onEncuadre={(v) => cambiar("encuadre", v)} onAcercamiento={(z) => cambiar("acercamiento", z)} />
       {Object.keys(propio).length > 0 && (
         <div className="acciones">
           <button type="button" className="boton chico" disabled={ocupado} onClick={() => correr(async () => ((await apiFrases.editar(f.id, { quitar_estilo: true })), "Vuelve al estilo general."))}>

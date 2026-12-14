@@ -40,6 +40,12 @@ export interface OpcionesPublicar {
   tamano_defecto: string;
   formatos: Record<string, [number, number]>;
   formato_por_canal: Record<string, string>;
+  // (15/12, Beto) encuadre (grilla de nueve), acercamiento máximo, contraste mínimo del velo automático y lo que tapa Instagram en 1080×1920
+  encuadres?: string[];
+  encuadre_defecto?: string;
+  acercamiento_max?: number;
+  contraste_minimo?: number;
+  zona_segura_historia?: { arriba: number; abajo: number; derecha_reel: number };
   firma_defecto: string;
   zona: string;
 }
@@ -81,6 +87,9 @@ export interface PiezaForm {
   logo: string;
   posicion_logo: string;
   usar_compuesta: boolean;
+  encuadre: string; // (15/12, Beto) qué parte de la foto queda: grilla de nueve (centro = el recorte de siempre)
+  acercamiento: number; // (15/12) 1 = la foto entera, hasta acercamiento_max
+  velo_auto: boolean; // (15/12) el velo sube solo si la foto es clara (y la API avisa)
   video_url: string | null;
   video_formato: string | null;
   vfmt: string; // reel | historia

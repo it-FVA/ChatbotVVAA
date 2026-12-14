@@ -27,6 +27,7 @@ import Presencia from "../componentes/Presencia";
 import { usePresencia } from "../util/usePresencia";
 import { etiqueta, useProyectos } from "../componentes/proyectos/ProyectosContexto";
 import { descargarHtml, ModalRetirar } from "./Publicaciones";
+import { descargarImagenRemota, descargarUrl, nombreArchivoPieza } from "../util/descargar";
 import "../publicar.css";
 import "../proyectos.css";
 
@@ -62,6 +63,7 @@ export default function PiezaVer() {
   const [plantillas, setPlantillas] = useState<Plantilla[]>([]);
   const [aAplicar, setAAplicar] = useState(false);
   const [aGuardar, setAGuardar] = useState(false);
+  const [descargando, setDescargando] = useState<1 | 2 | null>(null); // (15/12, Beto) «Descargar JPG» a 1080 o 2160
 
   useEffect(() => {
     let vivo = true;
@@ -129,6 +131,34 @@ export default function PiezaVer() {
   const admitePlantilla = edita && esRedFoto && ["borrador", "prueba", "rechazada", "cancelada", "a_aprobar", "pendiente"].includes(p.estado);
   const plantillaUsada = p.plantilla_id ? plantillas.find((x) => x.id === p.plantilla_id) ?? null : null;
   const puedeGuardarPlantilla = !!(yo?.rol.aprueba || yo?.rol.admin) && esRedFoto;
+  // (15/12, Beto) descargar la pieza en JPG: si la pieza guarda su diseño (foto original + frase/logo), la API la compone de nuevo a 1080
+  // o 2160; si no (una pieza vieja, la foto sola, un carrusel), se baja la imagen publicada tal cual
+  const g = p.pieza;
+  const unaFoto = !!p.imagen_url && !p.video_url && (p.imagenes?.length ?? 0) < 2;
+  const recompone = esRedFoto && unaFoto && !!g?.imagen_url && g.usar_compuesta !== false && (!!g.texto_imagen?.trim() || (!!g.logo && g.logo !== "Sin logo"));
+  async function descargarJpg(escala: 1 | 2) {
+    if (!p || descargando) return;
+    setDescargando(escala);
+    const nombre = nombreArchivoPieza(p.titulo || p.texto_imagen || p.texto || "pieza", g?.formato || p.formato, escala);
+    try {
+      if (recompone && g) {
+        const { url } = await apiPublicar.componerConAviso({
+          imagen_url: g.imagen_url, texto_imagen: g.texto_imagen ?? "", firma: g.firma, formato: g.formato || p.formato || "cuadrado", tipografia: g.tipografia, peso: g.peso ?? "normal",
+          posicion: g.posicion ?? "centro", alineacion: g.alineacion ?? "centro", logo: g.logo, posicion_logo: g.posicion_logo ?? "abajo derecha", color: g.color, tamano: g.tamano,
+          subtitulo: g.subtitulo, encuadre: g.encuadre, acercamiento: g.acercamiento, velo_auto: g.velo_auto, escala,
+        });
+        descargarUrl(url, nombre);
+        window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      } else if (p.imagen_url) {
+        const bajo = await descargarImagenRemota(p.imagen_url, nombre);
+        if (!bajo) avisar("La imagen se abrió en otra pestaña: guardala desde ahí.", "info");
+      }
+    } catch (e) {
+      avisar(e instanceof ErrorApi ? e.message : "No pude armar la pieza para descargar.", "error");
+    } finally {
+      setDescargando(null);
+    }
+  }
 
   // (2/12, Julián) retirar: la pieza queda cancelada; la API devuelve la pieza decorada y la pantalla se refresca con ella
   async function retirar() {
@@ -308,10 +338,17 @@ export default function PiezaVer() {
                 <Icono nombre="check" /> Copiar el texto
               </button>
             )}
-            {p.imagen_url && !p.video_url && !sinImagen && (p.imagenes?.length ?? 0) < 2 && (
-              <a className="boton" href={p.imagen_url} target="_blank" rel="noreferrer" download>
-                <Icono nombre="descargar" /> Bajar la imagen
-              </a>
+            {unaFoto && !sinImagen && (
+              <>
+                <button type="button" className="boton" onClick={() => descargarJpg(1)} disabled={descargando !== null} title={recompone ? "El JPG tal cual se publica, 1080 px de ancho" : "La imagen publicada, tal cual"}>
+                  <Icono nombre="descargar" /> {descargando === 1 ? "Armando…" : recompone ? "JPG 1080" : "Bajar la imagen"}
+                </button>
+                {recompone && (
+                  <button type="button" className="boton" onClick={() => descargarJpg(2)} disabled={descargando !== null} title="El JPG al doble de tamaño (2160 px de ancho), para imprimir o retocar">
+                    <Icono nombre="descargar" /> {descargando === 2 ? "Armando…" : "JPG 2160"}
+                  </button>
+                )}
+              </>
             )}
             {admitePlantilla && plantillas.some((x) => x.activa && x.canales.includes(p.canal)) && (
               <button type="button" className="boton" onClick={() => setAAplicar(true)} title="Recompone esta pieza con el diseño fijo de una plantilla de campaña; la foto, el texto y la fecha quedan">

@@ -91,6 +91,11 @@ class Pieza(BaseModel):
     logo: Optional[str] = None                  # nombre de imagen.LOGOS ('Sin logo' = ninguno)
     posicion_logo: Optional[str] = None
     usar_compuesta: bool = True                 # «Publicar así»: destildado = va la foto sola
+    # (15/12, documento de Beto) encuadre de la foto (imagen.ENCUADRES, grilla de nueve; None = centro), acercamiento (1 = la foto
+    # entera, hasta imagen.ACERCAMIENTO_MAX) y si el velo sube solo cuando la foto es clara (None = sí)
+    encuadre: Optional[str] = None
+    acercamiento: Optional[float] = None
+    velo_auto: Optional[bool] = None
     # Pieza de video (un recorte que ya está en WordPress)
     video_url: Optional[str] = None
     video_formato: Optional[str] = None         # horizontal | vertical (el del recorte)
@@ -246,4 +251,4 @@ class Pieza(BaseModel):
         # está dentro de la foto): al corregirla no se vuelve a poner la frase encima, va la imagen tal cual
         if not g and res.get("texto_imagen") and fila.get("estado") not in ("borrador", "prueba"):
             limpio["usar_compuesta"] = False
-        return cls(**{k: (str(v) if v is not None and k not in ("usar_compuesta", "imagenes", "imagenes_diseno") else v) for k, v in limpio.items()})
+        return cls(**{k: (str(v) if v is not None and k not in ("usar_compuesta", "imagenes", "imagenes_diseno", "acercamiento", "velo_auto") else v) for k, v in limpio.items()})

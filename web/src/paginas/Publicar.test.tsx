@@ -726,3 +726,47 @@ describe("Diseñar con plantillas de campaña", () => {
     expect(screen.getByRole("note")).toHaveTextContent("La historia dura 24 horas y no lleva texto");
   });
 });
+
+// (15/12, Beto) encuadre y velo automático viajan en la pieza; el aviso de la API (cabecera X-Aviso) se ve bajo la vista previa;
+// «¿Se lee en la grilla?» muestra la pieza a 128 px y «Ver la pieza sola» la abre sin marco
+describe("Diseñar · encuadre, velo y vista previa", () => {
+  it("manda encuadre, acercamiento y velo_auto, muestra el aviso del velo y la solapa de la grilla", async () => {
+    const u = userEvent.setup();
+    const api = instalarApi({
+      "GET /publicar/opciones": { ...OPCIONES, encuadres: ["centro", "arriba izquierda", "arriba centro", "arriba derecha", "centro izquierda", "centro derecha", "abajo izquierda", "abajo centro", "abajo derecha"], acercamiento_max: 3 },
+      "GET /banco": [FOTO],
+      "GET /recortes": [RECORTE],
+      "POST /publicar/componer": () => new Response(new Blob([new Uint8Array([255, 216, 255, 217])], { type: "image/jpeg" }), { status: 200, headers: { "X-Aviso": encodeURIComponent("Esta foto es clara: le puse más velo para que la frase se lea (velo 55 %).") } }),
+      "POST /publicar/enviar": SIMULADO,
+    });
+    montar("/publicar?canal=instagram");
+    await u.type(await screen.findByLabelText(/Texto de la pieza/), "Hoy agradezco el día.");
+    await u.click(screen.getByRole("button", { name: /Siguiente: qué va en la pieza/ }));
+    await elegirFoto(u);
+    await u.type(await screen.findByLabelText(/Texto sobre la imagen/), "La gratitud");
+    // el encuadre: grilla de nueve con «centro» marcado; se elige otra celda y se acerca
+    await u.click(screen.getByRole("radio", { name: "abajo derecha" }));
+    expect(screen.getByRole("radio", { name: "abajo derecha" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("checkbox", { name: /Velo automático/ })).toBeChecked();
+    // la compuesta se pidió con esos valores y la API contestó con el aviso del velo
+    await waitFor(() => expect(api.de("POST", "/publicar/componer").length).toBeGreaterThan(0));
+    const pedidos = api.de("POST", "/publicar/componer");
+    const ultimo = pedidos[pedidos.length - 1].cuerpo as Record<string, unknown>;
+    expect(ultimo).toMatchObject({ encuadre: "abajo derecha", acercamiento: 1, velo_auto: true });
+    expect(await screen.findByText(/le puse más velo/)).toBeInTheDocument();
+    // la solapa «¿Se lee en la grilla?» muestra la pieza a 128 px; «Ver la pieza sola» abre el modal
+    await u.click(screen.getByRole("tab", { name: /Se lee en la grilla/ }));
+    expect(screen.getByTestId("previa-grilla")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /La pieza a 128 px/ })).toHaveAttribute("width", "128");
+    await u.click(screen.getByRole("button", { name: /Ver la pieza sola/ }));
+    expect(screen.getByRole("dialog", { name: "La pieza sola" })).toBeInTheDocument();
+    await u.keyboard("{Escape}");
+    // los dos botones de descarga están, y la pieza viaja con el encuadre al enviar
+    expect(screen.getByRole("button", { name: /JPG 1080/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /JPG 2160/ })).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: /Siguiente: cuándo y enviar/ }));
+    await u.click(await screen.findByRole("button", { name: /Ver cómo quedaría/ }));
+    await waitFor(() => expect(api.de("POST", "/publicar/enviar")).toHaveLength(1));
+    expect(api.de("POST", "/publicar/enviar")[0].cuerpo).toMatchObject({ encuadre: "abajo derecha", acercamiento: 1, velo_auto: true });
+  });
+});

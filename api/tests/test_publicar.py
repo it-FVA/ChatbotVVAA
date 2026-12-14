@@ -96,7 +96,10 @@ def test_componer(logueado, base, monkeypatch):
     assert foto == "https://wp/f.jpg" and texto == "La gratitud"            # la firma repetida al final del texto no se duplica
     assert k == {"firma": "— Br. David", "formato": "historia", "tipografia": "Lora", "posicion": "abajo", "alineacion": "izquierda",
                  "peso": "negrita", "logo": "Flor amarilla", "posicion_logo": "arriba centro", "color": "blanco",
-                 "tamano": "automático", "subtitulo": ""}
+                 "tamano": "automático", "subtitulo": "",
+                 # (15/12, Beto) encuadre, acercamiento y velo automático con sus defaults; escala 1; detalle=True (componer_detalle)
+                 "encuadre": "centro", "acercamiento": 1.0, "velo_auto": True, "escala": 1, "detalle": True}
+    assert "x-aviso" not in {h.lower() for h in r.headers}      # la lambda devuelve solo bytes: sin aviso
     # (2/12, Julián) carátula: tamaño del título y texto debajo; un tamaño desconocido cae al automático
     logueado.post("/publicar/componer", json={"imagen_url": "https://wp/g.jpg", "texto_imagen": "Pará · Mirá · Respondé", "tamano": "grande", "subtitulo": " Tres pasos "})
     logueado.post("/publicar/componer", json={"imagen_url": "https://wp/g.jpg", "texto_imagen": "Respondé", "tamano": "enorme"})
@@ -539,3 +542,45 @@ def test_prueba_reemplazada_por_la_pieza_real(lizzie, base, monkeypatch):
     d = lizzie.get("/publicaciones").json()
     ids = [p["id"] for p in d["piezas"]]
     assert "t1" not in ids and "t9" in ids and d["solapas"]["Pruebas"] == ["t9"] and "t1" not in d["solapas"]["Todas"]
+
+
+# ---------------- (15/12, Beto) encuadre, acercamiento, velo automático, escala y aviso ----------------
+def test_componer_encuadre_velo_y_aviso(logueado, base, monkeypatch):
+    visto = []
+
+    def _falsa(foto, texto, **k):
+        visto.append(k)
+        datos = JPG + texto.encode("utf-8")
+        if k.get("detalle"):
+            return datos, {"aviso": "Esta foto es clara: le puse más velo para que la frase se lea (velo 60 %).", "contraste": 4.6, "velo": 0.6, "velo_subido": True, "sombra": False}
+        return datos
+    monkeypatch.setattr(imagen, "componer_imagen", _falsa)
+    pr._CACHE_COMPUESTAS.clear()
+    r = logueado.post("/publicar/componer", json={"imagen_url": "https://wp/f.jpg", "texto_imagen": "Hola", "encuadre": "arriba izquierda", "acercamiento": 1.8, "velo_auto": False})
+    assert r.status_code == 200 and r.content == JPG + b"Hola"
+    from urllib.parse import unquote
+    assert unquote(r.headers["x-aviso"]).startswith("Esta foto es clara") and r.headers["access-control-expose-headers"] == "X-Aviso"
+    assert visto[-1]["encuadre"] == "arriba izquierda" and visto[-1]["acercamiento"] == 1.8 and visto[-1]["velo_auto"] is False and visto[-1]["escala"] == 1
+    # un encuadre desconocido cae al centro; el acercamiento se acota a [1, 3]; velo_auto sin mandar = prendido
+    logueado.post("/publicar/componer", json={"imagen_url": "https://wp/f.jpg", "texto_imagen": "Hola", "encuadre": "esquina", "acercamiento": 9})
+    assert visto[-1]["encuadre"] == "centro" and visto[-1]["acercamiento"] == 3.0 and visto[-1]["velo_auto"] is True
+    # escala 2: se compone a 2160 y no entra en la caché (se vuelve a pedir y se vuelve a componer)
+    n = len(visto)
+    logueado.post("/publicar/componer", json={"imagen_url": "https://wp/f.jpg", "texto_imagen": "Hola", "escala": 2})
+    logueado.post("/publicar/componer", json={"imagen_url": "https://wp/f.jpg", "texto_imagen": "Hola", "escala": 2})
+    assert len(visto) == n + 2 and visto[-1]["escala"] == 2
+    # la misma composición a escala 1 sí sale de la caché
+    logueado.post("/publicar/componer", json={"imagen_url": "https://wp/f.jpg", "texto_imagen": "Hola", "encuadre": "esquina", "acercamiento": 9})
+    assert len(visto) == n + 2
+    # el aviso del velo llega a «Enviar a aprobación» (avisos) y el encuadre queda guardado en la pieza
+    guardado = {}
+    monkeypatch.setattr(db, "proponer_publicacion", lambda usuario, canal, modo, titulo, texto, imagen_url, fecha, extra=None, por=None: guardado.update(extra=extra) or "p1")
+    monkeypatch.setattr(publicar, "subir_imagen_wordpress", lambda cfg, datos, nombre, **k: {"ok": True, "url": "https://wp/c.jpg", "modo": "borrador"})
+    monkeypatch.setattr(db, "marcar_prueba_reemplazada", lambda *a, **k: None)
+    import avisos as _avisos
+    monkeypatch.setattr(_avisos, "pieza_a_aprobar", lambda *a, **k: None)
+    r = logueado.post("/publicar/a-aprobar", json={"canal": "instagram", "texto": "Hola", "imagen_url": "https://wp/f.jpg", "texto_imagen": "Hola",
+                                                   "encuadre": "abajo derecha", "acercamiento": 2, "velo_auto": True})
+    assert r.status_code == 200, r.text
+    assert any("le puse más velo" in a for a in r.json()["avisos"])
+    assert guardado["extra"]["pieza"]["encuadre"] == "abajo derecha" and guardado["extra"]["pieza"]["acercamiento"] == 2.0 and guardado["extra"]["pieza"]["velo_auto"] is True

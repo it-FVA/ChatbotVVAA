@@ -153,4 +153,5 @@ def _estilo_opciones():
     import imagen
     return {"logos": list(imagen.LOGOS), "posiciones_logo": list(imagen.POSICIONES_LOGO), "tipografias": list(imagen.TIPOGRAFIAS),
             "pesos": list(imagen.PESOS), "posiciones": list(imagen.POSICIONES), "alineaciones": list(imagen.ALINEACIONES),
-            "colores": list(imagen.COLORES), "tamanos": list(imagen.TAMANOS)}
+            "colores": list(imagen.COLORES), "tamanos": list(imagen.TAMANOS),
+            "encuadres": list(imagen.ENCUADRES), "acercamiento_max": imagen.ACERCAMIENTO_MAX}    # (15/12, Beto)

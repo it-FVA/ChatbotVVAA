@@ -17,6 +17,9 @@ export interface ParametrosPlantilla {
   firma?: string;
   usar_compuesta?: boolean;
   subtitulo?: string;
+  encuadre?: string; // (15/12, Beto) grilla de nueve
+  acercamiento?: number; // (15/12) 1 a acercamiento_max
+  velo_auto?: boolean; // (15/12) el velo sube solo si la foto es clara
 }
 
 export interface Plantilla {
@@ -47,7 +50,8 @@ export interface VariablesPlantilla {
   variables_defecto: VariablePlantilla[];
   canales: string[];
   claves: string[];
-  opciones: Record<string, string[]>; // formato, tipografia, peso, tamano, color, posicion, alineacion, logo, posicion_logo
+  opciones: Record<string, string[]>; // formato, tipografia, peso, tamano, color, posicion, alineacion, logo, posicion_logo, encuadre
+  acercamiento_max?: number; // (15/12)
 }
 
 export interface PlantillaNueva {

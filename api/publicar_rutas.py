@@ -84,6 +84,10 @@ class Componer(BaseModel):
     color: Optional[str] = None     # (2/12) color del texto, imagen.COLORES
     tamano: Optional[str] = None    # (2/12, Julián) tamaño del título, imagen.TAMANOS
     subtitulo: Optional[str] = None # (2/12, Julián) texto aparte debajo del título (placas tipo carátula)
+    encuadre: Optional[str] = None  # (15/12, Beto) imagen.ENCUADRES; None = centro
+    acercamiento: Optional[float] = None   # (15/12) 1 = la foto entera, hasta imagen.ACERCAMIENTO_MAX
+    velo_auto: Optional[bool] = None       # (15/12) None = sí: el velo sube solo si la foto es clara
+    escala: int = 1                 # (15/12) 2 = la pieza a 2160 px, para descargar en grande (no se guarda en caché)
 
 
 class Aprobar(BaseModel):
@@ -200,25 +204,35 @@ def _normalizar_diseno(p: PiezaCompleta, canal):
     return {"con_frase": con_frase, "logo": logo, "con_logo": logo != "Sin logo", "formato": formato, "tipografia": tipografia,
             "peso": peso, "posicion": posicion, "alineacion": alineacion, "color": color, "tamano": tamano, "subtitulo": subtitulo,
             "posicion_logo": p.posicion_logo if p.posicion_logo in imagen.POSICIONES_LOGO else "abajo derecha",
-            "firma": (p.firma if p.firma is not None else FIRMA_DEFECTO).strip() if con_frase else ""}
+            "firma": (p.firma if p.firma is not None else FIRMA_DEFECTO).strip() if con_frase else "",
+            # (15/12, Beto) el encuadre y el acercamiento valen también para la foto sola con logo; el velo automático solo con frase
+            "encuadre": p.encuadre if p.encuadre in imagen.ENCUADRES else imagen.ENCUADRE_DEFAULT,
+            "acercamiento": imagen.acercamiento_valido(p.acercamiento),
+            "velo_auto": p.velo_auto is not False}
 
 
 def _componer_cacheado(fuente_url, texto_imagen, firma, formato, tipografia, posicion, alineacion, logo, posicion_logo, peso, color=None,
-                       tamano=None, subtitulo=""):
+                       tamano=None, subtitulo="", encuadre="centro", acercamiento=1.0, velo_auto=True, escala=1):
+    """La imagen compuesta y el aviso del velo automático: (bytes JPEG, aviso o None). (15/12) La de 2160 px (escala 2) no se guarda en
+    caché: pesa cuatro veces más y se pide una vez, para descargar."""
     clave = "|".join(str(x) for x in (fuente_url, texto_imagen, firma, formato, tipografia, posicion, alineacion, logo, posicion_logo, peso, color,
-                                      tamano, subtitulo))
-    with _candado:
-        if clave in _CACHE_COMPUESTAS:
-            _CACHE_COMPUESTAS.move_to_end(clave)
-            return _CACHE_COMPUESTAS[clave]
-    datos = imagen.componer_imagen(fuente_url, texto_imagen, firma=firma, formato=formato, tipografia=tipografia, posicion=posicion,
-                                   alineacion=alineacion, peso=peso, logo=logo, posicion_logo=posicion_logo, color=color,
-                                   tamano=tamano, subtitulo=subtitulo or "")
-    with _candado:
-        _CACHE_COMPUESTAS[clave] = datos
-        while len(_CACHE_COMPUESTAS) > _CACHE_MAX:
-            _CACHE_COMPUESTAS.popitem(last=False)
-    return datos
+                                      tamano, subtitulo, encuadre, acercamiento, velo_auto))
+    if escala == 1:
+        with _candado:
+            if clave in _CACHE_COMPUESTAS:
+                _CACHE_COMPUESTAS.move_to_end(clave)
+                return _CACHE_COMPUESTAS[clave]
+    datos, info = imagen.componer_detalle(fuente_url, texto_imagen, firma=firma, formato=formato, tipografia=tipografia, posicion=posicion,
+                                          alineacion=alineacion, peso=peso, logo=logo, posicion_logo=posicion_logo, color=color,
+                                          tamano=tamano, subtitulo=subtitulo or "", encuadre=encuadre, acercamiento=acercamiento,
+                                          velo_auto=velo_auto, escala=escala)
+    salida = (datos, (info or {}).get("aviso"))
+    if escala == 1:
+        with _candado:
+            _CACHE_COMPUESTAS[clave] = salida
+            while len(_CACHE_COMPUESTAS) > _CACHE_MAX:
+                _CACHE_COMPUESTAS.popitem(last=False)
+    return salida
 
 
 def _compuesta_de(p: PiezaCompleta, canal, avisos):
@@ -229,9 +243,12 @@ def _compuesta_de(p: PiezaCompleta, canal, avisos):
     if not (d["con_frase"] or d["con_logo"]) or not p.usar_compuesta:
         return None, d
     try:
-        datos = _componer_cacheado((p.imagen_url or "").strip(), _sin_firma_repetida((p.texto_imagen or "").strip(), d["firma"]) if d["con_frase"] else "",
-                                   d["firma"], d["formato"], d["tipografia"], d["posicion"], d["alineacion"],
-                                   d["logo"] if d["con_logo"] else None, d["posicion_logo"], d["peso"], d["color"], d["tamano"], d["subtitulo"])
+        datos, aviso = _componer_cacheado((p.imagen_url or "").strip(), _sin_firma_repetida((p.texto_imagen or "").strip(), d["firma"]) if d["con_frase"] else "",
+                                          d["firma"], d["formato"], d["tipografia"], d["posicion"], d["alineacion"],
+                                          d["logo"] if d["con_logo"] else None, d["posicion_logo"], d["peso"], d["color"], d["tamano"], d["subtitulo"],
+                                          d["encuadre"], d["acercamiento"], d["velo_auto"])
+        if aviso:
+            avisos.append(aviso)      # (15/12) «esta foto es clara, le puse más velo»: llega al panel de resultado de Diseñar
         return datos, d
     except Exception as e:
         avisos.append(f"No pude componer la imagen: {e}. Se sigue con la foto sola.")
@@ -261,9 +278,13 @@ def _compuestas_carrusel(p: PiezaCompleta, canal, avisos):
         posicion = p.posicion if p.posicion in imagen.POSICIONES else "centro"
         alineacion = p.alineacion if p.alineacion in imagen.ALINEACIONES else "centro"
         try:
-            salida.append(_componer_cacheado(url, _sin_firma_repetida(texto, firma) if con_frase else "", firma, d["formato"],
-                                             tipografia, posicion, alineacion, logo_i, d["posicion_logo"], peso, d["color"],
-                                             d["tamano"], p.subtitulo_foto(i) if con_frase else ""))   # (2/12) texto debajo, por placa
+            datos, aviso = _componer_cacheado(url, _sin_firma_repetida(texto, firma) if con_frase else "", firma, d["formato"],
+                                              tipografia, posicion, alineacion, logo_i, d["posicion_logo"], peso, d["color"],
+                                              d["tamano"], p.subtitulo_foto(i) if con_frase else "",   # (2/12) texto debajo, por placa
+                                              d["encuadre"], d["acercamiento"], d["velo_auto"])
+            salida.append(datos)
+            if aviso:
+                avisos.append(f"Foto {i + 1}: {aviso[0].lower()}{aviso[1:]}")
         except Exception as e:
             avisos.append(f"No pude componer la foto {i + 1}: {e}. Esa foto sigue sola.")
             salida.append(None)
@@ -446,6 +467,10 @@ def opciones(request: Request):
             "colores": list(imagen.COLORES), "color_defecto": imagen.COLOR_DEFAULT,
             "tamanos": list(imagen.TAMANOS), "tamano_defecto": imagen.TAMANO_DEFAULT,
             "formatos": {k: list(v) for k, v in imagen.FORMATOS.items()}, "formato_por_canal": FORMATO_POR_CANAL,
+            # (15/12, Beto) encuadre, acercamiento, contraste mínimo del velo automático y las zonas que tapa Instagram en 1080×1920
+            "encuadres": list(imagen.ENCUADRES), "encuadre_defecto": imagen.ENCUADRE_DEFAULT,
+            "acercamiento_max": imagen.ACERCAMIENTO_MAX, "contraste_minimo": imagen.CONTRASTE_MINIMO,
+            "zona_segura_historia": dict(imagen.ZONA_SEGURA_HISTORIA),
             "firma_defecto": FIRMA_DEFECTO, "zona": ZONA_HORARIA}
 
 
@@ -473,7 +498,9 @@ async def subir_al_banco(archivo: UploadFile = File(...), titulo: str = Form("")
 @router.post("/publicar/componer")
 def componer(datos: Componer, usuario=Depends(auth.usuario_actual)):
     """La vista previa de la foto con la frase (imagen.componer_imagen, mismos parámetros que el formulario).
-    Devuelve el JPEG. Sin frase ni logo, devuelve la foto recortada al formato."""
+    Devuelve el JPEG. Sin frase ni logo, devuelve la foto recortada al formato. (15/12) El aviso del velo automático («esta foto es
+    clara, le puse más velo») va en la cabecera X-Aviso, codificada como URL (las cabeceras no llevan acentos); con escala=2 la
+    pieza sale a 2160 px (para «Descargar»)."""
     url = (datos.imagen_url or "").strip()
     if not url.startswith(("http://", "https://")):
         raise HTTPException(400, "Hace falta la URL de la foto (del banco o una que ya esté en internet).")
@@ -482,18 +509,24 @@ def componer(datos: Componer, usuario=Depends(auth.usuario_actual)):
     texto = (datos.texto_imagen or "").strip()
     firma = (datos.firma if datos.firma is not None else FIRMA_DEFECTO).strip() if texto else ""
     try:
-        jpg = _componer_cacheado(url, _sin_firma_repetida(texto, firma), firma, formato,
-                                 datos.tipografia if datos.tipografia in imagen.TIPOGRAFIAS else imagen.TIPOGRAFIA_DEFAULT,
-                                 datos.posicion if datos.posicion in imagen.POSICIONES else "centro",
-                                 datos.alineacion if datos.alineacion in imagen.ALINEACIONES else "centro",
-                                 logo, datos.posicion_logo if datos.posicion_logo in imagen.POSICIONES_LOGO else "abajo derecha",
-                                 datos.peso if datos.peso in imagen.PESOS else "normal",
-                                 datos.color if datos.color in imagen.COLORES else imagen.COLOR_DEFAULT,
-                                 datos.tamano if datos.tamano in imagen.TAMANOS else imagen.TAMANO_DEFAULT,
-                                 (datos.subtitulo or "").strip() if texto else "")
+        jpg, aviso = _componer_cacheado(url, _sin_firma_repetida(texto, firma), firma, formato,
+                                        datos.tipografia if datos.tipografia in imagen.TIPOGRAFIAS else imagen.TIPOGRAFIA_DEFAULT,
+                                        datos.posicion if datos.posicion in imagen.POSICIONES else "centro",
+                                        datos.alineacion if datos.alineacion in imagen.ALINEACIONES else "centro",
+                                        logo, datos.posicion_logo if datos.posicion_logo in imagen.POSICIONES_LOGO else "abajo derecha",
+                                        datos.peso if datos.peso in imagen.PESOS else "normal",
+                                        datos.color if datos.color in imagen.COLORES else imagen.COLOR_DEFAULT,
+                                        datos.tamano if datos.tamano in imagen.TAMANOS else imagen.TAMANO_DEFAULT,
+                                        (datos.subtitulo or "").strip() if texto else "",
+                                        datos.encuadre if datos.encuadre in imagen.ENCUADRES else imagen.ENCUADRE_DEFAULT,
+                                        imagen.acercamiento_valido(datos.acercamiento), datos.velo_auto is not False,
+                                        2 if datos.escala == 2 else 1)
     except Exception as e:
         raise HTTPException(502, f"No pude componer la imagen: {e}")
-    return Response(jpg, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=600"})
+    cabeceras = {"Cache-Control": "private, max-age=600", "Access-Control-Expose-Headers": "X-Aviso"}
+    if aviso:
+        cabeceras["X-Aviso"] = quote(aviso)
+    return Response(jpg, media_type="image/jpeg", headers=cabeceras)
 
 
 # ---------------- Guardar borrador · Enviar a aprobación · Enviar / Ver simulado ----------------

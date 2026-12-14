@@ -16,6 +16,11 @@
    },
    "ActualizarResp": {
     "properties": {
+     "atributos": {
+      "default": 0,
+      "title": "Atributos",
+      "type": "integer"
+     },
      "capturado": {
       "title": "Capturado",
       "type": "string"
@@ -45,6 +50,75 @@
      "mail"
     ],
     "title": "ActualizarResp",
+    "type": "object"
+   },
+   "Agregado": {
+    "description": "(15/12, Beto) Lo que suman las piezas publicadas con números de una campaña (o de las sueltas, para comparar).",
+    "properties": {
+     "alcance": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alcance"
+     },
+     "alcance_promedio": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alcance Promedio"
+     },
+     "compartidos": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Compartidos"
+     },
+     "guardados": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Guardados"
+     },
+     "piezas": {
+      "title": "Piezas",
+      "type": "integer"
+     },
+     "tasa_cabecera": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasa Cabecera"
+     }
+    },
+    "required": [
+     "piezas"
+    ],
+    "title": "Agregado",
     "type": "object"
    },
    "AperturaOut": {
@@ -186,6 +260,145 @@
     "title": "AsesorOut",
     "type": "object"
    },
+   "AtributosPieza": {
+    "description": "(15/12, Beto) Los atributos derivados de una pieza (metricas.atributos_de): nada se carga a mano.",
+    "properties": {
+     "autor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Autor"
+     },
+     "campana": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Campana"
+     },
+     "campana_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Campana Id"
+     },
+     "canal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canal"
+     },
+     "fondo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fondo"
+     },
+     "formato": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Formato"
+     },
+     "hora": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hora"
+     },
+     "largo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Largo"
+     },
+     "palabras": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Palabras"
+     },
+     "plantilla": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plantilla"
+     },
+     "tema": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tema"
+     },
+     "tipo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tipo"
+     }
+    },
+    "title": "AtributosPieza",
+    "type": "object"
+   },
    "Body_subir_al_banco_banco_subir_post": {
     "properties": {
      "archivo": {
@@ -208,6 +421,20 @@
      "archivo"
     ],
     "title": "Body_subir_al_banco_banco_subir_post",
+    "type": "object"
+   },
+   "Body_subir_portada_recortes__cid__portada_subir_post": {
+    "properties": {
+     "archivo": {
+      "contentMediaType": "application/octet-stream",
+      "title": "Archivo",
+      "type": "string"
+     }
+    },
+    "required": [
+     "archivo"
+    ],
+    "title": "Body_subir_portada_recortes__cid__portada_subir_post",
     "type": "object"
    },
    "Body_subir_recortes_subir_post": {
@@ -297,6 +524,16 @@
    },
    "Campana": {
     "properties": {
+     "agregado": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Agregado"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "color": {
       "anyOf": [
        {
@@ -307,6 +544,16 @@
        }
       ],
       "title": "Color"
+     },
+     "comparacion": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Agregado"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "creado": {
       "anyOf": [
@@ -352,9 +599,31 @@
       ],
       "title": "Emoji"
      },
+     "fin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fin"
+     },
      "id": {
       "title": "Id",
       "type": "string"
+     },
+     "inicio": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inicio"
      },
      "nombre": {
       "anyOf": [
@@ -366,6 +635,17 @@
        }
       ],
       "title": "Nombre"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objetivo"
      },
      "piezas": {
       "items": {
@@ -676,6 +956,17 @@
    },
    "Componer": {
     "properties": {
+     "acercamiento": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acercamiento"
+     },
      "alineacion": {
       "default": "centro",
       "title": "Alineacion",
@@ -691,6 +982,22 @@
        }
       ],
       "title": "Color"
+     },
+     "encuadre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encuadre"
+     },
+     "escala": {
+      "default": 1,
+      "title": "Escala",
+      "type": "integer"
      },
      "firma": {
       "anyOf": [
@@ -776,6 +1083,17 @@
        }
       ],
       "title": "Tipografia"
+     },
+     "velo_auto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Velo Auto"
      }
     },
     "required": [
@@ -986,6 +1304,17 @@
    },
    "Envio": {
     "properties": {
+     "acercamiento": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acercamiento"
+     },
      "alineacion": {
       "anyOf": [
        {
@@ -1022,6 +1351,17 @@
        }
       ],
       "title": "Color"
+     },
+     "encuadre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encuadre"
      },
      "fecha": {
       "anyOf": [
@@ -1246,6 +1586,17 @@
       "default": true,
       "title": "Usar Compuesta",
       "type": "boolean"
+     },
+     "velo_auto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Velo Auto"
      },
      "vfmt": {
       "anyOf": [
@@ -2021,6 +2372,17 @@
       ],
       "title": "Respuestas"
      },
+     "tasa_cabecera": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasa Cabecera"
+     },
      "vistas": {
       "anyOf": [
        {
@@ -2298,6 +2660,17 @@
    "Pieza": {
     "description": "Todo lo que deja el formulario de Diseñar (= los campos) o el recuadro «Publicar esta pieza» del chat (que manda menos).",
     "properties": {
+     "acercamiento": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acercamiento"
+     },
      "alineacion": {
       "anyOf": [
        {
@@ -2334,6 +2707,17 @@
        }
       ],
       "title": "Color"
+     },
+     "encuadre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encuadre"
      },
      "fecha": {
       "anyOf": [
@@ -2553,6 +2937,17 @@
       "default": true,
       "title": "Usar Compuesta",
       "type": "boolean"
+     },
+     "velo_auto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Velo Auto"
      },
      "vfmt": {
       "anyOf": [
@@ -2596,6 +2991,17 @@
    },
    "PiezaBorrador": {
     "properties": {
+     "acercamiento": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acercamiento"
+     },
      "alineacion": {
       "anyOf": [
        {
@@ -2632,6 +3038,17 @@
        }
       ],
       "title": "Color"
+     },
+     "encuadre": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encuadre"
      },
      "fecha": {
       "anyOf": [
@@ -2851,6 +3268,17 @@
       "default": true,
       "title": "Usar Compuesta",
       "type": "boolean"
+     },
+     "velo_auto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Velo Auto"
      },
      "version": {
       "anyOf": [
@@ -3085,6 +3513,130 @@
     "title": "PiezaCanal",
     "type": "object"
    },
+   "PiezaTabla": {
+    "description": "(15/12, Beto) Una fila de la tabla de piezas de Métricas.",
+    "properties": {
+     "atributos": {
+      "$ref": "#/components/schemas/AtributosPieza"
+     },
+     "canal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canal"
+     },
+     "canal_texto": {
+      "title": "Canal Texto",
+      "type": "string"
+     },
+     "fecha": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fecha"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "metricas": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MetricasPieza"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "tasa_cabecera": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasa Cabecera"
+     },
+     "titulo": {
+      "title": "Titulo",
+      "type": "string"
+     },
+     "ver_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ver Url"
+     },
+     "visitas_sitio": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visitas Sitio"
+     }
+    },
+    "required": [
+     "id",
+     "titulo",
+     "canal_texto",
+     "atributos"
+    ],
+    "title": "PiezaTabla",
+    "type": "object"
+   },
+   "PiezasResp": {
+    "properties": {
+     "periodo": {
+      "$ref": "#/components/schemas/Periodo"
+     },
+     "piezas": {
+      "items": {
+       "$ref": "#/components/schemas/PiezaTabla"
+      },
+      "title": "Piezas",
+      "type": "array"
+     },
+     "tasa_promedio": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasa Promedio"
+     }
+    },
+    "required": [
+     "periodo",
+     "piezas"
+    ],
+    "title": "PiezasResp",
+    "type": "object"
+   },
    "PlantillaCambios": {
     "properties": {
      "activa": {
@@ -3287,6 +3839,23 @@
      "fragmentos"
     ],
     "title": "Pope",
+    "type": "object"
+   },
+   "Portada": {
+    "properties": {
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "title": "Portada",
     "type": "object"
    },
    "Practica": {
@@ -3540,6 +4109,28 @@
       ],
       "title": "Emoji"
      },
+     "fin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fin"
+     },
+     "inicio": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inicio"
+     },
      "nombre": {
       "anyOf": [
        {
@@ -3550,6 +4141,17 @@
        }
       ],
       "title": "Nombre"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objetivo"
      },
      "padre_id": {
       "anyOf": [
@@ -3601,9 +4203,42 @@
       ],
       "title": "Emoji"
      },
+     "fin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fin"
+     },
+     "inicio": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inicio"
+     },
      "nombre": {
       "title": "Nombre",
       "type": "string"
+     },
+     "objetivo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objetivo"
      },
      "padre_id": {
       "anyOf": [
@@ -4431,6 +5066,15 @@
       "title": "Descartar Srt",
       "type": "boolean"
      },
+     "encuadre": {
+      "anyOf": [
+       {},
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Encuadre"
+     },
      "estilo": {
       "anyOf": [
        {
@@ -5137,6 +5781,72 @@
      }
     },
     "summary": "Anotar A Mano",
+    "tags": [
+     "metricas"
+    ]
+   }
+  },
+  "/admin/metricas/piezas": {
+   "get": {
+    "description": "(15/12, Beto) La tabla de piezas publicadas de verdad en el período (90 días por defecto): atributos derivados, números de la plataforma,\ntasa de cabecera (guardados + compartidos por 100 de alcance) y visitas al sitio atribuidas por utm_content. La web la ordena por columna.",
+    "operationId": "ver_piezas_admin_metricas_piezas_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "dias",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dias"
+      }
+     },
+     {
+      "in": "query",
+      "name": "mes",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Mes"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PiezasResp"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ver Piezas",
     "tags": [
      "metricas"
     ]
@@ -7839,6 +8549,67 @@
     ]
    }
   },
+  "/frases/{fid}/previa-info": {
+   "get": {
+    "description": "(15/12, Beto) Lo que la imagen no puede decir: el aviso del velo automático («esta foto es clara, le puse más velo»), el\ncontraste medido y el velo final de la vista previa de previa.jpg (mismos parámetros). Sin foto, aviso None y `sin_foto`.",
+    "operationId": "previa_info_frases__fid__previa_info_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fid",
+      "required": true,
+      "schema": {
+       "title": "Fid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "foto",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Foto",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "formato",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Formato",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Previa Info",
+    "tags": [
+     "frases"
+    ]
+   }
+  },
   "/frases/{fid}/previa.jpg": {
    "get": {
     "description": "La imagen compuesta chica (frase + autor + logo sobre la foto), como va a salir (frases_ui._vista_previa).\nCon ?foto=<url> la compone con esa foto en vez de la guardada (2/11 tarde: ver cómo quedaría una propuesta).\nCon ?formato=historia la arma en 1080×1920, como sale la historia de Instagram (14/12, weekly: Julián quiere ver el recorte\nde cada foto apaisada); sin formato (o cuadrado) es la de 1080×1080 del mail y el posteo. Mismo programar_frases.componer\nque usa el envío real, así la vista previa es lo que sale.",
@@ -9526,7 +10297,7 @@
   },
   "/publicar/componer": {
    "post": {
-    "description": "La vista previa de la foto con la frase (imagen.componer_imagen, mismos parámetros que el formulario).\nDevuelve el JPEG. Sin frase ni logo, devuelve la foto recortada al formato.",
+    "description": "La vista previa de la foto con la frase (imagen.componer_imagen, mismos parámetros que el formulario).\nDevuelve el JPEG. Sin frase ni logo, devuelve la foto recortada al formato. (15/12) El aviso del velo automático («esta foto es\nclara, le puse más velo») va en la cabecera X-Aviso, codificada como URL (las cabeceras no llevan acentos); con escala=2 la\npieza sale a 2160 px (para «Descargar»).",
     "operationId": "componer_publicar_componer_post",
     "requestBody": {
      "content": {
@@ -10058,6 +10829,108 @@
      }
     },
     "summary": "Editar",
+    "tags": [
+     "recortes"
+    ]
+   }
+  },
+  "/recortes/{cid}/portada": {
+   "post": {
+    "description": "Un clic en un cuadro de la tira lo deja como portada del reel (clips.portada_url); null la saca (al publicar va el del medio).\nNo regenera nada: la portada es un dato aparte del video. Mismos permisos que editar, sobre un recorte listo.",
+    "operationId": "elegir_portada_recortes__cid__portada_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cid",
+      "required": true,
+      "schema": {
+       "title": "Cid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Portada"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Elegir Portada",
+    "tags": [
+     "recortes"
+    ]
+   }
+  },
+  "/recortes/{cid}/portada/subir": {
+   "post": {
+    "description": "«Subir una portada»: una imagen propia (jpg/png/webp, hasta 5 MB). Se pasa a JPEG (Instagram pide JPEG para cover_url) de\nhasta 1080×1920, se sube a WordPress y queda elegida.",
+    "operationId": "subir_portada_recortes__cid__portada_subir_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cid",
+      "required": true,
+      "schema": {
+       "title": "Cid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_subir_portada_recortes__cid__portada_subir_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Subir Portada",
     "tags": [
      "recortes"
     ]

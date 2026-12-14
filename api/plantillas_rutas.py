@@ -159,7 +159,9 @@ def variables(usuario=Depends(auth.usuario_actual)):
             "claves": list(pl.CLAVES_PARAMETROS),
             "opciones": {"formato": [k for k in imagen.FORMATOS if k != "historia"], "tipografia": list(imagen.TIPOGRAFIAS), "peso": list(imagen.PESOS),
                          "tamano": list(imagen.TAMANOS), "color": list(imagen.COLORES), "posicion": list(imagen.POSICIONES),
-                         "alineacion": list(imagen.ALINEACIONES), "logo": list(imagen.LOGOS), "posicion_logo": list(imagen.POSICIONES_LOGO)}}
+                         "alineacion": list(imagen.ALINEACIONES), "logo": list(imagen.LOGOS), "posicion_logo": list(imagen.POSICIONES_LOGO),
+                         "encuadre": list(imagen.ENCUADRES)},     # (15/12, Beto) encuadre; el acercamiento es un número (1 a acercamiento_max)
+            "acercamiento_max": imagen.ACERCAMIENTO_MAX}
 
 
 @router.get("/plantillas/proyectos")

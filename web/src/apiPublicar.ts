@@ -29,6 +29,9 @@ export function cuerpo(p: PiezaForm): PiezaApi {
     logo: p.logo,
     posicion_logo: p.posicion_logo,
     usar_compuesta: p.usar_compuesta,
+    encuadre: p.encuadre, // (15/12, Beto) encuadre, acercamiento y velo automático
+    acercamiento: p.acercamiento,
+    velo_auto: p.velo_auto,
     video_url: p.video_url,
     video_formato: p.video_formato,
     vfmt: p.vfmt,
@@ -51,8 +54,22 @@ export const apiPublicar = {
 
   /** La foto con la frase encima: devuelve una URL de objeto (blob) para el <img>. Quien la recibe la revoca cuando ya no la usa. */
   async componer(datos: Record<string, unknown>, signal?: AbortSignal): Promise<string> {
+    return (await apiPublicar.componerConAviso(datos, signal)).url;
+  },
+  /** (15/12, Beto) Lo mismo, más el aviso del velo automático que la API manda en la cabecera X-Aviso («esta foto es clara, le puse
+   *  más velo»), ya decodificado; null si no hay nada que decir. Con `escala: 2` en los datos, la pieza viene a 2160 px. */
+  async componerConAviso(datos: Record<string, unknown>, signal?: AbortSignal): Promise<{ url: string; aviso: string | null }> {
     const r = await pedirCrudo("/publicar/componer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos), signal });
-    return URL.createObjectURL(await r.blob());
+    const crudo = r.headers.get("X-Aviso");
+    let aviso: string | null = null;
+    if (crudo) {
+      try {
+        aviso = decodeURIComponent(crudo);
+      } catch {
+        aviso = crudo;
+      }
+    }
+    return { url: URL.createObjectURL(await r.blob()), aviso };
   },
 
   /** `version`: la que la pantalla cargó (5/11); si otra persona guardó después, la API contesta 409 y no pisa. Sin versión, guarda igual. */

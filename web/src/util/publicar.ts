@@ -82,6 +82,9 @@ export function formularioVacio(op?: OpcionesPublicar | null): PiezaForm {
     logo: "Sin logo",
     posicion_logo: "abajo derecha",
     usar_compuesta: true,
+    encuadre: op?.encuadre_defecto ?? "centro",
+    acercamiento: 1,
+    velo_auto: true,
     video_url: null,
     video_formato: null,
     vfmt: "reel",
@@ -124,6 +127,9 @@ export function desdeGuardada(g: PiezaGuardada, op: OpcionesPublicar | null): Pi
     logo: g.logo || base.logo,
     posicion_logo: g.posicion_logo || base.posicion_logo,
     usar_compuesta: g.usar_compuesta ?? true,
+    encuadre: g.encuadre || base.encuadre,
+    acercamiento: Number(g.acercamiento) >= 1 ? Number(g.acercamiento) : 1,
+    velo_auto: g.velo_auto !== false,
     video_url: g.video_url || null,
     video_formato: g.video_formato || null,
     vfmt: g.vfmt || base.vfmt,
@@ -164,11 +170,13 @@ export function conPlantilla(x: PiezaForm, pl: Plantilla, canal: string): PiezaF
   const par = pl.parametros || {};
   const vars = new Set<string>(pl.variables || []);
   const y: PiezaForm = { ...x, plantilla_id: pl.id };
-  for (const k of ["tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo"] as const) {
+  for (const k of ["tipografia", "peso", "tamano", "color", "posicion", "alineacion", "logo", "posicion_logo", "encuadre"] as const) {
     const v = par[k];
     if (typeof v === "string" && v) y[k] = v;
   }
   if (typeof par.usar_compuesta === "boolean") y.usar_compuesta = par.usar_compuesta;
+  if (typeof par.velo_auto === "boolean") y.velo_auto = par.velo_auto; // (15/12, Beto)
+  if (typeof par.acercamiento === "number" && par.acercamiento >= 1) y.acercamiento = par.acercamiento;
   if (!vars.has("firma") && typeof par.firma === "string") y.firma = par.firma;
   if (!vars.has("bajada")) y.subtitulo = (par.subtitulo || "").trim();
   if (!vars.has("frase")) y.texto_imagen = "";

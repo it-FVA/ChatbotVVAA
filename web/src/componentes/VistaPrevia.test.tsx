@@ -35,3 +35,26 @@ describe("VistaPrevia con carrusel", () => {
     expect(screen.getByRole("img", { name: "Foto de la pieza" })).toBeInTheDocument();
   });
 });
+
+// (15/12, Beto) las zonas que tapa Instagram se dibujan solo sobre la vista 9:16 (historia o reel) y solo si se piden
+describe("VistaPrevia con zonas seguras", () => {
+  const ZONAS = { arriba: 250, abajo: 250, derecha_reel: 200 } as const;
+  it("en una historia dibuja arriba y abajo; en un reel también la franja derecha", () => {
+    const { unmount } = render(<VistaPrevia d={{ ...BASE, imagenes: null, formato: "historia", zonas: { tipo: "historia", ...ZONAS } }} />);
+    expect(screen.getByTestId("previa-zonas").querySelectorAll(".previa-zona")).toHaveLength(2);
+    unmount();
+    render(<VistaPrevia d={{ ...BASE, imagenes: null, imagenSrc: null, videoUrl: "https://v/r.mp4", videoFormato: "vertical", formato: "reel", zonas: { tipo: "reel", ...ZONAS } }} />);
+    const zonas = screen.getByTestId("previa-zonas").querySelectorAll<HTMLElement>(".previa-zona");
+    expect(zonas).toHaveLength(3);
+    expect(zonas[0].style.height).toBe(`${(250 / 1920) * 100}%`);
+    expect(zonas[2].style.width).toBe(`${(200 / 1080) * 100}%`);
+  });
+
+  it("no las dibuja en un posteo cuadrado ni cuando no se piden", () => {
+    const { unmount } = render(<VistaPrevia d={{ ...BASE, imagenes: null, zonas: { tipo: "historia", ...ZONAS } }} />);
+    expect(screen.queryByTestId("previa-zonas")).not.toBeInTheDocument();
+    unmount();
+    render(<VistaPrevia d={{ ...BASE, imagenes: null, formato: "historia", zonas: null }} />);
+    expect(screen.queryByTestId("previa-zonas")).not.toBeInTheDocument();
+  });
+});

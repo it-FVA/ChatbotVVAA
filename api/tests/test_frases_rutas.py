@@ -165,7 +165,9 @@ def test_editar_crear_repartir_vaciar_activa(logueado, tabla):
 
 def test_previa(logueado, tabla, monkeypatch):
     pedidos = []
-    monkeypatch.setattr(pf, "componer", lambda f, foto, estilo=None, formato=None: (pedidos.append(formato), b"\xff\xd8jpg")[1])
+    import api.frases.previas as previas
+    previas._CACHE_PREVIAS.clear()
+    monkeypatch.setattr(pf, "componer_detalle", lambda f, foto, estilo=None, formato=None: (pedidos.append(formato), (b"\xff\xd8jpg", {"aviso": "Esta foto es clara: le puse más velo para que la frase se lea (velo 55 %).", "contraste": 4.7, "velo": 0.55}))[1])
     r = logueado.get("/frases/f1/previa.jpg")
     assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg" and r.content.startswith(b"\xff\xd8")
     # (14/12, Julián) ?formato=historia arma la vertical de Instagram; sin formato, la cuadrada del mail; otro formato es un 400
@@ -173,9 +175,15 @@ def test_previa(logueado, tabla, monkeypatch):
     assert logueado.get("/frases/f1/previa.jpg?formato=cuadrado").status_code == 200
     assert pedidos == [None, "historia", "cuadrado"]
     assert logueado.get("/frases/f1/previa.jpg?formato=reel").status_code == 400
+    # (15/12, Beto) previa-info: el aviso del velo de la misma composición, sin volver a componer (caché por frase+foto+estilo+formato)
+    i = logueado.get("/frases/f1/previa-info?formato=historia").json()
+    assert i["aviso"].startswith("Esta foto es clara") and i["contraste"] == 4.7 and i["velo"] == 0.55 and i["sin_foto"] is False and i["formato"] == "historia"
+    assert pedidos == [None, "historia", "cuadrado"]
+    assert logueado.get("/frases/f1/previa-info?formato=reel").status_code == 400
     monkeypatch.setattr(db, "obtener_config", lambda k, d=None: None)
     monkeypatch.setattr(fr, "_cfg", lambda: (None, type("P", (), {"buscar_imagenes_banco": staticmethod(lambda *a, **k: [])})))
     assert logueado.get("/frases/f1/previa.jpg").status_code == 404
+    assert logueado.get("/frases/f1/previa-info").json()["sin_foto"] is True
 
 
 # ---------------- (26/10) Frase del día por mail, con Perfit ----------------

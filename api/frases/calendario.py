@@ -179,9 +179,22 @@ def editar(fid: str, datos: Edicion, usuario=Depends(auth.aprobador)):
         import imagen
         validos = {"logo": imagen.LOGOS, "posicion_logo": imagen.POSICIONES_LOGO, "tipografia": imagen.TIPOGRAFIAS,
                    "peso": imagen.PESOS, "posicion": imagen.POSICIONES, "alineacion": imagen.ALINEACIONES,
-                   "color": imagen.COLORES, "tamano": imagen.TAMANOS}      # (2/12) color del texto y tamaño del título
+                   "color": imagen.COLORES, "tamano": imagen.TAMANOS,      # (2/12) color del texto y tamaño del título
+                   "encuadre": imagen.ENCUADRES}                            # (15/12, Beto) encuadre; el acercamiento es un número
         limpio = {}
         for k, v in datos.estilo.items():
+            if k == "acercamiento":
+                if v in (None, ""):
+                    continue
+                try:
+                    z = float(v)
+                except (TypeError, ValueError):
+                    raise HTTPException(400, "El acercamiento tiene que ser un número (1 = la foto entera, hasta 3).")
+                if not (imagen.ACERCAMIENTO_MIN <= z <= imagen.ACERCAMIENTO_MAX):
+                    raise HTTPException(400, f"El acercamiento va de {imagen.ACERCAMIENTO_MIN:g} a {imagen.ACERCAMIENTO_MAX:g}.")
+                if imagen.acercamiento_valido(z) != imagen.ACERCAMIENTO_MIN:
+                    limpio[k] = imagen.acercamiento_valido(z)
+                continue
             if k not in validos:
                 raise HTTPException(400, f"Clave de estilo desconocida: {k}.")
             if v in (None, ""):

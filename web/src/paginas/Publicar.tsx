@@ -19,9 +19,12 @@ import type { FotoBanco, Pieza } from "../tiposChat";
 import { NOMBRE_TIPO_INSTAGRAM, tipoFacebook, tipoInstagram, tipoInstagramValido, type FotoDiseno, type OpcionesPublicar, type PiezaForm, type RespuestaAprobacion, type RespuestaEnvio, type TipoInstagram } from "../tiposPublicar";
 import { aviso as textoAviso, conHashtags, conPlantilla, desdeGuardada, desdePropuesta, desdeRecorte, formularioVacio } from "../util/publicar";
 import VistaPrevia, { type DatosPrevia } from "../componentes/VistaPrevia";
+import Encuadre from "../componentes/Encuadre";
+import Modal from "../componentes/Modal";
 import { Icono } from "../componentes/Iconos";
 import { AvisoBanco, Hueso } from "../componentes/Comunes";
 import SubirVideo from "../componentes/SubirVideo";
+import { descargarUrl, nombreArchivoPieza } from "../util/descargar";
 import { useToast } from "../componentes/Toasts";
 import Presencia from "../componentes/Presencia";
 import ConflictoGuardado, { esConflictoDeVersion } from "../componentes/ConflictoGuardado";
@@ -256,6 +259,13 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const [compuesta, setCompuesta] = useState<string | null>(null);
   const [componiendo, setComponiendo] = useState(false);
   const [errorCompuesta, setErrorCompuesta] = useState<string | null>(null);
+  // (15/12, Beto) el aviso del velo automático de la compuesta («esta foto es clara, le puse más velo»), la solapa de la vista previa
+  // («¿se lee en la grilla?»), las zonas que tapa Instagram, la pieza sola en grande y la descarga en JPG
+  const [avisoVelo, setAvisoVelo] = useState<string | null>(null);
+  const [solapaPrevia, setSolapaPrevia] = useState<"normal" | "grilla">("normal");
+  const [conZonas, setConZonas] = useState(true);
+  const [ampliada, setAmpliada] = useState(false);
+  const [descargando, setDescargando] = useState<1 | 2 | null>(null);
   const [enviando, setEnviando] = useState<"aprobar" | "simulado" | "borrador" | null>(null);
   const [error, setError] = useState<string | null>(avisoInicial);
   const [resultado, setResultado] = useState<Resultado | null>(null);
@@ -354,7 +364,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
   const [compuestas, setCompuestas] = useState<(string | null)[]>([]);
   const [componiendoVarias, setComponiendoVarias] = useState(false);
   const cacheCompuestas = useRef(new Map<string, string>());
-  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo, f.color, f.tamano, subtituloDe(url)]);
+  const claveFoto = (url: string) => JSON.stringify([url, textoDe(url), firmaDe(url), f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, logoDe(url), f.posicion_logo, f.color, f.tamano, subtituloDe(url), f.encuadre, f.acercamiento, f.velo_auto]);
   const clavesVarias = enVarias ? lista.map((u) => (seComponeFoto(u) ? claveFoto(u) : "")).join("\n") : "";
   useEffect(() => {
     if (!seComponeVarias) {
@@ -371,9 +381,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       setCompuestas([...salida]);
       for (let k = 0; k < claves.length; k++) {
         if (!claves[k] || salida[k] || ctl.signal.aborted) continue;
-        const [url, texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color, tamano, subtitulo] = JSON.parse(claves[k]) as [string, string, string, string, string, string, string, string, string | null, string, string, string, string];
+        const [url, texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color, tamano, subtitulo, encuadre, acercamiento, velo_auto] = JSON.parse(claves[k]) as [string, string, string, string, string, string, string, string, string | null, string, string, string, string, string, number, boolean];
         try {
-          const blob = await apiPublicar.componer({ imagen_url: url, texto_imagen: texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color, tamano, subtitulo }, ctl.signal);
+          const blob = await apiPublicar.componer({ imagen_url: url, texto_imagen: texto, firma, formato, tipografia, peso, posicion, alineacion, logo, posicion_logo, color, tamano, subtitulo, encuadre, acercamiento, velo_auto }, ctl.signal);
           if (ctl.signal.aborted) {
             URL.revokeObjectURL(blob);
             return;
@@ -441,6 +451,9 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canal]);
 
+  // (15/12) lo que viaja a POST /publicar/componer para la foto única (la vista previa y la descarga usan lo mismo)
+  const datosComposicion = () => ({ imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo, color: f.color, tamano: f.tamano, subtitulo: f.subtitulo.trim(), encuadre: f.encuadre, acercamiento: f.acercamiento, velo_auto: f.velo_auto });
+
   // La foto compuesta, en vivo: se pide a la API con un pequeño retardo cada vez que cambia algo del diseño
   useEffect(() => {
     if (!seCompone) {
@@ -449,6 +462,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
         return null;
       });
       setComponiendo(false);
+      setAvisoVelo(null);
       return;
     }
     const ctl = new AbortController();
@@ -456,14 +470,12 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       setComponiendo(true);
       setErrorCompuesta(null);
       try {
-        const url = await apiPublicar.componer(
-          { imagen_url: f.imagen_url, texto_imagen: f.texto_imagen.trim(), firma: f.firma, formato: f.formato, tipografia: f.tipografia, peso: f.peso, posicion: f.posicion, alineacion: f.alineacion, logo: conLogo ? f.logo : null, posicion_logo: f.posicion_logo, color: f.color, tamano: f.tamano, subtitulo: f.subtitulo.trim() },
-          ctl.signal,
-        );
+        const { url, aviso } = await apiPublicar.componerConAviso(datosComposicion(), ctl.signal);
         setCompuesta((u) => {
           if (u) URL.revokeObjectURL(u);
           return url;
         });
+        setAvisoVelo(aviso);
       } catch (e) {
         if (!ctl.signal.aborted) setErrorCompuesta(e instanceof ErrorApi ? e.message : "No pude armar la foto con la frase.");
       } finally {
@@ -475,7 +487,27 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       ctl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seCompone, f.imagen_url, f.texto_imagen, f.firma, f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, f.logo, f.posicion_logo, f.color, f.tamano, f.subtitulo]);
+  }, [seCompone, f.imagen_url, f.texto_imagen, f.firma, f.formato, f.tipografia, f.peso, f.posicion, f.alineacion, f.logo, f.posicion_logo, f.color, f.tamano, f.subtitulo, f.encuadre, f.acercamiento, f.velo_auto]);
+
+  // (15/12, Beto) descargar la pieza en JPG: a 1080 (la misma compuesta de la vista previa) o a 2160 (la API la compone en grande)
+  async function descargar(escala: 1 | 2) {
+    if (!seCompone || descargando) return;
+    setDescargando(escala);
+    try {
+      const nombre = nombreArchivoPieza(f.titulo || f.texto_imagen, f.formato, escala);
+      if (escala === 1 && compuesta) {
+        descargarUrl(compuesta, nombre);
+      } else {
+        const { url } = await apiPublicar.componerConAviso({ ...datosComposicion(), escala });
+        descargarUrl(url, nombre);
+        window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      }
+    } catch (e) {
+      avisar(e instanceof ErrorApi ? e.message : "No pude armar la pieza para descargar.", "error");
+    } finally {
+      setDescargando(null);
+    }
+  }
 
   // ---- carrusel (5/11, Franco): cada foto elegida se agrega a la lista; la primera es la portada y viaja también como imagen_url
   const conLista = (x: PiezaForm, l: string[]): PiezaForm => ({ ...x, imagenes: l, imagen_url: l[0] ?? null });
@@ -538,10 +570,14 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
       textoImagen: f.texto_imagen,
       fechaIso,
       componiendo: (seCompone && componiendo && !compuesta) || (seComponeVarias && componiendoVarias && !compuestas.some(Boolean)),
+      // (15/12, Beto) las zonas que tapa Instagram, en una historia (foto o video) o un reel
+      zonas: conZonas && canal === "instagram" && (esHistoria || esReel) ? { tipo: esReel ? "reel" : "historia", ...(op.zona_segura_historia ?? { arriba: 250, abajo: 250, derecha_reel: 200 }) } : null,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canal, f, conVideo, seCompone, compuesta, esRed, fechaIso, componiendo, enVarias, lista, nFotos, compuestas, seComponeVarias, componiendoVarias],
+    [canal, f, conVideo, seCompone, compuesta, esRed, fechaIso, componiendo, enVarias, lista, nFotos, compuestas, seComponeVarias, componiendoVarias, conZonas, esHistoria, esReel],
   );
+  // (15/12) la imagen que se ve sola y en la grilla: la compuesta o la foto elegida (la portada en un carrusel)
+  const imagenSola = conVideo ? null : previa.imagenSrc;
 
   // ---- botones
   const puedeProponer = !!info?.a_aprobar;
@@ -1064,6 +1100,8 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                             </select>
                           </label>
                         </div>
+                        {/* (15/12, Beto) encuadre con grilla de nueve y acercamiento: qué parte de la foto queda al recortarla al formato */}
+                        <Encuadre valor={f.encuadre} acercamiento={f.acercamiento} encuadres={op.encuadres} max={op.acercamiento_max} nota={enVarias ? "vale para todas las fotos del carrusel" : undefined} onEncuadre={(v) => setCtrl("encuadre", v)} onAcercamiento={(z) => setCtrl("acercamiento", z)} />
                         {conFrase && (
                           <div className="pub-fila">
                             {!(plantilla && esVariable("firma")) && (
@@ -1121,6 +1159,11 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
                               </select>
                             </label>
                           </div>
+                        )}
+                        {conFrase && (
+                          <label className="casilla" title="Mide el brillo de la foto justo donde cae la frase; si el contraste no llega a 4,5:1, sube el velo (o el aclarado, con texto oscuro) hasta que llegue, y avisa">
+                            <input type="checkbox" checked={f.velo_auto} onChange={(e) => setCtrl("velo_auto", e.target.checked)} /> Velo automático: si la foto es clara, sube el velo hasta que la frase se lea (y avisa abajo de la vista previa).
+                          </label>
                         )}
                         {(conFrase || conLogo) && (
                           <label className="casilla">
@@ -1246,10 +1289,76 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
             </h2>
             {info && <span className="chip suave">{info.texto_canal}</span>}
           </div>
-          <VistaPrevia d={previa} />
+          {/* (15/12, Beto) dos solapas: la maqueta del canal y la pieza a 128 px, como en la grilla del perfil */}
+          {esRed && imagenSola && (
+            <div className="pub-previa-solapas" role="tablist" aria-label="Vista previa">
+              <button type="button" role="tab" aria-selected={solapaPrevia === "normal"} className={solapaPrevia === "normal" ? "on" : ""} onClick={() => setSolapaPrevia("normal")}>
+                Como se ve
+              </button>
+              <button type="button" role="tab" aria-selected={solapaPrevia === "grilla"} className={solapaPrevia === "grilla" ? "on" : ""} onClick={() => setSolapaPrevia("grilla")} title="La pieza a 128 px, el tamaño de la grilla del perfil: ahí se nota si la frase se lee">
+                <Icono nombre="grilla" tam={14} /> ¿Se lee en la grilla?
+              </button>
+            </div>
+          )}
+          {solapaPrevia === "grilla" && esRed && imagenSola ? <PreviaGrilla src={imagenSola} formato={f.formato} textoImagen={f.texto_imagen} /> : <VistaPrevia d={previa} />}
+          {avisoVelo && seCompone && (
+            <p className="aviso chico pub-aviso-velo" role="status">
+              <Icono nombre="info" tam={14} /> {avisoVelo}
+            </p>
+          )}
           {esRed && !conVideo && (conFrase || conLogo) && !f.usar_compuesta && <p className="suave chico">{enVarias ? "Se publican las fotos solas." : "Se publica la foto sola."}</p>}
+          {esRed && (imagenSola || (canal === "instagram" && (esHistoria || esReel))) && (
+            <div className="pub-previa-acciones">
+              {canal === "instagram" && (esHistoria || esReel) && (
+                <label className="casilla chica" title="Arriba la cabecera, abajo la barra de respuesta y, en un reel, los botones a la derecha: ahí no va nada importante">
+                  <input type="checkbox" checked={conZonas} onChange={(e) => setConZonas(e.target.checked)} /> Zonas que tapa Instagram
+                </label>
+              )}
+              {imagenSola && (
+                <button type="button" className="boton sutil chico" onClick={() => setAmpliada(true)} title="La pieza sola, sin el marco de la red y en grande">
+                  <Icono nombre="lupaMas" tam={14} /> Ver la pieza sola
+                </button>
+              )}
+              {seCompone && (
+                <>
+                  <button type="button" className="boton sutil chico" onClick={() => descargar(1)} disabled={descargando !== null || !compuesta} title="Descarga el JPG tal cual se publica (1080 px de ancho)">
+                    <Icono nombre="descargar" tam={14} /> {descargando === 1 ? "Armando…" : "JPG 1080"}
+                  </button>
+                  <button type="button" className="boton sutil chico" onClick={() => descargar(2)} disabled={descargando !== null || !compuesta} title="Descarga el JPG al doble de tamaño (2160 px de ancho), para imprimir o retocar">
+                    <Icono nombre="descargar" tam={14} /> {descargando === 2 ? "Armando…" : "JPG 2160"}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
         </aside>
       </div>
+      {ampliada && imagenSola && (
+        <Modal titulo="La pieza sola" onCerrar={() => setAmpliada(false)} ancho={920}>
+          <div className={"pub-pieza-sola" + (f.formato === "historia" || esReel ? " vertical" : "")}>
+            <img src={imagenSola} alt={f.texto_imagen ? `La pieza: ${f.texto_imagen}` : "La pieza"} />
+          </div>
+          <p className="suave chico">Sin el marco de {info?.texto_canal || canal}: lo que se publica, tal cual. {op.formatos[f.formato] ? `${op.formatos[f.formato][0]}×${op.formatos[f.formato][1]} px.` : ""}</p>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+/** (15/12, Beto) «¿Se lee en la grilla?»: la pieza a 128 px entre celdas vacías, como se ve en la grilla del perfil y en el feed del celular. */
+function PreviaGrilla({ src, formato, textoImagen }: { src: string; formato: string; textoImagen: string }) {
+  const vertical = formato === "historia";
+  return (
+    <div className="pub-grilla-ig" data-testid="previa-grilla">
+      <div className={"pub-grilla-celdas" + (vertical ? " vertical" : "")} aria-label="La pieza a 128 px, como en la grilla del perfil">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="pub-grilla-celda">
+            {i === 1 && <img src={src} alt={textoImagen ? `La pieza a 128 px: ${textoImagen}` : "La pieza a 128 px"} width={128} />}
+          </div>
+        ))}
+      </div>
+      <p className="suave chico">Así de chica se ve en la grilla del perfil y pasando el feed en el celular. Si la frase no se lee acá, achicá el texto, dejá menos palabras o subí el contraste.</p>
     </div>
   );
 }

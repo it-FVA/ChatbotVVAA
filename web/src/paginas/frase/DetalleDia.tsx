@@ -23,6 +23,24 @@ export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpcion
   const [previaOk, setPreviaOk] = useState<boolean | null>(null);
   const [v, setV] = useState(0);
   const [formato, elegirFormato] = useFormatoPrevia();     // (14/12, Julián) historia vertical o cuadrada del mail
+  // (15/12, Beto) el aviso del velo automático de la vista previa, junto a la imagen (acá se cambia el diseño del día)
+  const [avisoImagen, setAvisoImagen] = useState<string | null>(null);
+  const fid = d?.frase?.id ?? null;
+  const fotoFrase = d?.frase?.imagen_url ?? null;
+  useEffect(() => {
+    if (!fid || previaOk === false) {
+      setAvisoImagen(null);
+      return;
+    }
+    let vivo = true;
+    apiFrases
+      .previaInfo(fid, formato)
+      .then((i) => vivo && setAvisoImagen(i.aviso))
+      .catch(() => vivo && setAvisoImagen(null));
+    return () => {
+      vivo = false;
+    };
+  }, [fid, fotoFrase, v, formato, previaOk]);
 
   const cargar = useCallback(() => {
     apiFrases
@@ -143,6 +161,11 @@ export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpcion
                   {TEXTO_FORMATO[formato]} · foto: {d.foto.de_donde}
                   {f.practica ? " · a la derecha, la segunda historia (práctica)" : ""}
                 </span>
+              )}
+              {avisoImagen && previaOk !== false && (
+                <p className="aviso chico fd-aviso-velo" role="status">
+                  <Icono nombre="info" tam={14} /> {avisoImagen}
+                </p>
               )}
               <div className="fd-previa-botones">
                 <button type="button" className="boton chico" onClick={onVerMail} title="El mail de ese día, armado con la plantilla">
