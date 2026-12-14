@@ -15,8 +15,9 @@ Rutas:
   GET   /frases/{id}/previa.jpg        la imagen compuesta (programar_frases.componer con la foto de programar_frases.foto_de_fondo);
                                        ?foto=<url> la arma con esa otra foto sin guardar nada (probar / mostrar una propuesta)
   POST  /frases                        {texto, autor}: agregar una frase (validada, sin día)
-  PATCH /frases/{id}                   {texto?, autor?, imagen_url?, estado?, estilo?, quitar_estilo?}: editar texto/autor, foto de fondo (null = la por
-                                       defecto), saltar/reprogramar, y (2/11 noche) el diseño de la imagen propio de la frase (pisa el global)
+  PATCH /frases/{id}                   {texto?, autor?, imagen_url?, estado?, estilo?, quitar_estilo?, practica?, quitar_practica?}: editar texto/autor, foto de
+                                       fondo (null = la por defecto), saltar/reprogramar, (2/11 noche) el diseño propio de la frase (pisa el global) y
+                                       (14/12) la práctica del día
   POST  /frases/{id}/mover             {fecha}: a otro día libre (también asigna una sin día); 409 si está ocupado
   POST  /frases/{id}/sacar             vuelve a «sin día»
   POST  /frases/intercambiar           {id_a, id_b}: se cambian la fecha (si una no tiene día, es «cambiar por otra»)
@@ -24,6 +25,9 @@ Rutas:
   POST  /frases/vaciar                 {confirmo: true}: saca del calendario las que no salieron ni están en la cola
   PUT   /frases/activa                 {activa}: el interruptor (solo admins)
   PUT   /frases/canales                (2/11 tarde, aprobadores) {canales}: por qué canales sale cada día (la tarjeta «Mañana»; = config frase_canales)
+  PUT   /frases/practica               (14/12, aprobadores) {activa}: la Práctica del día (config frase_practica): segunda historia con la práctica
+                                       sobre placa de color un minuto después de la frase, y ${practica} / ${practica_html} en el mail
+  GET   /frases/{id}/practica.jpg      (14/12) la placa de la práctica como la compone la cola (?formato=cuadrado para la 1080×1080); 404 sin práctica
   POST  /frases/manana/encolar         (2/11 tarde, aprobadores) encola la frase de mañana por los canales prendidos que falten (p. ej. después de frenarla)
   POST  /frases/manana/frenar          (2/11 tarde, aprobadores) cancela las piezas pendientes de mañana (la frase queda; se puede volver a encolar)
   GET   /frases/mail/estado            (26/10) el canal mail por Perfit: modo, qué falta, la lista, el envío de hoy/mañana y las últimas pruebas

@@ -131,6 +131,10 @@ export function useFraseDelDia() {
     if (!resumen?.admin) return;
     await correr(async () => (await apiFrases.activa(!resumen.activa)).mensaje);
   }
+  // (14/12, weekly) el interruptor de la Práctica del día (la segunda historia), desde la tarjeta «Mañana»
+  async function cambiarPractica(activa: boolean) {
+    await correr(async () => (await apiFrases.practica(activa)).mensaje);
+  }
 
   const meses = useMemo(() => {
     if (!resumen?.hoy) return [];
@@ -153,7 +157,7 @@ export function useFraseDelDia() {
   const c = resumen?.conteos ?? {};
 
 
-  return { avisar, yo, resumen, setResumen, proximas, setProximas, cuando, setCuando, mes, setMes, diaSel, setDiaSel, error, setError, arrastre, setArrastre, sobre, setSobre, deshacer, setDeshacer, modal, setModal, verMail, setVerMail, verWa, setVerWa, verMailDetalles, setVerMailDetalles, solapaPedida, setSolapaPedida, ocupado, setOcupado, version, setVersion, timerDeshacer, cargarResumen, cargarMes, recargar, ofrecerDeshacer, correr, soltar, cambiarCanales, alternarActiva, meses, aprueba, c };
+  return { avisar, yo, resumen, setResumen, proximas, setProximas, cuando, setCuando, mes, setMes, diaSel, setDiaSel, error, setError, arrastre, setArrastre, sobre, setSobre, deshacer, setDeshacer, modal, setModal, verMail, setVerMail, verWa, setVerWa, verMailDetalles, setVerMailDetalles, solapaPedida, setSolapaPedida, ocupado, setOcupado, version, setVersion, timerDeshacer, cargarResumen, cargarMes, recargar, ofrecerDeshacer, correr, soltar, cambiarCanales, alternarActiva, cambiarPractica, meses, aprueba, c };
 }
 
 export type EstadoFrase = ReturnType<typeof useFraseDelDia>;

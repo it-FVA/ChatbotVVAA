@@ -42,6 +42,22 @@ def previa(fid: str, foto: str = "", formato: str = "", usuario=Depends(auth.usu
     return Response(jpg, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=300", "X-Foto-De": de_donde.encode("ascii", "ignore").decode()})
 
 
+@router.get("/{fid}/practica.jpg")
+def previa_practica(fid: str, formato: str = "", usuario=Depends(auth.usuario_actual)):
+    """(14/12, weekly) La segunda historia: la práctica del día de esa frase sobre la placa de color, como la compone la cola
+    (programar_frases.componer_practica, 1080×1920; ?formato=cuadrado para la 1080×1080). 404 si la frase no tiene práctica."""
+    if formato and formato not in FORMATOS_PREVIA:
+        raise HTTPException(400, "formato tiene que ser cuadrado o historia.")
+    f = c._frase(fid)
+    if not pf.practica_de(f):
+        raise HTTPException(404, "Esta frase no tiene práctica del día: ese día sale solo la frase.")
+    try:
+        jpg = pf.componer_practica(f, pf.estilo_de(f, db), formato=formato or "historia")
+    except Exception as e:
+        raise HTTPException(502, f"No pude armar la placa de la práctica: {e}")
+    return Response(jpg, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=300"})
+
+
 @router.get("/whatsapp/previa/{fecha}")
 def whatsapp_previa(fecha: str, usuario=Depends(auth.usuario_actual)):
     """El mensaje al grupo de la comunidad tal cual se mandaría (publicar.mensaje_whatsapp + la imagen compuesta embebida).

@@ -47,7 +47,7 @@ function resumen(extra: Partial<Resumen> = {}, manana: Partial<NonNullable<Resum
 }
 
 function tarjeta(r: Resumen, aprueba = true) {
-  const acciones = { onActiva: vi.fn(), onCanales: vi.fn(), onEncolar: vi.fn(), onFrenar: vi.fn(), onVerDia: vi.fn(), onVerMail: vi.fn(), onVerWa: vi.fn(), onProbarMail: vi.fn(), onDetallesMail: vi.fn() };
+  const acciones = { onActiva: vi.fn(), onCanales: vi.fn(), onPractica: vi.fn(), onEncolar: vi.fn(), onFrenar: vi.fn(), onVerDia: vi.fn(), onVerMail: vi.fn(), onVerWa: vi.fn(), onProbarMail: vi.fn(), onDetallesMail: vi.fn() };
   render(<MananaCard resumen={r} aprueba={aprueba} ocupado={false} {...acciones} />);
   return acciones;
 }
@@ -127,5 +127,30 @@ describe("Tarjeta Mañana", () => {
     expect(cuadrada.src).toContain("formato=cuadrado");
     expect(localStorage.getItem("fd-previa-formato")).toBe("cuadrado");
     localStorage.removeItem("fd-previa-formato");
+  });
+
+  // (14/12, weekly: Frase y Práctica del día) la segunda historia: interruptor junto a los canales y miniatura de la placa
+  it("la Práctica del día apagada no muestra la segunda historia; prendida con práctica, sí, y el interruptor la cambia", async () => {
+    localStorage.removeItem("fd-previa-formato");
+    const u = userEvent.setup();
+    const a = tarjeta(resumen({ practica_activa: false }, { frase: { ...FRASE, practica: "Hoy agradecé algo chico." }, practica: { prendida: false, hay: true } }));
+    expect(screen.getByText(/apagada: sale solo la frase/)).toBeInTheDocument();
+    expect(screen.queryByAltText(/segunda historia de mañana/)).not.toBeInTheDocument();
+    await u.click(screen.getByRole("checkbox", { name: /Práctica del día/ }));
+    expect(a.onPractica).toHaveBeenCalledWith(true);
+  });
+
+  it("prendida: muestra la placa de la práctica y el estado de la segunda historia; sin práctica avisa", () => {
+    localStorage.removeItem("fd-previa-formato");
+    const canales: CanalManana[] = [{ canal: "historia", nombre: "Instagram (historia)", prendido: true, modo: "real", pieza: { id: "p1", estado: "pendiente", fecha_programada: "2026-11-04T10:00:00+00:00" }, practica: { id: "p2", estado: "pendiente", fecha_programada: "2026-11-04T10:01:00+00:00" } }];
+    const { unmount } = render(<MananaCard resumen={resumen({ practica_activa: true }, { frase: { ...FRASE, practica: "Hoy agradecé algo chico." }, practica: { prendida: true, hay: true }, canales })} aprueba={true} ocupado={false} onActiva={vi.fn()} onCanales={vi.fn()} onPractica={vi.fn()} onEncolar={vi.fn()} onFrenar={vi.fn()} onVerDia={vi.fn()} onVerMail={vi.fn()} onVerWa={vi.fn()} onProbarMail={vi.fn()} onDetallesMail={vi.fn()} />);
+    const placa = screen.getByAltText("Así saldría la segunda historia de mañana (la práctica del día)") as HTMLImageElement;
+    expect(placa.src).toContain("/frases/f1/practica.jpg");
+    expect(placa.src).toContain("formato=historia");
+    expect(screen.getByText(/segunda historia programada · sale 0?4\/11 07:01/)).toBeInTheDocument();
+    unmount();
+    tarjeta(resumen({ practica_activa: true }, { practica: { prendida: true, hay: false } }));
+    expect(screen.getByText(/mañana no tiene práctica: sale solo la frase/)).toBeInTheDocument();
+    expect(screen.queryByAltText(/segunda historia de mañana/)).not.toBeInTheDocument();
   });
 });

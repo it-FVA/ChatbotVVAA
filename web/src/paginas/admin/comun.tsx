@@ -13,7 +13,7 @@ export const NOMBRES_CHEQUEO: Record<string, string> = {
   youtube: "YouTube (permiso)",
   cola_publicacion: "Cola de publicación",
   recortes: "Recortes (cola)",
-  frase_del_dia: "Frase del día",
+  frase_del_dia: "Frase y Práctica del día",
   api: "API (Render)",
   web: "Web (Vercel)",
   memoria: "Memoria de la API",

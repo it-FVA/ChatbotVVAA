@@ -55,6 +55,7 @@ CLAVES_CONFIG = {
     "frase_activa": "Interruptor de la Frase del día: prendido, la cola encola cada día la frase asignada como posteo.",
     "frase_hora": "Hora de salida (Argentina). La cola corre cada 15 minutos: sale en la pasada siguiente.",
     "frase_canales": "Canales por los que sale la frase cada día (una pieza por canal).",
+    "frase_practica": "Práctica del día (weekly del 14/12): prendida, cada historia (Instagram y Facebook) lleva una segunda historia un minuto después con la práctica de esa frase sobre una placa de color, y el mail recibe ${practica} y ${practica_html}. Los días sin práctica sale solo la frase. Apagada por defecto.",
     "frase_imagen": "URL de la foto de fondo por defecto, para los días sin foto elegida. Sin foto, ese día no se encola.",
     "frase_pie": "Texto que va al final del posteo, después de la frase y el autor (hashtags).",
     "frase_mail_inicio": "Hora (Argentina) en que arranca el envío por mail. Si es antes que la hora de salida (p. ej. 01:00), arranca de madrugada ese mismo día; si es después (p. ej. 15:00), la tarde del día anterior. Perfit manda 200 por hora: a la lista de 2.241 le lleva unas 11 h.",
@@ -628,9 +629,9 @@ def _validar(clave, v):
         if gb < 0:
             raise HTTPException(400, "Los GB no pueden ser negativos.")
         return {"gb": gb, "fecha": _ahora().isoformat(timespec="seconds")}      # «por» se agrega al guardar
-    if clave == "frase_activa":
+    if clave in ("frase_activa", "frase_practica"):
         if not isinstance(v, bool):
-            raise HTTPException(400, "frase_activa tiene que ser true o false.")
+            raise HTTPException(400, f"{clave} tiene que ser true o false.")
         return v
     if clave == "frase_hora":
         if not isinstance(v, str) or not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", v.strip()):

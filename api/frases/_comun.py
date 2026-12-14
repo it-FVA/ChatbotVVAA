@@ -35,6 +35,8 @@ class Edicion(BaseModel):
     estado: Optional[str] = None          # 'programada' | 'saltada'
     estilo: Optional[dict] = None         # (2/11 noche) {logo, posicion_logo, tipografia, peso, posicion, alineacion}: se guarda tal cual (claves válidas)
     quitar_estilo: bool = False           # volver al estilo global
+    practica: Optional[str] = None        # (14/12) la práctica del día de esta frase (la segunda historia y el bloque del mail)
+    quitar_practica: bool = False         # dejarla sin práctica (ese día sale solo la frase)
 
 
 class Mover(BaseModel):
@@ -66,6 +68,10 @@ class Activa(BaseModel):
 
 class Canales(BaseModel):
     canales: list[str]
+
+
+class Practica(BaseModel):
+    activa: bool
 
 
 class Solicitud(BaseModel):
@@ -131,7 +137,8 @@ def _publica(f):
             "imagen_url": f.get("imagen_url"), "estilo": f.get("estilo") or None, "publicacion_id": f.get("publicacion_id"), "fuente": f.get("fuente"), "tema": f.get("tema"),
             "orden": f.get("orden"), "ultima_publicada": f.get("ultima_publicada"), "veces_publicada": int(f.get("veces_publicada") or 0),
             "repetida": bool(f.get("ultima_publicada")), "cerrada": _cerrada(f),
-            # (23/11) práctica del día y texto original (Grateful Living); solo lectura, la pieza y el mail todavía no la usan
+            # (23/11) práctica del día y texto original (Grateful Living). (14/12) la práctica se edita (PATCH) y, con `frase_practica`
+            # prendido, sale como segunda historia y en el mail
             "practica": f.get("practica"), "texto_original": f.get("texto_original")}
 
 

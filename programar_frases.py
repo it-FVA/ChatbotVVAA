@@ -17,6 +17,9 @@ Qué hace, en orden:
      facebook también anda porque la cola ya lo publica; el mail será otro canal cuando haya endpoint: se agrega acá y en
      la cola, sin rehacer nada), usuario 'frase_del_dia' y fecha = ese día a la hora `frase_hora` (07:00 por defecto).
      La cola la publica cuando vence, con el modo que tenga PUBLICAR_* en ese momento (simulado = no sale nada).
+     (14/12, weekly «Frase y Práctica del día») Con el interruptor `frase_practica` prendido, cada historia (Instagram y Facebook)
+     lleva una SEGUNDA historia un minuto después: la práctica de la frase sobre una placa de color (imagen.componer_placa), pieza
+     aparte en la cola y en frases.piezas como «historia_practica» / «historia_facebook_practica». Sin práctica, no se encola nada más.
   3. Rotación (pedido de Franco): si el día no tiene frase, le asigna sola la siguiente de la rotación
      (db.candidatas_rotacion: nunca publicadas primero, después las publicadas de la más antigua a la más reciente),
      así nunca se queda sin frase. Al salir de verdad se guardan ultima_publicada y veces_publicada.
@@ -51,6 +54,14 @@ MAIL_INICIO_DEFECTO = "15:00"
 PIE_DEFECTO = "#FraseDelDía #VivirAgradecidos #Gratitud"
 ESTILO_DEFECTO = {"logo": "Amarillo", "posicion_logo": "abajo derecha", "tipografia": None, "posicion": "centro",
                   "alineacion": "centro", "peso": "normal", "color": "blanco", "tamano": "automático", "formato": "cuadrado"}
+# (14/12, weekly: la campaña pasa a ser «Frase y Práctica del día») La PRÁCTICA del día: con el interruptor `frase_practica` (config,
+# apagado por defecto) cada salida de tipo historia (Instagram y Facebook) lleva una SEGUNDA historia, un minuto después de la frase:
+# la práctica de esa frase (frases.practica, el modelo «Daily practice» de Grateful Living) sobre una placa de color plano
+# (imagen.componer_placa), con el título chico «Práctica del día» y el mismo logo que la frase. Si la frase no tiene práctica, no se
+# encola nada más. Diseño PROVISORIO hasta el mockup de Julián (azul Fundación con letra blanca): cambia acá, no en la cola.
+PRACTICA_TITULO = "Práctica del día"
+PRACTICA_PLACA = {"color_fondo": "azul Fundación", "color_texto": "blanco"}
+SUFIJO_PRACTICA = "_practica"          # la clave en frases.piezas: «historia_practica», «historia_facebook_practica»
 ZONA = datetime.timezone(datetime.timedelta(hours=-3))
 
 
@@ -118,6 +129,93 @@ def componer(frase, foto, estilo=None, formato=None):
                                   posicion_logo=e.get("posicion_logo") or "abajo derecha")
 
 
+def practica_de(frase):
+    """(14/12) El texto de la práctica de esa frase, limpio, o None si no tiene."""
+    return " ".join(((frase or {}).get("practica") or "").split()) or None
+
+
+def componer_practica(frase, estilo=None, formato="historia"):
+    """(14/12) La placa de la práctica: texto sobre fondo plano (PRACTICA_PLACA) con el título «Práctica del día», el logo y la
+    tipografía del estilo de la frase (estilo_de). `formato`: historia (la que sale) o cuadrado (vista previa)."""
+    import imagen
+    e = dict(ESTILO_DEFECTO, **(estilo or {}))
+    return imagen.componer_placa(practica_de(frase) or "", formato=formato or "historia",
+                                 color_fondo=PRACTICA_PLACA["color_fondo"], color_texto=PRACTICA_PLACA["color_texto"],
+                                 logo=e.get("logo") if e.get("logo") != "Sin logo" else None,
+                                 posicion_logo=e.get("posicion_logo") or "abajo derecha", titulo=PRACTICA_TITULO,
+                                 tipografia=e.get("tipografia"), alineacion=e.get("alineacion") or "centro")
+
+
+def un_minuto_despues(fecha_iso):
+    """'AAAA-MM-DDTHH:MM:SS-03:00' → la misma fecha un minuto más tarde, en el mismo formato."""
+    d = datetime.datetime.fromisoformat(fecha_iso) + datetime.timedelta(minutes=1)
+    return d.isoformat(timespec="seconds")
+
+
+def salidas_historia(salidas):
+    """Las salidas de la frase que son historias (Instagram, Facebook), en orden."""
+    return [c for c in salidas if _canales.canal_de_salida(c)[1] == "historia"]
+
+
+def encolar_practica(frase, fecha, cfg, db, publicar, piezas_historia, quien=USUARIO, estilo=None, imagen_fallback=None):
+    """(14/12) La segunda historia de cada salida: compone la placa de la práctica UNA vez, la sube a WordPress y deja una pieza por
+    cada historia de `piezas_historia` ({salida: publicacion_id de la historia de la frase}), programada un minuto después de esa.
+    Devuelve ({salida + '_practica': publicacion_id}, aviso). Sin práctica en la frase, no encola nada y lo dice."""
+    texto = practica_de(frase)
+    if not texto:
+        return {}, "sin práctica: sale solo la frase"
+    if not piezas_historia:
+        return {}, "sin historias: la práctica sale solo como segunda historia"
+    estilo = estilo if estilo is not None else estilo_de(frase, db)
+    try:
+        jpg = componer_practica(frase, estilo)
+    except Exception as e:
+        return {}, f"práctica: no pude componer la placa ({e})"
+    res = publicar.subir_imagen_wordpress(cfg, jpg, f"practica-del-dia-{fecha.isoformat()}.jpg",
+                                          titulo=f"Práctica del día {fecha.strftime('%d/%m/%Y')}",
+                                          etiquetas=["frase-del-dia", "practica-del-dia", "pieza-compuesta", "historia"], quien=quien,
+                                          pieza=texto[:60])
+    imagen_url = res.get("url")
+    aviso = None
+    if not imagen_url:
+        # WordPress apagado/simulado: no hay URL pública para la placa; va la historia de la frase en su lugar (nada sale de verdad)
+        imagen_url = imagen_fallback
+        aviso = (res.get("aviso") or "no se pudo subir la placa de la práctica") + " · va la imagen de la frase en su lugar"
+        if not imagen_url:
+            return {}, f"práctica: {aviso}"
+    modos = cfg.resumen()
+    out = {}
+    for salida, pid_frase in piezas_historia.items():
+        p = db.obtener_publicacion(pid_frase) if pid_frase else None
+        if not p:
+            continue
+        canal_cola, _f = _canales.canal_de_salida(salida)
+        cuando = un_minuto_despues(p["fecha_programada"]) if p.get("fecha_programada") else None
+        extra = {"frase_id": frase["id"], "texto_imagen": texto, "autor": frase.get("autor"), "formato": "historia", "practica": True,
+                 "pieza_frase": pid_frase, "frase_del_dia": fecha.isoformat()}
+        if aviso:
+            extra["aviso_imagen"] = aviso
+        pid = db.encolar_publicacion(quien, canal_cola, modos.get(canal_cola, ""),
+                                     f"{PRACTICA_TITULO} {fecha.strftime('%d/%m/%Y')}" + _canales.SALIDAS_FRASE[salida]["sufijo"],
+                                     texto, imagen_url, cuando, extra=extra)
+        if pid:
+            out[salida + SUFIJO_PRACTICA] = pid
+    if out:
+        todas = dict(frase.get("piezas") or {}, **out)
+        db.actualizar_frase(frase["id"], {"piezas": todas})
+        frase["piezas"] = todas
+    return out, ("práctica un minuto después por " + ", ".join(k[:-len(SUFIJO_PRACTICA)] for k in out) + (f"; {aviso}" if aviso else "")) if out else "práctica: no se encoló ninguna pieza"
+
+
+def practica_faltante(frase, canales, db):
+    """(14/12) Con `frase_practica` prendido: las historias de la frase (en `canales` y con pieza) que todavía no tienen su práctica,
+    como {salida: publicacion_id de la historia}. Vacío si está apagado, la frase no tiene práctica o ya están todas."""
+    if not db.obtener_config("frase_practica", False) or not practica_de(frase):
+        return {}
+    piezas = frase.get("piezas") or {}
+    return {c: piezas[c] for c in salidas_historia(canales) if piezas.get(c) and not piezas.get(c + SUFIJO_PRACTICA)}
+
+
 def inicio_mail(fecha, inicio=None, hora=None):
     """(3/11, Franco) Cuándo arranca el mail de la frase de `fecha`, como 'AAAA-MM-DDTHH:MM:00-03:00'. `inicio` es la hora
     (config frase_mail_inicio) y `hora` la de las redes (frase_hora). Si el mail arranca antes que las redes («01:00» con las
@@ -129,8 +227,10 @@ def inicio_mail(fecha, inicio=None, hora=None):
     return f"{dia.isoformat()}T{inicio}:00-03:00"
 
 
-def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, canales=None):
-    """Arma la imagen, la sube a WordPress y deja una pieza por canal en la cola. Devuelve ({canal: publicacion_id}, aviso)."""
+def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, canales=None, practica=None):
+    """Arma la imagen, la sube a WordPress y deja una pieza por canal en la cola. Devuelve ({canal: publicacion_id}, aviso).
+    (14/12) `practica` (None = config `frase_practica`): prendida, cada historia lleva su segunda pieza con la práctica del día
+    (encolar_practica), que entra en el dict devuelto como «<salida>_practica»; sin práctica en la frase, el aviso lo dice."""
     hora = hora or db.obtener_config("frase_hora", HORA_DEFECTO) or HORA_DEFECTO
     canales = [c for c in (canales or db.obtener_config("frase_canales") or CANALES_DEFECTO) if c in CANALES_POSIBLES] or CANALES_DEFECTO
     fecha_iso = f"{fecha.isoformat()}T{hora}:00-03:00"
@@ -203,8 +303,19 @@ def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, can
         todas = dict(frase.get("piezas") or {}, **piezas)
         db.actualizar_frase(frase["id"], {"publicacion_id": frase.get("publicacion_id") or piezas.get("instagram") or list(piezas.values())[0],
                                           "piezas": todas, "estado": "programada"})
-    return piezas, (f"encolada para el {fecha_iso[:16].replace('T', ' ')} por {', '.join(piezas)} ({de_donde}"
-                    + (f"; {aviso_img}" if aviso_img else "") + ")")
+        frase["piezas"] = todas
+    # (14/12) la segunda historia: la práctica sobre placa de color, un minuto después de cada historia de la frase
+    aviso_practica = None
+    if practica is None:
+        practica = bool(db.obtener_config("frase_practica", False))
+    historias = {c: piezas[c] for c in salidas_historia(piezas)}
+    if practica and historias:
+        practicas, aviso_practica = encolar_practica(frase, fecha, cfg, db, publicar, historias, quien=quien, estilo=estilo,
+                                                     imagen_fallback=imagen_historia or imagen_url)
+        piezas.update(practicas)
+    salidas = [c for c in piezas if not c.endswith(SUFIJO_PRACTICA)]
+    return piezas, (f"encolada para el {fecha_iso[:16].replace('T', ' ')} por {', '.join(salidas)} ({de_donde}"
+                    + (f"; {aviso_img}" if aviso_img else "") + (f"; {aviso_practica}" if aviso_practica else "") + ")")
 
 
 def repartir(frases, desde, ocupadas, modo="orden", semilla=None):
@@ -321,7 +432,13 @@ def main(argv=None):
             if faltan:
                 piezas, aviso = encolar_frase(f, d, cfg, db, publicar, hora=hora, canales=faltan)
                 print(f"- {d}: en cola; canal/es nuevo/s {faltan} → {aviso}" if piezas else f"- {d}: en cola; NO pude sumar {faltan}: {aviso}")
-            else:
+                f = db.obtener_frase(f["id"]) or f
+            # (14/12) la práctica se prendió después de encolar la frase: se suma la segunda historia a las historias que ya están
+            sin_practica = practica_faltante(f, canales, db) if f.get("estado") == "programada" else {}
+            if sin_practica:
+                practicas, aviso = encolar_practica(f, d, cfg, db, publicar, sin_practica)
+                print(f"- {d}: en cola; práctica sumada → {aviso}" if practicas else f"- {d}: en cola; NO pude sumar la práctica: {aviso}")
+            elif not faltan:
                 print(f"- {d}: ya está ({f.get('estado')}{', en cola' if f.get('publicacion_id') else ''})")
             continue
         piezas, aviso = encolar_frase(f, d, cfg, db, publicar, hora=hora)

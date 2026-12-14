@@ -17,6 +17,10 @@ Cómo encaja con lo que ya existe:
 Lo que recibe la automation de Perfit en el contexto del evento (para armar la plantilla del mail):
   frase, autor, imagen_url (la foto con la frase encima, 1080×1080, ya en WordPress), fecha (AAAA-MM-DD), fecha_texto
   («lunes 27 de octubre»), pie (hashtags), link (el sitio).
+  (14/12, weekly «Frase y Práctica del día») practica (el texto de la práctica del día, vacío si la frase no tiene o el interruptor
+  `frase_practica` está apagado) y practica_html (el bloque ya armado para ponerlo debajo de la frase: un solo mail, la frase arriba y
+  la práctica en un bloque más chico; vacío si no hay). La plantilla real de Perfit todavía no los usa: los va a usar cuando Julián
+  la rediseñe. Diseño del bloque provisorio en bloque_practica_html.
 """
 import datetime
 import os
@@ -37,16 +41,40 @@ def fecha_texto(fecha, con_anio=False):
     return f"{DIAS[d.weekday()]} {d.day} de {MESES[d.month - 1]}" + (f" de {d.year}" if con_anio else "")
 
 
-def contexto_de(frase, fecha, imagen_url, pie=None, link=None):
+def bloque_practica_html(practica):
+    """(14/12) El bloque de la práctica para el mail, listo para pegar debajo de la frase (${practica_html}). PROVISORIO hasta el
+    mockup de Julián: una caja azul Fundación con el rótulo chico «Práctica del día» y el texto en blanco, más chico que la frase."""
+    import html as html_mod
+    t = " ".join((practica or "").split())
+    if not t:
+        return ""
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;"><tr>'
+            '<td style="background:#00323f;border-radius:10px;padding:16px 22px;text-align:center;">'
+            '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#f4b43c;">Práctica del día</div>'
+            f'<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;line-height:1.45;color:#ffffff;margin-top:6px;">{html_mod.escape(t)}</div>'
+            '</td></tr></table>')
+
+
+def practica_de(frase, db):
+    """(14/12) La práctica que va en el mail de esa frase: su texto si el interruptor `frase_practica` está prendido; si no, None."""
+    import programar_frases as pf
+    if not db.obtener_config("frase_practica", False):
+        return None
+    return pf.practica_de(frase)
+
+
+def contexto_de(frase, fecha, imagen_url, pie=None, link=None, practica=None):
     """Lo que viaja en el evento del trigger y usa la plantilla del mail en Perfit. Mantiene los nombres que ya usa el
     Automation de agosto (distribucion/newsletter/plantilla-myperfit.html: ${frase} ${autor} ${fuente} ${url} ${fecha}, con
-    la fecha larga) y suma imagen_url, fecha_iso, fecha_texto, pie y link."""
+    la fecha larga) y suma imagen_url, fecha_iso, fecha_texto, pie y link. (14/12) `practica`: el texto de la práctica del día
+    (practica_de) → ${practica} y ${practica_html}; sin práctica, las dos vacías."""
     sitio = link or os.environ.get("DOMINIO_WEB") or "https://viviragradecidos.org"
+    practica = " ".join((practica or "").split())
     return {"frase": (frase.get("texto") or "").strip(), "autor": (frase.get("autor") or "").strip() or "Br. David",
             "fuente": (frase.get("fuente") or "").strip() if isinstance(frase.get("fuente"), str) else "",
             "url": sitio, "link": sitio, "imagen_url": imagen_url or "",
             "fecha": fecha_texto(fecha, con_anio=True), "fecha_iso": str(fecha)[:10], "fecha_texto": fecha_texto(fecha),
-            "pie": pie or ""}
+            "pie": pie or "", "practica": practica, "practica_html": bloque_practica_html(practica)}
 
 
 def _emails_prueba(db):
@@ -121,7 +149,7 @@ def avanzar(db, perfit, max_por_corrida=POR_CORRIDA, piezas=None, hoy=None):
         frase = db.obtener_frase(res.get("frase_id")) if res.get("frase_id") else None
         ctx = contexto_de(frase or {"texto": res.get("texto_imagen"), "autor": res.get("autor")},
                           res.get("frase_del_dia") or str(p.get("fecha_programada") or "")[:10],
-                          p.get("imagen_url"), pie=db.obtener_config("frase_pie"))
+                          p.get("imagen_url"), pie=db.obtener_config("frase_pie"), practica=practica_de(frase, db))
         enviados = errores = 0
         limite = False
         if cupo > 0:
@@ -165,7 +193,7 @@ def enviar_prueba(frase, fecha, imagen_url, emails, db, perfit, pie=None):
     faltan = [k for k in perfit.configurado() if k != "PERFIT_LISTA_FRASE"]   # para la prueba no hace falta la lista
     if m == "real" and faltan:
         return {"ok": False, "modo": m, "aviso": "Faltan variables de Perfit: " + ", ".join(faltan), "resultados": []}
-    ctx = contexto_de(frase, fecha, imagen_url, pie=pie)
+    ctx = contexto_de(frase, fecha, imagen_url, pie=pie, practica=practica_de(frase, db))
     emails = [e.strip().lower() for e in emails if e and "@" in e][:LIMITE_PRUEBA]
     ids = db.crear_envios_frase(None, str(fecha)[:10], emails, prueba=True)
     resultados = []

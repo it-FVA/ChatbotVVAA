@@ -62,7 +62,8 @@ def mail_estado(usuario=Depends(auth.usuario_actual)):
             "hora": db.obtener_config("frase_hora", pf.HORA_DEFECTO) or pf.HORA_DEFECTO,
             "lista_prueba": db.obtener_config("frase_mail_prueba") or [], "trigger_key": os.environ.get("PERFIT_TRIGGER_KEY") or perfit.TRIGGER_KEY_DEFECTO,
             "limite_por_hora": perfit.LIMITE_POR_HORA, "envios": envios, "pruebas": pruebas,
-            "contexto_plantilla": ["frase", "autor", "fuente", "url", "fecha", "imagen_url", "fecha_iso", "fecha_texto", "pie", "link"]}
+            "practica_activa": bool(db.obtener_config("frase_practica", False)),
+            "contexto_plantilla": ["frase", "autor", "fuente", "url", "fecha", "imagen_url", "fecha_iso", "fecha_texto", "pie", "link", "practica", "practica_html"]}
 
 
 @router.post("/mail/prueba")
@@ -92,7 +93,9 @@ def mail_prueba(datos: PruebaMail, request: Request, quien=Depends(auth.aprobado
     return r
 
 
-PLANTILLA_MAIL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "distribucion", "frase_mail_plantilla.html")
+# (14/12) la raíz del repo son TRES niveles arriba (api/frases/mail.py); con dos, desde el 3/11 (api/frases/) buscaba api/distribucion/… y
+# «Ver el mail» devolvía 500 «Falta distribucion/frase_mail_plantilla.html»
+PLANTILLA_MAIL = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "distribucion", "frase_mail_plantilla.html")
 
 
 @router.get("/mail/previa/{fecha}")
@@ -117,13 +120,18 @@ def mail_previa(fecha: str, usuario=Depends(auth.usuario_actual)):
             imagen = "data:image/jpeg;base64," + base64.b64encode(jpg).decode("ascii")
     except Exception as e:
         de_donde = f"no pude componer la imagen: {e}"
-    ctx = frase_mail.contexto_de(f, d.isoformat(), imagen, pie=db.obtener_config("frase_pie"))
+    # (14/12) con `frase_practica` prendido, la práctica va debajo de la frase (${practica_html}, el bloque ya armado, sin escapar)
+    practica = frase_mail.practica_de(f, db)
+    ctx = frase_mail.contexto_de(f, d.isoformat(), imagen, pie=db.obtener_config("frase_pie"), practica=practica)
     try:
         plantilla = open(PLANTILLA_MAIL, encoding="utf-8").read()
     except OSError:
         raise HTTPException(500, "Falta distribucion/frase_mail_plantilla.html.")
-    salida = re.sub(r"\$\{(\w+)\}", lambda m: (ctx.get(m.group(1), "") if m.group(1) == "imagen_url" else html_mod.escape(str(ctx.get(m.group(1), "")))), plantilla)
-    publico = dict(ctx, imagen_url=("(imagen compuesta)" if imagen else ""))
+    sin_escapar = ("imagen_url", "practica_html")
+    salida = re.sub(r"\$\{(\w+)\}", lambda m: (ctx.get(m.group(1), "") if m.group(1) in sin_escapar else html_mod.escape(str(ctx.get(m.group(1), "")))), plantilla)
+    publico = dict(ctx, imagen_url=("(imagen compuesta)" if imagen else ""), practica_html=("(bloque armado)" if practica else ""))
     return {"fecha": d.isoformat(), "fecha_texto": c._fecha_txt(d), "html": salida, "contexto": publico, "imagen_de": de_donde,
-            "asunto": f"Frase del día · {ctx['fecha_texto']}", "frase": c._publica(f),
-            "aviso": "Reproducción con la plantilla local y los mismos datos que recibe Perfit. El mail real lo arma la automation de Perfit; para verlo exacto, mandá una prueba."}
+            "asunto": f"{'Frase y Práctica del día' if practica else 'Frase del día'} · {ctx['fecha_texto']}", "frase": c._publica(f),
+            "practica_activa": bool(db.obtener_config("frase_practica", False)), "con_practica": bool(practica),
+            "aviso": "Reproducción con la plantilla local y los mismos datos que recibe Perfit. El mail real lo arma la automation de Perfit; para verlo exacto, mandá una prueba."
+                     + ("" if practica else (" La práctica del día está prendida pero esta frase no tiene: sale solo la frase." if db.obtener_config("frase_practica", False) and pf.practica_de(f) is None else ""))}

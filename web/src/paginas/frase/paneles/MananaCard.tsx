@@ -9,7 +9,7 @@ import { SelectorFormato, TEXTO_FORMATO, useFormatoPrevia } from "./PreviaFormat
 // ---------------- (2/11) Ver el mail de un día ----------------
 /** (2/11, Franco) La tarjeta «Mañana»: qué sale mañana y por dónde. Para aprobadores con interruptores y acciones; los creadores
  *  ven lo mismo sin poder tocarlo (piden cambios desde el día). */
-export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, onCanales, onEncolar, onFrenar, onVerDia, onVerMail, onVerWa, onProbarMail, onDetallesMail }: {
+export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, onCanales, onPractica, onEncolar, onFrenar, onVerDia, onVerMail, onVerWa, onProbarMail, onDetallesMail }: {
   resumen: Resumen;
   /** (3/11, Julián) sube con cada cambio: así la miniatura se vuelve a pedir después de cambiar la foto o el diseño, sin refrescar la página. */
   version?: number;
@@ -17,6 +17,8 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
   ocupado: boolean;
   onActiva: () => void;
   onCanales: (canales: string[]) => void;
+  /** (14/12, weekly) prender o apagar la Práctica del día (la segunda historia) */
+  onPractica?: (activa: boolean) => void;
   onEncolar: () => void;
   onFrenar: () => void;
   onVerDia: (fecha: string, solapa?: Solapa) => void;
@@ -34,6 +36,23 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
   const prendidos = filas.filter((x) => x.prendido).map((x) => x.canal);
   const hora = resumen.hora ?? "07:00";
   const titulo = `Mañana, ${m.dia ? m.dia + " " : ""}${m.fecha_texto}`;
+  // (14/12, weekly: Frase y Práctica del día) la segunda historia: la práctica sobre placa de color, un minuto después de la frase
+  const practicaOn = resumen.practica_activa ?? m.practica?.prendida ?? false;
+  const hayPractica = m.practica?.hay ?? Boolean(f?.practica);
+  const piezaPractica = filas.map((x) => x.practica).find((p) => p && (p.estado === "pendiente" || p.estado === "publicada" || p.estado === "simulada")) ?? null;
+  const textoPractica = !practicaOn
+    ? "apagada: sale solo la frase. Prendida, cada historia lleva una segunda con la práctica un minuto después, y el mail la recibe."
+    : !f
+      ? ""
+      : !hayPractica
+        ? "mañana no tiene práctica: sale solo la frase."
+        : piezaPractica?.estado === "pendiente"
+          ? `segunda historia programada · sale ${horaArgentina(piezaPractica.fecha_programada)}`
+          : piezaPractica?.estado === "publicada"
+            ? "la segunda historia ya salió"
+            : piezaPractica?.estado === "simulada"
+              ? "segunda historia en prueba (no salió)"
+              : "mañana sale la práctica como segunda historia, un minuto después de la frase (Instagram y Facebook).";
 
   function estadoDe(x: CanalManana): { texto: string; clase: string } {
     if (!x.prendido) return { texto: "apagado", clase: "suave" };
@@ -77,9 +96,16 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
       {f ? (
         <div className="fd-manana-frase">
           <div className="fd-manana-previa">
-            <button type="button" className="fd-manana-img" onClick={() => onVerDia(m.fecha)} title={`Ver la imagen grande y el detalle del día (${TEXTO_FORMATO[formato]})`}>
-              <img className={"fd-previa-" + formato} src={apiFrases.previaUrl(f.id, `${version}-${f.imagen_url || ""}`, undefined, formato)} alt={formato === "historia" ? "Así saldría la historia de mañana" : "Así saldría la imagen cuadrada de mañana"} />
-            </button>
+            <div className="fd-previa-par">
+              <button type="button" className="fd-manana-img" onClick={() => onVerDia(m.fecha)} title={`Ver la imagen grande y el detalle del día (${TEXTO_FORMATO[formato]})`}>
+                <img className={"fd-previa-" + formato} src={apiFrases.previaUrl(f.id, `${version}-${f.imagen_url || ""}`, undefined, formato)} alt={formato === "historia" ? "Así saldría la historia de mañana" : "Así saldría la imagen cuadrada de mañana"} />
+              </button>
+              {practicaOn && hayPractica && (
+                <button type="button" className="fd-manana-img" onClick={() => onVerDia(m.fecha)} title="La segunda historia: la práctica del día sobre placa de color, un minuto después de la frase">
+                  <img className={"fd-previa-" + formato + " fd-previa-practica"} src={apiFrases.practicaUrl(f.id, version, formato)} alt="Así saldría la segunda historia de mañana (la práctica del día)" />
+                </button>
+              )}
+            </div>
             <SelectorFormato valor={formato} onElegir={elegirFormato} />
           </div>
           <div className="fd-manana-texto">
@@ -124,6 +150,21 @@ export function MananaCard({ resumen, version = 0, aprueba, ocupado, onActiva, o
           <Icono nombre="alerta" tam={16} /> Mañana no tiene frase asignada. {aprueba ? "Abrí el día en el calendario y asigná una, o Repartí en el año." : "Quien aprueba la asigna."}
         </p>
       )}
+
+      {/* (14/12, weekly) el interruptor de la segunda historia va junto a los canales: es independiente del general y de cada canal */}
+      <div className="fd-practica-linea chico">
+        {aprueba ? (
+          <label className="interruptor chico" title={practicaOn ? "Prendida: cada historia lleva una segunda con la práctica del día, un minuto después; el mail la recibe" : "Apagada: sale solo la frase"}>
+            <input type="checkbox" checked={practicaOn} disabled={ocupado || !onPractica} onChange={() => onPractica?.(!practicaOn)} />
+            <span>
+              Práctica del día <strong>{practicaOn ? "prendida" : "apagada"}</strong>
+            </span>
+          </label>
+        ) : (
+          <span className={"chip chico " + (practicaOn ? "verde" : "")}>Práctica del día {practicaOn ? "prendida" : "apagada"}</span>
+        )}
+        {textoPractica && <span className="suave"> · {textoPractica}</span>}
+      </div>
 
       <table className="fd-canales-tabla chico">
         <thead>

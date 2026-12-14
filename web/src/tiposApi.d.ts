@@ -1263,6 +1263,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/frases/practica": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Practica
+         * @description (14/12, weekly «Frase y Práctica del día») El interruptor de la segunda historia (config frase_practica): prendido, cada historia
+         *     de la frase (Instagram y Facebook) lleva un minuto después otra con la práctica del día sobre placa de color, y el mail recibe
+         *     ${practica} y ${practica_html}. Apagado por defecto. Aprobadores, como los canales.
+         */
+        put: operations["practica_frases_practica_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/frases/proximas": {
         parameters: {
             query?: never;
@@ -1466,6 +1488,27 @@ export interface paths {
          * @description A otro día (tiene que estar libre y no ser pasado). Sirve también para asignar una frase sin día.
          */
         post: operations["mover_frases__fid__mover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/frases/{fid}/practica.jpg": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Previa Practica
+         * @description (14/12, weekly) La segunda historia: la práctica del día de esa frase sobre la placa de color, como la compone la cola
+         *     (programar_frases.componer_practica, 1080×1920; ?formato=cuadrado para la 1080×1080). 404 si la frase no tiene práctica.
+         */
+        get: operations["previa_practica_frases__fid__practica_jpg_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3379,6 +3422,11 @@ export interface components {
             /** Nombre */
             nombre: string;
         };
+        /** Practica */
+        Practica: {
+            /** Activa */
+            activa: boolean;
+        };
         /**
          * PreferenciasChat
          * @description Las 10 claves completas, como las devuelve GET y como quedan después de un PUT.
@@ -3731,6 +3779,8 @@ export interface components {
             } | null;
             /** Imagen Url */
             imagen_url?: string | null;
+            /** Practica */
+            practica?: string | null;
             /**
              * Quitar Estilo
              * @default false
@@ -3741,6 +3791,11 @@ export interface components {
              * @default false
              */
             quitar_imagen: boolean;
+            /**
+             * Quitar Practica
+             * @default false
+             */
+            quitar_practica: boolean;
             /** Texto */
             texto?: string | null;
         };
@@ -5902,6 +5957,39 @@ export interface operations {
             };
         };
     };
+    practica_frases_practica_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Practica"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     proximas_frases_proximas_get: {
         parameters: {
             query?: {
@@ -6253,6 +6341,39 @@ export interface operations {
                 "application/json": components["schemas"]["Mover"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    previa_practica_frases__fid__practica_jpg_get: {
+        parameters: {
+            query?: {
+                formato?: string;
+            };
+            header?: never;
+            path: {
+                fid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

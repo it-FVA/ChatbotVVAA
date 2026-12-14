@@ -859,3 +859,24 @@
     aspect-ratio: 9 / 16;
   }
 }
+
+/* (14/12, weekly: Frase y Práctica del día) la segunda historia (la práctica sobre placa de color) junto a la primera */
+.fd-previa-par {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.fd-previa .fd-previa-par.dos img {
+  width: 150px;
+}
+.fd-manana-img img.fd-previa-practica {
+  box-shadow: 0 2px 8px rgba(0, 50, 63, 0.25);
+}
+.fd-practica-linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 2px;
+}

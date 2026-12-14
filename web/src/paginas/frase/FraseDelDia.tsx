@@ -36,8 +36,8 @@ import "../../frases.css";
 
 // (5/11, Franco) Ayuda de esta pantalla: de acá sale la guía interactiva («¿Cómo se usa?»). Cada id es un data-ayuda="frase-del-dia.<id>" en el JSX.
 definirAyuda("frase-del-dia", {
-  titulo: "Frase del día",
-  que: "Una frase por día, con foto de fondo, que sale sola cada mañana por mail y redes. La tarjeta «Mañana» muestra qué sale y por dónde.",
+  titulo: "Frase y Práctica del día",
+  que: "Una frase por día, con foto de fondo, que sale sola cada mañana por mail y redes; con la Práctica del día prendida, la práctica de esa frase sale como segunda historia. La tarjeta «Mañana» muestra qué sale y por dónde.",
   pasos: [
     { id: "manana", texto: "Mirá la tarjeta «Mañana»: qué frase sale y por dónde." },
     { id: "calendario", texto: "Abrí un día del calendario para ver la frase y su diseño." },
@@ -48,15 +48,15 @@ definirAyuda("frase-del-dia", {
 
 export default function FraseDelDia() {
   const s = useFraseDelDia();
-  const { avisar, resumen, proximas, diaSel, setDiaSel, error, arrastre, setArrastre, setSobre, deshacer, setDeshacer, modal, setModal, verMail, setVerMail, verWa, setVerWa, verMailDetalles, setVerMailDetalles, solapaPedida, setSolapaPedida, ocupado, version, recargar, ofrecerDeshacer, correr, cambiarCanales, alternarActiva, aprueba, c } = s;
+  const { avisar, resumen, proximas, diaSel, setDiaSel, error, arrastre, setArrastre, setSobre, deshacer, setDeshacer, modal, setModal, verMail, setVerMail, verWa, setVerWa, verMailDetalles, setVerMailDetalles, solapaPedida, setSolapaPedida, ocupado, version, recargar, ofrecerDeshacer, correr, cambiarCanales, alternarActiva, cambiarPractica, aprueba, c } = s;
   return (
     <div className="pagina frases">
       <Cabecera
-        titulo="Frase del día"
+        titulo="Frase y Práctica del día"
         subtitulo={
           aprueba
-            ? "Una frase por día, que sale sola cada mañana por mail y redes con una foto de fondo. Solo entran las validadas del Sheet. Arrastrá una frase a otro día para moverla o intercambiarla; desde «Frases sin día», para asignarla."
-            : "Una frase por día, que sale sola cada mañana por mail y redes con una foto de fondo. Acá ves qué sale cada día. Si querés que un día salga otra frase, abrí ese día y pedí el cambio: lo revisa quien aprueba."
+            ? "Una frase por día, que sale sola cada mañana por mail y redes con una foto de fondo; con la Práctica del día prendida, la práctica sale como segunda historia. Solo entran las validadas del Sheet. Arrastrá una frase a otro día para moverla o intercambiarla; desde «Frases sin día», para asignarla."
+            : "Una frase por día, que sale sola cada mañana por mail y redes con una foto de fondo; con la Práctica del día prendida, la práctica sale como segunda historia. Acá ves qué sale cada día. Si querés que un día salga otra frase, abrí ese día y pedí el cambio: lo revisa quien aprueba."
         }
         ayuda="frase-del-dia"
         acciones={
@@ -103,6 +103,7 @@ export default function FraseDelDia() {
             ocupado={ocupado}
             onActiva={alternarActiva}
             onCanales={cambiarCanales}
+            onPractica={cambiarPractica}
             onEncolar={() => correr(async () => (await apiFrases.mananaEncolar()).mensaje)}
             onFrenar={() => correr(async () => (await apiFrases.mananaFrenar()).mensaje)}
             onVerDia={(fecha, solapa) => {
@@ -182,6 +183,7 @@ export default function FraseDelDia() {
           solapaPedida={solapaPedida}
           estiloOpciones={resumen?.estilo_opciones}
           estiloGlobal={resumen?.estilo_global}
+          practicaActiva={!!resumen?.practica_activa}
           version={version}
           aprueba={aprueba}
           onVerMail={() => setVerMail(diaSel)}

@@ -2,6 +2,8 @@
 <!-- (2/11) Plantilla LOCAL del mail de la Frase del día, para la vista previa de la plataforma (api/frases_rutas.mail_previa).
      Reproduce el mail que arma la automation de Perfit (clave frase_del_dia_corpus) con el mismo contexto que le manda
      frase_mail.contexto_de: ${frase} ${autor} ${fuente} ${fecha} ${fecha_texto} ${imagen_url} ${pie} ${link} ${url}.
+     (14/12) ${practica_html}: el bloque de la práctica del día debajo de la frase (vacío si no hay); la plantilla real de Perfit
+     todavía no lo usa, lo va a usar cuando Julián la rediseñe (un solo mail, frase arriba, práctica en un bloque más chico).
      Si cambia la plantilla en Perfit, copiarla acá para que la vista previa siga pareciéndose. -->
 <html lang="es">
 <head>
@@ -30,6 +32,7 @@
             <div style="font-size:21px;line-height:1.45;font-style:italic;color:#2b2b2b;">“${frase}”</div>
             <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#6b8f3f;margin-top:14px;font-weight:bold;">— ${autor}</div>
             <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#8a8a8a;margin-top:4px;">${fuente}</div>
+            ${practica_html}
           </td>
         </tr>
         <tr>

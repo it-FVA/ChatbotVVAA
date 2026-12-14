@@ -19,7 +19,7 @@ export interface Frase {
   veces_publicada: number;
   repetida: boolean; // ya salió antes (rotación)
   cerrada: boolean; // en la cola o ya salió: no se mueve ni se edita
-  practica?: string | null; // (23/11) práctica del día (Grateful Living); solo se muestra, la pieza y el mail no la usan todavía
+  practica?: string | null; // (23/11) práctica del día (Grateful Living). (14/12) editable; con el interruptor prendido sale como segunda historia y en el mail
   texto_original?: string | null; // (23/11) el inglés cuando la frase es traducción
 }
 
@@ -30,6 +30,7 @@ export interface CanalManana {
   prendido: boolean;
   modo: string;
   pieza: { id: string; estado: string; fecha_programada: string } | null;
+  practica?: { id: string; estado: string; fecha_programada: string } | null; // (14/12) la segunda historia (práctica) de mañana, solo en las salidas historia
 }
 
 export interface Resumen {
@@ -48,7 +49,8 @@ export interface Resumen {
   foto_defecto?: string | null;
   frases_nuevas_hasta?: string | null;
   nuevas_sin_dia?: number;
-  manana?: { fecha: string; fecha_texto: string; dia?: string; frase: Frase | null; en_cola: boolean; canales?: CanalManana[] };
+  manana?: { fecha: string; fecha_texto: string; dia?: string; frase: Frase | null; en_cola: boolean; canales?: CanalManana[]; practica?: { prendida: boolean; hay: boolean } };
+  practica_activa?: boolean; // (14/12, weekly) el interruptor de la Práctica del día (config frase_practica)
   avisos: string[];
 }
 
@@ -152,6 +154,8 @@ export interface MailPrevia {
   imagen_de: string;
   asunto: string;
   frase: Frase | null;
+  practica_activa?: boolean; // (14/12) el interruptor
+  con_practica?: boolean; // (14/12) el mail lleva el bloque de la práctica
   aviso: string;
 }
 export interface RespuestaFrase {
@@ -170,8 +174,10 @@ export const apiFrases = {
    *  1080×1920 de Instagram; sin formato o "cuadrado", la 1080×1080 del mail y el posteo. */
   previaUrl: (id: string, v: string | number = "", foto?: string | null, formato?: "historia" | "cuadrado") =>
     `${BASE}/frases/${encodeURIComponent(id)}/previa.jpg?v=${encodeURIComponent(String(v))}` + (foto ? `&foto=${encodeURIComponent(foto)}` : "") + (formato ? `&formato=${formato}` : ""),
+  /** (14/12, weekly) La segunda historia: la práctica del día sobre la placa de color, como la compone la cola (404 si la frase no tiene práctica). */
+  practicaUrl: (id: string, v: string | number = "", formato?: "historia" | "cuadrado") => `${BASE}/frases/${encodeURIComponent(id)}/practica.jpg?v=${encodeURIComponent(String(v))}` + (formato ? `&formato=${formato}` : ""),
   crear: (texto: string, autor: string) => pedir<{ ok: boolean; id: string; frase: Frase }>("/frases", { method: "POST", body: JSON.stringify({ texto, autor }) }),
-  editar: (id: string, datos: { texto?: string; autor?: string; imagen_url?: string; quitar_imagen?: boolean; estado?: string; estilo?: Record<string, string>; quitar_estilo?: boolean }) =>
+  editar: (id: string, datos: { texto?: string; autor?: string; imagen_url?: string; quitar_imagen?: boolean; estado?: string; estilo?: Record<string, string>; quitar_estilo?: boolean; practica?: string; quitar_practica?: boolean }) =>
     pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(datos) }),
   mover: (id: string, fecha: string) => pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}/mover`, { method: "POST", body: JSON.stringify({ fecha }) }),
   sacar: (id: string) => pedir<RespuestaFrase>(`/frases/${encodeURIComponent(id)}/sacar`, { method: "POST" }),
@@ -182,6 +188,7 @@ export const apiFrases = {
   mananaFrenar: () => pedir<{ ok: boolean; canceladas: number; mensaje: string }>("/frases/manana/frenar", { method: "POST" }),
   canales: (canales: string[]) => pedir<{ ok: boolean; canales: string[]; mensaje: string }>("/frases/canales", { method: "PUT", body: JSON.stringify({ canales }) }),
   activa: (activa: boolean) => pedir<{ ok: boolean; activa: boolean; mensaje: string }>("/frases/activa", { method: "PUT", body: JSON.stringify({ activa }) }),
+  practica: (activa: boolean) => pedir<{ ok: boolean; activa: boolean; mensaje: string }>("/frases/practica", { method: "PUT", body: JSON.stringify({ activa }) }),
   mailEstado: () => pedir<MailEstado>("/frases/mail/estado"),
   mailPrueba: (fecha?: string, emails?: string[]) => pedir<MailPrueba>("/frases/mail/prueba", { method: "POST", body: JSON.stringify({ fecha, emails }) }),
   whatsappPrevia: (fecha: string) => pedir<WhatsappPrevia>(`/frases/whatsapp/previa/${encodeURIComponent(fecha)}`),

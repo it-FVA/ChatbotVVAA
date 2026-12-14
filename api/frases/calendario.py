@@ -50,15 +50,21 @@ def resumen(request: Request):
     except Exception:
         modos = {}
     piezas_man = (prox or {}).get("piezas") or {}
+    practica_on = bool(db.obtener_config("frase_practica", False))     # (14/12) la segunda historia con la práctica
+
+    def _pieza(pid):
+        p = db.obtener_publicacion(pid) if pid else None
+        return {"id": pid, "estado": p.get("estado"), "fecha_programada": p.get("fecha_programada")} if p else None
     filas = []
     for k, nombre in pf.CANALES_POSIBLES.items():
-        pid = piezas_man.get(k)
-        p = db.obtener_publicacion(pid) if pid else None
-        filas.append({"canal": k, "nombre": nombre, "prendido": k in canales_on,
-                      "modo": modos.get(_canales.canal_de_salida(k)[0], "apagado"),
-                      "pieza": {"id": pid, "estado": p.get("estado"), "fecha_programada": p.get("fecha_programada")} if p else None})
+        fila = {"canal": k, "nombre": nombre, "prendido": k in canales_on,
+                "modo": modos.get(_canales.canal_de_salida(k)[0], "apagado"), "pieza": _pieza(piezas_man.get(k))}
+        if _canales.canal_de_salida(k)[1] == "historia":
+            fila["practica"] = _pieza(piezas_man.get(k + pf.SUFIJO_PRACTICA))     # la segunda historia de mañana, si está en la cola
+        filas.append(fila)
     manana = {"fecha": man.isoformat(), "fecha_texto": c._fecha_txt(man), "dia": DIAS[man.weekday()], "frase": c._publica(prox),
-              "en_cola": any(f["pieza"] and f["pieza"]["estado"] in ("pendiente", "procesando", "enviando") for f in filas), "canales": filas}
+              "en_cola": any(f["pieza"] and f["pieza"]["estado"] in ("pendiente", "procesando", "enviando") for f in filas), "canales": filas,
+              "practica": {"prendida": practica_on, "hay": bool(pf.practica_de(prox)) if prox else False}}
     if activa and not prox:
         avisos.append(f"Mañana ({c._fecha_txt(man)}) no tiene frase asignada: no va a salir nada. Repartí o asigná una.")
     if rol["aprueba"]:
@@ -69,6 +75,7 @@ def resumen(request: Request):
             "conteos": r, "activa": activa, "hoy": hoy.isoformat(),
             "hora": db.obtener_config("frase_hora", pf.HORA_DEFECTO) or pf.HORA_DEFECTO,
             "canales": db.obtener_config("frase_canales") or pf.CANALES_DEFECTO, "canales_posibles": pf.CANALES_POSIBLES, "foto_defecto": foto_defecto,
+            "practica_activa": practica_on,
             "estilo_opciones": c._estilo_opciones(), "estilo_global": dict(pf.ESTILO_DEFECTO, **(db.obtener_config("frase_estilo") or {})),
             "frases_nuevas_hasta": hasta, "nuevas_sin_dia": nuevas_backlog, "manana": manana, "avisos": avisos}
 
@@ -162,6 +169,10 @@ def editar(fid: str, datos: Edicion, usuario=Depends(auth.aprobador)):
         if u and not u.startswith(("http://", "https://")):
             raise HTTPException(400, "La foto tiene que ser una URL (http…).")
         campos["imagen_url"] = u or None
+    if datos.quitar_practica:                       # (14/12) la práctica del día se edita como el texto, con el mismo permiso
+        campos["practica"] = None
+    elif datos.practica is not None:
+        campos["practica"] = " ".join(datos.practica.split()) or None
     if datos.quitar_estilo:
         campos["estilo"] = None
     elif datos.estilo is not None:
@@ -187,7 +198,7 @@ def editar(fid: str, datos: Edicion, usuario=Depends(auth.aprobador)):
         campos["estado"] = datos.estado
     if not campos:
         raise HTTPException(400, "No cambiaste nada.")
-    if c._cerrada(f) and any(k in campos for k in ("texto", "autor", "estado", "imagen_url")):
+    if c._cerrada(f) and any(k in campos for k in ("texto", "autor", "estado", "imagen_url", "practica")):
         raise HTTPException(409, "Esta frase ya está en la cola o ya salió: no se edita desde acá. Para frenarla, cancelá la pieza en la cola.")
     try:
         db.actualizar_frase(fid, campos)

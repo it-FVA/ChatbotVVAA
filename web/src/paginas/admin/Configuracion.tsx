@@ -337,15 +337,16 @@ function FraseDelDia({ cfg, onGuardado }: { cfg: Config; onGuardado: () => void 
   // (26/10) mail por Perfit: a qué hora arranca el envío (3/11: de madrugada ese día o la tarde anterior) y la lista de prueba del equipo
   const [mailInicio, setMailInicio] = useState(String(v("frase_mail_inicio") || cfg.defaults.frase_mail_inicio || "15:00"));
   const [mailPrueba, setMailPrueba] = useState(((v("frase_mail_prueba") as string[] | undefined) ?? []).join("\n"));
-  const meta = ["frase_activa", "frase_hora", "frase_canales", "frase_imagen", "frase_pie", "frase_mail_inicio", "frase_mail_prueba"].map((k) => cfg.valores[k]).filter(Boolean).sort((a, b) => (b.actualizado || "").localeCompare(a.actualizado || ""))[0];
+  const [practica, setPractica] = useState(Boolean(v("frase_practica"))); // (14/12, weekly) la segunda historia con la práctica
+  const meta = ["frase_activa", "frase_practica", "frase_hora", "frase_canales", "frase_imagen", "frase_pie", "frase_mail_inicio", "frase_mail_prueba"].map((k) => cfg.valores[k]).filter(Boolean).sort((a, b) => (b.actualizado || "").localeCompare(a.actualizado || ""))[0];
   return (
     <Bloque
-      titulo="Frase del día"
+      titulo="Frase y Práctica del día"
       icono="megafono"
-      explicacion="Cada día la cola encola la frase asignada en el calendario como posteo (una pieza por canal) a la hora elegida, con la foto de fondo de ese día o la foto por defecto. Las frases y el calendario están en Campañas → Frase del día."
+      explicacion="Cada día la cola encola la frase asignada en el calendario (una pieza por canal) a la hora elegida, con la foto de fondo de ese día o la foto por defecto; con la Práctica del día prendida, cada historia lleva una segunda con la práctica un minuto después. Las frases y el calendario están en Campañas → Frase y Práctica del día."
       meta={meta}
       acciones={
-        <button className="boton primario" type="button" onClick={() => guardar({ frase_activa: activa, frase_hora: hora, frase_canales: canales, frase_imagen: foto, frase_pie: pie, frase_mail_inicio: mailInicio, frase_mail_prueba: mailPrueba }, "Frase del día guardada.")} disabled={guardando}>
+        <button className="boton primario" type="button" onClick={() => guardar({ frase_activa: activa, frase_practica: practica, frase_hora: hora, frase_canales: canales, frase_imagen: foto, frase_pie: pie, frase_mail_inicio: mailInicio, frase_mail_prueba: mailPrueba }, "Frase y Práctica del día guardada.")} disabled={guardando}>
           Guardar
         </button>
       }
@@ -371,6 +372,13 @@ function FraseDelDia({ cfg, onGuardado }: { cfg: Config; onGuardado: () => void 
           ))}
           <span className="suave chico">{cfg.explicaciones.frase_canales} La historia es la de Instagram (Beto, 26/10: la frase va como historia diaria, no como posteo); «Facebook (historia)» manda esa misma imagen vertical como historia de la página de Facebook (weekly del 14/12: Frase y Práctica del día; apagada hasta que se pruebe). El mail va por Perfit; su estado y la prueba al equipo están en la pantalla Frase del día. «Sitio web» carga la frase (texto y autor) como entrada del tipo «frase», que es lo que muestra la sección Frase del Día de la home; necesita el snippet «Frase del día en la API (home)» activo en WordPress y sale con el modo PUBLICAR_HOME de la API (real = se publica sola; borrador = queda como borrador y no se ve; sin la variable, el modo de WordPress). «WhatsApp» es el prototipo de la reunión del 2/11: arma el mensaje al grupo de la comunidad y se ve en Frase del día → «Ver el WhatsApp», pero no se manda (PUBLICAR_WHATSAPP solo tiene apagado y simulado; la cuenta común no tiene API).</span>
         </fieldset>
+        <label className="interruptor">
+          <input type="checkbox" checked={practica} onChange={(e) => setPractica(e.target.checked)} />
+          <span>
+            <strong>Práctica del día {practica ? "prendida" : "apagada"}</strong>
+            <span className="suave chico"> · {cfg.explicaciones.frase_practica}</span>
+          </span>
+        </label>
         {canales.includes("mail") && (
           <label>
             Mail: hora de inicio <span className="suave chico">{cfg.explicaciones.frase_mail_inicio}</span>

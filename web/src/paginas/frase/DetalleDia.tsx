@@ -11,7 +11,7 @@ import { SelectorFormato, TEXTO_FORMATO, useFormatoPrevia } from "./paneles/Prev
 import { SolicitarCambio } from "./paneles/Solicitudes";
 import { SOLAPAS, type Solapa } from "./solapas";
 
-export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpciones, estiloGlobal, onVerMail, onVerWhatsapp, onCerrar, onCambio, ofrecerDeshacer }: { fecha: string; version: number; aprueba: boolean; solapaPedida?: { s: Solapa; n: number } | null; estiloOpciones?: Resumen["estilo_opciones"]; estiloGlobal?: Resumen["estilo_global"]; onVerMail: () => void; onVerWhatsapp: () => void; onCerrar: () => void; onCambio: (nuevaFecha?: string | null) => void; ofrecerDeshacer: (texto: string, hacer: () => Promise<void>) => void }) {
+export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpciones, estiloGlobal, practicaActiva = false, onVerMail, onVerWhatsapp, onCerrar, onCambio, ofrecerDeshacer }: { fecha: string; version: number; aprueba: boolean; solapaPedida?: { s: Solapa; n: number } | null; estiloOpciones?: Resumen["estilo_opciones"]; estiloGlobal?: Resumen["estilo_global"]; /** (14/12) el interruptor de la Práctica del día (la segunda historia) */ practicaActiva?: boolean; onVerMail: () => void; onVerWhatsapp: () => void; onCerrar: () => void; onCambio: (nuevaFecha?: string | null) => void; ofrecerDeshacer: (texto: string, hacer: () => Promise<void>) => void }) {
   const { avisar } = useToast();
   const [d, setD] = useState<Dia | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,10 +87,13 @@ export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpcion
         <div className="fd-detalle">
           <div className="fd-detalle-izq">
             <blockquote className="fd-cita">{f.texto}</blockquote>
-            {f.practica && (
+            {f.practica ? (
               <p className="fd-practica">
                 <strong>Práctica del día:</strong> {f.practica}
+                <span className="suave chico"> · {practicaActiva ? "sale como segunda historia un minuto después de la frase, y en el mail" : "la Práctica del día está apagada: ese día sale solo la frase"}</span>
               </p>
+            ) : (
+              practicaActiva && <p className="fd-practica suave chico">Sin práctica del día: ese día sale solo la frase.{aprueba && !f.cerrada && !d.pasado ? " Se carga en la solapa «Texto»." : ""}</p>
             )}
             <p className="chico">
               <strong>{f.autor || "(sin autor)"}</strong> · {f.estado === "saltada" ? "⏭ " : ""}
@@ -129,11 +132,16 @@ export function DetalleDia({ fecha, version, aprueba, solapaPedida, estiloOpcion
               {previaOk === false ? (
                 <p className="suave chico">Sin foto para la vista previa: elegí una en «Foto de fondo» o cargá una por defecto en Configuración.</p>
               ) : (
-                <img className={"fd-previa-" + formato} src={apiFrases.previaUrl(f.id, `${v}-${f.imagen_url || ""}`, undefined, formato)} alt={formato === "historia" ? "Así saldría la historia" : "Así saldría la imagen cuadrada"} onLoad={() => setPreviaOk(true)} onError={() => setPreviaOk(false)} />
+                <div className={"fd-previa-par" + (f.practica ? " dos" : "")}>
+                  <img className={"fd-previa-" + formato} src={apiFrases.previaUrl(f.id, `${v}-${f.imagen_url || ""}`, undefined, formato)} alt={formato === "historia" ? "Así saldría la historia" : "Así saldría la imagen cuadrada"} onLoad={() => setPreviaOk(true)} onError={() => setPreviaOk(false)} />
+                  {/* (14/12, weekly) la segunda historia: la práctica del día sobre placa de color, junto a la primera */}
+                  {f.practica && <img className={"fd-previa-" + formato + " fd-previa-practica"} src={apiFrases.practicaUrl(f.id, v, formato)} alt="Así saldría la segunda historia: la práctica del día" title={practicaActiva ? "Sale un minuto después de la frase" : "La Práctica del día está apagada: es solo la vista previa"} />}
+                </div>
               )}
               {d.foto?.url && previaOk !== false && (
                 <span className="suave chico">
                   {TEXTO_FORMATO[formato]} · foto: {d.foto.de_donde}
+                  {f.practica ? " · a la derecha, la segunda historia (práctica)" : ""}
                 </span>
               )}
               <div className="fd-previa-botones">

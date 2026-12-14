@@ -129,7 +129,7 @@ const ESCENARIOS: Escenario[] = [
     elemento: <Newsletter />,
     listo: () => screen.findByRole("button", { name: /Enviar a aprobación/ }),
   },
-  { pantalla: "frase-del-dia", ruta: "/frase-del-dia", rutas: RUTAS_FRASE, elemento: <FraseDelDia />, listo: () => screen.findByRole("heading", { level: 1, name: "Frase del día" }) },
+  { pantalla: "frase-del-dia", ruta: "/frase-del-dia", rutas: RUTAS_FRASE, elemento: <FraseDelDia />, listo: () => screen.findByRole("heading", { level: 1, name: "Frase y Práctica del día" }) },
   { pantalla: "proyectos", ruta: "/proyectos", rutas: { "GET /proyectos": { proyectos: [PROYECTO], ubicaciones: {} } }, elemento: <Proyectos />, listo: () => screen.findByRole("button", { name: /Nueva carpeta/ }) },
   {
     pantalla: "proyectos",

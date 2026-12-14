@@ -376,3 +376,116 @@ def componer_cabecera(foto, titulo, ancho=CABECERA_ANCHO, alto=CABECERA_ALTO, ca
     salida = io.BytesIO()
     img.save(salida, format="JPEG", quality=calidad, optimize=True)
     return salida.getvalue(), elegido
+
+
+# ---------------- (14/12, weekly: Frase y Práctica del día) Placa de color ----------------
+# Texto sobre fondo PLANO en vez de foto: la segunda historia de cada mañana (la práctica del día) y, más adelante, la plantilla
+# «Placa de color» que pidió Beto. Misma tipografía, márgenes y logo que componer_imagen; sin degradado ni sombra (el fondo es liso).
+# Fondos con nombre → hex. El azul Fundación es el de la marca (#00323F, el mismo de COLORES); «crema» y «amarillo» son provisorios
+# (crema = el fondo del mail local, amarillo = el --amarillo de la web) hasta que el manual de marca los fije. Cualquier "#RRGGBB" vale.
+FONDOS_PLACA = {"azul Fundación": "#00323F", "crema": "#F3EFE4", "amarillo": "#F4B43C", "blanco": "#FFFFFF", "negro": "#141414"}
+FONDO_PLACA_DEFAULT = "azul Fundación"
+
+
+def _rgb(color, defecto):
+    """Un color como (r, g, b): nombre de FONDOS_PLACA o de COLORES (el color de la cita), "#RRGGBB" / "#RGB", o una tupla.
+    Cualquier otra cosa → `defecto`."""
+    if isinstance(color, (tuple, list)) and len(color) == 3:
+        return tuple(int(c) for c in color)
+    if isinstance(color, str):
+        s = color.strip()
+        if s in FONDOS_PLACA:
+            s = FONDOS_PLACA[s]
+        elif s in COLORES:
+            return COLORES[s][0]
+        s = s.lstrip("#")
+        if len(s) == 3 and all(c in "0123456789abcdefABCDEF" for c in s):
+            s = "".join(c * 2 for c in s)
+        if len(s) == 6 and all(c in "0123456789abcdefABCDEF" for c in s):
+            return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+    return tuple(defecto)
+
+
+def _es_oscuro(rgb):
+    r, g, b = rgb
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 128
+
+
+def componer_placa(texto, formato="historia", color_fondo=None, color_texto=None, logo=None, posicion_logo="abajo derecha",
+                   titulo=None, firma=None, tamano=None, tipografia=None, alineacion="centro", calidad=90):
+    """Devuelve bytes JPEG: `texto` centrado sobre un fondo plano, con un título chico arriba (opcional, en negrita: «Práctica del día»)
+    y la firma en cursiva abajo (opcional). `formato`: "historia" (1080×1920, el de la segunda historia) o "cuadrado" (1080×1080); los
+    demás de FORMATOS también valen. `color_fondo`: nombre de FONDOS_PLACA o "#RRGGBB" (azul Fundación por defecto). `color_texto`:
+    nombre de COLORES/FONDOS_PLACA o hex; sin color, sale solo del fondo: oscuro → blanco, claro → azul Fundación. `logo` y
+    `posicion_logo` como en componer_imagen (LOGOS / POSICIONES_LOGO). `tamano` (TAMANOS) fija el tamaño máximo del texto; igual se
+    achica si no entra en la caja. Sin texto, la placa sale con el fondo y el logo solos."""
+    ancho, alto = FORMATOS.get(formato, FORMATOS["historia"])
+    fondo = _rgb(color_fondo, _rgb(FONDOS_PLACA[FONDO_PLACA_DEFAULT], AZUL_FUNDACION))
+    fill = _rgb(color_texto, (255, 255, 255) if _es_oscuro(fondo) else AZUL_FUNDACION)
+    tipografia = tipografia or TIPOGRAFIA_DEFAULT
+    f_nombre, f_firma_nombre = TIPOGRAFIAS.get(tipografia, TIPOGRAFIAS[TIPOGRAFIA_DEFAULT])
+    alineacion = alineacion if alineacion in ALINEACIONES else "centro"
+    tam_max = TAMANOS.get(tamano or TAMANO_DEFAULT, None) or 64
+
+    img = Image.new("RGB", (ancho, alto), fondo)
+    img, logo_arriba, logo_abajo = _pegar_logo(img, logo, posicion_logo, formato)
+    draw = ImageDraw.Draw(img)
+    margen = int(ancho * 0.09)
+    ancho_caja = ancho - 2 * margen
+    alto_caja = int(alto * 0.62)
+
+    texto = (texto or "").strip()
+    titulo = " ".join((titulo or "").split())
+    firma = " ".join((firma or "").split())
+    if not texto:
+        salida = io.BytesIO()
+        img.save(salida, format="JPEG", quality=calidad, optimize=True)
+        return salida.getvalue()
+
+    # el título va en negrita, a un tamaño fijo chico (34 px en 1080 de ancho), separado del texto por un renglón suyo
+    if titulo:
+        f_tit = _fuente(f_nombre, max(int(ancho * 0.032), 26), 700)
+        lineas_tit = _partir(titulo, f_tit, ancho_caja, draw)[:2]
+        inter_tit = int(f_tit.size * 1.32)
+        alto_tit = inter_tit * len(lineas_tit) + int(f_tit.size * 1.1)
+    else:
+        f_tit, lineas_tit, inter_tit, alto_tit = None, [], 0, 0
+    # el texto se ajusta en lo que queda después del título y la firma (la firma depende del tamaño del texto: dos pasadas)
+    reservado = alto_tit
+    for _ in range(3):
+        f_txt, lineas, inter = _ajustar(texto, draw, ancho_caja, max(alto_caja - reservado, int(alto * 0.15)), f_nombre, tam_max=tam_max, peso=400)
+        f_firma = _fuente(f_firma_nombre, max(int(f_txt.size * 0.72), 34), 400) if firma else None
+        sep_firma = int(inter * 0.9) if firma else 0
+        alto_firma = int(f_firma.size * 1.3) if firma else 0
+        necesario = alto_tit + sep_firma + alto_firma
+        if inter * len(lineas) + necesario <= alto_caja or necesario == reservado:
+            break
+        reservado = necesario
+    trazo = _trazo_negrita(f_tit, 700) if f_tit else 0
+
+    bloque = alto_tit + inter * len(lineas) + sep_firma + alto_firma
+    y = (alto - bloque) // 2 + int(alto * 0.02)
+    y = max(y, logo_arriba + int(alto * 0.03))
+    y = min(y, alto - bloque - max(logo_abajo + int(alto * 0.03), int(alto * 0.06)))
+
+    def _x(w):
+        return margen if alineacion == "izquierda" else (ancho - w) / 2
+
+    for linea in lineas_tit:
+        w = draw.textlength(linea, font=f_tit)
+        draw.text((_x(w), y), linea, font=f_tit, fill=fill, stroke_width=trazo, stroke_fill=fill)
+        y += inter_tit
+    if lineas_tit:
+        y += alto_tit - inter_tit * len(lineas_tit)
+    for linea in lineas:
+        w = draw.textlength(linea, font=f_txt)
+        draw.text((_x(w), y), linea, font=f_txt, fill=fill)
+        y += inter
+    if firma:
+        y += sep_firma
+        w = draw.textlength(firma, font=f_firma)
+        draw.text((_x(w), y), firma, font=f_firma, fill=fill)
+
+    salida = io.BytesIO()
+    img.save(salida, format="JPEG", quality=calidad, optimize=True)
+    return salida.getvalue()

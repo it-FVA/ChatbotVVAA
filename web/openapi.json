@@ -3000,6 +3000,19 @@
     "title": "Pope",
     "type": "object"
    },
+   "Practica": {
+    "properties": {
+     "activa": {
+      "title": "Activa",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "activa"
+    ],
+    "title": "Practica",
+    "type": "object"
+   },
    "PreferenciasChat": {
     "description": "Las 10 claves completas, como las devuelve GET y como quedan después de un PUT.",
     "properties": {
@@ -3998,6 +4011,17 @@
       ],
       "title": "Imagen Url"
      },
+     "practica": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Practica"
+     },
      "quitar_estilo": {
       "default": false,
       "title": "Quitar Estilo",
@@ -4006,6 +4030,11 @@
      "quitar_imagen": {
       "default": false,
       "title": "Quitar Imagen",
+      "type": "boolean"
+     },
+     "quitar_practica": {
+      "default": false,
+      "title": "Quitar Practica",
       "type": "boolean"
      },
      "texto": {
@@ -6950,6 +6979,46 @@
     ]
    }
   },
+  "/frases/practica": {
+   "put": {
+    "description": "(14/12, weekly «Frase y Práctica del día») El interruptor de la segunda historia (config frase_practica): prendido, cada historia\nde la frase (Instagram y Facebook) lleva un minuto después otra con la práctica del día sobre placa de color, y el mail recibe\n${practica} y ${practica_html}. Apagado por defecto. Aprobadores, como los canales.",
+    "operationId": "practica_frases_practica_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Practica"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Practica",
+    "tags": [
+     "frases"
+    ]
+   }
+  },
   "/frases/proximas": {
    "get": {
     "operationId": "proximas_frases_proximas_get",
@@ -7425,6 +7494,57 @@
      }
     },
     "summary": "Mover",
+    "tags": [
+     "frases"
+    ]
+   }
+  },
+  "/frases/{fid}/practica.jpg": {
+   "get": {
+    "description": "(14/12, weekly) La segunda historia: la práctica del día de esa frase sobre la placa de color, como la compone la cola\n(programar_frases.componer_practica, 1080×1920; ?formato=cuadrado para la 1080×1080). 404 si la frase no tiene práctica.",
+    "operationId": "previa_practica_frases__fid__practica_jpg_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "fid",
+      "required": true,
+      "schema": {
+       "title": "Fid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "formato",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Formato",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Previa Practica",
     "tags": [
      "frases"
     ]

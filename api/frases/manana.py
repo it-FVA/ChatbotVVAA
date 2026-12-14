@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from .. import auth
 from . import _comun as c
-from ._comun import DIAS, MESES, ESTADO_TXT, Nueva, Edicion, Mover, Intercambio, Reparto, Vaciar, PruebaMail, Activa, Canales, Solicitud, Resolver   # noqa: F401
+from ._comun import DIAS, MESES, ESTADO_TXT, Nueva, Edicion, Mover, Intercambio, Reparto, Vaciar, PruebaMail, Activa, Canales, Practica, Solicitud, Resolver   # noqa: F401
 import db                       # noqa: E402  (api/__init__ pone la raíz del repo en sys.path)
 import programar_frases as pf   # noqa: E402
 import canales as _canales      # noqa: E402  (hay una ruta llamada `canales` en manana.py)
@@ -34,6 +34,19 @@ def canales(datos: Canales, quien=Depends(auth.aprobador)):
     db.guardar_config("frase_canales", elegidos, quien)
     corto = {"historia": "historia de Instagram", "historia_facebook": "historia de Facebook", "instagram": "posteo de Instagram", "facebook": "Facebook", "mail": "mail", "home": "sitio web", "whatsapp": "WhatsApp"}
     return {"ok": True, "canales": elegidos, "mensaje": "Sale por " + ", ".join(corto.get(c, c) for c in elegidos) + ". Vale desde la próxima frase que se encole; la de mañana, si ya está en la cola, suma los canales nuevos en la próxima pasada."}
+
+
+@router.put("/practica")
+def practica(datos: Practica, quien=Depends(auth.aprobador)):
+    """(14/12, weekly «Frase y Práctica del día») El interruptor de la segunda historia (config frase_practica): prendido, cada historia
+    de la frase (Instagram y Facebook) lleva un minuto después otra con la práctica del día sobre placa de color, y el mail recibe
+    ${practica} y ${practica_html}. Apagado por defecto. Aprobadores, como los canales."""
+    c._con_db()
+    db.guardar_config("frase_practica", bool(datos.activa), quien)
+    return {"ok": True, "activa": bool(datos.activa),
+            "mensaje": ("Práctica del día prendida: cada historia lleva una segunda con la práctica, un minuto después, y el mail la recibe. "
+                        "Vale desde la próxima frase que se encole; la de mañana, si ya está en la cola, suma la práctica en la próxima pasada."
+                        if datos.activa else "Práctica del día apagada: sale solo la frase.")}
 
 
 def _manana():
@@ -70,17 +83,25 @@ def manana_encolar(quien=Depends(auth.aprobador)):
     vivas = _piezas_vivas(f)
     canales = [c for c in (db.obtener_config("frase_canales") or pf.CANALES_DEFECTO) if c in pf.CANALES_POSIBLES]
     faltan = [c for c in canales if c not in vivas]
-    if not faltan:
-        raise HTTPException(409, "Mañana ya está en la cola por todos los canales prendidos.")
     # las piezas canceladas se sacan de la frase para que no cuenten como «ya encolada»
     db.actualizar_frase(f["id"], {"piezas": vivas or None, "publicacion_id": f.get("publicacion_id") if f.get("publicacion_id") in vivas.values() else (list(vivas.values())[0] if vivas else None)})
     f = db.obtener_frase(f["id"])
     cfg, publicar = c._cfg()
+    if not faltan:
+        # (14/12) todas las salidas están; si la práctica se prendió después, se suma la segunda historia a las historias vivas
+        sin_practica = pf.practica_faltante(f, canales, db)
+        if not sin_practica:
+            raise HTTPException(409, "Mañana ya está en la cola por todos los canales prendidos.")
+        practicas, aviso = pf.encolar_practica(f, d, cfg, db, publicar, sin_practica, quien=quien)
+        if not practicas:
+            raise HTTPException(409, f"No pude encolar la práctica: {aviso}")
+        return {"ok": True, "canales": list(practicas), "mensaje": f"Mañana ({c._fecha_txt(d)}): {aviso}."}
     hora = db.obtener_config("frase_hora", pf.HORA_DEFECTO) or pf.HORA_DEFECTO
     nuevas, aviso = pf.encolar_frase(f, d, cfg, db, publicar, hora=hora, quien=quien, canales=faltan)
     if not nuevas:
         raise HTTPException(409, f"No pude encolar: {aviso}")
-    return {"ok": True, "canales": list(nuevas), "mensaje": f"Mañana ({c._fecha_txt(d)}) en cola por {', '.join(nuevas)}. {aviso}"}
+    salidas = [k for k in nuevas if not k.endswith(pf.SUFIJO_PRACTICA)]
+    return {"ok": True, "canales": salidas, "mensaje": f"Mañana ({c._fecha_txt(d)}) en cola por {', '.join(salidas)}. {aviso}"}
 
 
 @router.post("/manana/frenar")
