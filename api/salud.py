@@ -877,7 +877,7 @@ def motivo_arranque(commit, commit_anterior):
         return f"commit {commit}", "Es el primer arranque con el commit registrado; a partir del próximo el aviso dice si fue deploy o reinicio."
     if commit != commit_anterior:
         return f"deploy, commit {commit}", f"Código nuevo (antes corría {commit_anterior}): esperado, no es una caída."
-    return f"reinicio sin deploy, commit {commit}", "Mismo código que antes: se reinició sola (memoria u otro evento). Mirar https://dashboard.render.com → fva-api → Events."
+    return f"reinicio sin deploy, commit {commit}", "Mismo código que antes: se reinició sola. Si fue un «Maintenance deploy» (mantenimiento periódico de Render, sin corte real, como el 13/12 09:21) no es una caída; si fue «Instance failed» hay que mirar memoria o el health check. Lo dice https://dashboard.render.com → fva-api → Events."
 
 
 def _avisar_arranque(anterior, commit=None, commit_anterior=None):
