@@ -32,7 +32,7 @@ def canales(datos: Canales, quien=Depends(auth.aprobador)):
     if not elegidos:
         raise HTTPException(400, "Dejá al menos un canal prendido (o apagá la Frase del día con el interruptor).")
     db.guardar_config("frase_canales", elegidos, quien)
-    corto = {"historia": "historia de Instagram", "instagram": "posteo de Instagram", "facebook": "Facebook", "mail": "mail", "home": "sitio web", "whatsapp": "WhatsApp"}
+    corto = {"historia": "historia de Instagram", "historia_facebook": "historia de Facebook", "instagram": "posteo de Instagram", "facebook": "Facebook", "mail": "mail", "home": "sitio web", "whatsapp": "WhatsApp"}
     return {"ok": True, "canales": elegidos, "mensaje": "Sale por " + ", ".join(corto.get(c, c) for c in elegidos) + ". Vale desde la próxima frase que se encole; la de mañana, si ya está en la cola, suma los canales nuevos en la próxima pasada."}
 
 

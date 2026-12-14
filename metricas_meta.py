@@ -13,7 +13,8 @@ SOLO HTTP contra Meta: no toca la base de datos (eso lo hace metricas.py). Cada 
   insights_pieza_instagram(cfg, media_id, historia)  un posteo, carrusel, reel o historia
   insights_pagina_facebook(cfg, dias=28)             la página de Facebook (seguidores + suma de los valores diarios)
   insights_posteo_facebook(cfg, post_id)             un posteo de la página
-  es_error_de_permiso(texto)                         ¿el texto de `errores` es el de «falta un permiso»? (lo usa metricas.canales_estado)
+  insights_historia_facebook(cfg, post_id)           (14/12) una historia de la página (métricas propias, duran meses)
+  es_error_de_permiso(texto)                       ¿el texto de `errores` es el de «falta un permiso»? (lo usa metricas.canales_estado)
 
 Instagram usa IG_HOST (graph.instagram.com) porque el token es de «Instagram Login»; Facebook usa FB_HOST (graph.facebook.com) con el
 token de la página. El token NUNCA va en `crudo` ni en `errores` (se le saca a cualquier texto que venga de Meta).
@@ -37,12 +38,20 @@ METRICAS_IG_REEL = ["reach", "views", "saved", "shares", "total_interactions", "
 # page_media_view (vistas) y page_total_media_view_unique (alcance). Lo mismo a nivel posteo (post_media_view, post_total_media_view_unique).
 METRICAS_FB_PAGINA = ["page_media_view", "page_total_media_view_unique", "page_post_engagements", "page_views_total", "page_daily_follows"]
 METRICAS_FB_POSTEO = ["post_media_view", "post_total_media_view_unique", "post_clicks", "post_reactions_by_type_total"]
+# (14/12, visto en vivo con el token de la página, v27) Las historias de página tienen su propia lista: GET /{post_id de la historia}/insights
+# acepta SOLO {story_media_view, story_total_media_view_unique, story_interaction, pages_fb_story_replies,
+# pages_fb_story_thread_lightweight_reactions, pages_fb_story_shares, pages_fb_story_sticker_interactions} (más las dos
+# page_story_impressions_by_story_id*, retiradas con v26: Meta las ignora en silencio). Los números duran meses, no 24 h.
+METRICAS_FB_HISTORIA = ["story_media_view", "story_total_media_view_unique", "story_interaction", "pages_fb_story_replies",
+                        "pages_fb_story_thread_lightweight_reactions", "pages_fb_story_shares", "pages_fb_story_sticker_interactions"]
 
 # métrica de Meta → clave normalizada. Las que no están acá (accounts_engaged, navigation, ig_reels_avg_watch_time…) van solo al crudo.
 MAPA_IG = {"reach": "alcance", "views": "vistas", "saved": "guardados", "shares": "compartidos",
            "total_interactions": "interacciones", "replies": "respuestas"}
 MAPA_FB_PAGINA = {"page_media_view": "vistas", "page_total_media_view_unique": "alcance", "page_post_engagements": "interacciones", "page_daily_follows": "seguidores_nuevos"}
 MAPA_FB_POSTEO = {"post_media_view": "vistas", "post_total_media_view_unique": "alcance", "post_clicks": "clics"}
+MAPA_FB_HISTORIA = {"story_media_view": "vistas", "story_total_media_view_unique": "alcance", "story_interaction": "interacciones",
+                    "pages_fb_story_replies": "respuestas", "pages_fb_story_thread_lightweight_reactions": "me_gusta", "pages_fb_story_shares": "compartidos"}
 
 TEXTO_SIN_PERMISO_IG = "Falta el permiso instagram_manage_insights en la conexión con Instagram"
 TEXTO_SIN_PERMISO_FB = "Falta el permiso read_insights en la conexión con Facebook"
@@ -267,6 +276,27 @@ def insights_posteo_facebook(cfg, post_id):
         v = (i.get("values") or [{}])[0].get("value")
         crudo["insights"][i.get("name")] = v
         clave = MAPA_FB_POSTEO.get(i.get("name"))
+        if clave:
+            normal[clave] = _entero(v)
+    return _salida(normal, crudo, errores)
+
+
+def insights_historia_facebook(cfg, post_id):
+    """(14/12) Una historia de la página de Facebook: `post_id` es el que devolvió POST /{page}/photo_stories (o video_stories), el mismo
+    que lista GET /{page}/stories. A diferencia de Instagram, Facebook conserva estos números después de las 24 h (visto en vivo:
+    una historia del 12/10 seguía dando vistas, alcance e interacciones el 14/12). El objeto de la historia no tiene campos
+    (GET /{post_id}?fields=id da «nonexisting field»): solo insights."""
+    _registrar_tokens(cfg)
+    errores, crudo, normal = [], {}, {}
+    if not (cfg.fb_token and post_id):
+        return _salida({}, {}, ["No hay conexión con Facebook configurada." if not cfg.fb_token else "La pieza no tiene el id de Facebook."])
+    tok = cfg.fb_token
+    items, _perm = _insights(FB_HOST, f"{post_id}/insights", METRICAS_FB_HISTORIA, {}, tok, [[m] for m in METRICAS_FB_HISTORIA], errores, TEXTO_SIN_PERMISO_FB)
+    crudo["insights"] = {}
+    for i in items:
+        v = (i.get("values") or [{}])[0].get("value")
+        crudo["insights"][i.get("name")] = v
+        clave = MAPA_FB_HISTORIA.get(i.get("name"))
         if clave:
             normal[clave] = _entero(v)
     return _salida(normal, crudo, errores)

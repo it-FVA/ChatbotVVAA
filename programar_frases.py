@@ -160,9 +160,9 @@ def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, can
     pie = db.obtener_config("frase_pie")
     caption = caption_de(frase, pie)
     modos = cfg.resumen()            # (3/11) incluye mail (PUBLICAR_MAIL) y home: todos los canales del registro
-    # (26/10) la historia va en 1080×1920: segunda imagen compuesta, misma foto y estilo
+    # (26/10) la historia va en 1080×1920: segunda imagen compuesta, misma foto y estilo (14/12: la misma para Instagram y Facebook)
     imagen_historia = None
-    if "historia" in canales:
+    if any(_canales.canal_de_salida(c)[1] == "historia" for c in canales) and not solo_texto:
         try:
             jpg_h = componer(frase, foto, estilo, formato="historia")
             res_h = publicar.subir_imagen_wordpress(cfg, jpg_h, f"frase-del-dia-{fecha.isoformat()}-historia.jpg",
@@ -186,7 +186,7 @@ def encolar_frase(frase, fecha, cfg, db, publicar, hora=None, quien=USUARIO, can
         canal_cola, formato = _canales.canal_de_salida(canal)
         if formato:
             extra["formato"] = formato          # historia: procesar_cola la publica como historia (media_type=STORIES)
-        if canal == "historia":
+        if formato == "historia":
             imagen_pieza = imagen_historia or imagen_url
         elif canal == "mail":
             # a 200 por hora la lista lleva horas: arranca de madrugada ese día o la tarde anterior (inicio_mail)

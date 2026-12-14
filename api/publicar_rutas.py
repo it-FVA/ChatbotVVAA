@@ -148,10 +148,10 @@ def _cfg_simulada(cfg):
     return cfg.simulada()
 
 
-def _va_a_la_cola(canal, modo):
-    """¿Una pieza con fecha va a la cola? (regla de cada canal en canales.py)"""
+def _va_a_la_cola(canal, modo, formato=None):
+    """¿Una pieza con fecha va a la cola? (regla de cada canal en canales.py; una historia siempre, Facebook no las programa)"""
     c = canales.canal(canal)
-    return bool(c and c.va_a_la_cola(modo))
+    return bool(c and c.va_a_la_cola(modo, formato))
 
 
 def _sin_firma_repetida(texto_imagen, firma):
@@ -657,7 +657,7 @@ def enviar(p: Envio, request: Request):
         # dos en .gif) que Julián solo había mirado en simulado. Con fecha y en simulado se muestra la vista previa y se avisa.
         if fecha_iso and simulado:
             avisos.append("En simulado no se programa nada: esto es solo la vista previa. Para que salga ese día, mandala a aprobación.")
-        if fecha_iso and not simulado and _va_a_la_cola(canal, modo):
+        if fecha_iso and not simulado and _va_a_la_cola(canal, modo, formato):
             try:
                 pid = db.encolar_publicacion(duena or usuario, canal, modo, titulo, texto, imagen_url, fecha_iso + ZONA_HORARIA,
                                              extra={"texto_imagen": p.texto_imagen or None, "formato": formato or None, "video_url": video_url, "imagenes": imagenes, "origen": "web",

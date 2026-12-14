@@ -11,7 +11,7 @@ export type Arrastre = { id: string; desde: string | null; texto: string };
 export type Deshacer = { texto: string; hacer: () => Promise<void> };
 
 // (2/11) nombres cortos de los canales de la frase para el checklist de la cabecera (los largos tienen el detalle entre paréntesis)
-export const CANAL_CORTO: Record<string, string> = { historia: "Historia de Instagram", instagram: "Posteo de Instagram", facebook: "Facebook", mail: "Mail", home: "Sitio web", whatsapp: "WhatsApp" };
+export const CANAL_CORTO: Record<string, string> = { historia: "Historia de Instagram", historia_facebook: "Historia de Facebook", instagram: "Posteo de Instagram", facebook: "Facebook", mail: "Mail", home: "Sitio web", whatsapp: "WhatsApp" };
 
 export function recortar(t: string, n: number) {
   // (2/11) muchas frases del Sheet ya vienen entre «»: se sacan, porque la pantalla las vuelve a poner («« » se veía doble)

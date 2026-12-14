@@ -681,7 +681,7 @@ def publicar_instagram_carrusel(cfg, imagenes, texto, quien=""):
     return {"ok": True, "modo": modo, "id": r["id"], "permalink": permalink, "pieza": pieza, "aviso": "PUBLICADO el carrusel en Instagram."}
 
 
-# ----------------------------------------------------------------------------- Facebook (solo simulado)
+# ----------------------------------------------------------------------------- Facebook (posteos, carruseles y, desde el 14/12, historias)
 
 def publicar_facebook(cfg, imagen_url, texto, quien="", fecha=None):
     """
@@ -797,6 +797,115 @@ def publicar_facebook_fotos(cfg, imagenes, texto, quien="", fecha=None):
     return {"ok": True, "modo": modo, "id": post_id, "pieza": pieza,
             "permalink": f"https://www.facebook.com/{post_id}" if post_id else None,
             "aviso": (f"PROGRAMADO en Facebook para {fecha}." if fecha else "PUBLICADO en Facebook.")}
+
+
+def _sin_token(err, cfg):
+    """El error de Meta como texto corto, sin el token de la página (Meta a veces lo repite en el mensaje)."""
+    t = json.dumps(err, ensure_ascii=False)
+    return (t.replace(cfg.fb_token, "***") if cfg.fb_token else t)[:200]
+
+
+def _fb_form(cfg, path, params):
+    """POST de formulario a la Graph API de la página con el token. Devuelve (json, error)."""
+    data = urllib.parse.urlencode(dict(params, access_token=cfg.fb_token)).encode()
+    return _http(f"{FB_HOST}/{path}", "POST", {"Content-Type": "application/x-www-form-urlencoded"}, data)
+
+
+def _fb_url_historia(cfg, post_id):
+    """La URL de la historia recién publicada, si Facebook la lista (GET /{page}/stories trae `url` solo mientras está publicada)."""
+    q = urllib.parse.urlencode({"access_token": cfg.fb_token, "fields": "post_id,url", "limit": "10"})
+    r, _e = _http(f"{FB_HOST}/{cfg.fb_page_id}/stories?{q}", "GET")
+    for h in (r or {}).get("data") or []:
+        if str(h.get("post_id")) == str(post_id) and h.get("url"):
+            return h["url"]
+    return None
+
+
+def _fb_historia_preambulo(cfg, pieza, base, que, url):
+    """Lo común a las dos historias de Facebook: modos, claves y URL https. Devuelve el dict de salida si hay que cortar, o None."""
+    modo = base["modo"]
+    if modo == "apagado":
+        _registrar({**base, "resultado": "no se hizo nada (apagado)"})
+        return {"ok": False, "modo": modo, "aviso": "Facebook está apagado.", "pieza": pieza}
+    if modo == "simulado":
+        _registrar({**base, "resultado": "simulado"})
+        return {"ok": True, "modo": modo, "pieza": pieza, "aviso": f"Prueba: así quedaría la historia{que} en Facebook. No se mandó nada."}
+    if modo != "real":                     # regla dura
+        return {"ok": False, "modo": modo, "aviso": "Modo desconocido; no se publica.", "pieza": pieza}
+    if not (cfg.fb_page_id and cfg.fb_token):
+        return {"ok": False, "modo": modo, "aviso": "Faltan las claves de Facebook (META_FB_PAGE_ID / META_FB_PAGE_TOKEN).", "pieza": pieza}
+    if not (url or "").startswith("https://"):
+        return {"ok": False, "modo": modo, "aviso": f"Facebook necesita una URL pública https de{' la imagen' if not que else 'l video'}.", "pieza": pieza}
+    if pieza.get("fecha_programada"):
+        return {"ok": False, "modo": modo, "pieza": pieza,
+                "aviso": "Facebook no programa historias (la Page Stories API no tiene scheduled_publish_time): la cola la publica a su hora."}
+    return None
+
+
+def publicar_facebook_historia(cfg, imagen_url, quien="", fecha=None):
+    """(14/12, weekly: Frase y Práctica del día) HISTORIA de foto en la página de Facebook (Page Stories API; dura 24 h; sin texto: la API
+    no acepta caption en historias, la frase va dentro de la imagen, formato 1080×1920). Mismos modos que publicar_facebook.
+    En real, dos llamadas (docs/analisis/facebook-historias-api-2026-12.md):
+      1) POST /{page}/photos con `url` y published=false → la foto queda subida sin salir (Facebook la borra a las 24 h si no se usa);
+      2) POST /{page}/photo_stories con photo_id → {"success": true, "post_id"}: ese post_id es el id de la historia, el que lee
+         metricas_meta.insights_historia_facebook (las métricas duran meses, no 24 h como en Instagram).
+    Facebook NO programa historias (no hay scheduled_publish_time): con `fecha` futura devuelve error; la cola la publica a su hora.
+    Permisos: pages_manage_posts + pages_read_engagement (+ pages_show_list), los mismos del token de página de los posteos."""
+    modo = cfg.modo_fb
+    pieza = {"image_url": imagen_url, "historia": True, "fecha_programada": fecha}
+    base = {"canal": "facebook", "accion": "historia", "modo": modo, "quien": quien, "pieza": pieza}
+    corte = _fb_historia_preambulo(cfg, pieza, base, "", imagen_url)
+    if corte:
+        return corte
+    r, err = _fb_form(cfg, f"{cfg.fb_page_id}/photos", {"url": imagen_url, "published": "false"})
+    if not r or not r.get("id"):
+        _registrar({**base, "resultado": "error foto", "error": err})
+        return {"ok": False, "modo": modo, "aviso": "Facebook no aceptó la foto de la historia: " + _sin_token(err, cfg), "pieza": pieza}
+    foto_id = r["id"]
+    r, err = _fb_form(cfg, f"{cfg.fb_page_id}/photo_stories", {"photo_id": foto_id})
+    if not r or not r.get("post_id"):
+        _registrar({**base, "resultado": "error publicar", "error": err, "foto": foto_id})
+        return {"ok": False, "modo": modo, "aviso": "Facebook no publicó la historia: " + _sin_token(err or r, cfg), "pieza": pieza}
+    post_id = str(r["post_id"])
+    permalink = _fb_url_historia(cfg, post_id)
+    _registrar({**base, "resultado": "PUBLICADO", "id": post_id, "foto": foto_id, "permalink": permalink})
+    return {"ok": True, "modo": modo, "id": post_id, "permalink": permalink, "pieza": pieza,
+            "aviso": "PUBLICADA como historia en Facebook (dura 24 h)."}
+
+
+def publicar_facebook_historia_video(cfg, video_url, quien="", fecha=None):
+    """(14/12) HISTORIA de video en la página de Facebook (Page Stories API, mp4 9:16 de 3 a 60 s). Mismos modos que publicar_facebook.
+    En real, tres pasos (todos documentados en docs/analisis/facebook-historias-api-2026-12.md, SIN probar en vivo todavía):
+      1) POST /{page}/video_stories con upload_phase=start → {video_id, upload_url};
+      2) POST a upload_url (rupload.facebook.com) con las cabeceras Authorization: OAuth <token> y file_url: <URL del video>;
+      3) POST /{page}/video_stories con video_id y upload_phase=finish → {"success": true, "post_id"}.
+    Facebook procesa el video después del finish: la historia aparece unos minutos más tarde. No se programa (igual que la de foto)."""
+    modo = cfg.modo_fb
+    pieza = {"video_url": video_url, "historia": True, "fecha_programada": fecha}
+    base = {"canal": "facebook", "accion": "historia-video", "modo": modo, "quien": quien, "pieza": pieza}
+    corte = _fb_historia_preambulo(cfg, pieza, base, " con el video", video_url)
+    if corte:
+        return corte
+    r, err = _fb_form(cfg, f"{cfg.fb_page_id}/video_stories", {"upload_phase": "start"})
+    if not r or not (r.get("video_id") and r.get("upload_url")):
+        _registrar({**base, "resultado": "error start", "error": err})
+        return {"ok": False, "modo": modo, "aviso": "Facebook no abrió la subida del video: " + _sin_token(err or r, cfg), "pieza": pieza}
+    video_id, upload_url = str(r["video_id"]), str(r["upload_url"])
+    if not upload_url.startswith("https://rupload.facebook.com/"):
+        _registrar({**base, "resultado": "error start", "error": "upload_url inesperada"})
+        return {"ok": False, "modo": modo, "aviso": "Facebook devolvió una URL de subida que no es de rupload.facebook.com; no se mandó el video.", "pieza": pieza}
+    r, err = _http(upload_url, "POST", {"Authorization": f"OAuth {cfg.fb_token}", "file_url": video_url}, b"")
+    if not r or not r.get("success"):
+        _registrar({**base, "resultado": "error subida", "error": err or r, "video": video_id})
+        return {"ok": False, "modo": modo, "aviso": "Facebook no pudo tomar el video desde WordPress: " + _sin_token(err or r, cfg), "pieza": pieza}
+    r, err = _fb_form(cfg, f"{cfg.fb_page_id}/video_stories", {"video_id": video_id, "upload_phase": "finish"})
+    if not r or not r.get("post_id"):
+        _registrar({**base, "resultado": "error publicar", "error": err or r, "video": video_id})
+        return {"ok": False, "modo": modo, "aviso": "Facebook no publicó la historia con el video: " + _sin_token(err or r, cfg), "pieza": pieza}
+    post_id = str(r["post_id"])
+    _registrar({**base, "resultado": "PUBLICADO", "id": post_id, "video": video_id})
+    return {"ok": True, "modo": modo, "id": post_id, "permalink": None, "pieza": pieza,
+            "aviso": "PUBLICADA como historia en Facebook (dura 24 h; Facebook termina de procesar el video en unos minutos)."}
 
 
 # ----------------------------------------------------------------------------- uso desde la terminal

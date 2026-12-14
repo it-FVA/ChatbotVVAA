@@ -19,7 +19,7 @@ def _imagen_publica_para(f, fecha, cfg, publicar):
     """La URL pública de la imagen compuesta de esa frase: la de la pieza en cola si existe; si no, la compone y la sube a WordPress
     (en WordPress simulado/apagado, va la foto de fondo sola, igual que hace la cola)."""
     piezas = f.get("piezas") or {}
-    for canal in ("mail", "instagram", "facebook", "historia"):
+    for canal in ("mail", "instagram", "facebook", "historia", "historia_facebook"):
         pid = piezas.get(canal)
         if pid:
             p = db.obtener_publicacion(pid)

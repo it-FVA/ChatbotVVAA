@@ -72,11 +72,15 @@ def _instagram_video(cfg, p, quien, fecha):
 
 def _facebook(cfg, p, quien, fecha):
     import publicar
+    if _historia(p):      # (14/12) historia de página: sin texto, no se programa (la cola la publica a su hora)
+        return publicar.publicar_facebook_historia(cfg, p.get("imagen_url") or "", quien=quien, fecha=fecha)
     return publicar.publicar_facebook(cfg, p.get("imagen_url"), _texto(p), quien=quien, fecha=fecha)
 
 
 def _facebook_video(cfg, p, quien, fecha):
     import publicar
+    if _historia(p):
+        return publicar.publicar_facebook_historia_video(cfg, _extra(p)["video_url"], quien=quien, fecha=fecha)
     return publicar.publicar_facebook_video(cfg, _extra(p)["video_url"], _texto(p), quien=quien, fecha=fecha, titulo=p.get("titulo") or "")
 
 
@@ -151,10 +155,13 @@ class Canal:
     video: Optional[Callable] = field(default=None, compare=False)   # idem con resultado.video_url; None = usa `foto`
     carrusel: Optional[Callable] = field(default=None, compare=False)  # (5/11, Franco) idem con resultado.imagenes (2 o más); None = usa `foto`
 
-    def va_a_la_cola(self, modo):
-        """¿Una pieza con fecha va a la cola (en vez de programarla el proveedor)?"""
+    def va_a_la_cola(self, modo, formato=None):
+        """¿Una pieza con fecha va a la cola (en vez de programarla el proveedor)?
+        (14/12) Una historia va SIEMPRE a la cola: Facebook programa posteos pero no historias (la Page Stories API no tiene fecha)."""
         if modo == "apagado":
             return False
+        if formato == "historia":
+            return True
         return self.cola == "siempre" or (self.cola == "salvo_real" and modo != "real")
 
     def puede_proponer(self, modo_real):
@@ -173,7 +180,7 @@ _LISTA = (
     Canal("instagram", "Instagram", "Instagram", "PUBLICAR_INSTAGRAM", MODOS_RED, detalle="foto con la frase, reel o historia", claves=CLAVES_IG,
           formato="vertical", en_disenar=True, icono="imagen", acepta_aprobacion=True, cola="siempre", frase="Instagram (posteo cuadrado)",
           foto=_instagram, video=_instagram_video, carrusel=_instagram_carrusel),
-    Canal("facebook", "Facebook", "Facebook", "PUBLICAR_FACEBOOK", MODOS_RED, detalle="posteo en la página", claves=CLAVES_FB,
+    Canal("facebook", "Facebook", "Facebook", "PUBLICAR_FACEBOOK", MODOS_RED, detalle="posteo, carrusel o historia en la página", claves=CLAVES_FB,
           formato="cuadrado", en_disenar=True, icono="megafono", acepta_aprobacion=True, cola="salvo_real", frase="Facebook (foto con texto)",
           foto=_facebook, video=_facebook_video, carrusel=_facebook_carrusel),
     Canal("youtube", "YouTube", "YouTube", "PUBLICAR_YOUTUBE", MODOS_YT, detalle="un recorte como video", claves=("YOUTUBE_TOKEN_JSON",),
@@ -194,9 +201,11 @@ _LISTA = (
 CANALES = {c.clave: c for c in _LISTA}
 
 # Por dónde sale la Frase del día (config `frase_canales`): cada salida es un canal más, opcionalmente, un formato.
-# «historia» es Instagram con formato historia (1080×1920, 24 h); el resto es el canal tal cual.
+# «historia» es Instagram con formato historia (1080×1920, 24 h); «historia_facebook» (14/12, weekly: Frase y Práctica del día) es la
+# misma imagen vertical como historia de la página de Facebook, apagada por defecto; el resto es el canal tal cual.
 SALIDAS_FRASE = {
     "historia": {"canal": "instagram", "formato": "historia", "nombre": "Instagram (historia, 1080×1920, 24 h)", "sufijo": " (historia)"},
+    "historia_facebook": {"canal": "facebook", "formato": "historia", "nombre": "Facebook (historia, 1080×1920, 24 h)", "sufijo": " (historia de Facebook)"},
     "instagram": {"canal": "instagram", "formato": "cuadrado", "nombre": CANALES["instagram"].frase, "sufijo": ""},
     "facebook": {"canal": "facebook", "formato": "cuadrado", "nombre": CANALES["facebook"].frase, "sufijo": ""},
     "mail": {"canal": "mail", "formato": "cuadrado", "nombre": CANALES["mail"].frase, "sufijo": " (mail)"},

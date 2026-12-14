@@ -27,6 +27,7 @@ def test_registro_consistente():
     for k, s in canales.SALIDAS_FRASE.items():
         assert s["canal"] in canales.CANALES and canales.CANALES[s["canal"]].frase
     assert canales.canal_de_salida("historia") == ("instagram", "historia")
+    assert canales.canal_de_salida("historia_facebook") == ("facebook", "historia")
     assert canales.canal_de_salida("home") == ("home", None)
     assert canales.canal_de_salida("otro") == (None, None)
     # lo que antes eran listas sueltas en cuatro archivos
@@ -43,6 +44,7 @@ def test_reglas_por_canal():
     ig, fb, wp, yt = (canales.CANALES[k] for k in ("instagram", "facebook", "wordpress", "youtube"))
     assert ig.va_a_la_cola("real") and ig.va_a_la_cola("simulado") and not ig.va_a_la_cola("apagado")
     assert fb.va_a_la_cola("simulado") and not fb.va_a_la_cola("real")
+    assert fb.va_a_la_cola("real", "historia") and not fb.va_a_la_cola("apagado", "historia")     # (14/12) Facebook no programa historias
     assert not wp.va_a_la_cola("real") and yt.va_a_la_cola("privado") and yt.va_a_la_cola("real")
     assert wp.puede_proponer("borrador") and ig.puede_proponer("real") and not fb.puede_proponer("simulado") and yt.puede_proponer("real") and yt.puede_proponer("privado") and not yt.puede_proponer("simulado")   # (5/11) YouTube pasa por aprobación
     assert wp.requiere_titulo and yt.requiere_titulo and not ig.requiere_titulo
@@ -93,6 +95,8 @@ def test_enviar_pieza_video_y_desconocido(monkeypatch):
     llamadas = []
     monkeypatch.setattr(publicar, "publicar_instagram_video", lambda cfg, url, texto, quien="", historia=False: llamadas.append(("ig", url, historia)) or {"ok": True, "modo": "simulado"})
     monkeypatch.setattr(publicar, "publicar_facebook_video", lambda cfg, url, texto, quien="", fecha=None, titulo="": llamadas.append(("fb", url, fecha, titulo)) or {"ok": True, "modo": "simulado"})
+    # (14/12) con formato historia, Facebook va a la historia de video (sin texto ni título)
+    monkeypatch.setattr(publicar, "publicar_facebook_historia_video", lambda cfg, url, quien="", fecha=None: llamadas.append(("fb-historia", url, fecha)) or {"ok": True, "modo": "simulado"})
     monkeypatch.setattr(publicar, "bajar_bytes", lambda url, timeout=300: pytest.fail("en simulado no se baja el video"))
     monkeypatch.setattr(publicar, "publicar_youtube", lambda cfg, datos, titulo, desc, **k: llamadas.append(("yt", len(datos), k.get("nombre_archivo"))) or {"ok": True, "modo": "simulado"})
     cfg = _cfg()
@@ -100,7 +104,9 @@ def test_enviar_pieza_video_y_desconocido(monkeypatch):
     assert publicar.enviar_pieza(cfg, dict(base, canal="instagram"), "u")["ok"]
     assert publicar.enviar_pieza(cfg, dict(base, canal="facebook"), "u")["ok"]
     assert publicar.enviar_pieza(cfg, dict(base, canal="youtube"), "u")["ok"]
-    assert llamadas == [("ig", "https://wp/clip.mp4", True), ("fb", "https://wp/clip.mp4", None, "T"), ("yt", 0, "clip.mp4")]
+    reel = dict(base, canal="facebook", resultado={"video_url": "https://wp/clip.mp4", "formato": "reel"})
+    assert publicar.enviar_pieza(cfg, reel, "u")["ok"]
+    assert llamadas == [("ig", "https://wp/clip.mp4", True), ("fb-historia", "https://wp/clip.mp4", None), ("yt", 0, "clip.mp4"), ("fb", "https://wp/clip.mp4", None, "T")]
     r = publicar.enviar_pieza(cfg, dict(base, canal="telegram"), "u")
     assert r["ok"] is False and "desconocido" in r["aviso"]
     r = publicar.enviar_pieza(cfg, dict(base, canal="newsletter"), "u")

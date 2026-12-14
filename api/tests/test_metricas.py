@@ -280,7 +280,12 @@ def _meta_simulado(monkeypatch, facebook_sin_permiso=True, youtube_sin_scope=Fal
     monkeypatch.setattr(metricas_meta, "insights_cuenta_instagram", cuenta_ig)
     monkeypatch.setattr(metricas_meta, "insights_pieza_instagram", pieza_ig)
     monkeypatch.setattr(metricas_meta, "insights_pagina_facebook", pagina_fb)
+    def historia_fb(cfg, post_id):
+        llamadas.append(("historia_fb", post_id))
+        return {"vistas": 86, "alcance": 82, "crudo": {}, "errores": []}
+
     monkeypatch.setattr(metricas_meta, "insights_posteo_facebook", posteo_fb)
+    monkeypatch.setattr(metricas_meta, "insights_historia_facebook", historia_fb)
     return llamadas
 
 
@@ -308,6 +313,21 @@ def test_actualizar(logueado, mundo, monkeypatch):
     assert d["youtube"] == {"ok": True, "piezas": 1, "error": None}                    # el video de YouTube (modo privado, publicado, con id)
     assert por["youtube"]["api"] == "disponible" and por["youtube"]["ultima"]["datos"]["seguidores"] == 90
     assert ("video_yt", "yt-1", True) in llamadas and ("canal_yt", 28) in llamadas
+
+
+def test_actualizar_historia_de_facebook(logueado, mundo, monkeypatch):
+    """(14/12) Una historia de Facebook publicada hace días se sigue capturando (Facebook guarda sus métricas meses) y va por
+    insights_historia_facebook, no por el posteo."""
+    llamadas = _meta_simulado(monkeypatch, facebook_sin_permiso=False)
+    _con_video_youtube(mundo)
+    mundo["pubs"][0]["resultado"]["formato"] = "cuadrado"
+    h = pub(12, "facebook", "publicada", 3, ultimo={"id": "30056212783986369"}, formato="historia")
+    mundo["pubs"].append(h)
+    r = logueado.post("/admin/metricas/actualizar")
+    assert r.status_code == 200, r.text
+    assert ("historia_fb", "30056212783986369") in llamadas
+    assert not any(x[0] == "posteo_fb" and x[1] == "30056212783986369" for x in llamadas)
+    assert r.json()["facebook"]["ok"] is True
 
 
 def test_actualizar_youtube_sin_scope(logueado, mundo, monkeypatch):

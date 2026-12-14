@@ -126,6 +126,25 @@ def test_encolar_frase_por_canal(base):
     assert f["piezas"] == piezas and f["publicacion_id"] == piezas["instagram"] and f["estado"] == "programada"
 
 
+def test_historia_de_facebook_apagada_por_defecto_y_con_la_misma_imagen(base):
+    """(14/12, weekly) La salida historia_facebook no está en los canales por defecto; prendida, encola una pieza de Facebook con
+    formato historia y la MISMA imagen vertical que la historia de Instagram (se compone y sube una sola vez)."""
+    assert "historia_facebook" not in pf.CANALES_DEFECTO and "historia_facebook" in pf.CANALES_POSIBLES
+    piezas, aviso = pf.encolar_frase(base.frases["f1"], MAN, _cfg(), db, publicar, canales=["historia", "historia_facebook"])
+    assert set(piezas) == {"historia", "historia_facebook"} and "historia_facebook" in aviso
+    fb = base.pubs[piezas["historia_facebook"]]
+    assert fb["canal"] == "facebook" and fb["modo"] == "real" and fb["resultado"]["formato"] == "historia"
+    assert fb["imagen_url"] == "https://wp/frase-del-dia-2026-11-04-historia.jpg" and fb["titulo"].endswith("(historia de Facebook)")
+    assert fb["fecha_programada"] == "2026-11-04T07:00:00-03:00"
+    assert [n for n, _ in base.subidas] == ["frase-del-dia-2026-11-04.jpg", "frase-del-dia-2026-11-04-historia.jpg"]
+    # sola, también compone la vertical
+    base.subidas.clear()
+    base.frases["f2"] = dict(base.frases["f1"], id="f2", texto="Otra frase.", fecha=(MAN + datetime.timedelta(days=1)).isoformat(), piezas=None, publicacion_id=None)
+    piezas, _ = pf.encolar_frase(base.frases["f2"], MAN + datetime.timedelta(days=1), _cfg(), db, publicar, canales=["historia_facebook"])
+    assert [n for n, _ in base.subidas] == ["frase-del-dia-2026-11-05.jpg", "frase-del-dia-2026-11-05-historia.jpg"]
+    assert base.pubs[piezas["historia_facebook"]]["imagen_url"].endswith("-historia.jpg")
+
+
 def test_sumar_canales_a_una_frase_encolada(base):
     """Un canal prendido después (p. ej. la home) se suma sin pisar las piezas que ya estaban ni el publicacion_id."""
     base.frases["f1"].update(piezas={"instagram": "p0"}, publicacion_id="p0")
