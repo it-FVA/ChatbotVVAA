@@ -1,13 +1,13 @@
 # Update para el equipo · avances a partir de la weekly del 14/12
 
-> Mensaje para Slack, pensado para mandar el jueves. Antes de mandarlo, confirmar que la historia de Facebook del martes 15 salió bien y ajustar el tercer bullet.
+> Mensaje para Slack, programado por Franco para el miércoles 16 a última hora. La historia de Facebook del martes 15 salió bien (07:01, verificado en la cola).
 
 Hola a todos. Les comparto el avance de la plataforma a partir de lo que conversamos en la reunión del lunes y de lo que se venía pidiendo en el documento de recomendaciones para la producción de piezas. Abajo va lo que ya quedó implementado y, al final, lo que necesitamos para seguir avanzando.
 
 *Lo que quedó implementado*
 - Plantillas de campaña, el cambio de fondo que acordamos. Está el mecanismo completo. Al diseñar una pieza se elige la plantilla y solo quedan a la vista las variables, el resto lo fija la plantilla. Se puede aplicar a una pieza ya cargada, guardar una pieza como plantilla y administrarlas desde una pantalla nueva en Gestión. Dejé cargada una provisoria de Lo común nos convoca con lo que ya comparten las piezas de la campaña, lista para reemplazar por el diseño aprobado.
 - Frase y Práctica del día. La segunda historia con la práctica sobre placa de color y el bloque de práctica en el mail ya están construidos, con un interruptor para activarlos. Quedaron apagados hasta tener el diseño. La campaña ya figura con ese nombre en toda la plataforma.
-- Historias de Facebook. Revisé la API, alcanzan los permisos que ya teníamos, hice una prueba real el lunes y quedó activado para la Frase del día. La primera historia automática sale el martes a las 7.
+- Historias de Facebook. Revisé la API, alcanzan los permisos que ya teníamos, hice una prueba real el lunes y quedó activado para la Frase del día. La primera historia automática salió el martes a las 7 sin problemas.
 - Los dos pedidos puntuales de la reunión. La vista previa de la Frase del día ahora se ve en formato historia, para revisar el recorte de cada foto, y en Métricas hay una tabla con la cantidad de piezas publicadas por tipo en cada red en el período elegido.
 - El asistente, cuando se le pide otra cita, trae una distinta de las que ya mostró en la conversación, y si se le nombra un libro trae varias citas de ese libro.
 - Reels. Al terminar un recorte vertical aparece una tira de cuadros para elegir la portada o subir una imagen propia, y se puede elegir qué parte del cuadro horizontal entra en el vertical, con vista previa. Los reels salen con esa portada.
