@@ -1,6 +1,7 @@
-// Aprobación (22/10, fase 3) sección aparte para aprobadores: Para aprobar (vista previa completa,
+// Aprobación (22/10, fase 3) sección aparte para quienes supervisan (rol «aprobador»): Para aprobar (vista previa completa,
 // aprobar con fecha y hora editables, rechazar con nota), En cola (cancelar), Registro, Papelera de conversaciones (restaurar) y
 // Clips de todo el equipo (la pantalla de recortes con la solapa «Todos» fija; los admins además fijan el estilo por defecto).
+// (16/12, Franco) Métricas y Plantillas ya no son pestañas de acá: son entradas propias de Gestión (/metricas y /plantillas, App.tsx).
 import Cabecera from "../componentes/Cabecera";
 import { definirAyuda } from "../ayuda/registro";
 import { fechaCreacion, fechaLegible } from "../util/fechas";
@@ -23,17 +24,13 @@ import { TarjetaPublicacion, descargarHtml } from "./Publicaciones";
 import "../publicar.css";
 import "../admin.css"; // (5/11) el menú lateral con íconos y badge es el de Administración
 
-const MOSTRAR_METRICAS = true; // (12/11, Franco) destapada: «desocultá el botón de métricas». Si hay que esconderla otra vez, acá
-const TODAS: { a: string; texto: string; icono: string; fin?: boolean }[] = [
+const MENU: { a: string; texto: string; icono: string; fin?: boolean }[] = [
   { a: "/aprobacion", texto: "Para aprobar", icono: "reloj", fin: true },
   { a: "/aprobacion/cola", texto: "Programadas", icono: "calendario" },
   { a: "/aprobacion/registro", texto: "Registro", icono: "info" },
   { a: "/aprobacion/papelera", texto: "Papelera", icono: "tacho" },
   { a: "/aprobacion/clips", texto: "Clips", icono: "pelicula" },
-  { a: "/aprobacion/metricas", texto: "Métricas", icono: "grafico" },
-  { a: "/aprobacion/plantillas", texto: "Plantillas", icono: "imagen" }, // (14/12, weekly) plantillas de campaña
 ];
-const MENU = TODAS.filter((m) => MOSTRAR_METRICAS || m.a !== "/aprobacion/metricas");
 
 interface Ctx {
   pendientes: number | null;
@@ -43,7 +40,7 @@ interface Ctx {
 // (5/11, Franco) Ayuda de esta pantalla: de acá sale la guía interactiva («¿Cómo se usa?»). Cada id es un data-ayuda="aprobacion.<id>" en el JSX.
 definirAyuda("aprobacion", {
   titulo: "Aprobación",
-  que: "Solo la ve quien tiene el rol de aprobar. Acá se revisa lo que mandó el equipo y se publica.",
+  que: "Solo la ve quien supervisa (y los admins). Acá se revisa lo que mandó el equipo y se publica.",
   pasos: [
     { id: "menu", texto: "«Para aprobar» tiene lo pendiente. «Programadas» muestra lo que está por salir; el resto es el registro, la papelera y los clips." },
     { texto: "En «Para aprobar», mirá la vista previa y ajustá la fecha y hora si hace falta.", titulo: "Revisar" },
@@ -64,7 +61,7 @@ export default function Aprobacion() {
   useEffect(() => {
     if (yo?.rol.aprueba) refrescarConteo();
   }, [yo, refrescarConteo]);
-  if (!yo?.rol.aprueba) return <SinAcceso seccion="Aprobación" para="quienes aprueban y publican" />;
+  if (!yo?.rol.aprueba) return <SinAcceso seccion="Aprobación" para="quienes supervisan y publican" />;
   return (
     <div className="pagina admin aprobacion">
       <Cabecera titulo="Aprobación" subtitulo="Lo que el equipo mandó: revisás, aprobás y seguís qué salió." ayuda="aprobacion" />

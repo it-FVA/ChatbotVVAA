@@ -11,8 +11,8 @@ import { useToast } from "../../componentes/Toasts";
 // Administración → Usuarios (22/10): tabla de cuentas con cambiar rol, renombrar (actualiza el historial), activar/desactivar,
 // resetear la contraseña (temporal mostrada UNA vez, o «sin clave» para que la cree desde «Primera vez»), borrar y crear.
 // La API protege al propio admin y al último admin activo; acá solo se deshabilitan los botones.
-const ROLES = ["creador", "aprobador", "admin"] as const;
-const ROL_TEXTO: Record<string, string> = { creador: "creador de contenido", aprobador: "aprobador", admin: "admin" };
+// (16/12, Franco) los textos de los roles salen de roles.ts: «aprobador» se muestra como «supervisor», la clave no cambia
+import { ROLES, ROL_TEXTO } from "../../roles";
 
 type Accion = { tipo: "renombrar" | "clave" | "borrar"; u: Usuario } | { tipo: "nuevo" } | null;
 

@@ -23,6 +23,8 @@ import db
 log = logging.getLogger("api")
 router = APIRouter()
 
+# (16/12, Franco) En la interfaz el rol «aprobador» se muestra como «Supervisión» / «supervisor» (web/src/roles.ts). La clave interna
+# sigue siendo «aprobador», acá, en la API y en la columna `rol` de Supabase: no cambiarla.
 ROLES = ("creador", "aprobador", "admin")
 RE_USUARIO = re.compile(r"^[a-z0-9][a-z0-9._-]{2,39}$")
 RE_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")

@@ -36,7 +36,7 @@ function pantalla(extra: Record<string, unknown> = {}) {
     ...extra,
   });
   render(
-    <MemoryRouter initialEntries={["/aprobacion/plantillas"]}>
+    <MemoryRouter initialEntries={["/plantillas"]}>
       <ToastProvider>
         <Plantillas />
       </ToastProvider>

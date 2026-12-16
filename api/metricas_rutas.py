@@ -471,8 +471,9 @@ def _url_web():
 
 
 def _volver(ok=True, motivo=None):
+    # (16/12, Franco) Métricas es entrada propia de Gestión: /metricas (la web redirige /aprobacion/metricas por si quedó un link viejo)
     q = {"wordpress": "ok"} if ok else {"wordpress": "error", "motivo": (motivo or "No pude conectar con WordPress.com.")[:140]}
-    return RedirectResponse(f"{_url_web()}/aprobacion/metricas?{urllib.parse.urlencode(q)}", status_code=302)
+    return RedirectResponse(f"{_url_web()}/metricas?{urllib.parse.urlencode(q)}", status_code=302)
 
 
 @router.get("/wordpress/autorizar", include_in_schema=False)

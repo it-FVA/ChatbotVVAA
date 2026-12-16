@@ -24,6 +24,7 @@ import Configuracion from "./paginas/admin/Configuracion";
 import Metricas from "./paginas/admin/Metricas";
 import Plantillas from "./paginas/admin/Plantillas";
 import RedirigeMetricas from "./paginas/admin/RedirigeMetricas";
+import PaginaGestion from "./paginas/gestion/PaginaGestion";
 import Barra from "./componentes/Barra";
 import Proyectos from "./paginas/Proyectos";
 import Compartidos from "./paginas/Compartidos";
@@ -84,11 +85,29 @@ export default function App() {
                       <Route path="registro" element={<Registro />} />
                       <Route path="papelera" element={<Papelera />} />
                       <Route path="clips" element={<Clips />} />
-                      <Route path="metricas" element={<Metricas />} />
-                      <Route path="plantillas" element={<Plantillas />} />
+                      {/* (16/12, Franco) Métricas y Plantillas pasaron a entradas propias de Gestión; los links viejos siguen andando */}
+                      <Route path="metricas" element={<RedirigeMetricas />} />
+                      <Route path="plantillas" element={<Navigate to="/plantillas" replace />} />
                       <Route path="*" element={<Navigate to="/aprobacion" replace />} />
                     </Route>
-                    {/* (8/11, Franco) Métricas se mudó a Gestión; los links que ya circulan (y el regreso de WordPress.com) siguen andando */}
+                    {/* (16/12, Franco) Gestión: Aprobación, Métricas y Plantillas al mismo nivel (antes Métricas y Plantillas eran pestañas de Aprobación) */}
+                    <Route
+                      path="/metricas"
+                      element={
+                        <PaginaGestion titulo="Métricas" subtitulo="Cuánto salió, cuánto llegó cada canal y cómo le fue a cada campaña." ayuda="metricas">
+                          <Metricas />
+                        </PaginaGestion>
+                      }
+                    />
+                    <Route
+                      path="/plantillas"
+                      element={
+                        <PaginaGestion titulo="Plantillas" subtitulo="El diseño base de cada campaña: fija casi todo y deja pocas variables." ayuda="plantillas">
+                          <Plantillas />
+                        </PaginaGestion>
+                      }
+                    />
+                    {/* (8/11, Franco) Métricas se mudó de Administración a Gestión; los links que ya circulan (y el regreso de WordPress.com) siguen andando */}
                     <Route path="/administracion/metricas" element={<RedirigeMetricas />} />
                     <Route path="/administracion" element={<Administracion />}>
                       <Route index element={<Navigate to="/administracion/dashboard" replace />} />

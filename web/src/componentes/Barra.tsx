@@ -5,11 +5,14 @@ import { useSesion } from "../App";
 import { Icono, type NombreIcono } from "./Iconos";
 import { useProyectos } from "./proyectos/ProyectosContexto";
 import { TIPOS_FACEBOOK, NOMBRE_TIPO_INSTAGRAM, TIPOS_INSTAGRAM, tipoInstagramValido } from "../tiposPublicar";
+import { nombreRol } from "../roles";
 
 // Barra lateral. Rediseñada el 2/11 a pedido de Alberto (reunión del 2/11): de lo general a lo particular.
 //   Chat · Canales (Diseñar: Instagram · Posteo / Reel / Historia, Facebook, Blogpost, YouTube, Email; WhatsApp pronto) · Campañas (Frase del día,
 //   Newsletter) · Proyectos (míos, compartidos conmigo) · Herramientas (Mis publicaciones, Mis recortes) · Gestión (Aprobación,
-//   Administración; se llamó «Equipo» hasta el 3/11). «Publicar» pasó a llamarse «Diseñar»: una cosa es diseñar la pieza y otra publicarla (eso lo hace el aprobador).
+//   Administración; se llamó «Equipo» hasta el 3/11). «Publicar» pasó a llamarse «Diseñar»: una cosa es diseñar la pieza y otra publicarla (eso lo hace quien supervisa).
+// (16/12, Franco) Gestión tiene tres entradas al mismo nivel para quien aprueba: Aprobación, Métricas y Plantillas (antes las dos últimas eran
+// pestañas de Aprobación); los admins ven además Administración. El rol «aprobador» se muestra como «supervisor» (roles.ts).
 // Abajo, el usuario lleva a «Mi cuenta» (cambiar la contraseña).
 // (3/11) Los canales del menú salen del registro de la API (canales.py, GET /yo → canales con en_disenar): no hay lista propia.
 // (4/11, Franco) En celular el menú ocupaba toda la primera pantalla: ahora arriba va solo el logo y «Menú», que abre el menú
@@ -140,9 +143,17 @@ export default function Barra() {
         {/* (3/11, Franco) «Equipo» no decía qué era: son las herramientas de aprobación y de administración */}
         {(yo?.rol.aprueba || yo?.rol.admin) && <div className="barra-grupo">Gestión</div>}
         {yo?.rol.aprueba && (
-          <NavLink to="/aprobacion" className={link} title="Las piezas que mandó el equipo: revisar, aprobar y publicar">
-            <Icono nombre="check" /> Aprobación
-          </NavLink>
+          <>
+            <NavLink to="/aprobacion" className={link} title="Las piezas que mandó el equipo: revisar, aprobar y publicar">
+              <Icono nombre="check" /> Aprobación
+            </NavLink>
+            <NavLink to="/metricas" className={link} title="Cuánto salió, cuánto llegó cada canal y cómo le fue a cada campaña">
+              <Icono nombre="grafico" /> Métricas
+            </NavLink>
+            <NavLink to="/plantillas" className={link} title="El diseño base de cada campaña">
+              <Icono nombre="imagen" /> Plantillas
+            </NavLink>
+          </>
         )}
         {yo?.rol.admin && (
           <NavLink to="/administracion" className={link}>
@@ -153,7 +164,7 @@ export default function Barra() {
       <div className="barra-pie">
         <NavLink to="/cuenta" className={({ isActive }) => "barra-yo chico" + (isActive ? " activo" : "")} title="Mi cuenta: datos y contraseña">
           <strong>{yo?.nombre || yo?.usuario}</strong>
-          <div className="suave">{yo?.rol.nombre}</div>
+          <div className="suave">{nombreRol(yo?.rol.nombre)}</div>
         </NavLink>
         <button className="boton sutil chico" onClick={salir} title="Cerrar la sesión">
           <Icono nombre="salir" tam={16} /> Salir

@@ -9,8 +9,8 @@ vi.mock("../../App", () => ({
   useSesion: () => ({ yo: { usuario: "ana", rol: { nombre: "admin", admin: true, aprueba: true, publica: true, etiqueta: "Administrador" } }, cargando: false, setYo: () => {} }),
 }));
 
-import Aprobacion from "../Aprobacion";
 import Metricas from "./Metricas";
+import PaginaGestion from "../gestion/PaginaGestion";
 import RedirigeMetricas from "./RedirigeMetricas";
 
 const ahora = new Date().toISOString();
@@ -83,14 +83,20 @@ function Lugar() {
   return <p>{l.pathname + l.search}</p>;
 }
 
-function abrir(extra: Record<string, unknown> = {}, ruta = "/aprobacion/metricas") {
+function abrir(extra: Record<string, unknown> = {}, ruta = "/metricas") {
   const api = instalarApi({ "GET /admin/metricas/campanas": CAMPANAS, "GET /admin/metricas/canales": CANALES, "GET /admin/metricas/resumen/c1": null, "GET /admin/metricas/asesor/apertura": APERTURA, "GET /admin/metricas/piezas": PIEZAS, "GET /proyectos": PROYECTOS, "GET /admin/resumen": { salud: { estado: "ok" }, costo: null, registro_desde: "" }, ...extra });
   render(
     <MemoryRouter initialEntries={[ruta]}>
       <Routes>
-        <Route path="/aprobacion" element={<Aprobacion />}>
-          <Route path="metricas" element={<Metricas />} />
-        </Route>
+        {/* (16/12, Franco) como en App.tsx: entrada propia de Gestión, con su cabecera */}
+        <Route
+          path="/metricas"
+          element={
+            <PaginaGestion titulo="Métricas" subtitulo="Cuánto salió, cuánto llegó cada canal y cómo le fue a cada campaña." ayuda="metricas">
+              <Metricas />
+            </PaginaGestion>
+          }
+        />
       </Routes>
     </MemoryRouter>,
   );
@@ -98,22 +104,25 @@ function abrir(extra: Record<string, unknown> = {}, ruta = "/aprobacion/metricas
 }
 
 describe("Métricas", () => {
-  it("vive en Gestión: /aprobacion/metricas muestra la pantalla y el menú ofrece «Métricas» (destapada el 12/11)", async () => {
+  it("vive en Gestión: /metricas muestra la pantalla con su cabecera (entrada propia desde el 16/12)", async () => {
     abrir();
     expect(await screen.findByRole("article", { name: "Instagram" })).toBeInTheDocument();
-    expect(within(screen.getByRole("navigation", { name: "Aprobación" })).getByText("Métricas")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Métricas" })).toBeInTheDocument();
   });
 
-  it("/administracion/metricas redirige a /aprobacion/metricas conservando la consulta", async () => {
-    render(
-      <MemoryRouter initialEntries={["/administracion/metricas?wordpress=ok"]}>
-        <Routes>
-          <Route path="/administracion/metricas" element={<RedirigeMetricas />} />
-          <Route path="/aprobacion/metricas" element={<Lugar />} />
-        </Routes>
-      </MemoryRouter>,
-    );
-    expect(await screen.findByText("/aprobacion/metricas?wordpress=ok")).toBeInTheDocument();
+  it("/administracion/metricas y /aprobacion/metricas redirigen a /metricas conservando la consulta", async () => {
+    for (const vieja of ["/administracion/metricas", "/aprobacion/metricas"]) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[`${vieja}?wordpress=ok`]}>
+          <Routes>
+            <Route path={vieja} element={<RedirigeMetricas />} />
+            <Route path="/metricas" element={<Lugar />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+      expect(await screen.findByText("/metricas?wordpress=ok")).toBeInTheDocument();
+      unmount();
+    }
   });
 
   it("muestra canales y campañas; sin permiso dice «falta un permiso»", async () => {
@@ -301,12 +310,12 @@ describe("Métricas · Sitio web (WordPress.com)", () => {
   });
 
   it("al volver de WordPress.com avisa y limpia la dirección", async () => {
-    abrir({}, "/aprobacion/metricas?wordpress=ok");
+    abrir({}, "/metricas?wordpress=ok");
     expect(await screen.findByText("WordPress.com conectado: tocá Actualizar.")).toBeInTheDocument();
   });
 
   it("al volver con error muestra el motivo", async () => {
-    abrir({}, "/aprobacion/metricas?wordpress=error&motivo=WordPress.com%20no%20dio%20el%20permiso.");
+    abrir({}, "/metricas?wordpress=error&motivo=WordPress.com%20no%20dio%20el%20permiso.");
     expect(await screen.findByText("WordPress.com no dio el permiso.")).toBeInTheDocument();
   });
 });
@@ -578,7 +587,9 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     // (16/12, Franco) la advertencia se explica sola: el número, lo que pide Google, qué pasa y qué lo mueve
     expect(within(g).getByText("CTR de 3,2 % en 28 días. Google Ad Grants pide 5 % por mes.")).toBeInTheDocument();
     expect(within(g).getByText(/dos meses seguidos por debajo de 5 % y la cuenta se desactiva/)).toBeInTheDocument();
-    expect(within(g).getByText(/Últimos 7 días: 4,1 %/)).toBeInTheDocument();
+    // el riesgo se ve: el CTR de 7 días con flecha y si mejora o empeora contra los 28 días, y la barra hasta el 5 %
+    expect(within(g).getByText(/últimos 7 días: 4,1 %, mejorando/)).toBeInTheDocument();
+    expect(within(g).getByRole("img", { name: "CTR 3,2 % sobre un mínimo de 5 %" })).toBeInTheDocument();
     expect(within(g).getByText("conversiones = 1,3 % de los clics")).toBeInTheDocument();
     // «Qué salió» no lo lista: no publica piezas
     expect(screen.queryByRole("table", { name: "Qué salió por canal y tipo" })).toBeNull();
@@ -605,7 +616,7 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     expect(within(c).getByText("Objetivo")).toBeInTheDocument();
     expect(within(c).getByText(/Del 01\/11 al 31\/12/)).toBeInTheDocument();
     expect(within(c).getByText(/2,5 por 100 · alcance promedio 120/)).toBeInTheDocument();
-    expect(within(c).getByText(/sin campaña en el mismo período: 1,0 por 100 · alcance promedio 300 \(2\)/)).toBeInTheDocument();
+    expect(within(c).getByText(/publicadas sin campaña en el mismo período: 1,0 por 100 · alcance promedio 300 \(2 con números\)/)).toBeInTheDocument();
     // el objetivo aparece antes que los chips de estado
     const chips = within(c).getByText(/1 publicadas/);
     expect(objetivo.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

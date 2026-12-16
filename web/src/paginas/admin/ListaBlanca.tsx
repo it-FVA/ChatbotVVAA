@@ -8,8 +8,8 @@ import { useToast } from "../../componentes/Toasts";
 
 // Administración → Lista blanca (22/10): emails de fuera del dominio que pueden crear cuenta (o entrar con Google), con el rol
 // que van a tener y una nota. Los del dominio de la Fundación entran siempre y no hace falta listarlos.
-const ROLES = ["creador", "aprobador", "admin"] as const;
-const ROL_TEXTO: Record<string, string> = { creador: "creador de contenido", aprobador: "aprobador", admin: "admin" };
+// (16/12, Franco) los textos de los roles salen de roles.ts: «aprobador» se muestra como «supervisor», la clave no cambia
+import { ROLES, ROL_TEXTO } from "../../roles";
 
 export default function ListaBlanca() {
   const { avisar } = useToast();
