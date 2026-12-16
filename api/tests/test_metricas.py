@@ -167,11 +167,15 @@ def test_campanas_periodo(logueado, mundo):
 def test_canales_sin_captura(logueado, mundo):
     d = logueado.get("/admin/metricas/canales").json()
     assert d["actualizado"] is None
-    assert [c["clave"] for c in d["canales"]] == ["instagram", "facebook", "youtube", "mail", "sitio", "whatsapp"]
+    assert [c["clave"] for c in d["canales"]] == ["instagram", "facebook", "youtube", "mail", "sitio", "google_ads", "whatsapp"]
     por = {c["clave"]: c for c in d["canales"]}
     assert por["instagram"]["api"] == "pendiente" and por["facebook"]["api"] == "pendiente"
     assert por["youtube"]["api"] == "pendiente" and "Actualizar" in por["youtube"]["nota_api"]
     assert por["mail"]["api"] == "no_hay" and por["sitio"]["api"] == "no_hay" and por["whatsapp"]["api"] == "no_hay"
+    # (16/12) Google Ads sin las variables GOOGLE_ADS_*: «no conectado», con el enlace al panel y sin modo de publicación (solo se lee)
+    assert por["google_ads"]["api"] == "no_hay" and "Google Ads" in por["google_ads"]["nota_api"] and por["google_ads"]["configurado"] is False
+    assert por["google_ads"]["texto"] == "Google Ads" and por["google_ads"]["icono"] == "megafono" and por["google_ads"]["modo"] == "lectura"
+    assert por["google_ads"]["enlace"] == "https://ads.google.com/aw/overview" and por["google_ads"]["enlace_texto"] == "Ver en Google Ads"
     assert por["instagram"]["enlace"] == "https://business.facebook.com/latest/insights/overview"
     assert por["youtube"]["enlace"] == "https://studio.youtube.com/" and por["mail"]["enlace"] == "https://app.myperfit.com/"
     assert por["sitio"]["enlace"] == "https://wordpress.com/stats/day/viviragradecidos.org" and por["sitio"]["texto"] == "Sitio web"
@@ -967,3 +971,181 @@ def test_la_captura_no_guarda_vacio_sobre_numeros(logueado, mundo, monkeypatch):
     despues = [f for f in mundo["filas"] if f["ambito"] == "pieza" and f["ref"] == "pub-1"]
     assert len(despues) == antes                                       # la vacía no se guardó
     assert metricas.metricas_de_piezas(["pub-1"])["pub-1"]["alcance"] == 120
+
+
+# ---------------- Google Ads (16/12, Franco): la cuenta de Ad Grants por la Google Ads API, con un cliente falso que devuelve filas GAQL ----------------
+import metricas_google_ads
+
+REFRESH_ADS = "1//REFRESH-SECRETO-ADS"
+VARS_ADS = {"GOOGLE_ADS_DEVELOPER_TOKEN": "DEV-TOKEN-SECRETO", "GOOGLE_ADS_CLIENT_ID": "cid.apps.googleusercontent.com", "GOOGLE_ADS_CLIENT_SECRET": "SECRETO-ADS",
+            "GOOGLE_ADS_REFRESH_TOKEN": REFRESH_ADS, "GOOGLE_ADS_CUSTOMER_ID": "590-193-2947"}
+
+
+def _fila_ads(impressions=None, clicks=None, cost_micros=None, conversions=None, campana=None, accion=None):
+    m = types.SimpleNamespace(impressions=impressions, clicks=clicks, cost_micros=cost_micros, conversions=conversions)
+    c = types.SimpleNamespace(id=campana[0], name=campana[1], status=campana[2]) if campana else None
+    return types.SimpleNamespace(metrics=m, campaign=c, segments=types.SimpleNamespace(conversion_action_name=accion))
+
+
+def _dias_de(query):
+    """Cuántos días pide la consulta (del BETWEEN)."""
+    import re
+    d, h = re.search(r"BETWEEN '(\d{4}-\d{2}-\d{2})' AND '(\d{4}-\d{2}-\d{2})'", query).groups()
+    return (dt.date.fromisoformat(h) - dt.date.fromisoformat(d)).days + 1
+
+
+class _AdsFalso:
+    """Lo que metricas_google_ads usa de GoogleAdsClient: get_service("GoogleAdsService").search(customer_id=, query=)."""
+
+    def __init__(self, ctr_28=0.058, ctr_7=0.071):
+        self.consultas, self.ctr_28, self.ctr_7 = [], ctr_28, ctr_7
+
+    def get_service(self, nombre):
+        assert nombre == "GoogleAdsService"
+        return self
+
+    def search(self, customer_id, query):
+        self.consultas.append((customer_id, query))
+        dias = _dias_de(query)
+        imp = 12000 if dias == 28 else 3000
+        clics = round(imp * (self.ctr_28 if dias == 28 else self.ctr_7))
+        if "conversion_action_name" in query:
+            return [_fila_ads(conversions=4.0, accion="Suscripción al newsletter"), _fila_ads(conversions=1.0, accion="Contacto enviado")]
+        if "FROM campaign" in query:
+            return [_fila_ads(imp - 2000, clics - 100, 0, 5.0, campana=(11, "Marca | Mes de la Gratitud 2026", 2)),   # 2 = ENABLED, número pelado
+                    _fila_ads(2000, 100, 0, 0.0, campana=(12, "Gratitud | Demanda genérica", types.SimpleNamespace(name="PAUSED")))]
+        return [_fila_ads(imp, clics, 0, 5.0)]
+
+
+def _ads_conectado(monkeypatch, falso=None):
+    for k, v in VARS_ADS.items():
+        monkeypatch.setenv(k, v)
+    falso = falso or _AdsFalso()
+    monkeypatch.setattr(metricas_google_ads, "cliente", lambda env: falso)
+    return falso
+
+
+def test_google_ads_lee_la_cuenta_por_gaql(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+    falso = _ads_conectado(monkeypatch)
+    r = logueado.post("/admin/metricas/actualizar")
+    assert r.status_code == 200, r.text
+    assert r.json()["google_ads"] == {"ok": True, "piezas": 0, "error": None}          # no hay piezas: los anuncios no salen de la app
+    # cinco consultas (cuenta y campañas por 28 y 7 días, conversiones por acción), todas a la cuenta sin guiones
+    assert len(falso.consultas) == 5 and all(cid == "5901932947" for cid, q in falso.consultas)
+    assert sum("FROM customer" in q and "conversion_action_name" not in q for _, q in falso.consultas) == 2
+    assert sum("FROM campaign" in q and "campaign.status != 'REMOVED'" in q for _, q in falso.consultas) == 2
+    fila = next(f for f in mundo["filas"] if f["ambito"] == "canal" and f["ref"] == "google_ads")
+    d = fila["datos"]
+    assert fila["canal"] == "google_ads" and fila["fuente"] == "api" and fila["por"] == "franco" and fila["periodo_hasta"]
+    assert d["impresiones"] == 12000 and d["clics"] == 696 and d["conversiones"] == 5 and d["costo_usd"] == 0
+    assert d["ultimos_7d"] == {"impresiones": 3000, "clics": 213, "ctr": 0.071, "costo_usd": 0, "conversiones": 5}
+    assert d["ad_grants"] == {"ctr_7d": 0.071, "ctr_28d": 0.058, "cumple_5": True}
+    assert d["conversiones_por_accion"] == {"Suscripción al newsletter": 4, "Contacto enviado": 1}
+    assert [c["nombre"] for c in d["campanas"]] == ["Marca | Mes de la Gratitud 2026", "Gratitud | Demanda genérica"]
+    marca = d["campanas"][0]
+    assert marca["id"] == "11" and marca["estado"] == "activa" and marca["impresiones"] == 10000 and marca["clics"] == 596 and marca["ctr"] == 0.0596
+    assert marca["ultimos_7d"]["impresiones"] == 1000 and d["campanas"][1]["estado"] == "pausada"
+    assert d["crudo"]["customer_id"] == "5901932947" and d["crudo"]["periodo"]["hasta"] == (AHORA.date() - dt.timedelta(days=1)).isoformat()   # hasta ayer: hoy viene incompleto
+    assert d["crudo"]["periodo_7d"]["desde"] == (AHORA.date() - dt.timedelta(days=7)).isoformat()
+    assert d["errores"] == [] and REFRESH_ADS not in json.dumps(d)
+    # la tarjeta: conectado, con los números y el CTR como tasa; la serie también lo acepta
+    por = {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}
+    g = por["google_ads"]
+    assert g["api"] == "disponible" and g["configurado"] is True and g["ultima"]["datos"]["impresiones"] == 12000
+    assert g["tasas"] == {"ctr": 0.058, "ctr_7d": 0.071, "conversiones_sobre_clics": 0.007}
+    monkeypatch.setattr(db, "serie_canal", lambda ref, dias: [f for f in mundo["filas"] if f["ambito"] == "canal" and f["ref"] == ref])
+    assert logueado.get("/admin/metricas/serie?canal=google_ads").json()["puntos"][0]["datos"]["clics"] == 696
+
+
+def test_google_ads_ctr_bajo_5(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+    _ads_conectado(monkeypatch, _AdsFalso(ctr_28=0.032, ctr_7=0.04))
+    assert logueado.post("/admin/metricas/actualizar").json()["google_ads"]["ok"] is True
+    d = next(f for f in mundo["filas"] if f["ref"] == "google_ads")["datos"]
+    assert d["ad_grants"] == {"ctr_7d": 0.04, "ctr_28d": 0.032, "cumple_5": False}
+
+
+def test_google_ads_sin_credenciales_no_guarda_nada(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+    for k in VARS_ADS:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(metricas_google_ads, "cliente", lambda env: (_ for _ in ()).throw(AssertionError("no tendría que armar el cliente")))
+    r = logueado.post("/admin/metricas/actualizar")
+    assert r.json()["google_ads"] == {"ok": False, "piezas": 0, "error": metricas_google_ads.TEXTO_SIN_CREDENCIALES}
+    assert not any(f["ref"] == "google_ads" for f in mundo["filas"])                 # la cola no llena la tabla de errores cada hora
+    assert {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}["google_ads"]["api"] == "no_hay"
+    # con cuatro de las cinco tampoco
+    for k, v in list(VARS_ADS.items())[:-1]:
+        monkeypatch.setenv(k, v)
+    assert metricas_google_ads.hay_credenciales(dict(VARS_ADS)) and not metricas_google_ads.hay_credenciales({k: VARS_ADS[k] for k in list(VARS_ADS)[:-1]})
+    assert logueado.post("/admin/metricas/actualizar").json()["google_ads"]["ok"] is False
+
+
+def test_google_ads_rechazo_de_la_conexion_sin_filtrar_secretos(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+    for k, v in VARS_ADS.items():
+        monkeypatch.setenv(k, v)
+
+    class RefreshError(Exception):
+        pass
+
+    def revienta(env):      # load_from_dict renueva el token al armar el cliente: un refresh token malo revienta acá
+        raise RefreshError(f"('invalid_grant: Token has been expired or revoked. {REFRESH_ADS}', {{'error': 'invalid_grant'}})")
+
+    monkeypatch.setattr(metricas_google_ads, "cliente", revienta)
+    g = logueado.post("/admin/metricas/actualizar").json()["google_ads"]
+    assert g["ok"] is False and g["error"].startswith(metricas_google_ads.TEXTO_RECHAZO) and "GOOGLE_ADS_REFRESH_TOKEN" in g["error"]
+    assert REFRESH_ADS not in g["error"] and "***" in g["error"]
+    fila = next(f for f in mundo["filas"] if f["ref"] == "google_ads")                # el rechazo queda guardado: la tarjeta lo muestra
+    assert fila["datos"]["errores"] == [g["error"]] and "impresiones" not in fila["datos"]
+    por = {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}
+    assert por["google_ads"]["api"] == "error" and por["google_ads"]["nota_api"].startswith(metricas_google_ads.TEXTO_RECHAZO)
+    assert por["google_ads"]["tasas"] == {"ctr": None, "ctr_7d": None, "conversiones_sobre_clics": None}
+
+
+def test_google_ads_sin_libreria(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+    for k, v in VARS_ADS.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setattr(metricas_google_ads, "cliente", lambda env: (_ for _ in ()).throw(ImportError("No module named 'google.ads'")))
+    assert logueado.post("/admin/metricas/actualizar").json()["google_ads"]["error"] == metricas_google_ads.TEXTO_SIN_LIBRERIA
+    assert not any(f["ref"] == "google_ads" for f in mundo["filas"])
+
+
+def test_google_ads_una_consulta_que_falla_no_tumba_el_resto(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+
+    class Falla(_AdsFalso):
+        def search(self, customer_id, query):
+            if "conversion_action_name" in query:
+                raise RuntimeError("DEADLINE_EXCEEDED " + REFRESH_ADS)
+            return super().search(customer_id, query)
+
+    _ads_conectado(monkeypatch, Falla())
+    g = logueado.post("/admin/metricas/actualizar").json()["google_ads"]
+    assert g["ok"] is True                                                             # hay números: la captura vale
+    d = next(f for f in mundo["filas"] if f["ref"] == "google_ads")["datos"]
+    assert d["impresiones"] == 12000 and d["conversiones_por_accion"] == {}
+    assert len(d["errores"]) == 1 and d["errores"][0].startswith("No pude leer las conversiones por acción") and REFRESH_ADS not in d["errores"][0]
+    por = {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}
+    assert por["google_ads"]["api"] == "disponible" and por["google_ads"]["nota_api"].startswith("Algo no se pudo traer")
+
+
+def test_google_ads_helpers():
+    mg = metricas_google_ads
+    assert mg.customer_id({"GOOGLE_ADS_CUSTOMER_ID": "590-193-2947"}) == "5901932947" and mg.customer_id({"GOOGLE_ADS_CUSTOMER_ID": " 5901932947 "}) == "5901932947"
+    assert mg._nombre_estado(2) == "activa" and mg._nombre_estado(3) == "pausada" and mg._nombre_estado(4) == "quitada" and mg._nombre_estado(1) == "desconocido"
+    assert mg._nombre_estado(types.SimpleNamespace(name="ENABLED")) == "activa" and mg._nombre_estado("CampaignStatus.PAUSED") == "pausada" and mg._nombre_estado(None) == "desconocido"
+    assert mg._ctr(58, 1000) == 0.058 and mg._ctr(0, 0) is None and mg._ctr(None, 100) is None
+    assert mg._usd(1_234_567) == 1.23 and mg._usd(0) == 0 and mg._usd(None) is None
+    assert mg._decimal(3.0, 1) == 3 and mg._decimal("2.5", 1) == 2.5 and mg._decimal(True) is None
+    # un GoogleAdsException se lee por failure.errors; el permiso denegado es «rechazó la conexión»
+    err = types.SimpleNamespace(message="The caller does not have permission", error_code="authorization_error: USER_PERMISSION_DENIED")
+    e = type("GoogleAdsException", (Exception,), {})("x")
+    e.failure = types.SimpleNamespace(errors=[err])
+    t = mg._texto_error(e, VARS_ADS)
+    assert t.startswith(mg.TEXTO_RECHAZO) and "no tiene acceso" in t and "USER_PERMISSION_DENIED" in t
+    assert mg.es_error_de_conexion(t) and mg.es_error_de_conexion(mg.TEXTO_SIN_LIBRERIA) and not mg.es_error_de_conexion("Google agotó la cuota")
+    assert "cuota" in mg._texto_error(RuntimeError("RESOURCE_EXHAUSTED"), VARS_ADS)
+    assert "Google Ads no respondió bien" in mg._texto_error(RuntimeError("algo raro"), VARS_ADS)

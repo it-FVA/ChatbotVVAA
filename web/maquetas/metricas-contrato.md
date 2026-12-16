@@ -141,11 +141,22 @@ juntos como `sitio` (texto «Sitio web»), whatsapp. `api`:
   nunca se capturó; `error` si WordPress.com ya no acepta el token (nota «WordPress.com ya no acepta la conexión: hay que volver a conectar (un
   clic)») u otro; `no_hay` sin app registrada, con la nota de antes («WordPress.com pide autorizar una app propia para leer las estadísticas;
   por ahora, el enlace»). Módulo: `metricas_wordpress.py`.
+- google_ads (16/12, Franco: la cuenta Google Ad Grants «Live Grateful» 590-193-2947 por la Google Ads API, módulo `metricas_google_ads.py`): va entre
+  `sitio` y `whatsapp`, texto «Google Ads», icono `megafono`, `modo` «lectura» (no publica piezas: ni `ultimas_piezas`, ni `mejor_pieza`, ni
+  `piezas_por_tipo`). `no_hay` si al servidor le falta alguna de las cinco variables `GOOGLE_ADS_*` (nota «No hay conexión con Google Ads configurada
+  en el servidor…»); con ellas, `pendiente` si nunca se capturó, `disponible` si la última captura trajo números, `error` si Google rechazó la
+  conexión (nota «Google Ads rechazó la conexión: …») u otro. `datos` de la cuenta (28 días hasta ayer): `impresiones`, `clics`, `conversiones`
+  (puede traer decimales), `costo_usd` (cost_micros / 1e6; en Ad Grants 0), `ultimos_7d` {impresiones, clics, ctr, conversiones, costo_usd},
+  `campanas` [{id, nombre, estado activa | pausada | quitada, impresiones, clics, ctr, costo_usd, conversiones, ultimos_7d}], `conversiones_por_accion`
+  {nombre: n} y `ad_grants` {ctr_7d, ctr_28d, cumple_5}: Google Ad Grants exige CTR ≥ 5 % mensual y `cumple_5` es `ctr_28d ≥ 0.05` (null sin CTR).
+  Los CTR son fracciones con 4 decimales. `tasas`: `ctr`, `ctr_7d` y `conversiones_sobre_clics`. En la web la tasa de cabecera es el CTR y, si
+  `cumple_5` es false, la tarjeta avisa «CTR bajo 5 %, Ad Grants lo exige». `POST /actualizar` suma la clave `google_ads` `{ok, piezas: 0, error}`;
+  sin credenciales no guarda ninguna fila.
 - whatsapp: `no_hay`, nota «WhatsApp no da métricas de grupos».
 
 Enlaces: Instagram y Facebook → `https://business.facebook.com/latest/insights/overview`; YouTube → `https://studio.youtube.com/`
 («Abrir YouTube Studio»; 8/11 v2: los textos de enlace son «Ver en Perfit», «Ver en WordPress.com» y «Abrir YouTube Studio»); mail → `https://app.myperfit.com/`; sitio → `https://wordpress.com/stats/day/<WP_SITE>`;
-whatsapp → null.
+google_ads → `https://ads.google.com/aw/overview` («Ver en Google Ads», 16/12); whatsapp → null.
 
 ### `POST /admin/metricas/actualizar`
 

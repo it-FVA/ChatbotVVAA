@@ -84,6 +84,12 @@ VARIABLES = [
     _v("PERFIT_CUENTA", "viviragradecido", cola=VALOR, nota="Nombre de la cuenta en Perfit (no es secreto; verificado el 26/10)."),
     _v("PERFIT_TRIGGER_URL", secreto=True, cola=SECRET),
     _v("PERFIT_LISTA_FRASE", secreto=True, cola=SECRET),
+    # --- Google Ads (16/12, Franco): la cuenta Google Ad Grants «Live Grateful» 590-193-2947 leída por la Google Ads API en Métricas (metricas_google_ads.py). Las cinco, o el canal figura «no conectado»; ninguna se escribe en el repo ---
+    _v("GOOGLE_ADS_DEVELOPER_TOKEN", secreto=True, requerida=False, cola=SECRET, nota="(16/12) Token de desarrollador del Centro de API de Google Ads (acceso básico alcanza para leer una cuenta propia)."),
+    _v("GOOGLE_ADS_CLIENT_ID", requerida=False, cola=SECRET, nota="(16/12) Cliente OAuth «aplicación de escritorio» del proyecto de Google Cloud de la Fundación. No es secreto, pero se carga a mano."),
+    _v("GOOGLE_ADS_CLIENT_SECRET", secreto=True, requerida=False, cola=SECRET),
+    _v("GOOGLE_ADS_REFRESH_TOKEN", secreto=True, requerida=False, cola=SECRET, nota="(16/12) Refresh token de franco@ para ese cliente (scope https://www.googleapis.com/auth/adwords)."),
+    _v("GOOGLE_ADS_CUSTOMER_ID", requerida=False, cola=SECRET, nota="(16/12) 590-193-2947 (con o sin guiones). La cuenta no cuelga de un MCC. Se carga a mano para que el canal se prenda solo cuando estén las cinco."),
     # --- Avisos al equipo (avisos.py): opcionales, alcanza con Slack o con SMTP ---
     _v("SLACK_WEBHOOK_URL", secreto=True, requerida=False, nota="(2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación)."),
     _v("SMTP_HOST", requerida=False),

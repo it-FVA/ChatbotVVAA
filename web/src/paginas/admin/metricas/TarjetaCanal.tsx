@@ -5,7 +5,7 @@ import { fechaCompleta, hace } from "../../../util/fechas";
 import { adminApi, type CanalMetricas, type PiezaCanal, type SerieCanal } from "../adminApi";
 import { AvisoError, EstadoChip, IconoAdmin, diaCorto, miles } from "../comun";
 import { Linea } from "../Graficos";
-import { API_CHIP, ETIQUETA, ETIQUETA_GRANDE, ICONO_CANAL, clavePrincipal, clavesDe, diasDelPeriodo, grandes, mensaje, numerosPieza, rango, subtituloPeriodo, tasaPrincipal, tasaTexto, variacion } from "./util";
+import { API_CHIP, ETIQUETA, ETIQUETA_GRANDE, ICONO_CANAL, adGrants, clavePrincipal, clavesDe, diasDelPeriodo, grandes, mensaje, numerosPieza, rango, subtituloPeriodo, tasaPrincipal, tasaTexto, variacion } from "./util";
 
 const NOTA_CARGA = "Para lo que la plataforma no nos deja leer solo: copiá acá lo que ves en sus estadísticas, con el período.";
 
@@ -38,6 +38,7 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
   const manualNums = manual ? Object.entries(manual.datos).filter(([k, v]) => typeof v === "number" && ETIQUETA[k]) : [];
   const conectado = canal.api === "disponible"; // si la plataforma los lee sola, no se carga a mano
   const cabeceraTasa = (canal.tasas as Record<string, number | null> | undefined)?.cabecera_por_100_alcance;
+  const ads = adGrants(canal); // (16/12) Google Ads: la cabecera es el CTR, y Ad Grants exige 5 %
   const hayDetalle = ultimas.length > 0 || !!canal.mejor_pieza || manualNums.length > 0 || !conectado || !!canal.conectar_url || !!canal.enlace || !!canal.conectado;
   return (
     <article className="tarjeta met-canal" data-ayuda="metricas.canal" aria-label={canal.texto}>
@@ -60,6 +61,18 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
           <span className="metrica-valor">{tasaTexto(cabeceraTasa)}</span>
           <span className="metrica-etiqueta">guardan o comparten por cada 100 que la ven</span>
         </div>
+      )}
+      {/* (16/12, Franco) Google Ads: la tasa de cabecera es el CTR de 28 días (clics por cada 100 impresiones). Google Ad Grants exige 5 % mensual: si no llega, se avisa. */}
+      {ads && (
+        <div className="met-cabecera" title="Clics por cada 100 impresiones (CTR) en los últimos 28 días. Google Ad Grants exige un CTR de 5 % por mes">
+          <span className="metrica-valor">{tasaTexto(ads.ctr * 100)} %</span>
+          <span className="metrica-etiqueta">de CTR: clics por cada 100 impresiones</span>
+        </div>
+      )}
+      {ads?.cumple5 === false && (
+        <p className="aviso chico met-aviso" role="status">
+          <Icono nombre="alerta" tam={14} /> CTR bajo 5 %, Ad Grants lo exige.
+        </p>
       )}
       {canal.ultima && nums.length > 0 ? (
         <>

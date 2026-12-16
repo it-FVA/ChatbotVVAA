@@ -1,13 +1,15 @@
 """
 metricas.py — Métricas de campañas y canales (8/11, Franco; pedido de Beto: «que la app sea el centro de métricas de evolución de
 campañas»). Contrato con la web: web/maquetas/metricas-contrato.md. Las rutas viven en api/metricas_rutas.py; el HTTP contra Meta,
-en metricas_meta.py (Instagram y Facebook), metricas_youtube.py (YouTube, 8/11) y metricas_wordpress.py (el sitio, WordPress.com, 8/11); el asesor de campañas con IA, en metricas_asesor.py; la tabla, en db/metricas.py (migración 20261108_1200_metricas.sql).
+en metricas_meta.py (Instagram y Facebook), metricas_youtube.py (YouTube, 8/11), metricas_wordpress.py (el sitio, WordPress.com, 8/11) y
+metricas_google_ads.py (la cuenta Google Ad Grants, 16/12); el asesor de campañas con IA, en metricas_asesor.py; la tabla, en db/metricas.py (migración 20261108_1200_metricas.sql).
 
 Dos preguntas, dos mitades:
   1. «Cuánto hicimos» sale de nuestra base, sin APIs: campanas(periodo) cruza proyectos + proyecto_items (tipo «pieza» →
      publicaciones.id) + publicaciones + la última métrica de cada pieza (de la API o cargada a mano; si hay las dos, la de la API).
   2. «Cuánto llegó» depende de cada plataforma: canales_estado(cfg) arma una tarjeta por canal (Instagram, Facebook, YouTube y el sitio por API;
-     el mail por Perfit (8/11) y WhatsApp con enlace a la plataforma y carga a mano); capturar(cfg) pide los números a Meta, Google y WordPress.com y los guarda.
+     el mail por Perfit (8/11), Google Ads por su API (16/12, solo la cuenta: no publica piezas) y WhatsApp con enlace a la plataforma y carga a mano);
+     capturar(cfg) pide los números a Meta, Google, WordPress.com, Perfit y Google Ads y los guarda.
 
   GRUPO_ESTADO / grupo_de(estado)   el único lugar donde se agrupan los estados de una pieza (publicada, programada, en_aprobacion…)
   CLAVES_NORMALIZADAS               las claves de números que acepta la carga a mano y que usa la API
@@ -43,10 +45,11 @@ GRUPOS = ("publicada", "saliendo", "programada", "en_aprobacion", "borrador", "p
 
 CLAVES_NORMALIZADAS = ("alcance", "vistas", "me_gusta", "comentarios", "guardados", "compartidos", "clics", "interacciones",
                        "seguidores", "seguidores_nuevos", "visitas", "visitantes", "enviados", "aperturas", "respuestas",
-                       "enviados_frase", "lista_contactos", "minutos_vistos", "envios_frase")      # (12/11, Franco) las cuatro últimas, nuevas
+                       "enviados_frase", "lista_contactos", "minutos_vistos", "envios_frase",       # (12/11, Franco) las cuatro, nuevas
+                       "impresiones", "conversiones")                                                # (16/12, Franco) Google Ads
 
-# Los canales de la pantalla, en este orden. «sitio» junta home + wordpress.
-CLAVES_CANAL = ("instagram", "facebook", "youtube", "mail", "sitio", "whatsapp")
+# Los canales de la pantalla, en este orden. «sitio» junta home + wordpress. (16/12) google_ads: la cuenta de Ad Grants, sin piezas.
+CLAVES_CANAL = ("instagram", "facebook", "youtube", "mail", "sitio", "google_ads", "whatsapp")
 URL_META = "https://business.facebook.com/latest/insights/overview"
 DIAS_CUENTA = 28            # ventana de los números de la cuenta
 DIAS_PIEZAS = 60            # hasta cuándo atrás se piden los números de cada pieza
@@ -271,6 +274,7 @@ def campanas(periodo):
 _NOTAS = {
     "mail": ("no_hay", "No hay conexión con Perfit configurada en el servidor; los reportes se ven en la plataforma."),
     "sitio": ("no_hay", "WordPress.com pide autorizar una app propia para leer las estadísticas; por ahora, el enlace."),
+    "google_ads": ("no_hay", "No hay conexión con Google Ads configurada en el servidor; los números se ven en Google Ads."),      # (16/12)
     "whatsapp": ("no_hay", "WhatsApp no da métricas de grupos."),
 }
 
@@ -285,6 +289,9 @@ def _enlace(clave, cfg):
     if clave == "sitio":
         site = getattr(cfg, "wp_site", "") or ""
         return (f"https://wordpress.com/stats/day/{site}" if site else "https://wordpress.com/stats/"), "Ver en WordPress.com"
+    if clave == "google_ads":
+        import metricas_google_ads as mg
+        return mg.URL_PANEL, "Ver en Google Ads"
     return None, None
 
 
@@ -326,6 +333,20 @@ def _estado_api_mail(fuente_env, fila):
     import metricas_perfit as mp
     if not mp.hay_clave(fuente_env):
         return _NOTAS["mail"]
+    if not fila:
+        return "pendiente", "Todavía no se pidieron los números: tocá «Actualizar»."
+    errores = (fila.get("datos") or {}).get("errores") or []
+    if errores and not _numeros(fila):
+        return "error", errores[0]
+    return "disponible", (f"Algo no se pudo traer: {errores[0]}" if errores else "")
+
+
+def _estado_api_google_ads(fuente_env, fila):
+    """('disponible'|'pendiente'|'error'|'no_hay', nota) de Google Ads (16/12, Franco), como el mail: 'no_hay' solo si faltan las variables
+    GOOGLE_ADS_*; con ellas y sin captura 'pendiente'; si la última captura no trajo números (Google rechazó la conexión u otro error), 'error'."""
+    import metricas_google_ads as mg
+    if not mg.hay_credenciales(fuente_env):
+        return _NOTAS["google_ads"]
     if not fila:
         return "pendiente", "Todavía no se pidieron los números: tocá «Actualizar»."
     errores = (fila.get("datos") or {}).get("errores") or []
@@ -398,8 +419,13 @@ def _cociente(a, b):
 def _tasas(clave, ultima):
     """(12/11, Franco) Las tasas del canal a partir de la última captura por API (floats de 3 decimales o null).
     alcance_sobre_seguidores y interacciones_sobre_alcance (Instagram, Facebook, YouTube); aperturas_sobre_enviados y clics_sobre_enviados
-    (mail, solo con los enviados de las campañas de Perfit: no con los de la Frase del día); visitas_por_dia (sitio)."""
+    (mail, solo con los enviados de las campañas de Perfit: no con los de la Frase del día); visitas_por_dia (sitio).
+    (16/12) Google Ads: ctr y ctr_7d (clics sobre impresiones, de `ad_grants`; Ad Grants exige 5 %) y conversiones_sobre_clics."""
     d = (ultima or {}).get("datos") or {}
+    if clave == "google_ads":
+        ag = d.get("ad_grants") if isinstance(d.get("ad_grants"), dict) else {}
+        return {"ctr": ag.get("ctr_28d") if _es_numero(ag.get("ctr_28d")) else None, "ctr_7d": ag.get("ctr_7d") if _es_numero(ag.get("ctr_7d")) else None,
+                "conversiones_sobre_clics": _cociente(d.get("conversiones"), d.get("clics"))}
     if clave in ("instagram", "facebook", "youtube"):
         return {"alcance_sobre_seguidores": _cociente(d.get("alcance"), d.get("seguidores")),
                 "interacciones_sobre_alcance": _cociente(d.get("interacciones"), d.get("alcance"))}
@@ -768,12 +794,18 @@ def canales_estado(cfg, periodo=None):
                 estado, nota, conectado, conectar_url = _estado_api_sitio(cfg, fa)
             elif clave == "mail":
                 (estado, nota), conectado, conectar_url = _estado_api_mail(os.environ, fa), False, None
+            elif clave == "google_ads":            # (16/12) la cuenta de Ad Grants: credenciales por variables de entorno, como el mail
+                (estado, nota), conectado, conectar_url = _estado_api_google_ads(os.environ, fa), False, None
             else:
                 (estado, nota), conectado, conectar_url = _NOTAS[clave], False, None
-            texto = {"sitio": "Sitio web", "mail": "Mail (Newsletter y Frase del día)"}.get(clave) or _canal_texto(clave)
-            icono = {"mail": "sobre", "sitio": "casa", "whatsapp": "celular"}[clave]
+            texto = {"sitio": "Sitio web", "mail": "Mail (Newsletter y Frase del día)", "google_ads": "Google Ads"}.get(clave) or _canal_texto(clave)
+            icono = {"mail": "sobre", "sitio": "casa", "whatsapp": "celular", "google_ads": "megafono"}[clave]
             mod = modo("wordpress" if clave == "sitio" else clave)
-            configurado = bool(cfg.configurado.get("wordpress" if clave == "sitio" else clave))
+            if clave == "google_ads":
+                import metricas_google_ads as mg
+                mod, configurado = "lectura", mg.hay_credenciales(os.environ)         # no publica: solo se lee
+            else:
+                configurado = bool(cfg.configurado.get("wordpress" if clave == "sitio" else clave))
         url, url_texto = _enlace(clave, cfg)
         if fa and fa.get("capturado") and (actualizado is None or fa["capturado"] > actualizado):
             actualizado = fa["capturado"]
@@ -1044,6 +1076,33 @@ def _captura_mail(por, ahora, desde_pub, fuente_env=None):
         return {"ok": False, "piezas": 0, "error": f"No pude traer los números del mail: {type(e).__name__}: {mp._limpiar(str(e), env)[:160]}"}
 
 
+def _captura_google_ads(por, ahora, fuente_env=None):
+    """(16/12, Franco) La cuenta Google Ad Grants: una sola fila de canal (28 días + los últimos 7, por campaña y conversiones por acción; ver
+    metricas_google_ads.insights_cuenta_google_ads). No hay piezas: los anuncios no salen de la app. Devuelve {"ok", "piezas", "error"}; nunca lanza.
+    Sin credenciales (o sin la librería) no se guarda nada: la tarjeta dice «no_hay» y la cola no llena la tabla de errores cada hora."""
+    import metricas_google_ads as mg
+    env = os.environ if fuente_env is None else fuente_env
+    try:
+        if not mg.hay_credenciales(env):
+            return {"ok": False, "piezas": 0, "error": mg.TEXTO_SIN_CREDENCIALES}
+        cuenta = mg.insights_cuenta_google_ads(env, DIAS_CUENTA, ahora)
+        errores = cuenta.get("errores") or []
+        if any(e == mg.TEXTO_SIN_LIBRERIA for e in errores):
+            return {"ok": False, "piezas": 0, "error": mg.TEXTO_SIN_LIBRERIA}
+        hoy = ahora.astimezone(ZONA_AR).date()
+        db.guardar_metrica({"ambito": "canal", "ref": "google_ads", "canal": "google_ads", "fuente": "api",
+                            "periodo_desde": (hoy - dt.timedelta(days=DIAS_CUENTA)).isoformat(), "periodo_hasta": hoy.isoformat(),
+                            "datos": cuenta, "por": por})
+        conexion = next((e for e in errores if mg.es_error_de_conexion(e)), None)
+        if conexion:
+            return {"ok": False, "piezas": 0, "error": conexion}
+        if errores and not _numeros({"datos": cuenta}):
+            return {"ok": False, "piezas": 0, "error": errores[0]}
+        return {"ok": True, "piezas": 0, "error": None}
+    except Exception as e:      # nunca un 500 por un error de Google o de la base
+        return {"ok": False, "piezas": 0, "error": f"No pude traer los números de Google Ads: {type(e).__name__}: {mg._limpiar(str(e), env)[:160]}"}
+
+
 def _piezas_a_capturar(todas, ahora):
     """Las publicadas en modo real de los últimos DIAS_PIEZAS días con id de la plataforma. Sin `todas` (la pasada de la cola)
     se saltean las que ya se capturaron hace menos de 20 h, salvo las historias de Instagram (vencen a las 24 h: se piden cada hora mientras duren)."""
@@ -1074,9 +1133,9 @@ def _piezas_a_capturar(todas, ahora):
 
 
 def capturar(cfg, por="api", todas=True):
-    """Pide a Instagram, Facebook, YouTube, WordPress.com y Perfit (mail) los números (cuenta de 28 días + cada pieza real publicada en los últimos 60) y los guarda
-    con fuente 'api'. Devuelve {"capturado", "instagram": {ok, piezas, error}, "facebook": {…}, "youtube": {…}, "sitio": {…}, "mail": {…}}. No lanza por errores
-    de las plataformas."""
+    """Pide a Instagram, Facebook, YouTube, WordPress.com, Perfit (mail) y Google Ads los números (cuenta de 28 días + cada pieza real publicada en los últimos 60)
+    y los guarda con fuente 'api'. Devuelve {"capturado", "instagram": {ok, piezas, error}, "facebook": {…}, "youtube": {…}, "sitio": {…}, "mail": {…}, "google_ads": {…}}.
+    No lanza por errores de las plataformas."""
     ahora = _ahora()
     try:
         cand = _piezas_a_capturar(todas, ahora)
@@ -1091,6 +1150,7 @@ def capturar(cfg, por="api", todas=True):
                       {"ok": False, "piezas": 0, "error": "Falta la conexión con YouTube en el servidor."})
     res["sitio"] = _captura_sitio(cfg, por, ahora, cand)
     res["mail"] = _captura_mail(por, ahora, cand)
+    res["google_ads"] = _captura_google_ads(por, ahora)          # (16/12) solo la cuenta: no hay piezas
     return res
 
 

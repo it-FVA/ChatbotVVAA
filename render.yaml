@@ -126,6 +126,20 @@ services:
         sync: false
       - key: PERFIT_LISTA_FRASE
         sync: false
+      # (16/12) Token de desarrollador del Centro de API de Google Ads (acceso básico alcanza para leer una cuenta propia).
+      - key: GOOGLE_ADS_DEVELOPER_TOKEN
+        sync: false
+      # (16/12) Cliente OAuth «aplicación de escritorio» del proyecto de Google Cloud de la Fundación. No es secreto, pero se carga a mano.
+      - key: GOOGLE_ADS_CLIENT_ID
+        sync: false
+      - key: GOOGLE_ADS_CLIENT_SECRET
+        sync: false
+      # (16/12) Refresh token de franco@ para ese cliente (scope https://www.googleapis.com/auth/adwords).
+      - key: GOOGLE_ADS_REFRESH_TOKEN
+        sync: false
+      # (16/12) 590-193-2947 (con o sin guiones). La cuenta no cuelga de un MCC. Se carga a mano para que el canal se prenda solo cuando estén las cinco.
+      - key: GOOGLE_ADS_CUSTOMER_ID
+        sync: false
       # (2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación).
       - key: SLACK_WEBHOOK_URL
         sync: false

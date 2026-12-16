@@ -44,7 +44,9 @@ HECHAS = tuple(metricas.GRUPOS_HECHAS) + ("saliendo",)      # «saliendo» (mail
 # Claves de números que no están en CLAVES_NORMALIZADAS pero que el contexto muestra si vienen (12/11, Franco)
 ETIQUETA_EXTRA = {"enviados_frase": "enviados de la Frase del día", "lista_contactos": "contactos en la lista", "minutos_vistos": "minutos vistos"}
 ETIQUETA_TASA = {"alcance_sobre_seguidores": "alcance = {} de los seguidores", "interacciones_sobre_alcance": "interacciones = {} del alcance",
-                 "aperturas_sobre_enviados": "aperturas = {} de los enviados", "clics_sobre_enviados": "clics = {} de los enviados"}
+                 "aperturas_sobre_enviados": "aperturas = {} de los enviados", "clics_sobre_enviados": "clics = {} de los enviados",
+                 # (16/12) Google Ads: la cuenta de Ad Grants tiene que sostener 5 % de CTR al mes
+                 "ctr": "CTR = {} de las impresiones (Google Ad Grants exige 5 %)", "conversiones_sobre_clics": "conversiones = {} de los clics"}
 
 SISTEMA = ("Sos el asesor de campañas del equipo de la Fundación Vivir Agradecidos y le hablás a la persona que te pregunta (alguien que "
            "dirige o gestiona la Fundación). Si figura «QUIEN PREGUNTA», llamala por ese nombre; si no figura, no uses ningún nombre. Español rioplatense, "

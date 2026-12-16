@@ -15,7 +15,8 @@ export interface Turno extends MensajeAsesor {
   capturado?: string | null;
 }
 
-export const ICONO_CANAL: Record<string, NombreIcono> = { instagram: "imagen", facebook: "usuarios", youtube: "pelicula", mail: "sobre", sitio: "casa", whatsapp: "celular" };
+// (16/12, Franco) google_ads: la cuenta de Ad Grants, leída por la Google Ads API; no publica piezas
+export const ICONO_CANAL: Record<string, NombreIcono> = { instagram: "imagen", facebook: "usuarios", youtube: "pelicula", mail: "sobre", sitio: "casa", google_ads: "megafono", whatsapp: "celular" };
 
 export const ETIQUETA: Record<string, string> = {
   alcance: "alcance",
@@ -38,6 +39,9 @@ export const ETIQUETA: Record<string, string> = {
   envios_frase: "envíos de la Frase del día",
   lista_contactos: "contactos en la lista",
   minutos_vistos: "minutos vistos",
+  // (16/12, Franco) Google Ads
+  impresiones: "impresiones",
+  conversiones: "conversiones",
 };
 // (12/11, Franco) cómo se lee cada número en la línea «vs. período anterior» y en las tarjetas (ETIQUETA va en minúscula; esto es lo que se ve grande)
 export const ETIQUETA_GRANDE: Record<string, string> = {
@@ -53,6 +57,7 @@ export function clavesDe(canal: string): string[] {
   if (canal === "mail") return ["enviados", "aperturas", "clics"];
   if (canal === "sitio") return ["visitas", "visitantes"];
   if (canal === "whatsapp") return ["alcance", "clics", "respuestas"];
+  if (canal === "google_ads") return ["impresiones", "clics", "conversiones"];
   return ["alcance", "vistas", "me_gusta", "comentarios", "compartidos", "seguidores"];
 }
 
@@ -78,6 +83,7 @@ export function grandes(d: DatosMetricas, canal = ""): [string, number][] {
     claves = hayCampanas ? ["enviados", "aperturas", "clics", "envios_frase", "lista_contactos"] : hayFrase ? ["envios_frase", "lista_contactos", "enviados_frase"] : ["enviados", "aperturas", "clics"];   // (12/11, Franco) primero los envíos (días) y la lista; el total de correos hacía ruido
   }
   if (canal === "sitio") claves = ["visitas", "visitantes", "comentarios", "me_gusta"];
+  if (canal === "google_ads") claves = ["impresiones", "clics", "conversiones"]; // (16/12) el CTR va como cabecera, no acá
   // (12/11, Franco) un cero grande no dice nada («0 me gusta» en el sitio): va primero lo que tiene valor; los ceros solo si no hay otra cosa
   const ceros: [string, number][] = [];
   for (const k of claves) {
@@ -95,6 +101,7 @@ export function clavePrincipal(canal: string, d?: DatosMetricas | null): string 
   if (canal === "instagram" || canal === "facebook") return "alcance";
   if (canal === "youtube") return "vistas";
   if (canal === "sitio") return "visitas";
+  if (canal === "google_ads") return "clics"; // (16/12) los clics son lo que Ad Grants mira (CTR = clics / impresiones)
   if (canal === "mail") return d && typeof d.enviados_frase === "number" ? "enviados_frase" : d && typeof d.enviados === "number" && d.enviados > 0 ? "enviados" : "enviados_frase";
   return null;
 }
@@ -156,7 +163,18 @@ export function tasaPrincipal(canal: CanalMetricas): string | null {
   if (t.alcance_sobre_seguidores != null) return `alcance = ${pct(t.alcance_sobre_seguidores)} de los seguidores`;
   if (t.aperturas_sobre_enviados != null) return `aperturas = ${pct(t.aperturas_sobre_enviados)} de los enviados`;
   if (t.visitas_por_dia != null) return `${miles(Math.round(t.visitas_por_dia))} visitas por día`;
+  if (t.conversiones_sobre_clics != null) return `conversiones = ${pct(t.conversiones_sobre_clics)} de los clics`; // (16/12) Google Ads; el CTR ya va como cabecera
   return null;
+}
+
+/** (16/12, Franco) Lo que Google Ad Grants mira de la cuenta: el CTR de 28 días (fracción, de `tasas.ctr`) y si cumple el 5 % que exige
+ *  (`ultima.datos.ad_grants.cumple_5`; null si no hubo CTR). Solo para el canal google_ads; en los demás, null. */
+export function adGrants(canal: CanalMetricas): { ctr: number; cumple5: boolean | null } | null {
+  if (canal.clave !== "google_ads") return null;
+  const ctr = (canal.tasas as Record<string, number | null> | undefined)?.ctr;
+  if (typeof ctr !== "number") return null;
+  const ag = (canal.ultima?.datos as Record<string, unknown> | undefined)?.ad_grants as { cumple_5?: boolean | null } | undefined;
+  return { ctr, cumple5: typeof ag?.cumple_5 === "boolean" ? ag.cumple_5 : null };
 }
 
 export const GRUPOS: { clave: GrupoEstado; estado: string; texto: string; columna: string }[] = [

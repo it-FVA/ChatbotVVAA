@@ -28,6 +28,9 @@
      "facebook": {
       "$ref": "#/components/schemas/ResultadoCanal"
      },
+     "google_ads": {
+      "$ref": "#/components/schemas/ResultadoCanal"
+     },
      "instagram": {
       "$ref": "#/components/schemas/ResultadoCanal"
      },
@@ -47,7 +50,8 @@
      "facebook",
      "youtube",
      "sitio",
-     "mail"
+     "mail",
+     "google_ads"
     ],
     "title": "ActualizarResp",
     "type": "object"
@@ -5810,7 +5814,7 @@
   },
   "/admin/metricas/canales": {
    "get": {
-    "description": "Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.\n(14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días.",
+    "description": "Una tarjeta por canal: Instagram, Facebook, YouTube, el sitio, el mail y Google Ads (16/12) por la plataforma; WhatsApp con enlace y carga a mano.\n(14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días.",
     "operationId": "ver_canales_admin_metricas_canales_get",
     "parameters": [
      {

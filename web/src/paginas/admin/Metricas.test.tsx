@@ -194,6 +194,14 @@ describe("Métricas", () => {
     expect(screen.getByText(/YouTube: falta un permiso en la conexión/)).toBeInTheDocument();
     expect(screen.getByText(/Mail: 3 piezas leídas/)).toBeInTheDocument();      // (8/11, Franco) Perfit
   });
+
+  it("actualizar dice «cuenta leída» para Google Ads, que no tiene piezas", async () => {
+    const u = userEvent.setup();
+    const ok = { ok: true, piezas: 0, error: null };
+    abrir({ "POST /admin/metricas/actualizar": { capturado: ahora, instagram: ok, facebook: ok, youtube: ok, sitio: ok, mail: ok, google_ads: ok } });
+    await u.click(await screen.findByRole("button", { name: /Actualizar desde las plataformas/ }));
+    expect(await screen.findByText(/Google Ads: cuenta leída/)).toBeInTheDocument();
+  });
   it("las tarjetas de canal: el enlace es el chip, y cargar a mano explica para qué", async () => {
     abrir();
     const mail = await screen.findByRole("article", { name: "Mail" });
@@ -551,6 +559,38 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     expect(within(fb).getByText("1,8")).toBeInTheDocument();
     expect(within(fb).getByText("guardan o comparten por cada 100 que la ven")).toBeInTheDocument();
     expect(await screen.findByText(/2,5 por 100 guardan o comparten · alcance 120 · me gusta 14 · desde Instagram/)).toBeInTheDocument();
+  });
+
+  // ---------------- (16/12, Franco) Google Ads: la cuenta de Ad Grants como un canal más ----------------
+  it("Google Ads muestra el CTR como cabecera, impresiones y clics, y avisa si no llega al 5 % de Ad Grants", async () => {
+    const ads = canal("google_ads", "Google Ads", {
+      icono: "megafono", modo: "lectura",
+      ultima: fila({ impresiones: 12000, clics: 384, conversiones: 5, costo_usd: 0, ad_grants: { ctr_7d: 0.041, ctr_28d: 0.032, cumple_5: false } }),
+      tasas: { ctr: 0.032, ctr_7d: 0.041, conversiones_sobre_clics: 0.013 },
+    });
+    abrir({ "GET /admin/metricas/canales": { actualizado: ahora, canales: [ads] } });
+    const g = await screen.findByRole("article", { name: "Google Ads" });
+    expect(within(g).getByText("3,2 %")).toBeInTheDocument();
+    expect(within(g).getByText("de CTR: clics por cada 100 impresiones")).toBeInTheDocument();
+    expect(within(g).getByText("12.000")).toBeInTheDocument();
+    expect(within(g).getByText("impresiones")).toBeInTheDocument();
+    expect(within(g).getByText("384")).toBeInTheDocument();
+    expect(within(g).getByText("CTR bajo 5 %, Ad Grants lo exige.")).toBeInTheDocument();
+    expect(within(g).getByText("conversiones = 1,3 % de los clics")).toBeInTheDocument();
+    // «Qué salió» no lo lista: no publica piezas
+    expect(screen.queryByRole("table", { name: "Qué salió por canal y tipo" })).toBeNull();
+  });
+
+  it("Google Ads con el CTR arriba del 5 % no muestra el aviso; sin credenciales dice que se mira en la plataforma", async () => {
+    const bien = canal("google_ads", "Google Ads", { ultima: fila({ impresiones: 9000, clics: 540, ad_grants: { ctr_7d: 0.06, ctr_28d: 0.06, cumple_5: true } }), tasas: { ctr: 0.06, ctr_7d: 0.06, conversiones_sobre_clics: null } });
+    const sin = { ...canal("google_ads", "Google Ads", { ultima: null, api: "no_hay", nota_api: "No hay conexión con Google Ads configurada en el servidor; los números se ven en Google Ads.", enlace: "https://ads.google.com/aw/overview", enlace_texto: "Ver en Google Ads" }), clave: "google_ads" };
+    abrir({ "GET /admin/metricas/canales": { actualizado: ahora, canales: [bien, { ...sin, texto: "Google Ads (sin conectar)" }] } });
+    const g = await screen.findByRole("article", { name: "Google Ads" });
+    expect(within(g).getByText("6,0 %")).toBeInTheDocument();
+    expect(within(g).queryByText(/CTR bajo 5 %/)).toBeNull();
+    const s = screen.getByRole("article", { name: "Google Ads (sin conectar)" });
+    expect(within(s).getAllByRole("link", { name: /Ver en Google Ads/ }).length).toBeGreaterThan(0);
+    expect(within(s).getByText(/No hay conexión con Google Ads configurada/)).toBeInTheDocument();
   });
 
   it("la campaña muestra el objetivo arriba, sus fechas y el agregado comparado con las piezas sin campaña", async () => {

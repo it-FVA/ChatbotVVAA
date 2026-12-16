@@ -19,6 +19,8 @@ python-docx>=1.1
 openpyxl>=3.1
 # La foto con la frase encima (imagen.py, lo usan Publicar y la Frase del día)
 pillow>=10
+# (16/12) Google Ads en Métricas (metricas_google_ads.py): la librería oficial, versión fijada; trae grpcio, protobuf y proto-plus
+google-ads==35.2.0
 # Pruebas (api/tests)
 pytest
 httpx

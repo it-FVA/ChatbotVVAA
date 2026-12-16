@@ -252,7 +252,7 @@ export interface paths {
         };
         /**
          * Ver Canales
-         * @description Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.
+         * @description Una tarjeta por canal: Instagram, Facebook, YouTube, el sitio, el mail y Google Ads (16/12) por la plataforma; WhatsApp con enlace y carga a mano.
          *     (14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días.
          */
         get: operations["ver_canales_admin_metricas_canales_get"];
@@ -2764,6 +2764,7 @@ export interface components {
             /** Capturado */
             capturado: string;
             facebook: components["schemas"]["ResultadoCanal"];
+            google_ads: components["schemas"]["ResultadoCanal"];
             instagram: components["schemas"]["ResultadoCanal"];
             mail: components["schemas"]["ResultadoCanal"];
             sitio: components["schemas"]["ResultadoCanal"];

@@ -7,7 +7,7 @@ metricas.py (campañas, canales, captura), metricas_meta.py (HTTP contra Meta) y
                                                          y cuántas piezas salieron por tipo en el período ?dias= o ?mes= (14/12, Beto)
   GET  /admin/metricas/serie?canal=instagram&dias=28     (12/11) un punto por día de los números del canal: la tendencia de la tarjeta
   GET  /admin/metricas/piezas?dias=90 | mes=AAAA-MM       (15/12, Beto) la tabla de piezas publicadas del período: atributos, números, tasa de cabecera y visitas por UTM
-  POST /admin/metricas/actualizar                        captura ahora Instagram, Facebook, YouTube, el sitio y el mail (Perfit) (cuenta de 28 días + piezas de los últimos 60); nunca 500 por las plataformas
+  POST /admin/metricas/actualizar                        captura ahora Instagram, Facebook, YouTube, el sitio, el mail (Perfit) y Google Ads (16/12) (cuenta de 28 días + piezas de los últimos 60); nunca 500 por las plataformas
   GET  /admin/metricas/wordpress/autorizar               (8/11) redirige (302) a WordPress.com para conectar el sitio; el `state` va firmado y vence a los 10 minutos
   GET  /admin/metricas/wordpress/callback?code&state     (8/11) vuelve de WordPress.com: canjea el código, guarda el token y redirige a la web (?wordpress=ok | error&motivo=)
   DELETE /admin/metricas/wordpress                       (8/11) desconecta el sitio (borra el token guardado)
@@ -223,6 +223,7 @@ class ActualizarResp(BaseModel):
     youtube: ResultadoCanal                      # (8/11, Franco)
     sitio: ResultadoCanal                        # (8/11, Franco) estadísticas de WordPress.com
     mail: ResultadoCanal                         # (8/11, Franco) Perfit: cuenta de 28 días + envíos de la Frase del día
+    google_ads: ResultadoCanal                   # (16/12, Franco) la cuenta Google Ad Grants por la Google Ads API: solo la cuenta, sin piezas
 
 
 class AtributosPieza(BaseModel):
@@ -346,7 +347,7 @@ def ver_campanas(dias: Optional[int] = None, mes: Optional[str] = None, quien=De
 
 @router.get("/canales", response_model=CanalesResp)
 def ver_canales(dias: Optional[int] = None, mes: Optional[str] = None, quien=Depends(auth.aprobador_o_admin)):
-    """Una tarjeta por canal: Instagram, Facebook y YouTube por la plataforma; mail, sitio y WhatsApp con enlace y carga a mano.
+    """Una tarjeta por canal: Instagram, Facebook, YouTube, el sitio, el mail y Google Ads (16/12) por la plataforma; WhatsApp con enlace y carga a mano.
     (14/12, Beto) ?dias= o ?mes= (el mismo selector de las campañas) es el período de la tablita de piezas por tipo; sin nada, 28 días."""
     p = periodo(metricas.DIAS_CUENTA if (dias is None and not mes) else dias, mes)
     return _leer(metricas.canales_estado, _config(), p)

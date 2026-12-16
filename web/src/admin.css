@@ -1215,6 +1215,8 @@ h2 .estado-chip {
 /* (15/12, Beto) tasa de cabecera y tabla de piezas con atributos */
 .met-cabecera { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 6px 0 2px; }
 .met-cabecera .metrica-valor { font-size: 1.6rem; }
+/* (16/12, Franco) Google Ads: el aviso de que el CTR no llega al 5 % que exige Ad Grants */
+.met-aviso { margin: 2px 0 6px; padding: 6px 10px; align-items: center; }
 .met-objetivo { margin: 4px 0 8px; padding: 8px 12px; border-left: 3px solid var(--amarillo-oscuro, #d99a1f); background: var(--fondo-suave, #faf7f0); }
 .met-objetivo strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
 .met-agregado { margin: 2px 0 8px; }

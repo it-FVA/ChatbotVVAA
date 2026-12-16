@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Instalar Pillow (la Frase del día compone la imagen en la cola, 19/10)
-        run: pip install -q "pillow>=10" google-auth google-api-python-client   # (5/11) y Drive: la cola sincroniza el banco de imágenes
+        run: pip install -q "pillow>=10" google-auth google-api-python-client "google-ads==35.2.0"   # (5/11) y Drive: la cola sincroniza el banco de imágenes; (16/12) y Google Ads: la captura horaria de Métricas lee la cuenta de Ad Grants
       - name: Procesar la cola
         env:
           # >>> generado (api/variables_entorno.py: no editar a mano; correr python api/generar_config.py)
@@ -58,6 +58,15 @@ jobs:
           PERFIT_CUENTA: "viviragradecido"
           PERFIT_TRIGGER_URL: ${{ secrets.PERFIT_TRIGGER_URL }}
           PERFIT_LISTA_FRASE: ${{ secrets.PERFIT_LISTA_FRASE }}
+          # (16/12) Token de desarrollador del Centro de API de Google Ads (acceso básico alcanza para leer una cuenta propia).
+          GOOGLE_ADS_DEVELOPER_TOKEN: ${{ secrets.GOOGLE_ADS_DEVELOPER_TOKEN }}
+          # (16/12) Cliente OAuth «aplicación de escritorio» del proyecto de Google Cloud de la Fundación. No es secreto, pero se carga a mano.
+          GOOGLE_ADS_CLIENT_ID: ${{ secrets.GOOGLE_ADS_CLIENT_ID }}
+          GOOGLE_ADS_CLIENT_SECRET: ${{ secrets.GOOGLE_ADS_CLIENT_SECRET }}
+          # (16/12) Refresh token de franco@ para ese cliente (scope https://www.googleapis.com/auth/adwords).
+          GOOGLE_ADS_REFRESH_TOKEN: ${{ secrets.GOOGLE_ADS_REFRESH_TOKEN }}
+          # (16/12) 590-193-2947 (con o sin guiones). La cuenta no cuelga de un MCC. Se carga a mano para que el canal se prenda solo cuando estén las cinco.
+          GOOGLE_ADS_CUSTOMER_ID: ${{ secrets.GOOGLE_ADS_CUSTOMER_ID }}
           # <<< generado
         run: python procesar_cola.py
       # (17/11) Vigía de la API: la cola corre puntual (cron-job.org), así que de paso prueba /salud y avisa por Slack si la API
