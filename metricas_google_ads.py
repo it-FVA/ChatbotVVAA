@@ -21,7 +21,7 @@ Devuelve el dict NORMALIZADO del contrato (la clave está SOLO si Google dio el 
 Los CTR son fracciones con 4 decimales (0.058 = 5,8 %), calculados como clics / impresiones (lo mismo que metrics.ctr de Google).
 
 Credenciales, todas por variables de entorno (`fuente_env`, un dict como os.environ), ninguna en el repo:
-    GOOGLE_ADS_DEVELOPER_TOKEN   el token de desarrollador del Centro de API (acceso básico alcanza para leer una cuenta propia)
+    GOOGLE_ADS_DEVELOPER_TOKEN   opcional desde el 9/9/2026 (Google los retiró; el acceso lo da el proyecto de Cloud del cliente OAuth)
     GOOGLE_ADS_CLIENT_ID         cliente OAuth «aplicación de escritorio» del proyecto de Google Cloud de la Fundación
     GOOGLE_ADS_CLIENT_SECRET
     GOOGLE_ADS_REFRESH_TOKEN     el refresh token de franco@ para ese cliente (scope https://www.googleapis.com/auth/adwords)
@@ -40,7 +40,9 @@ fila aunque no haya habido impresiones.
 """
 import datetime as dt
 
-VARIABLES = ("GOOGLE_ADS_DEVELOPER_TOKEN", "GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN", "GOOGLE_ADS_CUSTOMER_ID")
+# (16/12, Franco) Google retiró los tokens de desarrollador el 9/9/2026: el nivel de acceso va atado al proyecto de Google Cloud del cliente
+# OAuth (Explorer aprobado para chabot-vvaa-1). GOOGLE_ADS_DEVELOPER_TOKEN queda opcional, solo se manda si está.
+VARIABLES = ("GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN", "GOOGLE_ADS_CUSTOMER_ID")
 SECRETAS = ("GOOGLE_ADS_DEVELOPER_TOKEN", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN")
 DIAS_CORTO = 7
 UMBRAL_AD_GRANTS = 0.05          # CTR mensual mínimo que exige Google Ad Grants
@@ -87,11 +89,13 @@ def cliente(fuente_env):
     """El GoogleAdsClient armado desde las variables de entorno. Levanta ImportError si falta la librería. OJO: load_from_dict ya renueva el
     access token (una llamada a Google): un client_id o refresh_token malos revientan acá, no en la primera consulta."""
     from google.ads.googleads.client import GoogleAdsClient
-    return GoogleAdsClient.load_from_dict({"developer_token": _g(fuente_env, "GOOGLE_ADS_DEVELOPER_TOKEN"),
-                                           "client_id": _g(fuente_env, "GOOGLE_ADS_CLIENT_ID"),
-                                           "client_secret": _g(fuente_env, "GOOGLE_ADS_CLIENT_SECRET"),
-                                           "refresh_token": _g(fuente_env, "GOOGLE_ADS_REFRESH_TOKEN"),
-                                           "use_proto_plus": True})
+    cfg = {"client_id": _g(fuente_env, "GOOGLE_ADS_CLIENT_ID"),
+           "client_secret": _g(fuente_env, "GOOGLE_ADS_CLIENT_SECRET"),
+           "refresh_token": _g(fuente_env, "GOOGLE_ADS_REFRESH_TOKEN"),
+           "use_proto_plus": True}
+    if _g(fuente_env, "GOOGLE_ADS_DEVELOPER_TOKEN"):      # ya no hace falta (ver VARIABLES); si está, se respeta
+        cfg["developer_token"] = _g(fuente_env, "GOOGLE_ADS_DEVELOPER_TOKEN")
+    return GoogleAdsClient.load_from_dict(cfg)
 
 
 # ---------------- helpers ----------------

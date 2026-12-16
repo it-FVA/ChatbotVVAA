@@ -18,7 +18,22 @@ import sys
 ALCANCE = "https://www.googleapis.com/auth/adwords"
 
 
+def _cargar_clave_env() -> None:
+    """Lee ~/.fva/clave.env (fuera del repo y de Drive) sin pisar variables ya puestas."""
+    ruta = os.path.join(os.path.expanduser("~"), ".fva", "clave.env")
+    if not os.path.exists(ruta):
+        return
+    with open(ruta, encoding="utf-8") as f:
+        for linea in f:
+            linea = linea.strip()
+            if not linea or linea.startswith("#") or "=" not in linea:
+                continue
+            k, v = linea.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def main() -> int:
+    _cargar_clave_env()
     p = argparse.ArgumentParser(description="Genera el refresh token de la Google Ads API (flujo de escritorio).")
     p.add_argument("--client-id", default=os.environ.get("GOOGLE_ADS_CLIENT_ID"))
     p.add_argument("--client-secret", default=os.environ.get("GOOGLE_ADS_CLIENT_SECRET"))
