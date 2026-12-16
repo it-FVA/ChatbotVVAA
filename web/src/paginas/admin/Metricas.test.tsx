@@ -142,6 +142,14 @@ describe("Métricas", () => {
     expect(screen.queryByRole("button", { name: "¿Qué campaña rindió mejor?" })).not.toBeInTheDocument();
   });
 
+  it("las preguntas sugeridas salen de la apertura cuando las trae (16/12)", async () => {
+    abrir({ "GET /admin/metricas/asesor/apertura": { ...APERTURA, sugeridas: ["¿Cómo le fue a Lo común nos convoca?", "¿Las historias rinden más en Facebook o en Instagram?"] } });
+    expect(await screen.findByText("Lo común")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "¿Las historias rinden más en Facebook o en Instagram?" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "¿Qué campaña rindió mejor?" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Lo escribe una IA a partir de los números/)).toBeInTheDocument();
+  });
+
   it("anotar números manda PUT /admin/metricas/manual y recarga", async () => {
     const u = userEvent.setup();
     const api = abrir({ "PUT /admin/metricas/manual": { id: "m1" } });

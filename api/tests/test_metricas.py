@@ -72,9 +72,11 @@ def mundo(monkeypatch):
         st["filas"].append(f)
         return f
 
-    def ultimas(ambito, refs=None, fuente=None):
+    def ultimas(ambito, refs=None, fuente=None, vale=None):
         out = {}
         for f in sorted(st["filas"], key=lambda x: x["capturado"], reverse=True):
+            if vale is not None and not vale(f):
+                continue
             if f["ambito"] != ambito or (refs is not None and f["ref"] not in [str(r) for r in refs]) or (fuente and f["fuente"] != fuente):
                 continue
             out.setdefault((f["ref"], f["fuente"]), f)
@@ -725,7 +727,7 @@ def test_asesor_nombra_las_piezas(logueado, mundo, monkeypatch):
     assert r.status_code == 200, r.text
     ped = cl.pedidos[0]
     ctx = ped["messages"][0]["content"]
-    assert "Programadas:" in ctx and "«Mañana sale» (Instagram, mañana 10:00 (" in ctx and ", de pato)" in ctx
+    assert "Programadas:" in ctx and "«Mañana sale» (Instagram, mañana 10:00 (" in ctx and ", de Pato)" in ctx      # (16/12) nombre de pila, no el usuario
     assert "En aprobación:" in ctx and "«Espera aprobación» (Facebook" in ctx
     assert "Publicadas en los últimos 7 días:" in ctx and "«Pieza 1» (Instagram" in ctx
     assert "### Frase del día (automática)" in ctx and "Publicadas por canal: Instagram, historia: 1" in ctx
@@ -733,7 +735,7 @@ def test_asesor_nombra_las_piezas(logueado, mundo, monkeypatch):
     assert "Máximo 300 palabras" in ctx and "hasta 300 palabras" in ctx
     assert "NOMBRÁ LAS PIEZAS" in ctx and "Frase del día (automática)" in metricas_asesor.SISTEMA
     pregunta = ped["messages"][-1]["content"]
-    assert "NOMBRANDO" in pregunta and "300" in pregunta and "Sugerencia:" in pregunta
+    assert "NOMBRANDO" in pregunta and "300" in pregunta and "Una cosa para esta semana:" in pregunta
     # las preguntas libres también ven las piezas pero con el límite normal
     logueado.post("/admin/metricas/asesor", json={"mensajes": [{"rol": "usuario", "texto": "¿Qué sale mañana?"}]})
     libre = cl.pedidos[1]["messages"][0]["content"]
@@ -784,12 +786,14 @@ def test_apertura_pide_la_estructura_con_veredicto(logueado, mundo, monkeypatch)
     cl, usos = _asesor_listo(monkeypatch)
     assert logueado.get("/admin/metricas/asesor/apertura").status_code == 200
     q = cl.pedidos[0]["messages"][-1]["content"]
-    for rotulo in ("**En una línea:**", "**Gente propia:**", "**Campañas:**", "**Falta cargar:**", "**Sugerencia:**"):
+    # (16/12) la estructura nueva: veredicto, hasta tres puntos con número y comparación, campañas, gente propia, para mirar, una acción
+    for rotulo in ("**En una línea:**", "**Lo que más importa:**", "**Campañas:**", "**Gente propia:**", "**Para mirar:**", "**Una cosa para esta semana:**"):
         assert rotulo in q
-    assert q.index("En una línea") < q.index("Gente propia") < q.index("Campañas:") < q.index("Falta cargar") < q.index("Sugerencia")
+    assert q.index("En una línea") < q.index("Lo que más importa") < q.index("Campañas:") < q.index("Gente propia") < q.index("Para mirar") < q.index("Una cosa")
+    assert "alcance promedio por canal" in q and "pista" in q
     assert "todavía no medimos la lista" in q and "UNA sola línea" in q and "Hasta 300 palabras" in q
     ctx = cl.pedidos[0]["messages"][0]["content"]
-    assert "NO hables de lo que no figura" in ctx and "COMPARÁ con el período anterior" in ctx and "gente propia" in ctx
+    assert "NO hables de lo que no figura" in ctx and "COMPARÁ SIEMPRE contra algo" in ctx and "gente propia" in ctx
 
 
 def test_contexto_con_los_campos_nuevos():
@@ -813,7 +817,8 @@ def test_contexto_tolera_que_falten_los_campos_nuevos():
     ctx = metricas_asesor.contexto(_data([c]), _canales(instagram={"ultima": _fila({"alcance": 10})}))      # sin anterior ni tasas ni lista
     assert "De qué trata" not in ctx and "tasas:" not in ctx and " · período anterior:" not in ctx
     assert "PERÍODO ANTERIOR: todavía no hay" in ctx and "todavía no medimos la lista" in ctx
-    assert "Canales sin ningún número" in ctx
+    assert "Para medir Mail (Newsletter y Frase del día), WhatsApp hay que anotar sus números a mano" in ctx     # (16/12) en tono práctico
+    assert "QUÉ FORMATO RINDE: todavía no hay 3 piezas" in ctx
     assert metricas_asesor.contexto(_data([]), {"canales": []})                              # ni campañas ni canales
 
 
@@ -861,3 +866,104 @@ def test_huella_cambia_con_la_lista_y_el_anterior(mundo, monkeypatch):
     assert h1 != h0
     estado["canales"][0]["anterior"] = _fila({"lista_contactos": 95})
     assert metricas_asesor.huella(90, Cfg()) != h1
+
+
+# ---------------- 16/12: el asesor lee historias por canal, cortes por formato, la campaña como conjunto y habla más claro ----------------
+def _m(alcance, **k):
+    return dict({"alcance": alcance, "fuente": "api", "capturado": hace(0)}, **k)
+
+
+def test_frase_del_dia_por_canal_y_no_una_suma_mezclada():
+    pubs = ([_p(i, "instagram", "publicada", "publicada", "historia", usuario="frase_del_dia", dias=i + 1, alcance=600 + i) for i in range(5)]
+            + [_p(10 + i, "facebook", "publicada", "publicada", "historia", usuario="frase_del_dia", dias=i + 1, alcance=2000 + i) for i in range(5)]
+            + [_p(20 + i, "mail", "publicada", "publicada", None, usuario="frase_del_dia", dias=i + 1) for i in range(5)])
+    for p in pubs:
+        if p["canal"] == "facebook":
+            p["canal_texto"] = "Facebook"
+            p["metricas"].update(me_gusta=50, compartidos=2, tasa_cabecera=0.1)
+        if p["canal"] == "mail":
+            p["metricas"] = _m(None, enviados=2200)
+            del p["metricas"]["alcance"]
+    f = _camp(metricas_asesor.CLAVE_FRASE, "Frase del día (automática)", pubs, dueno=None)
+    ctx = metricas_asesor.contexto(_data([f]), _canales())
+    assert "Por canal (promedios por pieza" in ctx
+    assert "- Facebook, historia: 5 publicadas, 5 con números · promedio por pieza: alcance 2.002, reacciones 50, compartidos 2, tasa de cabecera 0,1 por 100" in ctx
+    assert "- Instagram, historia: 5 publicadas, 5 con números · promedio por pieza: alcance 602" in ctx
+    assert "- Mail: 5 publicadas, 5 con números · promedio por pieza: enviados 2.200" in ctx
+    assert "pista, pocas piezas" in ctx                                   # menos de 10 por grupo
+    assert "Suma de métricas" not in ctx.split("### Frase del día")[1].split("Las 3 de más alcance")[0]
+    assert "de frase_del_dia" not in ctx                                  # las automáticas no son de nadie
+    # el corte por formato también las toma, de mayor tasa a menor, y las historias de Instagram sin tasa lo dicen
+    assert "QUÉ FORMATO RINDE" in ctx
+    corte = ctx.split("QUÉ FORMATO RINDE (calculado")[1].split("LO QUE FALTA CARGAR (calculado)")[0]
+    assert corte.index("Facebook, historia: 5 piezas · alcance promedio 2.002 · tasa de cabecera promedio 0,1 por 100") < corte.index("Instagram, historia: 5 piezas · alcance promedio 602 · sin tasa")
+    # y las preguntas sugeridas salen de los datos
+    sug = metricas_asesor.sugeridas(_data([f]))
+    assert sug[0] == "¿Las historias rinden más en Facebook o en Instagram?" and "¿Qué formato nos rinde mejor?" in sug and len(sug) == 3
+
+
+def test_corte_pide_tres_piezas_y_marca_pista():
+    pocas = [_p(i, "instagram", "publicada", "publicada", "carrusel", alcance=100) for i in range(2)]
+    assert metricas_asesor._cortes(pocas) == []
+    tres = pocas + [_p(3, "instagram", "publicada", "publicada", "carrusel", alcance=400)]
+    tres[2]["metricas"]["tasa_cabecera"] = 3.0
+    c = metricas_asesor._cortes(tres)
+    assert c[1] == "- Instagram, carrusel: 3 piezas · alcance promedio 200 · tasa de cabecera promedio 3 por 100 · pista, pocas piezas"
+    assert "incluida la Frase del día automática" in c[0]
+
+
+def test_campana_como_conjunto_y_comparacion():
+    c = _camp("A", "Lo común", [_p(1, "instagram", "publicada", "publicada", alcance=500)],
+              agregado={"piezas": 4, "alcance": 2000, "guardados": 10, "compartidos": 6, "alcance_promedio": 500.0, "tasa_cabecera": 3.2},
+              comparacion={"piezas": 12, "alcance_promedio": 900.0, "tasa_cabecera": 1.1}, objetivo="Que la gente hable con quien piensa distinto",
+              inicio="2026-11-01", fin="2026-12-23")
+    ctx = metricas_asesor.contexto(_data([c]), _canales())
+    assert "Como conjunto: 4 publicadas con números, alcance promedio 500, tasa de cabecera 3,2 por 100 (pista, pocas piezas). Las piezas sin campaña del mismo período: 12 con números, alcance promedio 900, tasa 1,1 por 100." in ctx
+    assert "Objetivo escrito por el equipo: Que la gente hable con quien piensa distinto" in ctx and "Fechas de la campaña: 2026-11-01 a 2026-12-23" in ctx
+    assert "tasa de cabecera" in metricas_asesor.SISTEMA and "MUESTRA CHICA" in metricas_asesor.SISTEMA and "puede deberse a" in metricas_asesor.SISTEMA
+    # la línea de una pieza lleva su tasa y el nombre de pila
+    p = _p(2, "instagram", "publicada", "publicada", "carrusel", alcance=300, usuario="julian")
+    p["metricas"]["tasa_cabecera"] = 2.0
+    assert metricas_asesor._linea_pieza(p).count("de Julian") == 1 and "tasa de cabecera 2 por 100, alcance 300" in metricas_asesor._linea_pieza(p)
+    assert metricas_asesor.sugeridas(_data([c]))[0] == "¿Cómo le fue a Lo común?"
+
+
+def test_falta_cargar_practico_y_sin_repetir():
+    hist = [_p(i, "instagram", "publicada", "publicada", "historia", alcance=None) for i in range(3)]
+    con = [_p(9, "instagram", "publicada", "publicada", "carrusel", alcance=100)]
+    f = metricas_asesor._falta_cargar(_canales(instagram={"ultima": _fila({"alcance": 10})}), hist + con)
+    assert f[0].startswith("Para medir Mail") and "a mano" in f[0]
+    assert f[1] == "3 piezas publicadas sin números todavía (3 son historias de Instagram, que pierden sus números a las 24 h)."
+    assert len(f) <= metricas_asesor.MAX_FALTO
+    assert metricas_asesor._sin_repetir(["44 piezas publicadas sin métricas", "44 piezas publicadas sin métricas.", "Métricas de 44 piezas publicadas", "WhatsApp: sin datos", " ", None], 3) == ["44 piezas publicadas sin métricas", "WhatsApp: sin datos"]
+
+
+def test_apertura_devuelve_sugeridas_y_las_guarda(logueado, mundo, monkeypatch):
+    cl, usos = _asesor_listo(monkeypatch)
+    r = logueado.get("/admin/metricas/asesor/apertura")
+    assert r.status_code == 200, r.text
+    assert r.json()["sugeridas"][0] == "¿Cómo le fue a Lo común nos convoca?" and len(r.json()["sugeridas"]) == 3
+    assert [f for f in mundo["filas"] if f["ambito"] == "resumen"][0]["datos"]["sugeridas"] == r.json()["sugeridas"]
+    r2 = logueado.get("/admin/metricas/asesor/apertura")                # la guardada de hoy también las trae
+    assert r2.json()["nuevo"] is False and r2.json()["sugeridas"] == r.json()["sugeridas"]
+    assert len(cl.pedidos) == 1
+
+
+def test_una_captura_vacia_no_pisa_los_numeros(mundo):
+    # la historia de Instagram vencida: la última captura trae insights vacíos; antes pisaba a la buena («44 piezas sin métricas»)
+    mundo["filas"].append({"id": "a", "ambito": "pieza", "ref": "pub-1", "canal": "instagram", "fuente": "api", "capturado": hace(0, 5), "datos": {"alcance": 658, "vistas": 791, "crudo": {}, "errores": []}})
+    mundo["filas"].append({"id": "b", "ambito": "pieza", "ref": "pub-1", "canal": "instagram", "fuente": "api", "capturado": hace(0, 1), "datos": {"crudo": {"insights": {}}, "errores": []}})
+    m = metricas.metricas_de_piezas(["pub-1"])
+    assert m["pub-1"]["alcance"] == 658 and m["pub-1"]["capturado"] == hace(0, 5)
+
+
+def test_la_captura_no_guarda_vacio_sobre_numeros(logueado, mundo, monkeypatch):
+    llamadas = _meta_simulado(monkeypatch)
+    mundo["pubs"][0]["resultado"]["formato"] = "cuadrado"
+    monkeypatch.setattr(metricas_meta, "insights_pieza_instagram", lambda cfg, mid, historia=False: {"crudo": {"insights": {}}, "errores": []})
+    mundo["filas"].append({"id": "a", "ambito": "pieza", "ref": "pub-1", "canal": "instagram", "fuente": "api", "capturado": hace(0, 5), "datos": {"alcance": 120}})
+    antes = len([f for f in mundo["filas"] if f["ambito"] == "pieza" and f["ref"] == "pub-1"])
+    assert logueado.post("/admin/metricas/actualizar", json={}).status_code == 200
+    despues = [f for f in mundo["filas"] if f["ambito"] == "pieza" and f["ref"] == "pub-1"]
+    assert len(despues) == antes                                       # la vacía no se guardó
+    assert metricas.metricas_de_piezas(["pub-1"])["pub-1"]["alcance"] == 120

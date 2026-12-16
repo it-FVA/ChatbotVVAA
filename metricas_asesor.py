@@ -35,6 +35,9 @@ DIAS_SEMANA = 7             # «esta semana»: las publicadas de los últimos 7 
 LIMITE_PALABRAS = 250       # respuestas a preguntas libres
 LIMITE_APERTURA = 300       # el mensaje de apertura: veredicto + gente propia + campañas + falta + sugerencia (12/11, Franco; antes 350)
 MAX_TOP_FRASE = 3           # de la Frase del día automática solo se nombran las de más alcance (12/11, Franco)
+MIN_CORTE = 3               # (16/12) un corte por canal y formato se muestra con 3 piezas o más; con menos de MUESTRA_CHICA se marca «pista»
+MUESTRA_CHICA = 10
+MAX_FALTO = 3               # (16/12) lo que falta cargar: hasta 3 renglones, prácticos, sin repetir
 SIN_IA = "El resumen con IA no está disponible ahora"
 CLAVE_FRASE = "frase_del_dia"
 HECHAS = tuple(metricas.GRUPOS_HECHAS) + ("saliendo",)      # «saliendo» (mail en tandas) cuenta como hecha (12/11, Franco)
@@ -51,13 +54,21 @@ SISTEMA = ("Sos el asesor de campañas del equipo de la Fundación Vivir Agradec
            "lo de «LO QUE FALTA CARGAR». "
            "EL OBJETIVO es ganar gente propia: suscriptores de mail y de WhatsApp. Instagram, Facebook y YouTube son canales prestados: "
            "sirven para que nos encuentren, y se juzgan por cuánto empujan hacia la gente propia. "
-           "COMPARÁ con el período anterior cuando exista, diciendo el signo y el tamaño del cambio («subió 24 %»); si no hay período "
-           "anterior, decilo una sola vez y no compares. Para decir si algo es poco o mucho usá las tasas (alcance sobre seguidores, "
-           "aperturas sobre enviados, etc.) y no compares números absolutos entre canales de escala distinta. "
+           "CÓMO SE LEE UN NÚMERO: «alcance» son personas distintas que vieron la pieza; «vistas» son las veces que se mostró (siempre igual o más "
+           "que el alcance); la «tasa de cabecera» es cuántas personas guardan o comparten por cada 100 que la ven, y es la medida principal "
+           "para comparar piezas y formatos. Explicá estos términos UNA vez si hace falta, con palabras simples. "
+           "COMPARÁ SIEMPRE contra algo: el período anterior cuando exista, diciendo el signo y el tamaño del cambio («subió 24 %»), o el "
+           "promedio propio de la cuenta (el de ese canal y formato que figura en QUÉ FORMATO RINDE). Si no hay con qué comparar, decilo una sola "
+           "vez y no compares. Para decir si algo es poco o mucho usá tasas y promedios propios, no números absolutos entre canales de escala distinta. "
+           "MUESTRA CHICA: si un corte o una campaña tiene pocas piezas (figura «pista, pocas piezas»), decilo así y no saques una regla. "
+           "CAUSAS: no afirmes por qué pasó algo; decí «puede deberse a…» y, si corresponde, una alternativa y cómo comprobarlo. "
+           "ACCIONES: una sola por respuesta, concreta y chica, que el equipo pueda hacer esta semana, apoyada en la guía de canales. "
+           "NÚMEROS: con punto de miles (2.189), porcentajes con el signo pegado (24 %), fechas como día/mes. "
            "ESTADOS: «saliendo» es un mail que está saliendo en tandas (decí «está saliendo en tandas», nunca «programada»; cuenta como "
            "hecha). «cancelada» se cortó a propósito: decí «cancelada a propósito», no es un fallo. «no salió» es solo lo rechazado o con "
            "error: nombrá cuál. Las de prueba y las canceladas no llegaron a nadie: no les atribuyas alcance. "
-           "NOMBRÁ LAS PIEZAS hechas por personas con título, canal, día y hora y de quién son, tal como figuran en los datos. "
+           "NOMBRÁ LAS PIEZAS hechas por personas con título, canal, día y hora y de quién son, tal como figuran en los datos (el nombre de pila "
+           "que figura; las automáticas no son de nadie). "
            "«Frase del día (automática)» la arma la plataforma sola: contala en UNA línea con los totales que figuran y la de más alcance; "
            "nunca la enumeres día por día. Si no hay métricas, igual respondé y decí qué habría que cargar. Las sugerencias se apoyan en "
            "la guía de canales. Respondés únicamente con JSON válido.")
@@ -70,6 +81,40 @@ class ResumenNoDisponible(Exception):
 def _dia(iso):
     d = metricas._fecha(iso)
     return d.astimezone(metricas.ZONA_AR).strftime("%d/%m").lstrip("0") if d else "?"
+
+
+def _n(v):
+    """(16/12) 2189 → «2.189», 2.5 → «2,5»; None → «?»."""
+    if not _es_num(v):
+        return "?"
+    if isinstance(v, float) and v != int(v):
+        return f"{v:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"{int(v):,}".replace(",", ".")
+
+
+_SERVICIO = {"frase_del_dia", "bot", "cola", "prueba"}
+_nombres_cache = {}
+
+
+def _nombres():
+    """(16/12) {usuario: nombre de pila} de la tabla usuarios, para que el asesor diga «de Julián» y no «de julian». Falla en silencio."""
+    if not _nombres_cache:
+        try:
+            for u in db.listar_usuarios() or []:
+                nombre = (u.get("nombre") or "").strip()
+                _nombres_cache[u["usuario"]] = (nombre.split()[0] if nombre else u["usuario"].capitalize())
+        except Exception:
+            pass
+        _nombres_cache.setdefault("", "")
+    return _nombres_cache
+
+
+def _quien(p):
+    """«, de Julián» para una pieza hecha por una persona; vacío para las automáticas (16/12: antes decía «de frase_del_dia»)."""
+    u = p.get("usuario")
+    if not u or u in _SERVICIO:
+        return ""
+    return _nombres().get(u) or str(u).capitalize()
 
 
 def _cuando(iso, ahora=None):
@@ -139,15 +184,23 @@ def _dicho(p):
     return {"en_aprobacion": "en aprobación"}.get(g, g)
 
 
+def _tasa_texto(m):
+    """(16/12) «guardan o comparten 2,0 por cada 100 que la ven» o vacío."""
+    t = (m or {}).get("tasa_cabecera")
+    return f"tasa de cabecera {_n(t)} por 100" if _es_num(t) else ""
+
+
 def _linea_pieza(p):
     m = p.get("metricas")
     if m:
         origen = "desde la plataforma" if m.get("fuente") == "api" else "anotado a mano"
-        mt = f"{_nums(m)} (fuente: {origen}, {_dia(m.get('capturado'))})"
+        tasa = _tasa_texto(m)
+        mt = (tasa + ", " if tasa else "") + f"{_nums(m)} (fuente: {origen}, {_dia(m.get('capturado'))})"
     else:
         mt = "sin métricas"
+    q = _quien(p)
     return (f"- {_dia(p.get('fecha'))} · {p.get('canal_texto')} · {p.get('formato') or 'formato sin dato'} · «{p.get('titulo') or 'sin título'}» "
-            f"· {_dicho(p)}" + (f" · de {p['usuario']}" if p.get("usuario") else "") + f" · {mt}")
+            f"· {_dicho(p)}" + (f" · de {q}" if q else "") + f" · {mt}")
 
 
 def totales_de(camp):
@@ -196,7 +249,8 @@ NOMBRE_GRUPO = {"publicada": "publicadas", "programada": "programadas", "en_apro
 
 
 def _linea_nombrada(p, con_hora):
-    quien = f", de {p['usuario']}" if p.get("usuario") else ""
+    q = _quien(p)
+    quien = f", de {q}" if q else ""
     cuando = _cuando(p.get("fecha")) if con_hora else _dia(p.get("fecha"))
     extra = f", {_dicho(p)}" if _grupo(p) in ("no_salio", "saliendo") else ""
     return f"- «{p.get('titulo') or 'sin título'}» ({p.get('canal_texto')}, {cuando}{quien}{extra})"
@@ -242,7 +296,7 @@ def _bloque_frase(c, ahora):
         sin = corrido - len(dias)
         out.append(f"Salió en {len(dias)} de {corrido} días corridos entre el {dias[0].day}/{dias[0].month} y el {dias[-1].day}/{dias[-1].month}"
                    + (" (todos los días)" if not sin else f" (sin pieza en {sin} {'día' if sin == 1 else 'días'})"))
-    out.append("Suma de métricas: " + (_nums(totales_de(c)) or "ninguna cargada"))
+    out += _frase_por_canal(pub, ahora)
     con = sorted((p for p in pub if _es_num((p.get("metricas") or {}).get("alcance"))), key=lambda p: p["metricas"]["alcance"], reverse=True)[:MAX_TOP_FRASE]
     if con:
         out.append(f"Las {len(con)} de más alcance (solo estas se nombran):")
@@ -255,6 +309,108 @@ def _bloque_frase(c, ahora):
     if n.get("cancelada"):
         out.append(f"Canceladas a propósito (no es un fallo): {n['cancelada']}")
     return "\n".join(out)
+
+
+def _prom(vals):
+    v = [x for x in vals if _es_num(x)]
+    return round(sum(v) / len(v), 1) if v else None
+
+
+def _frase_por_canal(pub, ahora):
+    """(16/12) La Frase del día canal por canal (antes una sola «suma de métricas» que mezclaba 91.656 enviados con 1.366 de alcance):
+    por canal y formato, cuántas salieron, el promedio por pieza de lo que ese canal mide, la tasa de cabecera promedio y, si hay con qué,
+    los últimos 7 días contra los 7 anteriores. Así el modelo puede decir «la historia de Facebook llega a X personas y la de Instagram a Y»."""
+    ahora = ahora or metricas._ahora()
+    hace7 = metricas._iso(ahora - dt.timedelta(days=7))
+    hace14 = metricas._iso(ahora - dt.timedelta(days=14))
+    grupos = {}
+    for p in pub:
+        k = (p.get("canal_texto") or "?") + (f", {p['formato']}" if p.get("formato") else "")
+        grupos.setdefault(k, []).append(p)
+    out = ["Por canal (promedios por pieza, solo las que tienen números):"]
+    for k, ps in sorted(grupos.items()):
+        con = [p["metricas"] for p in ps if p.get("metricas")]
+        l = f"- {k}: {len(ps)} publicadas"
+        if not con:
+            out.append(l + ", ninguna con números todavía")
+            continue
+        l += f", {len(con)} con números"
+        partes = []
+        for clave, texto in (("alcance", "alcance"), ("vistas", "vistas"), ("me_gusta", "reacciones"), ("respuestas", "respuestas"),
+                             ("compartidos", "compartidos"), ("enviados", "enviados"), ("aperturas", "aperturas"), ("clics", "clics")):
+            pr = _prom([m.get(clave) for m in con])
+            if pr is not None:
+                partes.append(f"{texto} {_n(pr)}")
+        t = _prom([m.get("tasa_cabecera") for m in con])
+        if t is not None:
+            partes.append(f"tasa de cabecera {_n(t)} por 100")
+        if partes:
+            l += " · promedio por pieza: " + ", ".join(partes)
+        ult = _prom([p["metricas"].get("alcance") for p in ps if p.get("metricas") and (p.get("fecha") or "") >= hace7])
+        ant = _prom([p["metricas"].get("alcance") for p in ps if p.get("metricas") and hace14 <= (p.get("fecha") or "") < hace7])
+        ch = _cambio(ult, ant)
+        if ch:
+            l += f" · alcance promedio últimos 7 días {_n(ult)} contra {_n(ant)} los 7 anteriores ({ch})"
+        if len(con) < MUESTRA_CHICA:
+            l += " · pista, pocas piezas"
+        out.append(l)
+    return out
+
+
+def _cortes(piezas):
+    """(16/12, documento de Beto) QUÉ FORMATO RINDE: las publicadas con alcance agrupadas por canal y formato, con cuántas son, alcance
+    promedio y tasa de cabecera promedio, de mayor tasa a menor. Solo grupos de MIN_CORTE o más; con menos de MUESTRA_CHICA se marca como
+    pista. Incluye la Frase del día automática (son historias reales) y lo dice. Calculado acá, no por el modelo."""
+    grupos = {}
+    for p in piezas:
+        m = p.get("metricas") or {}
+        if _grupo(p) == "publicada" and _es_num(m.get("alcance")):
+            k = (p.get("canal_texto") or "?", p.get("formato") or "sin formato")
+            grupos.setdefault(k, []).append(m)
+    filas = []
+    for (canal, fmt), ms in grupos.items():
+        if len(ms) < MIN_CORTE:
+            continue
+        filas.append((_prom([m.get("tasa_cabecera") for m in ms]) or -1, _prom([m.get("alcance") for m in ms]) or 0, canal, fmt, len(ms),
+                      _prom([m.get("tasa_cabecera") for m in ms]), _prom([m.get("alcance") for m in ms])))
+    if not filas:
+        return []
+    out = [f"QUÉ FORMATO RINDE (calculado sobre las publicadas con alcance del período, incluida la Frase del día automática; "
+           f"un grupo entra con {MIN_CORTE} piezas o más):"]
+    for _, _, canal, fmt, n, tasa, alc in sorted(filas, reverse=True):
+        l = f"- {canal}, {fmt}: {n} piezas · alcance promedio {_n(alc)}"
+        if tasa is not None:
+            l += f" · tasa de cabecera promedio {_n(tasa)} por 100"
+        else:
+            l += " · sin tasa (no mide guardados ni compartidos)"
+        if n < MUESTRA_CHICA:
+            l += " · pista, pocas piezas"
+        out.append(l)
+    return out
+
+
+def _agregado_texto(c):
+    """(16/12) La campaña como conjunto: sus piezas publicadas con números, alcance promedio y tasa, contra las piezas sin campaña del
+    mismo período (`agregado` y `comparacion` vienen de metricas.campanas desde el 15/12). Vacío si no hay números."""
+    a = c.get("agregado")
+    if not isinstance(a, dict) or not a.get("piezas"):
+        return []
+    l = f"Como conjunto: {a['piezas']} publicadas con números, alcance promedio {_n(a.get('alcance_promedio'))}"
+    if _es_num(a.get("tasa_cabecera")):
+        l += f", tasa de cabecera {_n(a['tasa_cabecera'])} por 100"
+    if a["piezas"] < MUESTRA_CHICA:
+        l += " (pista, pocas piezas)"
+    comp = c.get("comparacion")
+    if isinstance(comp, dict) and comp.get("piezas") and c.get("id") != "sueltas":
+        l += f". Las piezas sin campaña del mismo período: {comp['piezas']} con números, alcance promedio {_n(comp.get('alcance_promedio'))}"
+        if _es_num(comp.get("tasa_cabecera")):
+            l += f", tasa {_n(comp['tasa_cabecera'])} por 100"
+    out = [l + "."]
+    if c.get("objetivo"):
+        out.append(f"Objetivo escrito por el equipo: {str(c['objetivo']).strip()[:300]}")
+    if c.get("inicio") or c.get("fin"):
+        out.append(f"Fechas de la campaña: {c.get('inicio') or '?'} a {c.get('fin') or '?'}")
+    return out
 
 
 def _bloque_campana(c, tope=MAX_PIEZAS_CAMPANA, ahora=None):
@@ -287,7 +443,7 @@ def _bloque_campana(c, tope=MAX_PIEZAS_CAMPANA, ahora=None):
                  + _lista_nombrada(f"Publicadas en los últimos {DIAS_SEMANA} días", semana, False)
                  + _lista_nombrada("No salieron (rechazadas o con error)", _por_fecha(c["piezas"], "no_salio"), False)
                  + _lista_nombrada("Canceladas a propósito (no es un fallo)", _por_fecha(c["piezas"], "cancelada"), False))
-    return "\n".join([cab] + desc + ["Suma de métricas: " + (_nums(totales_de(c)) or "ninguna cargada")] + nombradas
+    return "\n".join([cab] + desc + ["Suma de métricas: " + (_nums(totales_de(c)) or "ninguna cargada")] + _agregado_texto(c) + nombradas
                      + (["Detalle de piezas con sus números:"] if hechas_p[:tope] else []) + [_linea_pieza(p) for p in hechas_p[:tope]])
 
 
@@ -382,10 +538,44 @@ def _gente_propia(canales):
 
 
 def _falta_cargar(canales, piezas):
-    """Lo que de verdad falta cargar, calculado: canales sin ningún número y canales con piezas hechas sin métricas."""
+    """Lo que de verdad falta cargar, calculado y en tono práctico (16/12: «para saber X hace falta Y», hasta MAX_FALTO renglones, sin repetir):
+    canales sin ningún número y piezas publicadas sin métricas (con la aclaración de las historias de Instagram, que pierden sus números a las 24 h)."""
     sin = [c["texto"] for c in canales["canales"] if not _nums(_datos(c.get("ultima"))) and not _nums(_datos(c.get("manual")))]
-    falto = fuentes_y_falto({"piezas": [p for p in piezas if _grupo(p) in HECHAS]})[1]
-    return ([f"Canales sin ningún número (ni de la plataforma ni a mano): {', '.join(sin)}"] if sin else []) + falto
+    out = []
+    if sin:
+        out.append(f"Para medir {', '.join(sin)} hay que anotar sus números a mano en Métricas (hoy no llegan solos).")
+    hechas = [p for p in piezas if _grupo(p) in HECHAS]
+    con_dato = {p["canal"] for p in hechas if p.get("metricas")}
+    sin_canal = sorted({p["canal_texto"] for p in hechas if p["canal"] not in con_dato})
+    if sin_canal:
+        out.append(f"De {', '.join(sin_canal)} no hay números de ninguna pieza todavía.")
+    sin_m = [p for p in hechas if _grupo(p) == "publicada" and not p.get("metricas") and p["canal"] in con_dato]
+    if sin_m:
+        hist = sum(1 for p in sin_m if p.get("formato") == "historia" and p.get("canal") == "instagram")
+        l = f"{len(sin_m)} {'pieza publicada' if len(sin_m) == 1 else 'piezas publicadas'} sin números todavía"
+        if hist:
+            l += f" ({hist} son historias de Instagram, que pierden sus números a las 24 h)"
+        out.append(l + ".")
+    return out[:MAX_FALTO]
+
+
+_VACIAS = {"sin", "datos", "las", "los", "del", "con", "para", "que", "hay", "por", "una", "uno", "todavía", "cargar", "falta", "faltan",
+           "de", "la", "el", "en", "no", "ni", "se", "sus", "son", "canal", "canales", "ningún", "número", "números"}
+
+
+def _sin_repetir(textos, tope):
+    """(16/12) Quita repetidos aunque cambie la puntuación o la mayúscula, y corta en `tope`."""
+    vistos, out = [], []
+    for t in textos:
+        if not isinstance(t, str) or not t.strip():
+            continue
+        palabras = {w for w in re.sub(r"[^a-z0-9áéíóúñ ]", " ", t.lower()).split() if len(w) > 1 and w not in _VACIAS}
+        # repetido si comparte casi todas las palabras con uno anterior («44 piezas publicadas sin métricas» y «Métricas de 44 piezas publicadas»)
+        if any(len(palabras & v) >= 0.6 * max(1, min(len(palabras), len(v))) for v in vistos):
+            continue
+        vistos.append(palabras)
+        out.append(t.strip())
+    return out[:tope]
 
 
 def contexto(data, canales, extra=None, limite=LIMITE_PALABRAS):
@@ -416,6 +606,7 @@ def contexto(data, canales, extra=None, limite=LIMITE_PALABRAS):
               "CAMPAÑAS:\n" + ("\n\n".join(_bloque_campana(c) for c in camps) or "(no hay campañas con piezas)"),
               "PIEZAS SIN CAMPAÑA:\n" + _bloque_campana(data["sueltas"]),
               "CANALES (números de cada cuenta):\n" + _bloque_canales(canales),
+              "\n".join(_cortes(piezas)) or "QUÉ FORMATO RINDE: todavía no hay 3 piezas con alcance de un mismo canal y formato (decilo una vez si preguntan).",
               "LO QUE FALTA CARGAR (calculado):\n" + ("\n".join(f"- {x}" for x in _falta_cargar(canales, piezas)) or "- nada")]
     if extra:
         partes.append(extra)
@@ -471,8 +662,8 @@ def responder(mensajes, periodo, usuario, cfg=None, extra=None, alcance=None, li
     j = _json_del_modelo(bruto)
     texto = (j.get("texto") or "").strip() if isinstance(j.get("texto"), str) else ""
     fuentes, falto = fuentes_y_falto(alcance if alcance is not None else {"piezas": [p for c in data["campanas"] + [data["sueltas"]] for p in c["piezas"]]})
-    mas = [x for x in (j.get("falto") or []) if isinstance(x, str) and x.strip() and x not in falto] if isinstance(j.get("falto"), list) else []
-    return {"texto": texto or bruto.strip(), "fuentes": fuentes, "falto": falto + mas[:3], "modelo": nucleo._modelo()}
+    mas = [x for x in (j.get("falto") or []) if isinstance(x, str)] if isinstance(j.get("falto"), list) else []
+    return {"texto": texto or bruto.strip(), "fuentes": fuentes, "falto": _sin_repetir(falto + mas, MAX_FALTO + 1), "modelo": nucleo._modelo()}
 
 
 def _publico(fila):
@@ -514,6 +705,49 @@ def huella(dias, cfg):
     return hashlib.sha1(json.dumps([camps, canales], sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
 
 
+# (16/12) La apertura, según lo que se investigó de los asesores de métricas que mejor explican: veredicto en una oración, hasta tres puntos
+# con número, comparación y qué hacer, las campañas nombradas (eso lo pidió el equipo el 8/11), la gente propia, lo que falta en tono práctico
+# y UNA acción para la semana. Antes: cinco rótulos y la Frase del día con una suma que mezclaba enviados con alcance.
+PREGUNTA_APERTURA = ("Armá el mensaje de apertura de hoy, en markdown corto y con ESTA estructura, en este orden: "
+                     "(1) «**En una línea:**» UNA oración con el veredicto de cómo viene la semana (qué salió hecho por personas, qué salió solo). "
+                     "(2) «**Lo que más importa:**» hasta 3 viñetas; cada una con un número, contra qué se compara (período anterior o promedio "
+                     "propio de ese canal y formato) y qué conviene hacer con eso. Si hay historias en más de un canal, una viñeta las compara "
+                     "con el alcance promedio por pieza de cada canal. Si un corte tiene pocas piezas, decí «pista». "
+                     "(3) «**Campañas:**» una línea por campaña hecha por personas, NOMBRANDO lo publicado esta semana, lo programado (título, canal, "
+                     "día y hora, de quién) y lo que está en aprobación; lo que está saliendo en tandas se dice así, no «programada»; la Frase del día "
+                     "automática en UNA sola línea: cuántas salieron, en cuántos días, y el alcance promedio por canal (nunca día por día ni sumas que "
+                     "mezclen enviados con alcance). "
+                     "(4) «**Gente propia:**» una línea con la lista de mail y su variación, y WhatsApp si hay dato; si no hay nada, "
+                     "«todavía no medimos la lista». "
+                     "(5) «**Para mirar:**» una línea, en tono práctico, solo con lo que figura en LO QUE FALTA CARGAR; si no hay nada, omitila. "
+                     "(6) «**Una cosa para esta semana:**» una acción concreta y chica, apoyada en un número de arriba. No comentes datos que no figuran. "
+                     f"Hasta {LIMITE_APERTURA} palabras.")
+
+SUGERIDAS_BASE = ["¿Cómo nos fue esta semana?", "¿Qué formato nos rinde mejor?", "¿Qué canal conviene para la próxima campaña?"]
+
+
+def sugeridas(data, tope=3):
+    """(16/12) Las preguntas sugeridas de la pestaña, armadas de los datos: la campaña con movimiento más reciente, las historias si salen en más
+    de un canal, los formatos si hay cortes. Se completa con las de siempre."""
+    out = []
+    camps = [c for c in data.get("campanas", []) if c.get("id") != CLAVE_FRASE and any(_grupo(p) in HECHAS for p in c.get("piezas", []))]
+    if camps:
+        c = max(camps, key=lambda c: c.get("ultima") or "")
+        out.append(f"¿Cómo le fue a {c['nombre']}?")
+    piezas = [p for c in data.get("campanas", []) + [data.get("sueltas") or {"piezas": []}] for p in c.get("piezas", [])]
+    canales_hist = {p.get("canal_texto") for p in piezas if p.get("formato") == "historia" and _grupo(p) == "publicada" and p.get("metricas")}
+    if len(canales_hist) >= 2:
+        out.append("¿Las historias rinden más en Facebook o en Instagram?")
+    if _cortes(piezas):
+        out.append("¿Qué formato nos rinde mejor?")
+    for s in SUGERIDAS_BASE:
+        if len(out) >= tope:
+            break
+        if s not in out:
+            out.append(s)
+    return out[:tope]
+
+
 def apertura(dias, usuario, cfg, forzar=False):
     """El mensaje con que el asesor recibe al abrir la pestaña. Se reutiliza la última guardada mientras sea de hoy (hora Argentina) Y los
     datos no hayan cambiado (`huella`); si cambió algo (8/11, Franco: «la carpeta Dios no está más y la apertura la sigue nombrando»)
@@ -524,23 +758,15 @@ def apertura(dias, usuario, cfg, forzar=False):
     d = (ya or {}).get("datos") or {}
     if (not forzar and cap and cap.astimezone(metricas.ZONA_AR).date() == dt.datetime.now(metricas.ZONA_AR).date()
             and d.get("huella") == firma):
-        return {"texto": d.get("texto") or "", "fuentes": d.get("fuentes") or [], "falto": d.get("falto") or [], "capturado": ya["capturado"], "nuevo": False}
+        return {"texto": d.get("texto") or "", "fuentes": d.get("fuentes") or [], "falto": d.get("falto") or [],
+                "sugeridas": d.get("sugeridas") or [], "capturado": ya["capturado"], "nuevo": False}
     from api.admin_rutas import periodo
     per = periodo(dias, None)
-    pregunta = ("Armá el mensaje de apertura de hoy, en markdown corto y con ESTA estructura, en este orden: "
-                "(1) «**En una línea:**» un veredicto de hasta 3 líneas sobre cómo viene la semana y el mes: qué salió hecho por personas, qué "
-                "salió solo (automático) y el número que más cambió contra el período anterior, si hay. "
-                "(2) «**Gente propia:**» una línea con la lista de mail y su variación, y WhatsApp si hay dato; si no hay nada, "
-                "«todavía no medimos la lista». "
-                "(3) «**Campañas:**» una línea por campaña hecha por personas, NOMBRANDO lo publicado esta semana, lo programado (título, canal, "
-                "día y hora, de quién) y lo que está en aprobación; lo que está saliendo en tandas se dice así, no «programada»; la Frase del día "
-                "automática en UNA sola línea con sus totales y la de más alcance, nunca día por día. "
-                "(4) «**Falta cargar:**» una línea, solo con lo que figura en LO QUE FALTA CARGAR. "
-                "(5) «**Sugerencia:**» una, concreta. No comentes datos que no figuran. "
-                f"Hasta {LIMITE_APERTURA} palabras.")
+    pregunta = PREGUNTA_APERTURA
     r = responder([{"rol": "usuario", "texto": pregunta}], per, usuario, cfg, limite=LIMITE_APERTURA)
-    fila = _guardar("apertura", per, dict(r, dias=per["dias"], huella=firma))
-    return {"texto": r["texto"], "fuentes": r["fuentes"], "falto": r["falto"],
+    sug = sugeridas(metricas.campanas(per))
+    fila = _guardar("apertura", per, dict(r, dias=per["dias"], huella=firma, sugeridas=sug))
+    return {"texto": r["texto"], "fuentes": r["fuentes"], "falto": r["falto"], "sugeridas": sug,
             "capturado": (fila or {}).get("capturado") or metricas._iso(metricas._ahora()), "nuevo": True}
 
 

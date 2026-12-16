@@ -29,9 +29,11 @@ def guardar_metrica(fila):
     return r[0] if r else None
 
 
-def ultimas_metricas(ambito, refs=None, fuente=None):
+def ultimas_metricas(ambito, refs=None, fuente=None, vale=None):
     """{(ref, fuente): fila} con la captura más reciente de cada par. Una sola consulta ordenada por `capturado.desc`;
-    el "quedarse con la primera de cada par" se hace acá en Python. `refs` (lista) y `fuente` filtran si se pasan."""
+    el "quedarse con la primera de cada par" se hace acá en Python. `refs` (lista) y `fuente` filtran si se pasan.
+    (16/12) `vale(fila)`: si se pasa, se queda con la más reciente que lo cumpla (p. ej. la última CON números: una historia de Instagram
+    vencida devuelve insights vacíos y esa captura no debe pisar a la buena)."""
     if not _db.disponible():
         return {}
     filtros = {"ambito": ("eq", ambito)}
@@ -44,6 +46,8 @@ def ultimas_metricas(ambito, refs=None, fuente=None):
         filtros["fuente"] = ("eq", fuente)
     out = {}
     for f in _db.consulta("metricas", filtros, COLS, order="capturado.desc", limite=5000):
+        if vale is not None and not vale(f):
+            continue
         out.setdefault((str(f.get("ref")), f.get("fuente")), f)
     return out
 

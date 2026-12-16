@@ -60,7 +60,7 @@ def mundo(monkeypatch):
         fila("facebook", "manual", {"alcance": 900}, ambito="canal", canal="facebook", periodo_desde=hace(30), periodo_hasta=hace(2)),
     ]
 
-    def ultimas(ambito, refs=None, fuente=None):
+    def ultimas(ambito, refs=None, fuente=None, vale=None):
         out = {}
         for f in sorted(filas, key=lambda x: x["capturado"], reverse=True):
             if f["ambito"] != ambito or (refs is not None and f["ref"] not in [str(r) for r in refs]) or (fuente and f["fuente"] != fuente):

@@ -152,6 +152,14 @@
       "title": "Nuevo",
       "type": "boolean"
      },
+     "sugeridas": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Sugeridas",
+      "type": "array"
+     },
      "texto": {
       "title": "Texto",
       "type": "string"

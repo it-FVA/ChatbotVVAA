@@ -2797,6 +2797,11 @@ export interface components {
             fuentes: string[];
             /** Nuevo */
             nuevo: boolean;
+            /**
+             * Sugeridas
+             * @default []
+             */
+            sugeridas: string[];
             /** Texto */
             texto: string;
         };

@@ -1118,6 +1118,7 @@ function Asesor({ dias, charla, agregar }: { dias: number; charla: Turno[]; agre
       <h2 className="met-asesor-titulo">
         <IconoAdmin nombre="info" /> Tu asesor de campañas
       </h2>
+      <p className="suave chico">Lo escribe una IA a partir de los números de la plataforma. Cada respuesta dice de dónde salen y qué le faltó.</p>
       {!apertura && !errorApertura && (
         <p className="suave chico" role="status">
           Mirando las campañas y sus números…
@@ -1153,7 +1154,7 @@ function Asesor({ dias, charla, agregar }: { dias: number; charla: Turno[]; agre
       {error && <AvisoError texto={error} />}
       {charla.length === 0 && (
         <div className="met-sugerencias">
-          {SUGERENCIAS.map((s) => (
+          {(apertura?.sugeridas?.length ? apertura.sugeridas : SUGERENCIAS).map((s) => (
             <button key={s} type="button" className="boton chico" onClick={() => preguntar(s)} disabled={pensando}>
               {s}
             </button>

@@ -172,7 +172,9 @@ def metricas_de_piezas(ids):
     (15/12) `tasa_cabecera` (guardados + compartidos por 100 de alcance) viaja con los números; None si no se puede calcular."""
     out = {}
     for tanda in _chunks(sorted({str(i) for i in ids}), 40):     # la lista va en la URL: de a 40 ids
-        api = db.ultimas_metricas("pieza", refs=tanda, fuente="api")
+        # (16/12) la última CON números: una historia de Instagram vencida devuelve insights vacíos y esa captura pisaba a la buena
+        # («44 piezas publicadas sin métricas» en la apertura del asesor del 14/12 eran historias vencidas con números guardados horas antes)
+        api = db.ultimas_metricas("pieza", refs=tanda, fuente="api", vale=lambda f: bool(_numeros(f)))
         man = db.ultimas_metricas("pieza", refs=tanda, fuente="manual")
         for ref in tanda:
             fila = api.get((ref, "api")) or man.get((ref, "manual"))
@@ -849,14 +851,18 @@ def _captura_canal(cfg, clave, por, todas, ahora, desde_pub):
         # (8/11, visto en vivo) una pieza que Meta rechaza (borrada, de otra cuenta, vencida) NO frena a las demás: se guarda con su
         # error y se sigue. El permiso de verdad se detecta arriba, a nivel cuenta; acá solo se informa si ninguna pieza dio números.
         n, con_numeros, perm_pieza = 0, 0, None
-        for p in desde_pub:
-            if p.get("canal") != clave:
-                continue
+        mias = [p for p in desde_pub if p.get("canal") == clave]
+        # (16/12) lo que ya tiene números: una captura que vuelve vacía (historia vencida, Meta sin datos por un rato) no la pisa
+        con_previos = {}
+        for tanda in _chunks([str(p["id"]) for p in mias], 40):
+            con_previos.update(db.ultimas_metricas("pieza", refs=tanda, fuente="api", vale=lambda f: bool(_numeros(f))))
+        for p in mias:
             historia = _formato(p) == "historia"
             res = (mm.insights_pieza_instagram(cfg, id_plataforma(p), historia=historia) if clave == "instagram"
                    else mm.insights_historia_facebook(cfg, id_plataforma(p)) if historia      # (14/12) la historia de página tiene sus métricas propias
                    else mm.insights_posteo_facebook(cfg, id_plataforma(p)))
-            db.guardar_metrica({"ambito": "pieza", "ref": str(p["id"]), "canal": clave, "fuente": "api", "datos": res, "por": por})
+            if _numeros({"datos": res}) or (str(p["id"]), "api") not in con_previos:
+                db.guardar_metrica({"ambito": "pieza", "ref": str(p["id"]), "canal": clave, "fuente": "api", "datos": res, "por": por})
             n += 1
             if _numeros({"datos": res}):
                 con_numeros += 1

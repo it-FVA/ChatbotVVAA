@@ -308,6 +308,7 @@ class AsesorOut(BaseModel):
 class AperturaOut(AsesorOut):
     capturado: Optional[str] = None
     nuevo: bool
+    sugeridas: list[str] = []       # (16/12) preguntas sugeridas armadas de los datos (campaña reciente, historias, formatos)
 
 
 class ResumenOut(BaseModel):
