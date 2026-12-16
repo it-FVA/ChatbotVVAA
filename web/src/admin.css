@@ -1227,3 +1227,41 @@ h2 .estado-chip {
 .met-piezas-tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
 .met-piezas-tabla td.met-titulo { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 .met-piezas-tabla .met-tasa-celda { font-weight: 700; }
+
+/* ---------- (16/12, Franco) Métricas reordenada: barra de período arriba, asesor compacto, «Qué salió», tarjetas y campañas plegadas ---------- */
+.met-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 12px; margin-bottom: 12px; background: var(--crema); border: 1px solid var(--borde); border-radius: 12px; position: sticky; top: 0; z-index: 3; }
+.met-barra .periodo { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.met-barra .acciones { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.met-anclas { display: flex; gap: 2px; flex-wrap: wrap; }
+.met-anclas a { padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; color: var(--texto); text-decoration: none; }
+.met-anclas a:hover { background: var(--verde-claro); }
+.met-asesor-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.met-apertura { display: flex; flex-direction: column; gap: 6px; }
+.met-apertura-cuando .enlace { all: unset; cursor: pointer; text-decoration: underline; color: var(--suave); }
+.met-apertura-cuando .enlace:disabled { cursor: default; text-decoration: none; }
+.met-apertura-resto summary { font-weight: 600; color: var(--texto); }
+.met-apertura-resto .met-texto { margin-top: 6px; }
+.met-totales { margin: 0 0 12px; }
+.met-salio { padding: 12px 16px; margin-bottom: 16px; }
+.met-salio-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
+.met-salio-cab h3 { margin: 0; font-size: 1.05rem; }
+.met-salio-tabla { border-collapse: collapse; width: 100%; }
+.met-salio-tabla th, .met-salio-tabla td { padding: 6px 8px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.met-salio-tabla tr:last-child th, .met-salio-tabla tr:last-child td { border-bottom: 0; }
+.met-salio-tabla th { width: 1%; white-space: nowrap; font-weight: 600; }
+.met-salio-total { width: 1%; text-align: right; font-variant-numeric: tabular-nums; font-size: 1.15rem; font-weight: 700; padding-right: 16px; }
+.met-salio-tipos { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.met-salio-tipo b { font-variant-numeric: tabular-nums; }
+.met-canal-mas { margin-top: 8px; }
+.met-canal-mas > summary, .met-campana-mas > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--verde-oscuro, var(--texto)); font-weight: 600; }
+.met-canal-mas > summary::-webkit-details-marker, .met-campana-mas > summary::-webkit-details-marker { display: none; }
+.met-canal-detalle, .met-campana-detalle { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--borde); }
+.met-campana-mas { margin-top: 6px; }
+.met-campana-cab .met-fechas-campana { margin-left: auto; }
+.met-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 4px 0 8px; }
+.met-filtros label { display: inline-flex; align-items: center; gap: 6px; }
+.met-piezas-seccion .plegable { margin-top: 8px; }
+@media (max-width: 800px) {
+  .met-barra { position: static; }
+  .met-barra .acciones { margin-left: 0; }
+}

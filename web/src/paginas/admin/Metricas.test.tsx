@@ -499,27 +499,25 @@ describe("Métricas: piezas por tipo en cada canal", () => {
         ],
       }),
     });
-    const ig = await screen.findByRole("article", { name: "Instagram" });
-    expect(within(ig).getByText("Qué salió · últimos 90 días")).toBeInTheDocument(); // el período de la pantalla arranca en 90 días
-    expect(within(ig).getByText("· 51 piezas")).toBeInTheDocument();
-    const tabla = within(ig).getByRole("table", { name: "Piezas por tipo de Instagram" });
+    // (16/12, Franco) una sola tabla «Qué salió» para todos los canales, en vez de una tablita adentro de cada tarjeta
+    const salio = await screen.findByRole("region", { name: "Qué salió" });
+    expect(within(salio).getByRole("heading", { name: /Qué salió · últimos 90 días · 93 piezas/ })).toBeInTheDocument(); // el período de la pantalla arranca en 90 días
+    const tabla = within(salio).getByRole("table", { name: "Qué salió por canal y tipo" });
     const filas = within(tabla).getAllByRole("row").map((r) => r.textContent);
-    expect(filas).toEqual(["historias43", "posteos2", "carruseles6", "reels0"]);
-    expect(within(screen.getByRole("article", { name: "Mail (Newsletter y Frase del día)" })).getByText("mails de la Frase del día")).toBeInTheDocument();
-    const yt = screen.getByRole("article", { name: "YouTube" });
-    expect(within(yt).getByText("No salió nada por acá en ese período.")).toBeInTheDocument();
+    expect(filas).toEqual(["Instagram5143 historias2 posteos6 carruseles0 reels", "Mail (Newsletter y Frase del día)4242 mails de la Frase del día0 newsletters", "YouTube0nada en este período"]);
+    expect(within(screen.getByRole("article", { name: "Instagram" })).queryByText(/Qué salió/)).toBeNull();
     // la primera lectura va con dias=90; al tocar «7 días» se vuelven a pedir las tarjetas con dias=7 y el título lo dice
     expect(api.de("GET", "/admin/metricas/canales")[0].consulta.get("dias")).toBe("90");
     await u.click(screen.getByRole("button", { name: "7 días" }));
-    await waitFor(() => expect(within(screen.getByRole("article", { name: "Instagram" })).getByText("Qué salió · últimos 7 días")).toBeInTheDocument());
+    await waitFor(() => expect(within(screen.getByRole("region", { name: "Qué salió" })).getByRole("heading", { name: /Qué salió · últimos 7 días/ })).toBeInTheDocument());
     const llamadas = api.de("GET", "/admin/metricas/canales");
     expect(llamadas[llamadas.length - 1].consulta.get("dias")).toBe("7");
   });
 
-  it("sin la tablita (API vieja) la tarjeta sale igual", async () => {
+  it("sin la tablita (API vieja) la pantalla sale igual, sin «Qué salió»", async () => {
     abrir();
-    const fb = await screen.findByRole("article", { name: "Facebook" });
-    expect(within(fb).queryByText(/Qué salió/)).toBeNull();
+    await screen.findByRole("article", { name: "Facebook" });
+    expect(screen.queryByRole("region", { name: "Qué salió" })).toBeNull();
   });
 });
 
@@ -532,6 +530,9 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     const camp = { id: "c7", nombre: "Muchas piezas", emoji: null, color: null, dueno: null, creado: null, descripcion: null, piezas_total: 7, por_canal: { instagram: { ...G, publicada: 7 } }, por_estado: { ...G, publicada: 7 }, primera: ahora, ultima: ahora, piezas };
     abrir({ "GET /admin/metricas/campanas": { ...CAMPANAS, campanas: [camp] } });
     const r = await screen.findByRole("region", { name: "Muchas piezas" });
+    // (16/12, Franco) la campaña arranca plegada: se abre con «Ver piezas»
+    expect(within(r).getByText("Pieza número 1")).not.toBeVisible();
+    await userEvent.setup().click(within(r).getByText("Ver piezas (7)"));
     expect(within(r).getByText("Pieza número 1")).toBeVisible();
     expect(within(r).getByText("alcance 955 · vistas 1.173")).toBeInTheDocument(); // al lado del título
     expect(within(r).getByText("enviados 2.100")).toBeInTheDocument();
@@ -572,9 +573,17 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
   it("la tabla de piezas trae la tasa y los atributos como columnas y se ordena al tocar el encabezado", async () => {
     const u = userEvent.setup();
     const api = abrir();
-    const tabla = await screen.findByRole("table", { name: "Piezas publicadas con su tasa y sus atributos" });
+    // (16/12, Franco) la tabla va plegada al final y sin la Frase del día automática hasta que se pide
+    const seccion = await screen.findByRole("region", { name: "Piezas una por una" });
+    expect(within(seccion).getByText("Piezas una por una (3)").closest("details")).not.toHaveAttribute("open");
+    await u.click(within(seccion).getByText("Piezas una por una (3)"));
+    let tabla = within(seccion).getByRole("table", { name: "Piezas publicadas con su tasa y sus atributos" });
     expect(api.de("GET", "/admin/metricas/piezas")[0].consulta.get("dias")).toBe("90");
     const filas = () => within(tabla).getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[1].textContent);
+    expect(filas()).toEqual(["Una suelta", "Gratitud en casa"]); // sin la Frase del día
+    expect(within(seccion).getByText(/2 piezas de 3/)).toBeInTheDocument();
+    await u.click(within(seccion).getByLabelText("Mostrar la Frase del día automática (1)"));
+    tabla = within(seccion).getByRole("table", { name: "Piezas publicadas con su tasa y sus atributos" });
     expect(filas()).toEqual(["Frase de ayer", "Una suelta", "Gratitud en casa"]); // por fecha, la más nueva primero
     const fila = within(tabla).getAllByRole("row")[3];
     const celdas = within(fila).getAllByRole("cell").map((c) => c.textContent);
@@ -600,5 +609,26 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
   it("sin piezas publicadas la tabla lo dice", async () => {
     abrir({ "GET /admin/metricas/piezas": { ...PIEZAS, piezas: [], tasa_promedio: null } });
     expect(await screen.findByText("No hay piezas publicadas en este período.")).toBeInTheDocument();
+  });
+
+  it("los filtros de canal y formato acotan la tabla (16/12)", async () => {
+    const u = userEvent.setup();
+    abrir();
+    const seccion = await screen.findByRole("region", { name: "Piezas una por una" });
+    await u.click(within(seccion).getByText("Piezas una por una (3)"));
+    await u.selectOptions(within(seccion).getByLabelText("Canal"), "facebook");
+    const filas = () => within(within(seccion).getByRole("table", { name: "Piezas publicadas con su tasa y sus atributos" })).getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[1].textContent);
+    expect(filas()).toEqual(["Una suelta"]);
+    await u.selectOptions(within(seccion).getByLabelText("Formato"), "cuadrado");
+    expect(within(seccion).getByText(/Ninguna pieza con esos filtros/)).toBeInTheDocument();
+  });
+
+  it("la barra de arriba tiene el período, las anclas y la última lectura (16/12)", async () => {
+    abrir();
+    const barra = await screen.findByRole("group", { name: "Período" });
+    expect(within(barra).getByRole("button", { name: "90 días" })).toHaveAttribute("aria-pressed", "true");
+    const anclas = screen.getByRole("navigation", { name: "Partes de la pantalla" });
+    expect(within(anclas).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["#resumen", "#que-salio", "#como-llego", "#campanas", "#piezas"]);
+    expect(screen.getByText(/Última lectura/)).toBeInTheDocument();
   });
 });
