@@ -4,6 +4,8 @@
 
 > **Actualizado al cierre de la sesión.** Las secciones marcadas ~~así~~ quedaron resueltas durante el día; se dejan por trazabilidad. **Leer primero el bloque "Estado al cierre" de abajo, después `ESTADO.md`, `FOCO.md` y `ARQUITECTURA-BUSCADOR.md`.**
 
+> **Vercel en la compu de Franco (15/12/2026).** Ya no hay un login de Vercel compartido: hay uno por proyecto (Vivir Agradecidos, GAIA y la landing del CTD Austral, tres cuentas distintas). Un `npx vercel ...` suelto dice "Logged out" a propósito. Si hace falta algo manual de Vercel para esta app, usar `python C:\Users\Franco\.vercel-cuentas\vercel_cuenta.py vvaa <accion>` (hoy sin sesión: `vvaa login`, aprueba Franco con el it@). El deploy normal sigue siendo automático con cada push a `main`. Detalle en `C:\Users\Franco\.vercel-cuentas\LEEME.md`.
+
 ---
 
 ## Estado al cierre (24/9, tarde) — leer esto primero
@@ -1323,3 +1325,17 @@ Lo que el documento pedía y faltaba (aprobado por Franco el 14/12), sin carga m
 ### 15/12 · Primera historia de Facebook de la Frase del día y update al equipo
 **Salió.** La cola publicó a las 07:01 la historia de Instagram y la de Facebook del 15/12 (`publicaciones`, las dos `publicada`, un intento). La de Facebook es la primera automática desde la plataforma: id `29545908448351569`, permalink en `resultado.ultimo.permalink`, imagen `frase-del-dia-2026-12-15-historia-1.jpg`. También es la primera escritura con la Graph API v27 y con el compositor nuevo (logo al 13 %): sin errores. Queda mirar Métricas en unas horas (vistas y alcance de la historia de Facebook se leen cada hora).
 **Update al equipo.** `docs/update-log-2026-12-14.md` quedó como mensaje de trabajo de Franco con lo implementado desde la weekly del 14/12 y el documento de Beto, y la lista de lo que hace falta de los demás para seguir. Franco lo programó en Slack para el miércoles 16 a última hora. Dos versiones anteriores se descartaron: una arrancaba en agosto (el pedido era desde la weekly) y otra era demasiado informal.
+
+### 16/12 · Historias de Facebook contra Instagram, primera comparación real, y qué ve el asesor de campañas
+**Movimiento 15/12 (noche) → 16/12 (mañana).** Julián siguió la conversación «Campaña NAVIDAD» (90 mensajes, última 09:51: citas más largas para las placas 2 a 4 de un carrusel de libros y gestos para la placa 4); su carrusel «Lo común crece cuando hablamos» salió a las 09:01 en Instagram (retrato). Los demás usuarios sin actividad; nada a aprobar. Frase del día del 16/12 completa: historia de Facebook 07:01, historia de Instagram 07:16 **en el segundo intento** (la base no guarda el motivo del primero, solo el aviso de Slack de la cola de las 07:01), mail en tandas desde la 01:00. API sin reinicios desde el deploy de las 18:08 del 15/12.
+**Métricas de las historias (tabla `metricas`, ámbito pieza, captura horaria de la cola):**
+
+| Historia | Alcance | Vistas | Reacciones / respuestas | Compartidos |
+|---|---|---|---|---|
+| Facebook 15/12 (cerrada, captura 04:31 del 16) | 2.189 | 2.253 | 51 reacciones | 2 |
+| Instagram 15/12 (cerrada, última con datos 06:46 del 16) | 658 | 791 | 1 respuesta | 1 |
+| Facebook 16/12 (a las 08:02) | 57 | 57 | 1 | 0 |
+| Instagram 16/12 (a las 10:16) | 188 | 270 | 2 respuestas | 0 |
+
+La primera historia de Facebook desde la plataforma llegó a más del triple de personas que la de Instagram del mismo día y tuvo 51 reacciones contra 1. Es **un solo día**: no es regla todavía. Facebook sigue dando números después de las 24 h (la captura del 16 a las 04:31 todavía traía datos); Instagram deja de responder al vencer (la captura de las 08:02 vino con `insights` vacío, por eso se toma la última con datos).
+**Qué ve el asesor de campañas (`metricas_asesor.py`) hoy:** las historias de Facebook entran como piezas más de la Frase del día, con sus números (`alcance`, `vistas`, `me_gusta`, `compartidos`, `respuestas` están en `CLAVES_NORMALIZADAS`), así que **puede nombrarlas y compararlas pieza contra pieza**: en `_bloque_frase` aparecen en «Publicadas por canal» (Facebook, historia: N; Instagram, historia: N) y en «las 3 de más alcance», que desde hoy van a ser las de Facebook. **Lo que no ve:** (1) la suma de métricas de la Frase del día es una sola para todos los canales, no está partida por canal, así que la comparación Facebook contra Instagram la tiene que inferir de las 3 nombradas; (2) no recibe la tasa de cabecera (guardados + compartidos por 100 alcanzados) ni los atributos de la pieza (ya anotado el 15/12 como pendiente); (3) la tabla de canales (`_bloque_canales`) trae los números de la cuenta de Facebook, no los de historias. Para que saque conclusiones sólidas sobre historias habría que sumarle a `_bloque_frase` los totales por canal y formato (alcance y reacciones promedio por historia en Facebook y en Instagram) y pasarle la tasa. Es un cambio chico en `metricas_asesor.py` (una función más y dos líneas en `contexto`), sin tocar la captura.
