@@ -419,16 +419,27 @@ def _cociente(a, b):
     return round(a / b, 3)
 
 
+def _credito_usado(d):
+    """(16/12, Franco) {credito_usado: usado_usd / tope_usd (fracción, 4 decimales)} del crédito mensual de Ad Grants; vacío si la lectura no trajo `credito_mes`
+    (así las capturas viejas siguen devolviendo las tres tasas de antes)."""
+    c = d.get("credito_mes") if isinstance(d.get("credito_mes"), dict) else {}
+    if _es_numero(c.get("usado_usd")) and _es_numero(c.get("tope_usd")) and c["tope_usd"] > 0:
+        return {"credito_usado": round(c["usado_usd"] / c["tope_usd"], 4)}
+    return {}
+
+
 def _tasas(clave, ultima):
     """(12/11, Franco) Las tasas del canal a partir de la última captura por API (floats de 3 decimales o null).
     alcance_sobre_seguidores y interacciones_sobre_alcance (Instagram, Facebook, YouTube); aperturas_sobre_enviados y clics_sobre_enviados
     (mail, solo con los enviados de las campañas de Perfit: no con los de la Frase del día); visitas_por_dia (sitio).
-    (16/12) Google Ads: ctr y ctr_7d (clics sobre impresiones, de `ad_grants`; Ad Grants exige 5 %) y conversiones_sobre_clics."""
+    (16/12) Google Ads: ctr y ctr_7d (clics sobre impresiones, de `ad_grants`; Ad Grants exige 5 %), conversiones_sobre_clics y credito_usado
+    (usado / tope del crédito mensual de Ad Grants, de `credito_mes`; solo si la lectura lo trajo)."""
     d = (ultima or {}).get("datos") or {}
     if clave == "google_ads":
         ag = d.get("ad_grants") if isinstance(d.get("ad_grants"), dict) else {}
         return {"ctr": ag.get("ctr_28d") if _es_numero(ag.get("ctr_28d")) else None, "ctr_7d": ag.get("ctr_7d") if _es_numero(ag.get("ctr_7d")) else None,
-                "conversiones_sobre_clics": _cociente(d.get("conversiones"), d.get("clics"))}
+                "conversiones_sobre_clics": _cociente(d.get("conversiones"), d.get("clics")),
+                **_credito_usado(d)}
     if clave in ("instagram", "facebook", "youtube"):
         return {"alcance_sobre_seguidores": _cociente(d.get("alcance"), d.get("seguidores")),
                 "interacciones_sobre_alcance": _cociente(d.get("interacciones"), d.get("alcance"))}

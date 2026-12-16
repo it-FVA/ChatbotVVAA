@@ -5,7 +5,14 @@ import { fechaCompleta, hace } from "../../../util/fechas";
 import { adminApi, type CanalMetricas, type PiezaCanal, type SerieCanal } from "../adminApi";
 import { AvisoError, EstadoChip, IconoAdmin, diaCorto, miles } from "../comun";
 import { Linea } from "../Graficos";
-import { API_CHIP, ETIQUETA, ETIQUETA_GRANDE, ICONO_CANAL, adGrants, clavePrincipal, clavesDe, diasDelPeriodo, grandes, mensaje, numerosPieza, rango, subtituloPeriodo, tasaPrincipal, tasaTexto, variacion } from "./util";
+import { API_CHIP, ETIQUETA, ETIQUETA_GRANDE, ICONO_CANAL, adGrants, clavePrincipal, creditoAdGrants, clavesDe, diasDelPeriodo, grandes, mensaje, numerosPieza, rango, subtituloPeriodo, tasaPrincipal, tasaTexto, variacion } from "./util";
+
+const MES_CORTO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+/** (16/12, Franco) «2026-06» → «jun». */
+function mesCorto(mes: string): string {
+  return MES_CORTO[Number(mes.slice(5, 7)) - 1] ?? mes;
+}
 
 const NOTA_CARGA = "Para lo que la plataforma no nos deja leer solo: copiá acá lo que ves en sus estadísticas, con el período.";
 
@@ -38,6 +45,8 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
   const manualNums = manual ? Object.entries(manual.datos).filter(([k, v]) => typeof v === "number" && ETIQUETA[k]) : [];
   const conectado = canal.api === "disponible"; // si la plataforma los lee sola, no se carga a mano
   const cabeceraTasa = (canal.tasas as Record<string, number | null> | undefined)?.cabecera_por_100_alcance;
+  const credito = creditoAdGrants(canal);
+  const mesesAnteriores = credito && credito.meses.length >= 2 ? credito.meses.slice(0, -1) : [];      // el último es el mes en curso: no va en «anteriores»
   const ads = adGrants(canal); // (16/12) Google Ads: la cabecera es el CTR, y Ad Grants exige 5 %
   const hayDetalle = ultimas.length > 0 || !!canal.mejor_pieza || manualNums.length > 0 || !conectado || !!canal.conectar_url || !!canal.enlace || !!canal.conectado;
   return (
@@ -96,6 +105,29 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
         <p className="suave chico met-aviso-ok" role="status">
           Cumple el 5 % de CTR por mes que pide Google Ad Grants.
         </p>
+      )}
+      {/* (16/12, Franco) cuánto del crédito mensual de Ad Grants (lo regala Google, no se acumula) se está usando: usado contra el tope, la proyección y los meses anteriores */}
+      {credito && (
+        <div className="met-credito">
+          <div className="met-credito-titulo chico">Crédito de Google Ad Grants este mes</div>
+          <div className="met-credito-cifra">
+            <span className="metrica-valor">{miles(credito.usado)} de {miles(credito.tope)} USD</span>
+            <span className="suave chico">{Math.round((credito.usado / credito.tope) * 100)} % · día {credito.dia} de {credito.diasMes}</span>
+          </div>
+          <div className="met-credito-barra" role="img" aria-label={`Crédito usado: ${miles(credito.usado)} de ${miles(credito.tope)} USD`}>
+            <i style={{ width: `${Math.min(100, Math.round((credito.usado / credito.tope) * 100))}%` }} />
+          </div>
+          <p className="chico met-credito-frase">
+            {credito.dia <= 2
+              ? "Recién empieza el mes."
+              : credito.proyeccion < credito.tope * 0.8
+                ? `A este ritmo el mes termina en ${miles(credito.proyeccion)} USD: quedan unos ${miles(Math.max(0, credito.tope - credito.proyeccion))} sin usar. Es plata que Google regala y no se acumula.`
+                : "A este ritmo el mes termina cerca del tope."}
+          </p>
+          {mesesAnteriores.length > 0 && (
+            <p className="suave chico met-credito-meses">Meses anteriores: {mesesAnteriores.map((m) => `${mesCorto(m.mes)} ${miles(m.costo)}`).join(" · ")}</p>
+          )}
+        </div>
       )}
       {canal.ultima && nums.length > 0 ? (
         <>

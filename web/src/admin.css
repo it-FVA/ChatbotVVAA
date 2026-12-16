@@ -1299,3 +1299,12 @@ h2 .estado-chip {
 .met-ctr-tendencia { flex: 1 0 100%; margin-top: 14px; }
 .met-ctr-tendencia.sube { color: var(--verde); }
 .met-ctr-tendencia.baja { color: var(--rojo); }
+
+/* (16/12, Franco) Google Ads: el crédito mensual de Ad Grants (usado contra los 10.000 USD, proyección y meses anteriores) */
+.met-credito { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--borde, #ddd); border-radius: 8px; }
+.met-credito-titulo { font-weight: 600; }
+.met-credito-cifra { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 4px; }
+.met-credito-barra { position: relative; height: 8px; margin-top: 6px; background: var(--verde-claro); border-radius: 4px; }
+.met-credito-barra i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--verde); border-radius: 4px; }
+.met-credito-frase { margin: 8px 0 0; }
+.met-credito-meses { margin: 6px 0 0; }

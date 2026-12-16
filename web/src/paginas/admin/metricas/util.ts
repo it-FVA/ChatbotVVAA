@@ -178,6 +178,22 @@ export function adGrants(canal: CanalMetricas): { ctr: number; ctr7d: number | n
   return { ctr, ctr7d: typeof tasas?.ctr_7d === "number" ? tasas.ctr_7d : null, cumple5: typeof ag?.cumple_5 === "boolean" ? ag.cumple_5 : null };
 }
 
+/** (16/12, Franco) El crédito mensual de Google Ad Grants (10.000 USD por mes calendario, no se acumula): lo usado este mes, el tope, el día del mes,
+ *  la proyección a fin de mes y los meses anteriores (`ultima.datos.credito_mes` y `ultima.datos.meses`). null si la lectura no lo trajo o no es google_ads. */
+export type MesCredito = { mes: string; costo: number };
+export function creditoAdGrants(canal: CanalMetricas): { usado: number; tope: number; dia: number; diasMes: number; proyeccion: number; meses: MesCredito[] } | null {
+  if (canal.clave !== "google_ads") return null;
+  const datos = canal.ultima?.datos as Record<string, unknown> | undefined;
+  const c = datos?.credito_mes as Record<string, unknown> | undefined;
+  const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (!c || !num(c.usado_usd) || !num(c.tope_usd) || c.tope_usd <= 0 || !num(c.dia) || !num(c.dias_mes)) return null;
+  const meses = (Array.isArray(datos?.meses) ? (datos?.meses as Record<string, unknown>[]) : [])
+    .filter((m) => typeof m?.mes === "string" && num(m?.costo_usd))
+    .map((m) => ({ mes: m.mes as string, costo: m.costo_usd as number }));
+  const proyeccion = num(c.proyeccion_usd) ? c.proyeccion_usd : c.dia > 0 ? Math.round((c.usado_usd / c.dia) * c.dias_mes) : 0;
+  return { usado: c.usado_usd, tope: c.tope_usd, dia: c.dia, diasMes: c.dias_mes, proyeccion, meses };
+}
+
 export const GRUPOS: { clave: GrupoEstado; estado: string; texto: string; columna: string }[] = [
   { clave: "publicada", estado: "publicada", texto: "publicadas", columna: "Publicadas" },
   { clave: "saliendo", estado: "enviando", texto: "saliendo", columna: "Saliendo" },

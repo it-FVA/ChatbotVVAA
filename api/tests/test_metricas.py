@@ -1006,6 +1006,11 @@ class _AdsFalso:
 
     def search(self, customer_id, query):
         self.consultas.append((customer_id, query))
+        if "THIS_MONTH" in query:             # (16/12, Franco) el crédito del mes: 2.174 USD gastados
+            return [_fila_ads(2000, 5100, 2_174_000_000)]
+        if "segments.month" in query:
+            return [types.SimpleNamespace(metrics=types.SimpleNamespace(cost_micros=c * 1_000_000, clicks=cl, impressions=cl * 10), segments=types.SimpleNamespace(month=m + "-01"))
+                    for m, c, cl in (("2026-12", 2174, 5100), ("2026-11", 4843, 9000), ("2026-06", 8071, 12000))]
         dias = _dias_de(query)
         imp = 12000 if dias == 28 else 3000
         clics = round(imp * (self.ctr_28 if dias == 28 else self.ctr_7))
@@ -1031,9 +1036,9 @@ def test_google_ads_lee_la_cuenta_por_gaql(logueado, mundo, monkeypatch):
     r = logueado.post("/admin/metricas/actualizar")
     assert r.status_code == 200, r.text
     assert r.json()["google_ads"] == {"ok": True, "piezas": 0, "error": None}          # no hay piezas: los anuncios no salen de la app
-    # cinco consultas (cuenta y campañas por 28 y 7 días, conversiones por acción), todas a la cuenta sin guiones
-    assert len(falso.consultas) == 5 and all(cid == "5901932947" for cid, q in falso.consultas)
-    assert sum("FROM customer" in q and "conversion_action_name" not in q for _, q in falso.consultas) == 2
+    # siete consultas (cuenta y campañas por 28 y 7 días, conversiones por acción, crédito del mes y meses), todas a la cuenta sin guiones
+    assert len(falso.consultas) == 7 and all(cid == "5901932947" for cid, q in falso.consultas)
+    assert sum("FROM customer" in q and "conversion_action_name" not in q and "THIS_MONTH" not in q and "segments.month" not in q for _, q in falso.consultas) == 2
     assert sum("FROM campaign" in q and "campaign.status != 'REMOVED'" in q for _, q in falso.consultas) == 2
     fila = next(f for f in mundo["filas"] if f["ambito"] == "canal" and f["ref"] == "google_ads")
     d = fila["datos"]
@@ -1042,6 +1047,12 @@ def test_google_ads_lee_la_cuenta_por_gaql(logueado, mundo, monkeypatch):
     assert d["ultimos_7d"] == {"impresiones": 3000, "clics": 213, "ctr": 0.071, "costo_usd": 0, "conversiones": 5}
     assert d["ad_grants"] == {"ctr_7d": 0.071, "ctr_28d": 0.058, "cumple_5": True}
     assert d["conversiones_por_accion"] == {"Suscripción al newsletter": 4, "Contacto enviado": 1}
+    # (16/12, Franco) el crédito de Ad Grants: AHORA es el día de hoy en Buenos Aires; los meses van de más viejo a más nuevo
+    cr = d["credito_mes"]
+    assert cr["usado_usd"] == 2174 and cr["tope_usd"] == 10000 and cr["clics"] == 5100 and cr["dia"] == AHORA.astimezone(metricas.ZONA_AR).day
+    assert cr["proyeccion_usd"] == round(2174 / cr["dia"] * cr["dias_mes"])
+    assert d["meses"] == [{"mes": "2026-06", "costo_usd": 8071, "clics": 12000, "impresiones": 120000}, {"mes": "2026-11", "costo_usd": 4843, "clics": 9000, "impresiones": 90000},
+                          {"mes": "2026-12", "costo_usd": 2174, "clics": 5100, "impresiones": 51000}]
     assert [c["nombre"] for c in d["campanas"]] == ["Marca | Mes de la Gratitud 2026", "Gratitud | Demanda genérica"]
     marca = d["campanas"][0]
     assert marca["id"] == "11" and marca["estado"] == "activa" and marca["impresiones"] == 10000 and marca["clics"] == 596 and marca["ctr"] == 0.0596
@@ -1053,7 +1064,7 @@ def test_google_ads_lee_la_cuenta_por_gaql(logueado, mundo, monkeypatch):
     por = {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}
     g = por["google_ads"]
     assert g["api"] == "disponible" and g["configurado"] is True and g["ultima"]["datos"]["impresiones"] == 12000
-    assert g["tasas"] == {"ctr": 0.058, "ctr_7d": 0.071, "conversiones_sobre_clics": 0.007}
+    assert g["tasas"] == {"ctr": 0.058, "ctr_7d": 0.071, "conversiones_sobre_clics": 0.007, "credito_usado": 0.2174}
     monkeypatch.setattr(db, "serie_canal", lambda ref, dias: [f for f in mundo["filas"] if f["ambito"] == "canal" and f["ref"] == ref])
     assert logueado.get("/admin/metricas/serie?canal=google_ads").json()["puntos"][0]["datos"]["clics"] == 696
 
@@ -1130,6 +1141,23 @@ def test_google_ads_una_consulta_que_falla_no_tumba_el_resto(logueado, mundo, mo
     assert len(d["errores"]) == 1 and d["errores"][0].startswith("No pude leer las conversiones por acción") and REFRESH_ADS not in d["errores"][0]
     por = {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}
     assert por["google_ads"]["api"] == "disponible" and por["google_ads"]["nota_api"].startswith("Algo no se pudo traer")
+
+
+def test_google_ads_credito_y_meses_fallan_sin_tumbar_el_resto(logueado, mundo, monkeypatch):
+    _meta_simulado(monkeypatch)
+
+    class Falla(_AdsFalso):
+        def search(self, customer_id, query):
+            if "THIS_MONTH" in query or "segments.month" in query:
+                raise RuntimeError("DEADLINE_EXCEEDED " + REFRESH_ADS)
+            return super().search(customer_id, query)
+
+    _ads_conectado(monkeypatch, Falla())
+    assert logueado.post("/admin/metricas/actualizar").json()["google_ads"]["ok"] is True
+    d = next(f for f in mundo["filas"] if f["ref"] == "google_ads")["datos"]
+    assert d["impresiones"] == 12000 and "credito_mes" not in d and "meses" not in d and len(d["errores"]) == 2 and REFRESH_ADS not in json.dumps(d)
+    por = {c["clave"]: c for c in logueado.get("/admin/metricas/canales").json()["canales"]}
+    assert "credito_usado" not in por["google_ads"]["tasas"]
 
 
 def test_google_ads_helpers():

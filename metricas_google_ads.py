@@ -15,6 +15,9 @@ Devuelve el dict NORMALIZADO del contrato (la clave está SOLO si Google dio el 
      "campanas": [{id, nombre, estado (activa | pausada | quitada | desconocido), impresiones, clics, ctr, costo_usd, conversiones, ultimos_7d}],
      "conversiones_por_accion": {nombre de la acción: conversiones}      (los últimos `dias` días),
      "ad_grants": {"ctr_7d", "ctr_28d", "cumple_5"}   Google Ad Grants exige CTR ≥ 5 % mensual: `cumple_5` es ctr_28d ≥ 0,05 (null si no hay CTR),
+     "credito_mes": {"usado_usd", "tope_usd", "clics", "dia", "dias_mes", "proyeccion_usd"}   (16/12, Franco) cuánto del crédito mensual de Ad Grants
+                    (TOPE_AD_GRANTS_USD, no se acumula) se gastó en el mes calendario en curso (zona de Buenos Aires); la proyección es usado / día * días del mes,
+     "meses": [{"mes": "2026-06", "costo_usd", "clics", "impresiones"}]   (16/12, Franco) los 6 meses cerrados y el actual, de más viejo a más nuevo,
      "crudo": {periodo, periodo_7d, customer_id, version_api},
      "errores": [textos en castellano]}
 
@@ -29,10 +32,12 @@ Credenciales, todas por variables de entorno (`fuente_env`, un dict como os.envi
 La librería oficial `google-ads` (requirements.txt) se importa recién al usarla: sin credenciales ni se carga, y si falta en el servidor
 el canal lo dice en `errores` en vez de tumbar la captura. Los secretos nunca van a `crudo` ni a `errores`.
 
-GAQL (https://developers.google.com/google-ads/api/docs/query/overview), tres consultas por período (28 y 7 días, hasta ayer):
+GAQL (https://developers.google.com/google-ads/api/docs/query/overview), tres consultas por período (28 y 7 días, hasta ayer) y dos más (16/12):
     cuenta       SELECT metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions FROM customer WHERE segments.date BETWEEN …
     campañas     lo mismo FROM campaign, con campaign.id, campaign.name y campaign.status (sin las quitadas)
     conversiones SELECT segments.conversion_action_name, metrics.conversions FROM customer WHERE segments.date BETWEEN … (solo el período largo)
+    crédito      SELECT metrics.cost_micros, metrics.clicks, metrics.impressions FROM customer WHERE segments.date DURING THIS_MONTH
+    meses        SELECT segments.month, metrics.cost_micros, metrics.clicks, metrics.impressions FROM customer WHERE segments.date BETWEEN <1.º de hace 6 meses> AND <hoy>
 
 OJO — SIN CONFIRMAR EN VIVO (acá no hay credenciales todavía): la forma de las filas sale de la documentación de Google y de la librería.
 Lo primero que conviene mirar en la primera captura real: que `campaign.status` llegue como enum con `.name` y que la cuenta devuelva una
@@ -45,6 +50,11 @@ import datetime as dt
 VARIABLES = ("GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN", "GOOGLE_ADS_CUSTOMER_ID")
 SECRETAS = ("GOOGLE_ADS_DEVELOPER_TOKEN", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN")
 DIAS_CORTO = 7
+# (16/12, Franco) Tope mensual del programa Ad Grants: US$ 10.000 por mes calendario (US$ 329 por día), lo regala Google y no se acumula.
+# Si Google lo cambia, se cambia acá.
+TOPE_AD_GRANTS_USD = 10000
+MESES_ATRAS = 6                  # cuántos meses cerrados se leen además del actual
+ZONA_AR = dt.timezone(dt.timedelta(hours=-3))      # America/Buenos_Aires (sin horario de verano); igual que metricas.ZONA_AR
 UMBRAL_AD_GRANTS = 0.05          # CTR mensual mínimo que exige Google Ad Grants
 MAX_CAMPANAS = 50                # cuántas campañas van en la captura (hoy corren 11)
 URL_PANEL = "https://ads.google.com/aw/overview"
@@ -204,8 +214,50 @@ def _entre(d, h):
 GAQL_CUENTA = "SELECT metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions FROM customer WHERE {entre}"
 GAQL_CAMPANAS = ("SELECT campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions "
                  "FROM campaign WHERE {entre} AND campaign.status != 'REMOVED' ORDER BY metrics.impressions DESC LIMIT {limite}")
+GAQL_CREDITO = "SELECT metrics.cost_micros, metrics.clicks, metrics.impressions FROM customer WHERE segments.date DURING THIS_MONTH"
+GAQL_MESES = "SELECT segments.month, metrics.cost_micros, metrics.clicks, metrics.impressions FROM customer WHERE {entre}"
 GAQL_CONVERSIONES = ("SELECT segments.conversion_action_name, metrics.conversions FROM customer "
                      "WHERE {entre} AND metrics.conversions > 0 ORDER BY metrics.conversions DESC")
+
+def _hoy_ar(ahora):
+    return (ahora or dt.datetime.now(dt.timezone.utc)).astimezone(ZONA_AR).date()
+
+
+def _primero_de_hace(hoy, meses):
+    """El día 1 del mes que está `meses` meses antes del de `hoy`."""
+    n = hoy.year * 12 + hoy.month - 1 - int(meses)
+    return dt.date(n // 12, n % 12 + 1, 1)
+
+
+def _credito_del_mes(filas, hoy):
+    """(16/12, Franco) {usado_usd, tope_usd, clics, dia, dias_mes, proyeccion_usd} del mes en curso. Con DURING THIS_MONTH Google devuelve una fila
+    (o ninguna si no hubo nada): se suman por si vinieran partidas. El día y los días del mes son los de Buenos Aires."""
+    micros = clics = 0
+    for f in filas:
+        m = getattr(f, "metrics", None)
+        micros += _entero(getattr(m, "cost_micros", None)) or 0
+        clics += _entero(getattr(m, "clicks", None)) or 0
+    usado = round(micros / 1_000_000, 2)
+    dias_mes = (_primero_de_hace(hoy, -1) - dt.timedelta(days=1)).day
+    out = {"usado_usd": usado, "tope_usd": TOPE_AD_GRANTS_USD, "clics": clics, "dia": hoy.day, "dias_mes": dias_mes}
+    if hoy.day > 0:
+        out["proyeccion_usd"] = round(usado / hoy.day * dias_mes)
+    return out
+
+
+def _meses(filas):
+    """(16/12, Franco) [{mes: «2026-06», costo_usd, clics, impresiones}] de más viejo a más nuevo; segments.month llega como «2026-06-01»."""
+    por = {}
+    for f in filas:
+        mes = str(getattr(getattr(f, "segments", None), "month", "") or "")[:7]
+        if len(mes) != 7:
+            continue
+        m = getattr(f, "metrics", None)
+        x = por.setdefault(mes, {"mes": mes, "micros": 0, "clics": 0, "impresiones": 0})
+        x["micros"] += _entero(getattr(m, "cost_micros", None)) or 0
+        x["clics"] += _entero(getattr(m, "clicks", None)) or 0
+        x["impresiones"] += _entero(getattr(m, "impressions", None)) or 0
+    return [{"mes": k, "costo_usd": round(v["micros"] / 1_000_000), "clics": v["clics"], "impresiones": v["impresiones"]} for k, v in sorted(por.items())]
 
 
 # ---------------- la cuenta ----------------
@@ -260,10 +312,24 @@ def insights_cuenta_google_ads(fuente_env, dias=28, ahora=None):
                 acciones[nombre] = _decimal(acciones.get(nombre, 0) + n, 1)
     except Exception as e:
         errores.append("No pude leer las conversiones por acción: " + _texto_error(e, fuente_env))
+    hoy = _hoy_ar(ahora)
+    credito, meses = None, []
+    try:
+        credito = _credito_del_mes(_consultar(cli, cid, GAQL_CREDITO), hoy)
+    except Exception as e:
+        errores.append("No pude leer el crédito del mes: " + _texto_error(e, fuente_env))
+    try:
+        meses = _meses(_consultar(cli, cid, GAQL_MESES.format(entre=_entre(_primero_de_hace(hoy, MESES_ATRAS), hoy))))
+    except Exception as e:
+        errores.append("No pude leer los meses anteriores: " + _texto_error(e, fuente_env))
     ctr_28, ctr_7 = normal.pop("ctr", None), corto.get("ctr")
     salida = {k: normal.get(k) for k in ("impresiones", "clics", "conversiones", "costo_usd")}
     extra = {"ultimos_7d": corto, "campanas": campanas, "conversiones_por_accion": acciones,
              "ad_grants": {"ctr_7d": ctr_7, "ctr_28d": ctr_28, "cumple_5": (ctr_28 >= UMBRAL_AD_GRANTS) if ctr_28 is not None else None}}
+    if credito is not None:
+        extra["credito_mes"] = credito
+    if meses:
+        extra["meses"] = meses
     return _salida(salida, crudo, errores, extra)
 
 

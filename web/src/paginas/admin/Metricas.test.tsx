@@ -574,8 +574,12 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
   it("Google Ads muestra el CTR como cabecera, impresiones y clics, y avisa si no llega al 5 % de Ad Grants", async () => {
     const ads = canal("google_ads", "Google Ads", {
       icono: "megafono", modo: "lectura",
-      ultima: fila({ impresiones: 12000, clics: 384, conversiones: 5, costo_usd: 0, ad_grants: { ctr_7d: 0.041, ctr_28d: 0.032, cumple_5: false } }),
-      tasas: { ctr: 0.032, ctr_7d: 0.041, conversiones_sobre_clics: 0.013 },
+      ultima: fila({ impresiones: 12000, clics: 384, conversiones: 5, costo_usd: 0, ad_grants: { ctr_7d: 0.041, ctr_28d: 0.032, cumple_5: false },
+        // (16/12, Franco) el crédito mensual de Ad Grants, con los números reales del 16/12
+        credito_mes: { usado_usd: 2174, tope_usd: 10000, clics: 5100, dia: 16, dias_mes: 31, proyeccion_usd: 4212 },
+        meses: [{ mes: "2026-06", costo_usd: 8071 }, { mes: "2026-07", costo_usd: 8100 }, { mes: "2026-08", costo_usd: 6130 }, { mes: "2026-09", costo_usd: 7211 },
+          { mes: "2026-10", costo_usd: 5848 }, { mes: "2026-11", costo_usd: 4843 }, { mes: "2026-12", costo_usd: 2174 }] }),
+      tasas: { ctr: 0.032, ctr_7d: 0.041, conversiones_sobre_clics: 0.013, credito_usado: 0.2174 },
     });
     abrir({ "GET /admin/metricas/canales": { actualizado: ahora, canales: [ads] } });
     const g = await screen.findByRole("article", { name: "Google Ads" });
@@ -591,6 +595,14 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     expect(within(g).getByText(/últimos 7 días: 4,1 %, mejorando/)).toBeInTheDocument();
     expect(within(g).getByRole("img", { name: "CTR 3,2 % sobre un mínimo de 5 %" })).toBeInTheDocument();
     expect(within(g).getByText("conversiones = 1,3 % de los clics")).toBeInTheDocument();
+    // (16/12, Franco) el crédito de Ad Grants: usado contra el tope, la proyección a fin de mes y los meses anteriores sin el actual
+    expect(within(g).getByText("Crédito de Google Ad Grants este mes")).toBeInTheDocument();
+    expect(within(g).getByText("2.174 de 10.000 USD")).toBeInTheDocument();
+    expect(within(g).getByText(/22 %/)).toBeInTheDocument();
+    expect(within(g).getByText(/termina en 4.212 USD/)).toBeInTheDocument();
+    expect(within(g).getByText(/nov 4.843/)).toBeInTheDocument();
+    expect(within(g).getByText(/jun 8.071/)).toBeInTheDocument();
+    expect(within(g).queryByText(/dic 2.174/)).toBeNull();
     // «Qué salió» no lo lista: no publica piezas
     expect(screen.queryByRole("table", { name: "Qué salió por canal y tipo" })).toBeNull();
   });

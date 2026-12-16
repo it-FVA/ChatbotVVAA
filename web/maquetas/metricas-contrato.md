@@ -149,6 +149,9 @@ juntos como `sitio` (texto «Sitio web»), whatsapp. `api`:
   (puede traer decimales), `costo_usd` (cost_micros / 1e6; en Ad Grants 0), `ultimos_7d` {impresiones, clics, ctr, conversiones, costo_usd},
   `campanas` [{id, nombre, estado activa | pausada | quitada, impresiones, clics, ctr, costo_usd, conversiones, ultimos_7d}], `conversiones_por_accion`
   {nombre: n} y `ad_grants` {ctr_7d, ctr_28d, cumple_5}: Google Ad Grants exige CTR ≥ 5 % mensual y `cumple_5` es `ctr_28d ≥ 0.05` (null sin CTR).
+  (16/12) Crédito de Ad Grants: `credito_mes` {usado_usd, tope_usd (10000, constante `TOPE_AD_GRANTS_USD`), clics, dia, dias_mes (zona de Buenos Aires),
+  proyeccion_usd = usado / dia * dias_mes redondeado} y `meses` [{mes «2026-06», costo_usd (redondeado), clics, impresiones}] de más viejo a más nuevo
+  (6 cerrados + el actual); cada uno está solo si su consulta anduvo. `tasas.credito_usado` = usado_usd / tope_usd (fracción de 4 decimales, solo con `credito_mes`).
   Los CTR son fracciones con 4 decimales. `tasas`: `ctr`, `ctr_7d` y `conversiones_sobre_clics`. En la web la tasa de cabecera es el CTR y, si
   `cumple_5` es false, la tarjeta avisa «CTR bajo 5 %, Ad Grants lo exige». `POST /actualizar` suma la clave `google_ads` `{ok, piezas: 0, error}`;
   sin credenciales no guarda ninguna fila.
