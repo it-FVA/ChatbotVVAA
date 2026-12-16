@@ -15,6 +15,9 @@ Uso (lee ~/.fva/clave.env como el resto):
     python herramientas/google_ads_campana_navidad.py            # muestra el plan y comprueba que las URLs respondan
     python herramientas/google_ads_campana_navidad.py --crear    # crea todo EN PAUSA; se activa a mano en Google Ads
 
+(16/12, más tarde) Los textos NO prometen envío gratis: el carrito cotiza OCA (unos $14.000 a CABA por un combo) y el retiro en Vicente
+López es lo único gratis. Las campañas de la primera corrida, que lo decían, se quitaron y se volvieron a crear.
+
 No activa nada: la decisión de prender es de quien administra la cuenta. Si ya existe una campaña con el mismo nombre,
 no la vuelve a crear.
 """
@@ -55,7 +58,7 @@ GRUPOS_AR = [
         "anuncios": [
             {"titulos": ["¿Qué lectura querés regalar?", "Regalos con sentido en Navidad", "Libros de Vivir Agradecidos",
                          "Libros sobre gratitud", "Regalá un libro esta Navidad", "Hasta 25 % off en combos",
-                         "3 cuotas sin interés", "Envío gratis en combos", "Tienda de la Fundación", "Lecturas que acompañan"],
+                         "3 cuotas sin interés", "Envíos a toda la Argentina", "Tienda de la Fundación", "Lecturas que acompañan"],
              "descripciones": ["Elegí una lectura que acompañe el camino de alguien. Libros de Br. David y otros autores.",
                                "Combos de libros físicos con 15 % y 25 % off. 3 cuotas sin interés desde $70.000.",
                                LO_RECAUDADO,
@@ -66,7 +69,7 @@ GRUPOS_AR = [
              "descripciones": ["Regalar un libro puede ser una invitación a detenerse, mirar y responder. Elegí el tuyo.",
                                "Promos de Navidad: combos de libros físicos con descuento y combos de ebooks con 35 % off.",
                                "Somos una fundación sin fines de lucro. Todo lo recaudado sostiene nuestras actividades.",
-                               "Envío gratis en combos y 3 cuotas sin interés. Mirá las promos de Navidad en la tienda."]},
+                               "Envíos a toda la Argentina y 3 cuotas sin interés. Mirá las promos de Navidad."]},
         ],
     },
     {
@@ -77,19 +80,19 @@ GRUPOS_AR = [
                      "combo libros regalo navidad", "libros con descuento navidad"],
         "anuncios": [
             {"titulos": ["Combos de libros 15 % off", "Combos por cantidad 25 % off", "Combos de Navidad", "Regalá varios libros",
-                         "La Trilogía de Br. David", "Habitar la gratitud", "3 cuotas sin interés", "Envío gratis en combos",
+                         "La Trilogía de Br. David", "Habitar la gratitud", "3 cuotas sin interés", "Envíos a toda la Argentina",
                          "Tienda Vivir Agradecidos", "Para regalar y compartir"],
              "descripciones": ["Combos de libros físicos con 15 % off y combos por cantidad con 25 % off. En Argentina.",
                                "Regalar un libro es invitar a detenerse. Elegí un combo y compartilo con quienes querés.",
                                LO_RECAUDADO,
-                               "Con tu compra mayor a $80.000 te llevás dos libros de regalo. Envío gratis en combos."]},
+                               "Con tu compra mayor a $80.000 te llevás dos libros de regalo. Envíos a toda la Argentina."]},
             {"titulos": ["Packs de libros para regalar", "Descuentos de Navidad", "Combos de libros físicos", "Regalemos juntos",
                          "Un libro de regalo extra", "Libros de gratitud en combo", "Ofertas en libros", "Comprá en 3 cuotas",
                          "Combos para regalar", "Libros de Br. David en combo"],
              "descripciones": ["Con tu compra mayor a $50.000 te llevás de regalo un libro de Br. David.",
                                "Por cada libro de regalo que te llevás, otro ejemplar se dona a una organización benéfica.",
                                "Fundación sin fines de lucro: lo recaudado sostiene talleres y actividades gratuitas.",
-                               "Combos de libros físicos con hasta 25 % off y envío gratis. En 3 cuotas sin interés."]},
+                               "Combos de libros físicos con hasta 25 % off. En 3 cuotas sin interés desde $70.000."]},
         ],
     },
     {
@@ -187,11 +190,11 @@ GRUPOS_INT = [
 
 CAMPANAS = [
     {"nombre": "Navidad 2026 | Búsqueda | Tienda AR", "presupuesto_usd": 110, "geo": GEO_AR, "grupos": GRUPOS_AR,
-     "sitelinks": [("Libros físicos", f"{TIENDA}/libros/fisicos/", "Br. David y otros autores", "Envío gratis en combos"),
+     "sitelinks": [("Libros físicos", f"{TIENDA}/libros/fisicos/", "Br. David y otros autores", "Envíos a toda la Argentina"),
                    ("Combos con descuento", f"{TIENDA}/libros/combos-libros-fisicos/", "15 % y 25 % off", "3 cuotas sin interés"),
                    ("Ebooks 35 % off", f"{TIENDA}/libros/ebooks/", "Llegan al instante", "Combos de ebooks"),
                    ("Cómo comprar", f"{TIENDA}/como-comprar/", "Seis pasos", "Envío o retiro")],
-     "callouts": ["Envío gratis en combos", "3 cuotas sin interés", "Hasta 25 % off en combos", "Somos una fundación"]},
+     "callouts": ["Envíos a todo el país", "3 cuotas sin interés", "Hasta 25 % off en combos", "Retiro gratis en V. López"]},
     {"nombre": "Navidad 2026 | Búsqueda | Ebooks internacional", "presupuesto_usd": 60, "geo": GEO_INT, "grupos": GRUPOS_INT,
      "sitelinks": [("Ebooks", f"{TIENDA}/libros/ebooks/", "Libros digitales", "Llegan al instante"),
                    ("Combos de ebooks", f"{TIENDA}/libros/combos-libros-fisicos/combos-e-books-1xyzp/", "35 % off", "Promo de Navidad"),
@@ -286,7 +289,7 @@ def crear():
         raise SystemExit("Hay URLs que no responden: no se crea nada.")
     cliente, cid = _cliente()
     ga = cliente.get_service("GoogleAdsService")
-    existentes = {r.campaign.name for r in ga.search(customer_id=cid, query="SELECT campaign.name FROM campaign")}
+    existentes = {r.campaign.name for r in ga.search(customer_id=cid, query="SELECT campaign.name FROM campaign WHERE campaign.status != 'REMOVED'")}
     micros = lambda usd: int(round(usd * 1_000_000))
     for c in CAMPANAS:
         if c["nombre"] in existentes:
@@ -407,13 +410,33 @@ def crear():
     print("\nListo. Las campañas están EN PAUSA: se activan desde Google Ads → Campañas.")
 
 
+def quitar():
+    """Quita (estado REMOVED, no se puede deshacer) las campañas de este script que sigan en pausa, para volver a crearlas."""
+    cliente, cid = _cliente()
+    ga = cliente.get_service("GoogleAdsService")
+    nombres = {c["nombre"] for c in CAMPANAS}
+    ops = []
+    for r in ga.search(customer_id=cid, query="SELECT campaign.resource_name, campaign.name, campaign.status FROM campaign WHERE campaign.status = 'PAUSED'"):
+        if r.campaign.name in nombres:
+            op = cliente.get_type("CampaignOperation")
+            op.remove = r.campaign.resource_name
+            ops.append(op)
+            print("quitando", r.campaign.name)
+    if ops:
+        cliente.get_service("CampaignService").mutate_campaigns(customer_id=cid, operations=ops)
+    print(f"{len(ops)} campaña(s) quitada(s).")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--crear", action="store_true", help="crea las campañas (en pausa); sin esto solo muestra el plan")
+    p.add_argument("--quitar", action="store_true", help="quita las campañas de este script que sigan en pausa (para rehacerlas con --crear)")
     a = p.parse_args()
+    if a.quitar:
+        quitar()
     if a.crear:
         crear()
-    else:
+    if not a.quitar and not a.crear:
         plan()
 
 
