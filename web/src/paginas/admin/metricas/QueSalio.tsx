@@ -27,13 +27,15 @@ export function QueSalio({ canales, periodoTexto }: { canales: CanalesMetricas |
                 <td className="met-salio-total">{miles(n)}</td>
                 <td className="met-salio-tipos">
                   {n === 0 ? (
-                    <span className="suave chico">nada en este período</span>
+                    <span className="suave">nada en este período</span>
                   ) : (
-                    tipos.map((t) => (
-                      <span key={t.tipo} className={"met-salio-tipo" + (t.cantidad === 0 ? " suave" : "")}>
-                        <b>{miles(t.cantidad)}</b> {t.texto}
-                      </span>
-                    ))
+                    <span className="met-salio-lista">
+                      {tipos.map((t) => (
+                        <span key={t.tipo} className={"met-salio-tipo" + (t.cantidad === 0 ? " suave" : "")}>
+                          <b>{miles(t.cantidad)}</b> {t.texto}
+                        </span>
+                      ))}
+                    </span>
                   )}
                 </td>
               </tr>

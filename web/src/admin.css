@@ -1246,11 +1246,12 @@ h2 .estado-chip {
 .met-salio-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
 .met-salio-cab h3 { margin: 0; font-size: 1.05rem; }
 .met-salio-tabla { border-collapse: collapse; width: 100%; }
-.met-salio-tabla th, .met-salio-tabla td { padding: 6px 8px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.met-salio-tabla th, .met-salio-tabla td { padding: 6px 8px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: middle; }
 .met-salio-tabla tr:last-child th, .met-salio-tabla tr:last-child td { border-bottom: 0; }
 .met-salio-tabla th { width: 1%; white-space: nowrap; font-weight: 600; }
-.met-salio-total { width: 1%; text-align: right; font-variant-numeric: tabular-nums; font-size: 1.15rem; font-weight: 700; padding-right: 16px; }
-.met-salio-tipos { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.met-salio-total { width: 1%; text-align: right; font-variant-numeric: tabular-nums; font-size: 1.15rem; line-height: 1.2; font-weight: 700; padding-right: 16px; }
+/* (16/12, Franco) la celda sigue siendo celda; el flex va en un span adentro, si no el número y los tipos quedan desnivelados */
+.met-salio-lista { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .met-salio-tipo b { font-variant-numeric: tabular-nums; }
 .met-canal-mas { margin-top: 8px; }
 .met-canal-mas > summary, .met-campana-mas > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 0.9rem; color: var(--verde-oscuro, var(--texto)); font-weight: 600; }
