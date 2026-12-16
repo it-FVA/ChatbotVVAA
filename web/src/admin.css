@@ -1294,8 +1294,8 @@ h2 .estado-chip {
 .met-ctr-barra i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--verde); border-radius: 4px; }
 .met-ctr-riesgo .met-ctr-barra { background: var(--rojo-claro); }
 .met-ctr-riesgo .met-ctr-barra i { background: var(--rojo); }
-.met-ctr-meta { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--texto); opacity: 0.7; }
-.met-ctr-meta::after { content: "5 %"; position: absolute; top: 12px; left: -10px; font-size: 0.7rem; color: var(--suave); }
+.met-ctr-meta { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--texto); }
+.met-ctr-meta::after { content: "5 %"; position: absolute; top: 11px; left: -9px; font-size: 0.72rem; white-space: nowrap; color: var(--texto); }
 .met-ctr-tendencia { flex: 1 0 100%; margin-top: 14px; }
 .met-ctr-tendencia.sube { color: var(--verde); }
 .met-ctr-tendencia.baja { color: var(--rojo); }
