@@ -63,10 +63,20 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
         </div>
       )}
       {/* (16/12, Franco) Google Ads: la tasa de cabecera es el CTR de 28 días (clics por cada 100 impresiones). Google Ad Grants exige 5 % mensual: si no llega, se avisa. */}
+      {/* (16/12, Franco) el riesgo se ve, no solo se lee: el CTR en rojo o verde, una barra hasta el 5 % que pide Ad Grants y la flecha de los últimos 7 días */}
       {ads && (
-        <div className="met-cabecera" title="Clics por cada 100 impresiones (CTR) en los últimos 28 días. Google Ad Grants exige un CTR de 5 % por mes">
+        <div className={"met-cabecera met-ctr" + (ads.cumple5 === false ? " met-ctr-riesgo" : ads.cumple5 === true ? " met-ctr-ok" : "")} title="Clics por cada 100 impresiones (CTR) en los últimos 28 días. Google Ad Grants exige un CTR de 5 % por mes">
           <span className="metrica-valor">{tasaTexto(ads.ctr * 100)} %</span>
           <span className="metrica-etiqueta">de CTR: clics por cada 100 impresiones</span>
+          <div className="met-ctr-barra" role="img" aria-label={`CTR ${tasaTexto(ads.ctr * 100)} % sobre un mínimo de 5 %`}>
+            <i style={{ width: `${Math.min(100, Math.round((ads.ctr / 0.1) * 100))}%` }} />
+            <span className="met-ctr-meta" style={{ left: "50%" }} title="5 %, lo que pide Ad Grants" />
+          </div>
+          {ads.ctr7d !== null && (
+            <span className={"chico met-ctr-tendencia " + (ads.ctr7d > ads.ctr ? "sube" : ads.ctr7d < ads.ctr ? "baja" : "igual")}>
+              {ads.ctr7d > ads.ctr ? "↑" : ads.ctr7d < ads.ctr ? "↓" : "="} últimos 7 días: {tasaTexto(ads.ctr7d * 100)} %{ads.ctr7d > ads.ctr ? ", mejorando" : ads.ctr7d < ads.ctr ? ", empeorando" : ""}
+            </span>
+          )}
         </div>
       )}
       {/* (16/12, Franco) las advertencias tienen que explicarse solas: qué mide Google, qué pasa si no se cumple y qué lo mueve */}
@@ -78,13 +88,13 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
           <p>
             Ad Grants es el programa de Google que paga estos anuncios sin costo para la Fundación. Cada mes mira los clics por cada 100 impresiones de toda la cuenta: dos
             meses seguidos por debajo de 5 % y la cuenta se desactiva. Sube cuando se detienen las campañas que se muestran mucho y reciben pocos clics, y con palabras
-            clave más precisas.{ads.ctr7d !== null && ` Últimos 7 días: ${tasaTexto(ads.ctr7d * 100)} %.`}
+            clave más precisas.
           </p>
         </div>
       )}
       {ads?.cumple5 === true && (
         <p className="suave chico met-aviso-ok" role="status">
-          Cumple el 5 % de CTR por mes que pide Google Ad Grants{ads.ctr7d !== null ? ` (últimos 7 días: ${tasaTexto(ads.ctr7d * 100)} %)` : ""}.
+          Cumple el 5 % de CTR por mes que pide Google Ad Grants.
         </p>
       )}
       {canal.ultima && nums.length > 0 ? (

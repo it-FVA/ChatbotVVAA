@@ -1252,9 +1252,18 @@ h2 .estado-chip {
 .met-salio-tabla tr:last-child th, .met-salio-tabla tr:last-child td { border-bottom: 0; }
 .met-salio-tabla th { width: 1%; white-space: nowrap; font-weight: 600; }
 .met-salio-total { width: 1%; text-align: right; font-variant-numeric: tabular-nums; font-size: 1.15rem; line-height: 1.2; font-weight: 700; padding-right: 16px; }
+/* (16/12, Franco, segunda pasada) la parte de cada canal sobre el total como barra finita bajo el número; chips para los tipos con piezas */
+.met-salio-total > span:first-child { display: block; }
+.met-salio-barra { display: block; height: 4px; width: 72px; margin: 4px 0 0 auto; background: var(--verde-claro); border-radius: 2px; overflow: hidden; }
+.met-salio-barra i { display: block; height: 100%; background: var(--verde); border-radius: 2px; }
+.met-salio-tipo { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--verde-claro); font-size: 0.95rem; }
+.met-salio-tipo b { font-variant-numeric: tabular-nums; }
+.met-salio-cero { background: transparent; color: var(--suave); font-size: 0.85rem; padding-left: 0; padding-right: 0; }
+.met-salio-vacia th { color: var(--suave); font-weight: 500; }
+.met-salio-vacia .met-salio-total { color: var(--suave); font-weight: 500; }
+.met-salio-nada { font-style: italic; font-size: 0.9rem; }
 /* (16/12, Franco) la celda sigue siendo celda; el flex va en un span adentro, si no el número y los tipos quedan desnivelados */
 .met-salio-lista { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.met-salio-tipo b { font-variant-numeric: tabular-nums; }
 .met-canal-mas { margin-top: 8px; }
 .met-canal-mas > summary, .met-campana-mas > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 0.9rem; color: var(--verde-oscuro, var(--texto)); font-weight: 600; }
 .met-canal-mas > summary > span, .met-campana-mas > summary > span { flex: 1 0 100%; font-weight: 400; padding-left: 20px; }
@@ -1270,8 +1279,23 @@ h2 .estado-chip {
   .met-barra .acciones { margin-left: 0; }
 }
 
-/* (16/12, Franco) la advertencia de Ad Grants en la tarjeta de Google Ads: título en negrita y explicación completa debajo */
-.met-aviso-ads { display: block; }
+/* (16/12, Franco) la advertencia de Ad Grants en la tarjeta de Google Ads: título en negrita y explicación completa debajo.
+   .aviso es flex (estilos.css, que carga después): hace falta la doble clase para que gane el bloque. */
+.aviso.met-aviso-ads { display: block; }
 .met-aviso-ads p { margin: 0 0 4px; }
 .met-aviso-ads p:last-child { margin-bottom: 0; }
 .met-aviso-ok { margin: 2px 0 6px; }
+
+/* (16/12, Franco) Google Ads: el CTR en rojo o verde según el 5 % de Ad Grants, la barra hasta el 10 % con la meta marcada y la flecha de 7 días */
+.met-ctr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.met-ctr-riesgo .metrica-valor { color: var(--rojo); }
+.met-ctr-ok .metrica-valor { color: var(--verde); }
+.met-ctr-barra { position: relative; flex: 1 0 100%; height: 8px; margin-top: 6px; background: var(--verde-claro); border-radius: 4px; }
+.met-ctr-barra i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--verde); border-radius: 4px; }
+.met-ctr-riesgo .met-ctr-barra { background: var(--rojo-claro); }
+.met-ctr-riesgo .met-ctr-barra i { background: var(--rojo); }
+.met-ctr-meta { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--texto); opacity: 0.7; }
+.met-ctr-meta::after { content: "5 %"; position: absolute; top: 12px; left: -10px; font-size: 0.7rem; color: var(--suave); }
+.met-ctr-tendencia { flex: 1 0 100%; margin-top: 14px; }
+.met-ctr-tendencia.sube { color: var(--verde); }
+.met-ctr-tendencia.baja { color: var(--rojo); }

@@ -180,7 +180,7 @@ function Comparacion({ agregado, comparacion }: { agregado: Agregado; comparacio
   return (
     <p className="chico met-agregado">
       <strong>Sus piezas:</strong> {propio} ({agregado.piezas} con números)
-      {otro ? <span className="suave"> · sin campaña en el mismo período: {otro} ({comparacion!.piezas})</span> : <span className="suave"> · sin piezas sueltas con números para comparar</span>}
+      {otro ? <span className="suave"> · publicadas sin campaña en el mismo período: {otro} ({comparacion!.piezas} con números)</span> : <span className="suave"> · sin piezas sueltas con números para comparar</span>}
     </p>
   );
 }

@@ -190,7 +190,10 @@ def metricas_de_piezas(ids):
 def agregado_de(piezas):
     """(15/12, Beto) Lo que suman las piezas publicadas con números de una campaña: cuántas tienen números, alcance, guardados y compartidos
     (sumas de las que traen cada número) y el promedio de la tasa de cabecera de las piezas que la tienen. None si ninguna tiene números."""
-    con = [p["metricas"] for p in piezas if p.get("estado_grupo") == "publicada" and isinstance(p.get("metricas"), dict)]
+    # (16/12, Franco) una pieza con todos los números en cero (Facebook devuelve alcance 0 cuando no puede leer el posteo) no cuenta como
+    # «con números»: estaba bajando a 0 el alcance promedio de las sueltas contra el que se compara cada campaña
+    con = [p["metricas"] for p in piezas if p.get("estado_grupo") == "publicada" and isinstance(p.get("metricas"), dict)
+           and any(_es_numero(v) and v > 0 for v in p["metricas"].values())]
     if not con:
         return None
     suma = lambda k: (sum(m[k] for m in con if _es_numero(m.get(k))) if any(_es_numero(m.get(k)) for m in con) else None)
