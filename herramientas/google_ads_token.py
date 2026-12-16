@@ -68,7 +68,7 @@ def main() -> int:
     print(f"GOOGLE_ADS_CLIENT_SECRET={a.client_secret}")
     print(f"GOOGLE_ADS_REFRESH_TOKEN={cred.refresh_token}")
     print("GOOGLE_ADS_CUSTOMER_ID=5901932947")
-    print("\nFalta GOOGLE_ADS_DEVELOPER_TOKEN, que sale del Centro de API de Google Ads.")
+    print("\nNo hace falta GOOGLE_ADS_DEVELOPER_TOKEN: desde el 9/9/2026 el acceso lo da el proyecto de Google Cloud del cliente.")
     return 0
 
 
