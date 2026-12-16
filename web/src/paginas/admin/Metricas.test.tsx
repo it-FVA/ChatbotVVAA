@@ -575,7 +575,10 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     expect(within(g).getByText("12.000")).toBeInTheDocument();
     expect(within(g).getByText("impresiones")).toBeInTheDocument();
     expect(within(g).getByText("384")).toBeInTheDocument();
-    expect(within(g).getByText("CTR bajo 5 %, Ad Grants lo exige.")).toBeInTheDocument();
+    // (16/12, Franco) la advertencia se explica sola: el número, lo que pide Google, qué pasa y qué lo mueve
+    expect(within(g).getByText("CTR de 3,2 % en 28 días. Google Ad Grants pide 5 % por mes.")).toBeInTheDocument();
+    expect(within(g).getByText(/dos meses seguidos por debajo de 5 % y la cuenta se desactiva/)).toBeInTheDocument();
+    expect(within(g).getByText(/Últimos 7 días: 4,1 %/)).toBeInTheDocument();
     expect(within(g).getByText("conversiones = 1,3 % de los clics")).toBeInTheDocument();
     // «Qué salió» no lo lista: no publica piezas
     expect(screen.queryByRole("table", { name: "Qué salió por canal y tipo" })).toBeNull();
@@ -587,7 +590,8 @@ describe("Métricas v4: números en las piezas de las campañas", () => {
     abrir({ "GET /admin/metricas/canales": { actualizado: ahora, canales: [bien, { ...sin, texto: "Google Ads (sin conectar)" }] } });
     const g = await screen.findByRole("article", { name: "Google Ads" });
     expect(within(g).getByText("6,0 %")).toBeInTheDocument();
-    expect(within(g).queryByText(/CTR bajo 5 %/)).toBeNull();
+    expect(within(g).queryByText(/Google Ad Grants pide 5 % por mes\./)).toBeNull();
+    expect(within(g).getByText(/Cumple el 5 % de CTR por mes que pide Google Ad Grants/)).toBeInTheDocument();
     const s = screen.getByRole("article", { name: "Google Ads (sin conectar)" });
     expect(within(s).getAllByRole("link", { name: /Ver en Google Ads/ }).length).toBeGreaterThan(0);
     expect(within(s).getByText(/No hay conexión con Google Ads configurada/)).toBeInTheDocument();

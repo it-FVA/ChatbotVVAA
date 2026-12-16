@@ -1269,3 +1269,9 @@ h2 .estado-chip {
   .met-barra { position: static; }
   .met-barra .acciones { margin-left: 0; }
 }
+
+/* (16/12, Franco) la advertencia de Ad Grants en la tarjeta de Google Ads: título en negrita y explicación completa debajo */
+.met-aviso-ads { display: block; }
+.met-aviso-ads p { margin: 0 0 4px; }
+.met-aviso-ads p:last-child { margin-bottom: 0; }
+.met-aviso-ok { margin: 2px 0 6px; }

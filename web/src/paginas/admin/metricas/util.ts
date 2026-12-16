@@ -169,12 +169,13 @@ export function tasaPrincipal(canal: CanalMetricas): string | null {
 
 /** (16/12, Franco) Lo que Google Ad Grants mira de la cuenta: el CTR de 28 días (fracción, de `tasas.ctr`) y si cumple el 5 % que exige
  *  (`ultima.datos.ad_grants.cumple_5`; null si no hubo CTR). Solo para el canal google_ads; en los demás, null. */
-export function adGrants(canal: CanalMetricas): { ctr: number; cumple5: boolean | null } | null {
+export function adGrants(canal: CanalMetricas): { ctr: number; ctr7d: number | null; cumple5: boolean | null } | null {
   if (canal.clave !== "google_ads") return null;
-  const ctr = (canal.tasas as Record<string, number | null> | undefined)?.ctr;
+  const tasas = canal.tasas as Record<string, number | null> | undefined;
+  const ctr = tasas?.ctr;
   if (typeof ctr !== "number") return null;
   const ag = (canal.ultima?.datos as Record<string, unknown> | undefined)?.ad_grants as { cumple_5?: boolean | null } | undefined;
-  return { ctr, cumple5: typeof ag?.cumple_5 === "boolean" ? ag.cumple_5 : null };
+  return { ctr, ctr7d: typeof tasas?.ctr_7d === "number" ? tasas.ctr_7d : null, cumple5: typeof ag?.cumple_5 === "boolean" ? ag.cumple_5 : null };
 }
 
 export const GRUPOS: { clave: GrupoEstado; estado: string; texto: string; columna: string }[] = [

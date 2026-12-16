@@ -69,9 +69,22 @@ export function TarjetaCanal({ canal, alGuardar, alDesconectar }: { canal: Canal
           <span className="metrica-etiqueta">de CTR: clics por cada 100 impresiones</span>
         </div>
       )}
+      {/* (16/12, Franco) las advertencias tienen que explicarse solas: qué mide Google, qué pasa si no se cumple y qué lo mueve */}
       {ads?.cumple5 === false && (
-        <p className="aviso chico met-aviso" role="status">
-          <Icono nombre="alerta" tam={14} /> CTR bajo 5 %, Ad Grants lo exige.
+        <div className="aviso chico met-aviso met-aviso-ads" role="status">
+          <p>
+            <Icono nombre="alerta" tam={14} /> <b>CTR de {tasaTexto(ads.ctr * 100)} % en 28 días. Google Ad Grants pide 5 % por mes.</b>
+          </p>
+          <p>
+            Ad Grants es el programa de Google que paga estos anuncios sin costo para la Fundación. Cada mes mira los clics por cada 100 impresiones de toda la cuenta: dos
+            meses seguidos por debajo de 5 % y la cuenta se desactiva. Sube cuando se detienen las campañas que se muestran mucho y reciben pocos clics, y con palabras
+            clave más precisas.{ads.ctr7d !== null && ` Últimos 7 días: ${tasaTexto(ads.ctr7d * 100)} %.`}
+          </p>
+        </div>
+      )}
+      {ads?.cumple5 === true && (
+        <p className="suave chico met-aviso-ok" role="status">
+          Cumple el 5 % de CTR por mes que pide Google Ad Grants{ads.ctr7d !== null ? ` (últimos 7 días: ${tasaTexto(ads.ctr7d * 100)} %)` : ""}.
         </p>
       )}
       {canal.ultima && nums.length > 0 ? (
