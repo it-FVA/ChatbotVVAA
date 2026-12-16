@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Ads de la Fundación, puesta a punto</title>
+<meta name="claude:search" content="Infografía de una página sobre la cuenta Google Ad Grants de una fundación y lo que se ordenó el 16 de diciembre de 2026. Muestra qué es la cuenta, qué se detuvo, cómo se miden ahora las conversiones y qué queda por hacer. Se lee de arriba abajo, con cifras grandes, un diagrama de flujo simple y una barra de porcentaje de clics. Es un resumen explicativo, parecido a un tablero de cierre de trabajo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Una columna de lectura; bloques numerados; cifras grandes solo donde el número es el punto. */
+  --fondo:#f4f6f2; --papel:#ffffff; --tinta:#1d261f; --tinta-suave:#55635a;
+  --verde:#2f6b4f; --verde-claro:#dcebe1; --ambar:#b7791f; --ambar-claro:#f7ecd6; --rojo:#a7432d; --borde:#d8ded9;
+  --display:"Sora",system-ui,sans-serif; --cuerpo:"Source Sans 3",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --fondo:#141a16; --papel:#1d2521; --tinta:#eef2ee; --tinta-suave:#aab6ad; --verde:#7fc29b; --verde-claro:#23362c; --ambar:#e0a94e; --ambar-claro:#3a2f1a; --rojo:#e08a74; --borde:#2f3b34; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --fondo:#141a16; --papel:#1d2521; --tinta:#eef2ee; --tinta-suave:#aab6ad; --verde:#7fc29b; --verde-claro:#23362c; --ambar:#e0a94e; --ambar-claro:#3a2f1a; --rojo:#e08a74; --borde:#2f3b34; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--cuerpo);font-size:17px;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.15}
+h2{font-size:1.25rem;margin-bottom:12px}
+p{margin:0 0 10px;max-width:65ch}
+.eyebrow{font-family:var(--display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);margin-bottom:6px}
+.suave{color:var(--tinta-suave)}
+header{margin-bottom:28px}
+section{background:var(--papel);border:1px solid var(--borde);border-radius:12px;padding:20px;margin-bottom:16px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff;font-family:var(--display);font-size:.9rem;margin-right:8px;vertical-align:middle}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}
+.cifra{border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
+.cifra b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifra span{color:var(--tinta-suave);font-size:.95rem}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:600;vertical-align:middle}
+.ok{background:var(--verde-claro);color:var(--verde)}
+.ojo{background:var(--ambar-claro);color:var(--ambar)}
+.flujo{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+.ruta{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:10px;padding:10px 12px}
+.ruta div{font-size:.95rem}
+.ruta small{display:block;color:var(--tinta-suave)}
+.flecha{color:var(--verde);font-family:var(--display);font-weight:700}
+.barra{margin-top:10px}
+.fila{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;margin:8px 0;font-size:.95rem}
+.pista{position:relative;height:16px;background:var(--verde-claro);border-radius:8px;overflow:hidden}
+.pista i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.pista .req{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rojo)}
+.fila b{font-variant-numeric:tabular-nums;text-align:right}
+.leyenda{font-size:.85rem;color:var(--tinta-suave);margin-top:4px}
+footer{color:var(--tinta-suave);font-size:.85rem;margin-top:24px}
+@media (max-width:600px){ .ruta{grid-template-columns:1fr} .flecha{transform:rotate(90deg);justify-self:start} .fila{grid-template-columns:1fr} .fila b{text-align:left} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Fundación Vivir Agradecidos · 16 de diciembre de 2026</div>
+  <h1>Google Ads, puesta a punto</h1>
+  <p class="suave">Qué es la cuenta, qué se ordenó hoy, cómo se miden ahora los resultados y qué falta.</p>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Qué es esta cuenta</h2>
+  <p>Es una cuenta <strong>Google Ad Grants</strong>, el programa gratuito para organizaciones sin fines de lucro. Google pone hasta USD 10.000 por mes en anuncios de búsqueda. La Fundación no paga nada. La cuenta se llama Live Grateful, número 590-193-2947, y la administra franco@ de la Fundación.</p>
+  <p>A cambio Google pide tres cosas, y si no se cumplen suspende la cuenta.</p>
+  <ul>
+    <li>Un porcentaje de clics (CTR) de 5 % o más cada mes. Dos meses seguidos por debajo y la desactivan.</li>
+    <li>Seguimiento de conversiones con al menos una conversión por mes.</li>
+    <li>Anuncios y palabras clave que lleven a páginas que funcionan.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Qué se ordenó hoy</h2>
+  <div class="cifras">
+    <div class="cifra"><b>13</b><span>campañas viejas detenidas</span></div>
+    <div class="cifra"><b>9</b><span>grupos «practicas» detenidos</span></div>
+    <div class="cifra"><b>158</b><span>anuncios rechazados detenidos</span></div>
+    <div class="cifra"><b>11</b><span>campañas siguen corriendo</span></div>
+  </div>
+  <ul>
+    <li>Las 8 campañas «Tienda» por país apuntaban a rutas de la tienda que hoy dan 404. Vacías desde hace meses.</li>
+    <li>«Trafico Noviembre23», «Trafico a la web AR», «Nuestra Alma 2023», «Talleres 2024» y «Retiro 2024» eran eventos pasados con CTR entre 1 % y 1,6 %. Hundían el promedio de la cuenta.</li>
+    <li>Los 158 anuncios rechazados eran «texto expandido», un formato que Google retiró. No se pueden editar, solo detener.</li>
+    <li>Verificación del anunciante y «quién paga los anuncios» completadas. El aviso de servicios financieros de España, que no aplica, descartado.</li>
+  </ul>
+  <p><span class="pill ok">Página de políticas: sin problemas de cuenta ni de anuncios</span></p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>El porcentaje de clics</h2>
+  <div class="barra">
+    <div class="fila"><span>Antes de hoy</span><div class="pista"><i style="width:23%;background:var(--rojo)"></i><span class="req" style="left:50%"></span></div><b>2,31 %</b></div>
+    <div class="fila"><span>Proyectado sin lo detenido</span><div class="pista"><i style="width:58%;background:var(--verde)"></i><span class="req" style="left:50%"></span></div><b>≈ 5,8 %</b></div>
+  </div>
+  <p class="leyenda">La línea roja marca el 5 % que exige Google. La escala llega a 10 %. La proyección usa los últimos 7 días al 15/12 sin las campañas detenidas. Hay que confirmarla con una semana nueva de datos.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Cómo se miden ahora las conversiones</h2>
+  <p>Hasta hoy ninguna acción de conversión registraba nada. La de compras de la tienda dejó de recibir señal el 13 de agosto. Quedan tres rutas nuevas, todas sobre cosas que ya existían.</p>
+  <div class="flujo">
+    <div class="ruta"><div>Alguien se suscribe al newsletter en la portada<small>formulario de Perfit</small></div><span class="flecha">→</span><div>Perfit lo manda a /gracias-suscripcion/<small>página nueva, oculta a buscadores</small></div><span class="flecha">→</span><div>Google Ads cuenta «Suscripción al newsletter»<small>etiqueta ya instalada en el sitio</small></div></div>
+    <div class="ruta"><div>Alguien envía el formulario de contacto<small>Contact Form 7</small></div><span class="flecha">→</span><div>El sitio lo manda a /contacto-gracias/<small>ya era así</small></div><span class="flecha">→</span><div>Google Ads cuenta «Contacto enviado»</div></div>
+    <div class="ruta"><div>Alguien compra en la tienda<small>Tiendanube</small></div><span class="flecha">→</span><div>Google Analytics registra «purchase»<small>ya pasaba, es la propiedad VA GA4</small></div><span class="flecha">→</span><div>Google Ads importa la compra<small>vínculo GA4 que existe desde 2021</small></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Qué queda</h2>
+  <ul>
+    <li><span class="pill ojo">Franco</span> Reconectar Tiendanube con Google en Canales de venta → Google Shopping. Hoy dice «Hubo un error, volvé a conectarte». Eso devuelve las fichas gratuitas en Google y la conversión original de compras.</li>
+    <li><span class="pill ojo">Una semana</span> Mirar el CTR real de la cuenta. Si quedó arriba de 5 %, listo. Si no, revisar «Trafico a la web» por país.</li>
+    <li><span class="pill ojo">Primera conversión</span> Hacer una suscripción de prueba en la portada y confirmar que termina en /gracias-suscripcion/.</li>
+    <li>Google Shopping pago no entra en Ad Grants. Si alguna vez se quiere, va en una cuenta de Ads aparte con tarjeta. Las fichas gratuitas de Merchant Center sí son gratis.</li>
+    <li>La API de Google Ads sirve para leer métricas desde la plataforma propia. Pide un proyecto de Google Cloud con acceso básico, y recién después se conecta.</li>
+  </ul>
+</section>
+
+<footer>Fuentes: cuenta Google Ads Live Grateful, Google Analytics VA GA4, Tiendanube, Perfit y WordPress de la Fundación, vistos el 16/12/2026. Requisitos de Ad Grants según support.google.com/nonprofits/answer/117827.</footer>
+</main>
+</body>
+</html>
