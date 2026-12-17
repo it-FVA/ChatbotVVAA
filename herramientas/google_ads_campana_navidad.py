@@ -18,7 +18,7 @@ Uso (lee ~/.fva/clave.env como el resto):
 (16/12, más tarde) Los textos NO prometen envío gratis: el carrito cotiza OCA (unos $14.000 a CABA por un combo) y el retiro en Vicente
 López es lo único gratis. Las campañas de la primera corrida, que lo decían, se quitaron y se volvieron a crear.
 
-No activa nada: la decisión de prender es de quien administra la cuenta. Si ya existe una campaña con el mismo nombre,
+`--activar` las prende (16/12, Franco lo pidió por chat). Si ya existe una campaña con el mismo nombre,
 no la vuelve a crear.
 """
 
@@ -427,16 +427,39 @@ def quitar():
     print(f"{len(ops)} campaña(s) quitada(s).")
 
 
+def activar():
+    """(16/12, Franco: «terminalo vos») Pone en ENABLED las campañas de este script que estén en pausa. Los anuncios salen cuando Google los aprueba."""
+    cliente, cid = _cliente()
+    ga = cliente.get_service("GoogleAdsService")
+    nombres = {c["nombre"] for c in CAMPANAS}
+    ops = []
+    for r in ga.search(customer_id=cid, query="SELECT campaign.resource_name, campaign.name FROM campaign WHERE campaign.status = 'PAUSED'"):
+        if r.campaign.name in nombres:
+            op = cliente.get_type("CampaignOperation")
+            op.update.resource_name = r.campaign.resource_name
+            op.update.status = cliente.enums.CampaignStatusEnum.ENABLED
+            from google.api_core import protobuf_helpers
+            cliente.copy_from(op.update_mask, protobuf_helpers.field_mask(None, op.update._pb))
+            ops.append(op)
+            print("activando", r.campaign.name)
+    if ops:
+        cliente.get_service("CampaignService").mutate_campaigns(customer_id=cid, operations=ops)
+    print(f"{len(ops)} campaña(s) activada(s).")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--crear", action="store_true", help="crea las campañas (en pausa); sin esto solo muestra el plan")
     p.add_argument("--quitar", action="store_true", help="quita las campañas de este script que sigan en pausa (para rehacerlas con --crear)")
+    p.add_argument("--activar", action="store_true", help="activa las campañas de este script que estén en pausa")
     a = p.parse_args()
     if a.quitar:
         quitar()
     if a.crear:
         crear()
-    if not a.quitar and not a.crear:
+    if a.activar:
+        activar()
+    if not (a.quitar or a.crear or a.activar):
         plan()
 
 
