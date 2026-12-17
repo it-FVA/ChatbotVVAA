@@ -117,7 +117,7 @@ export default function Barra() {
 
         <div className="barra-grupo">Campañas</div>
         <NavLink to="/frase-del-dia" className={sub} title={yo?.rol.aprueba ? "El calendario anual de la frase que sale cada mañana" : "El calendario de la frase que sale cada mañana: mirá qué sale y pedí cambios"}>
-          <Icono nombre="calendario" /> Frase / práctica del día
+          <Icono nombre="calendario" /> Frase y práctica
         </NavLink>
         <NavLink to="/newsletter" className={sub} title="El newsletter mensual">
           <Icono nombre="sobre" /> Newsletter

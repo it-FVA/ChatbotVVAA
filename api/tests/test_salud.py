@@ -48,6 +48,8 @@ def mundo(monkeypatch):
     monkeypatch.setenv("META_FB_PAGE_TOKEN", "FBTOKEN")
     monkeypatch.setenv("DRIVE_TOKEN_JSON", json.dumps({"client_id": "c", "client_secret": "s", "refresh_token": "r", "scopes": ["drive.readonly"]}))
     monkeypatch.setenv("YOUTUBE_TOKEN_JSON", json.dumps({"client_id": "c", "client_secret": "s", "refresh_token": "r2"}))
+    for v, val in (("GOOGLE_ADS_CLIENT_ID", "c"), ("GOOGLE_ADS_CLIENT_SECRET", "s"), ("GOOGLE_ADS_REFRESH_TOKEN", "r3"), ("GOOGLE_ADS_CUSTOMER_ID", "5901932947")):
+        monkeypatch.setenv(v, val)
     monkeypatch.setenv("CORS_ORIGENES", "https://chatbot-vvaa.vercel.app")
     monkeypatch.delenv("SALUD_TOKEN", raising=False)
     monkeypatch.setattr(variables_entorno, "faltantes", lambda entorno: [])      # el chequeo de variables tiene sus pruebas aparte
@@ -385,3 +387,18 @@ def test_salud_no_espera_a_perfit(monkeypatch):
             break
         time.sleep(0.02)
     assert len(llamadas) == 2
+
+
+def test_google_ads_sin_variables_avisa_y_rechazo_es_error(logueado, mundo, monkeypatch):
+    """(16/12) Google Ads: sin las variables avisa (Métricas no lee); con el refresh token rechazado es error y dice cómo reautorizar."""
+    monkeypatch.delenv("GOOGLE_ADS_REFRESH_TOKEN", raising=False)
+    salud._CACHE.clear()
+    d = logueado.get("/salud/servicios?guardar=0").json()
+    g = next(c for c in d["chequeos"] if c["nombre"] == "google_ads")
+    assert g["estado"] == "aviso" and "GOOGLE_ADS_REFRESH_TOKEN" in g["detalle"]
+    monkeypatch.setenv("GOOGLE_ADS_REFRESH_TOKEN", "r3")
+    mundo["mapa"]["oauth2.googleapis.com/token"] = (400, {"error": "invalid_grant", "error_description": "Token has been expired or revoked."})
+    salud._CACHE.clear()
+    d = logueado.get("/salud/servicios?guardar=0").json()
+    g = next(c for c in d["chequeos"] if c["nombre"] == "google_ads")
+    assert g["estado"] == "error" and "google_ads_token.py" in g["que_hacer"]

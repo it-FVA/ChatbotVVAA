@@ -335,6 +335,30 @@ def _evaluar_corrida(workflow, que):
     return "ok", f"{que}: última corrida {hace}, OK.", None, r
 
 
+def _chequear_google_ads():
+    """(16/12, Franco) Google Ads (Ad Grants): Métricas lee la cuenta cada hora con un refresh token propio; acá se comprueba que siga vigente."""
+    vars_ = ("GOOGLE_ADS_CLIENT_ID", "GOOGLE_ADS_CLIENT_SECRET", "GOOGLE_ADS_REFRESH_TOKEN", "GOOGLE_ADS_CUSTOMER_ID")
+    faltan = [v for v in vars_ if not os.environ.get(v, "").strip()]
+    if faltan:
+        return _res("google_ads", "aviso", "Faltan " + ", ".join(faltan) + ": Métricas no lee Google Ads.",
+                    "Cargarlas en Render y en los secrets del repo; herramientas/google_ads_token.py genera el refresh token.")
+    cuenta = os.environ["GOOGLE_ADS_CUSTOMER_ID"].strip()
+    reautorizar = "Volver a generar el token con herramientas/google_ads_token.py (con franco@ de la Fundación) y cargarlo en Render y GitHub."
+
+    def _ir():
+        data = urllib.parse.urlencode({"client_id": os.environ["GOOGLE_ADS_CLIENT_ID"].strip(), "client_secret": os.environ["GOOGLE_ADS_CLIENT_SECRET"].strip(),
+                                       "refresh_token": os.environ["GOOGLE_ADS_REFRESH_TOKEN"].strip(), "grant_type": "refresh_token"}).encode()
+        st, cuerpo, ms = _get("https://oauth2.googleapis.com/token", {"Content-Type": "application/x-www-form-urlencoded"}, method="POST", data=data)
+        d = _json(cuerpo) or {}
+        if st == 200 and d.get("access_token"):
+            return _res("google_ads", "ok", f"El permiso de Google Ads sigue vigente ({ms} ms). Cuenta {cuenta}: la cola la lee cada hora y el gasto "
+                                            "cuenta contra los 10.000 USD mensuales de Ad Grants, sin tarjeta.", None, ms=ms)
+        err = d.get("error") or cuerpo[:120]
+        hacer = reautorizar if err in ("invalid_grant", "unauthorized_client", "invalid_client") else "Puede ser un corte de Google: reintentar en unos minutos; si persiste, reautorizar."
+        return _res("google_ads", "error", f"Google rechazó el refresh_token de Google Ads ({st}): {err} {d.get('error_description', '')}".strip(), hacer, ms=ms)
+    return _cacheado("google_ads", _ir)
+
+
 def _chequear_cola():
     estado, texto, hacer, datos = _evaluar_corrida("cola.yml", "Cola de publicación")
     extra = {"corrida": datos}
@@ -465,7 +489,7 @@ def _chequear_variables():
 
 
 CHEQUEOS = [_chequear_supabase, _chequear_openai, _chequear_wordpress, _chequear_instagram, _chequear_facebook,
-            _chequear_drive, _chequear_youtube, _chequear_cola, _chequear_recortes, _chequear_frase,
+            _chequear_drive, _chequear_youtube, _chequear_google_ads, _chequear_cola, _chequear_recortes, _chequear_frase,
             _chequear_api, _chequear_web, _chequear_memoria, _chequear_variables]
 
 

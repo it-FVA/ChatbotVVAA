@@ -10,6 +10,7 @@ export const NOMBRES_CHEQUEO: Record<string, string> = {
   instagram: "Instagram (token)",
   facebook: "Facebook (token)",
   drive: "Google Drive (permiso)",
+  google_ads: "Google Ads (permiso)",
   youtube: "YouTube (permiso)",
   cola_publicacion: "Cola de publicación",
   recortes: "Recortes (cola)",
