@@ -133,6 +133,7 @@ button:focus-visible,
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden; /* (16/12, Franco) nunca una barrita horizontal: un rótulo largo se parte en dos líneas */
   scrollbar-width: thin;
   padding-right: 2px;
 }
@@ -140,6 +141,8 @@ button:focus-visible,
   display: flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   min-height: var(--toque);
   padding: 8px 12px;
   border-radius: 10px;
