@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Ads de la Fundación, primera semana con la cuenta ordenada</title>
+<meta name="claude:search" content="Infografía de una página sobre la cuenta Google Ad Grants de una fundación, con los resultados de la primera semana después de ordenarla (17 al 20 de diciembre de 2026). Muestra el porcentaje de clics por mes de 2026 y por país, por qué se pausó Argentina, el estado de las conversiones, la tienda y lo que sigue en enero. Cifras grandes, barras horizontales y una serie mensual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f4f6f2; --papel:#ffffff; --tinta:#1d261f; --tinta-suave:#55635a;
+  --verde:#2f6b4f; --verde-claro:#dcebe1; --ambar:#b7791f; --ambar-claro:#f7ecd6; --rojo:#a7432d; --rojo-claro:#f3dcd5; --borde:#d8ded9;
+  --display:"Sora",system-ui,sans-serif; --cuerpo:"Source Sans 3",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --fondo:#141a16; --papel:#1d2521; --tinta:#eef2ee; --tinta-suave:#aab6ad; --verde:#7fc29b; --verde-claro:#23362c; --ambar:#e0a94e; --ambar-claro:#3a2f1a; --rojo:#e08a74; --rojo-claro:#3c2520; --borde:#2f3b34; } }
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--cuerpo);font-size:17px;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.15}
+h2{font-size:1.25rem;margin-bottom:12px}
+p{margin:0 0 10px;max-width:65ch}
+.eyebrow{font-family:var(--display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);margin-bottom:6px}
+.suave{color:var(--tinta-suave)}
+header{margin-bottom:28px}
+section{background:var(--papel);border:1px solid var(--borde);border-radius:12px;padding:20px;margin-bottom:16px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff;font-family:var(--display);font-size:.9rem;margin-right:8px;vertical-align:middle}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}
+.cifra{border:1px solid var(--borde);border-radius:10px;padding:12px 14px}
+.cifra b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifra span{color:var(--tinta-suave);font-size:.95rem}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin-bottom:6px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:600;vertical-align:middle}
+.ok{background:var(--verde-claro);color:var(--verde)}
+.ojo{background:var(--ambar-claro);color:var(--ambar)}
+.mal{background:var(--rojo-claro);color:var(--rojo)}
+.barra{margin-top:10px}
+.fila{display:grid;grid-template-columns:170px 1fr 70px;align-items:center;gap:10px;margin:8px 0;font-size:.95rem}
+.pista{position:relative;height:14px;background:var(--verde-claro);border-radius:7px;overflow:visible}
+.pista i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--verde)}
+.pista i.bajo{background:var(--rojo)}
+.pista .req{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rojo)}
+.fila b{font-variant-numeric:tabular-nums;text-align:right}
+.leyenda{font-size:.85rem;color:var(--tinta-suave);margin-top:6px}
+.meses{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;margin-top:14px;padding-top:8px;position:relative;border-bottom:1px solid var(--borde)}
+.meses .req{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--rojo)}
+.mes{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--tinta-suave)}
+.mes i{display:block;width:70%;background:var(--verde);border-radius:4px 4px 0 0}
+.mes i.bajo{background:var(--rojo)}
+.mes i.parcial{background:var(--ambar)}
+.mes b{font-variant-numeric:tabular-nums;font-size:.75rem;color:var(--tinta);margin-bottom:3px}
+.ejex{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:.75rem;color:var(--tinta-suave);text-align:center;margin-top:4px}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:.95rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--borde)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{color:var(--tinta-suave);font-size:.85rem;margin-top:24px}
+@media (max-width:600px){ .fila{grid-template-columns:1fr} .fila b{text-align:left} .meses{height:120px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Fundación Vivir Agradecidos · 22 de diciembre de 2026</div>
+  <h1>Google Ads, primera semana con la cuenta ordenada</h1>
+  <p class="suave">Qué pide Google, qué se hizo entre el 16 y el 21 de diciembre, qué dieron los primeros cuatro días y qué sigue en enero.</p>
+</header>
+
+<section>
+  <h2><span class="num">1</span>Qué es esta cuenta y qué pide Google</h2>
+  <p>Es una cuenta <strong>Google Ad Grants</strong>, el programa gratuito para organizaciones sin fines de lucro. Google pone hasta USD 10.000 por mes en anuncios de búsqueda y la Fundación no paga nada. En 2026 la cuenta usó entre USD 4.800 y 9.450 por mes.</p>
+  <p>A cambio exige cumplir reglas. Las que hoy importan son cuatro.</p>
+  <ul>
+    <li>Un porcentaje de clics (CTR) de 5 % o más cada mes. Dos meses seguidos por debajo y la cuenta se desactiva de forma temporal.</li>
+    <li>Al menos una conversión por mes, es decir alguien que después de un clic en un anuncio se suscribe, escribe o compra.</li>
+    <li>Puja basada en conversiones en todas las campañas.</li>
+    <li>Estructura mínima. Dos grupos de anuncios por campaña, dos vínculos de sitio, sin palabras clave de una sola palabra ni de calidad 1 o 2.</li>
+  </ul>
+  <p class="suave">La cuenta estuvo por debajo del 5 % en once meses de 2026 y registró una sola conversión en el año. Google no la desactivó, pero puede hacerlo en cualquier cierre de mes. La reactivación se pide con un formulario después de corregir.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Qué se hizo del 16 al 21 de diciembre</h2>
+  <div class="cifras">
+    <div class="cifra"><b>14</b><span>campañas viejas detenidas</span></div>
+    <div class="cifra"><b>158</b><span>anuncios vencidos detenidos</span></div>
+    <div class="cifra"><b>213</b><span>anuncios nuevos, todos aprobados</span></div>
+    <div class="cifra"><b>0</b><span>recomendaciones pendientes</span></div>
+  </div>
+  <ul>
+    <li>Las campañas de eventos pasados y de la tienda vieja apuntaban a páginas que ya no existen o decían fechas de julio. Traían más de la mitad de las impresiones con un clic cada cien.</li>
+    <li>Cada campaña por país tiene anuncios escritos ahora, con destinos reales del sitio. La campaña de marca de Argentina sumó un grupo propio para el nombre de Br. David.</li>
+    <li>Seis palabras clave de calidad 1 o 2 pausadas. Ninguna de una sola palabra. Vínculos de sitio y geografía en orden en las 14 campañas activas.</li>
+    <li>Conversiones definidas y verificadas. Suscripción al newsletter, formulario de contacto y compra en la tienda. La etiqueta de Google ya dispara en cada página del sitio.</li>
+    <li>Tienda. Google Shopping y Merchant Center conectados, 58 productos aprobados, 11 libros digitales fuera por política de Google, y Google Analytics vinculado como fuente de compras.</li>
+    <li>Métricas de la plataforma. Google Ads se lee cada hora como un canal más, con el crédito del mes usado sobre los USD 10.000, y Salud chequea el permiso.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">3</span>El porcentaje de clics en 2026, mes a mes</h2>
+  <div class="meses">
+    <span class="req" style="bottom:50%"></span>
+    <div class="mes"><b>4,2</b><i style="height:42%"></i></div>
+    <div class="mes"><b>5,1</b><i style="height:51%"></i></div>
+    <div class="mes"><b>4,5</b><i style="height:45%"></i></div>
+    <div class="mes"><b>4,1</b><i style="height:41%"></i></div>
+    <div class="mes"><b>4,3</b><i style="height:43%"></i></div>
+    <div class="mes"><b>3,6</b><i style="height:36%"></i></div>
+    <div class="mes"><b>3,5</b><i style="height:35%"></i></div>
+    <div class="mes"><b>3,0</b><i class="bajo" style="height:30%"></i></div>
+    <div class="mes"><b>3,2</b><i class="bajo" style="height:32%"></i></div>
+    <div class="mes"><b>2,9</b><i class="bajo" style="height:29%"></i></div>
+    <div class="mes"><b>2,5</b><i class="bajo" style="height:25%"></i></div>
+    <div class="mes"><b>2,5</b><i class="parcial" style="height:25%"></i></div>
+  </div>
+  <div class="ejex"><span>ene</span><span>feb</span><span>mar</span><span>abr</span><span>may</span><span>jun</span><span>jul</span><span>ago</span><span>sep</span><span>oct</span><span>nov</span><span>dic</span></div>
+  <p class="leyenda">CTR de toda la cuenta por mes, en porcentaje. La línea punteada es el 5 % que exige Google. Diciembre es hasta el día 20 y no va a llegar al 5 %, porque las campañas viejas ya habían sumado 39.000 impresiones antes de detenerlas. Enero es el primer mes entero con la cuenta ordenada.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Los primeros cuatro días, del 17 al 20</h2>
+  <div class="barra">
+    <div class="fila"><span>Toda la cuenta</span><div class="pista"><i style="width:42%"></i><span class="req" style="left:50%"></span></div><b>4,2 %</b></div>
+    <div class="fila"><span>Sin Argentina</span><div class="pista"><i style="width:67%"></i><span class="req" style="left:50%"></span></div><b>6,7 %</b></div>
+    <div class="fila"><span>Centroamérica</span><div class="pista"><i style="width:74%"></i><span class="req" style="left:50%"></span></div><b>7,4 %</b></div>
+    <div class="fila"><span>Perú</span><div class="pista"><i style="width:71%"></i><span class="req" style="left:50%"></span></div><b>7,1 %</b></div>
+    <div class="fila"><span>México</span><div class="pista"><i style="width:69%"></i><span class="req" style="left:50%"></span></div><b>6,9 %</b></div>
+    <div class="fila"><span>Chile</span><div class="pista"><i style="width:67%"></i><span class="req" style="left:50%"></span></div><b>6,7 %</b></div>
+    <div class="fila"><span>Colombia</span><div class="pista"><i style="width:60%"></i><span class="req" style="left:50%"></span></div><b>6,0 %</b></div>
+    <div class="fila"><span>España</span><div class="pista"><i style="width:52%"></i><span class="req" style="left:50%"></span></div><b>5,2 %</b></div>
+    <div class="fila"><span>Argentina, tráfico</span><div class="pista"><i class="bajo" style="width:10%"></i><span class="req" style="left:50%"></span></div><b>1,0 %</b></div>
+  </div>
+  <p class="leyenda">La escala llega a 10 %. Uruguay, Bolivia y la campaña de marca de Argentina quedan fuera del gráfico porque tuvieron menos de 50 impresiones. En total fueron 6.575 impresiones, 274 clics y USD 363, unos USD 90 por día.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Por qué Argentina rindió 1 % y qué se hace</h2>
+  <p>Argentina tenía los mismos anuncios nuevos que los demás países y aun así quedó en 1 %. El problema está en las palabras clave. Son de concordancia amplia y Google las estira a búsquedas que no son nuestro público. La palabra gratitud sola trajo 353 impresiones y un clic. También aparecieron búsquedas sobre felicidad en general, frases de agradecimiento para una persona, un autor estadounidense y música para atraer dinero.</p>
+  <p>Como se había acordado, bajo 3 % la campaña se detiene. Quedó pausada el 21 de diciembre. Argentina sigue cubierta por la campaña de marca, que tiene el nombre de la Fundación y el de Br. David, y por la campaña de Navidad.</p>
+  <p><span class="pill ojo">Enero</span> Rehacer la campaña de Argentina con concordancia de frase y solo las palabras que sí funcionaron, como un ejemplo de gratitud o atraer abundancia.</p>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Conversiones, Navidad y tienda</h2>
+  <table>
+    <tr><th>Qué</th><th>Estado al 21 de diciembre</th></tr>
+    <tr><td>Conversiones del mes</td><td><span class="pill mal">0</span> con 274 clics. Solo cuentan las que vienen de un clic en un anuncio. Las tres rutas están definidas y verificadas, falta que ocurra la primera.</td></tr>
+    <tr><td>Campañas de Navidad</td><td><span class="pill ojo">Casi sin salir</span> 81 impresiones en cuatro días. Las palabras son de poco volumen y la puja tiene tope. No se amplían a términos genéricos porque bajarían el CTR. Terminan el 6 de enero.</td></tr>
+    <tr><td>Catálogo en Merchant Center</td><td><span class="pill ok">Limpio</span> 58 productos aprobados. Los 11 libros digitales no entran por política de Google.</td></tr>
+    <tr><td>Gasto de diciembre</td><td>USD 2.582 hasta el día 20. Lejos del tope de USD 10.000, y eso no es un problema. El programa no exige gastar.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">7</span>Qué sigue</h2>
+  <ul>
+    <li><span class="pill ojo">Primera semana de enero</span> Mirar el mail de la cuenta de Google Ads. Si Google desactiva por el CTR de diciembre, se corrige lo que señale y se pide la reactivación.</li>
+    <li><span class="pill ojo">Enero</span> Rehacer Argentina en concordancia de frase. Pasar las campañas a puja por conversiones a medida que entren las primeras, una por una. Responder la encuesta anual del programa cuando llegue.</li>
+    <li><span class="pill ojo">Después de Reyes</span> Sacar el banner de Navidad de la portada del sitio.</li>
+    <li>Lo que sí mide el éxito de enero. CTR del mes arriba de 5 % y al menos una conversión real.</li>
+  </ul>
+</section>
+
+<footer>Fuentes. Cuenta Google Ads Live Grateful leída por API el 21/12/2026 (CTR por campaña, por día y por mes, conversiones, estado de anuncios y palabras clave), Merchant Center 5936125899, Google Analytics VA GA4 y el sitio de la Fundación. Reglas de Ad Grants según support.google.com/nonprofits/answer/117827 y /9314402.</footer>
+</main>
+</body>
+</html>
