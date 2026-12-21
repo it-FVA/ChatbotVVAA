@@ -92,6 +92,8 @@ def sincronizar(drive, mundo, registro=None, **kw):
     ("abrazo_abuela.webp", ["Vertical", "Día de la madre"], ["día", "madre", "abrazo", "abuela"], "vertical"),   # sin medidas: lo dice la carpeta
     ("mar de calma 3.jpg", [], ["mar", "calma"], None),                                                   # sin medidas ni carpeta: sin formato
     ("foto_final_copia_sol.jpg", ["Horizontal"], ["sol"], "horizontal"),
+    ("rio_1080x1080.jpg", ["Universal (Sin Carrusel)"], ["universal", "rio"], "cuadrado"),            # (21/12) el paréntesis no etiqueta: nada de «carrusel»
+    ("cielo_parte1_1080x1350.jpg", ["Exclusivamente para carrusel"], ["carrusel", "cielo", "parte1"], "vertical"),
 ])
 def test_deducir(nombre, carpetas, etiquetas, formato):
     assert banco.deducir(nombre, carpetas) == (etiquetas, formato)

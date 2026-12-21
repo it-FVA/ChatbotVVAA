@@ -25,7 +25,9 @@ CARPETA_MIME = "application/vnd.google-apps.folder"
 FORMATOS = ("cuadrado", "vertical", "horizontal")
 _ALIAS_FORMATO = {"cuadrado": "cuadrado", "vertical": "vertical", "horizontal": "horizontal",
                   "historia": "vertical", "historias": "vertical", "story": "vertical", "stories": "vertical", "apaisado": "horizontal"}
-IGNORAR = {"y", "de", "la", "el", "con", "en", "para", "img", "image", "foto", "photo", "final", "copia", "copy", "los", "las", "del"}
+IGNORAR = {"y", "de", "la", "el", "con", "en", "para", "img", "image", "foto", "photo", "final", "copia", "copy", "los", "las", "del",
+           "sin", "exclusivamente", "solo", "sólo"}
+_PARENTESIS = re.compile(r"\([^)]*\)|\[[^\]]*\]")    # (21/12) «Universal (Sin Carrusel)»: lo que va entre paréntesis es aclaración, no etiqueta
 _MEDIDAS = re.compile(r"(\d{3,4})\s*[x×]\s*(\d{3,4})")
 _PROFUNDIDAD_MAX = 8
 
@@ -49,7 +51,7 @@ def deducir(nombre, carpetas):
     """(etiquetas, formato) de un archivo: `nombre` con extensión y `carpetas` = nombres de las subcarpetas desde la raíz del banco.
     formato es None si ni las medidas ni las carpetas lo dicen."""
     base = os.path.splitext(nombre)[0]
-    crudo = " ".join(list(carpetas) + [base]).lower()
+    crudo = _PARENTESIS.sub(" ", " ".join(list(carpetas) + [base])).lower()
     formato = None
     m = _MEDIDAS.search(base.lower()) or _MEDIDAS.search(" ".join(carpetas).lower())
     if m:
