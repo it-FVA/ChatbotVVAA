@@ -131,10 +131,15 @@ export default function Metricas() {
     }
   }
 
+  // (21/12, Beto) al cambiar de período se vacía todo lo que depende de él: si no, quedaban a la vista los números del período anterior
+  // mientras cargaba el nuevo («¿78 piezas en 7 días?»). Mientras falte alguno, la barra dice que está cargando.
   function elegirPeriodo(p: Periodo) {
     setCampanas(null);
+    setCanales(null);
+    setTabla(null);
     setPeriodo(p);
   }
+  const cargandoPeriodo = !canales || !campanas;
 
   const dias = campanas?.periodo.dias ?? periodo.dias ?? 90;
   const periodoTexto = canales?.periodo?.texto ?? campanas?.periodo.texto ?? (periodo.dias ? `últimos ${periodo.dias} días` : null);
@@ -160,6 +165,11 @@ export default function Metricas() {
               </option>
             ))}
           </select>
+          {cargandoPeriodo && !errorCanales && !errorCampanas && (
+            <span className="suave chico met-cargando" role="status" aria-live="polite">
+              Cargando el período…
+            </span>
+          )}
         </div>
         <nav className="met-anclas" aria-label="Partes de la pantalla">
           {ANCLAS.map(([id, texto]) => (

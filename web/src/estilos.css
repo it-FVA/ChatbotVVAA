@@ -1496,3 +1496,6 @@ input[type="number"] {
     opacity: 1;
   }
 }
+
+/* (21/12, Beto) aviso de carga al cambiar el período de Métricas: los números viejos ya no quedan a la vista */
+.met-cargando { align-self: center; margin-left: 8px; }
