@@ -1110,6 +1110,15 @@ def _captura_google_ads(por, ahora, fuente_env=None):
         conexion = next((e for e in errores if mg.es_error_de_conexion(e)), None)
         if conexion:
             return {"ok": False, "piezas": 0, "error": conexion}
+        for d in mg.guardia_ctr(env, ahora):       # (22/12, Franco) campañas a prueba: si rinden por debajo del piso, se detienen solas y se avisa
+            try:
+                import avisos
+                avisos._mandar("Google Ads: una campaña se detuvo sola",
+                               f"«{d['campana']}» juntó {d['impresiones']} impresiones y {d['clics']} clics desde el {d['desde'][8:]}/{d['desde'][5:7]} "
+                               f"({d['ctr'] * 100:.1f} % de clics, el piso era {d['ctr_min'] * 100:.0f} %). La plataforma la detuvo para cuidar el "
+                               "porcentaje de la cuenta. No hace falta hacer nada: queda en pausa hasta que se revise.", [])
+            except Exception:
+                pass
         if errores and not _numeros({"datos": cuenta}):
             return {"ok": False, "piezas": 0, "error": errores[0]}
         return {"ok": True, "piezas": 0, "error": None}

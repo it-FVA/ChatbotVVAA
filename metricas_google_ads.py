@@ -333,6 +333,50 @@ def insights_cuenta_google_ads(fuente_env, dias=28, ahora=None):
     return _salida(salida, crudo, errores, extra)
 
 
+# ---------------- guardia de CTR (22/12, Franco) ----------------
+# Campañas que se vuelven a prender a prueba y que nadie va a mirar por un tiempo (Franco está afuera del 24/12 al 18/1). Ad Grants exige 5 % de
+# clics por mes en la cuenta: una campaña grande y floja lo hunde. Regla: si desde «desde» ya juntó «impresiones_min» y su CTR está por debajo
+# de «ctr_min», la cola la DETIENE sola y avisa por Slack. Solo detiene (es reversible y va para el lado seguro); nunca prende ni cambia otra cosa.
+GUARDIA = ({"campana": "Trafico a la web AR", "desde": "2026-12-22", "ctr_min": 0.03, "impresiones_min": 300},)
+
+
+def _pausar_campana(cli, cid, campana_id):
+    from google.api_core import protobuf_helpers
+    op = cli.get_type("CampaignOperation")
+    op.update.resource_name = f"customers/{cid}/campaigns/{campana_id}"
+    op.update.status = cli.enums.CampaignStatusEnum.PAUSED
+    cli.copy_from(op.update_mask, protobuf_helpers.field_mask(None, op.update._pb))
+    cli.get_service("CampaignService").mutate_campaigns(customer_id=cid, operations=[op])
+
+
+def guardia_ctr(fuente_env, ahora=None, reglas=GUARDIA):
+    """Aplica GUARDIA. Devuelve las campañas que detuvo: [{"campana", "impresiones", "clics", "ctr", "ctr_min", "desde"}]. Nunca lanza."""
+    detenidas = []
+    try:
+        if not reglas or not hay_credenciales(fuente_env):
+            return detenidas
+        hoy = _hoy_ar(ahora or dt.datetime.now(dt.timezone.utc))
+        vigentes = [r for r in reglas if dt.date.fromisoformat(r["desde"]) <= hoy]
+        if not vigentes:
+            return detenidas
+        cli, cid = cliente(fuente_env), customer_id(fuente_env)
+        for r in vigentes:
+            nombre = r["campana"].replace("'", "")
+            filas = _consultar(cli, cid, "SELECT campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks FROM campaign "
+                                         f"WHERE campaign.name = '{nombre}' AND segments.date BETWEEN '{r['desde']}' AND '{hoy.isoformat()}'")
+            for f in filas:
+                if getattr(f.campaign, "name", None) != r["campana"] or _nombre_estado(f.campaign.status) != ESTADO_CAMPANA["ENABLED"]:
+                    continue
+                imp, clics = _entero(f.metrics.impressions) or 0, _entero(f.metrics.clicks) or 0
+                if imp < r["impresiones_min"] or clics / imp >= r["ctr_min"]:
+                    continue
+                _pausar_campana(cli, cid, f.campaign.id)
+                detenidas.append({"campana": r["campana"], "impresiones": imp, "clics": clics, "ctr": round(clics / imp, 4), "ctr_min": r["ctr_min"], "desde": r["desde"]})
+    except Exception:      # la guardia nunca rompe la captura: si Google no responde, se vuelve a intentar en la próxima hora
+        pass
+    return detenidas
+
+
 def _salida(normal, crudo, errores, extra=None):
     out = {k: v for k, v in normal.items() if v is not None}
     out.update(extra or {})

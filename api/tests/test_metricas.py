@@ -1,7 +1,7 @@
 """(8/11, Franco) Métricas de campañas y canales (api/metricas_rutas.py, metricas.py, metricas_meta.py, metricas_asesor.py)
 con una Supabase simulada (monkeypatch sobre db), Meta simulado (monkeypatch sobre metricas_meta._http / las funciones de insights)
 y el cliente de OpenAI simulado. Sin red, sin claves."""
-import datetime as dt, json, types
+import datetime as dt, json, os, types
 
 import pytest
 
@@ -844,7 +844,7 @@ def test_saliendo_y_cancelada_se_dicen_bien():
     d = _p(4, "instagram", "no_salio", "error", titulo="La del error")
     e = _p(5, "instagram", "no_salio", "cancelada", titulo="Cancelada vieja")        # metricas.py aún la junta con no_salio: se reclasifica
     ctx = metricas_asesor.contexto(_data([_camp("A", "Campaña", [a, b, c, d, e])]), _canales())
-    assert "Saliendo en tandas ahora (ya cuentan como hechas, no están programadas):" in ctx and "«Mail de la semana» (Mail, hoy" in ctx
+    assert "Saliendo en tandas ahora (ya cuentan como hechas, no están programadas):" in ctx and ("«Mail de la semana» (Mail, hoy" in ctx or "«Mail de la semana» (Mail, ayer" in ctx)      # «hace una hora» es ayer entre las 0 y la 1
     assert "Programadas:" not in ctx
     assert "Canceladas a propósito (no es un fallo):" in ctx and "«La que se cortó»" in ctx and "«Cancelada vieja»" in ctx
     assert "no salió (rechazada)" in ctx and "no salió (con error)" in ctx
@@ -1037,7 +1037,7 @@ def test_google_ads_lee_la_cuenta_por_gaql(logueado, mundo, monkeypatch):
     assert r.status_code == 200, r.text
     assert r.json()["google_ads"] == {"ok": True, "piezas": 0, "error": None}          # no hay piezas: los anuncios no salen de la app
     # siete consultas (cuenta y campañas por 28 y 7 días, conversiones por acción, crédito del mes y meses), todas a la cuenta sin guiones
-    assert len(falso.consultas) == 7 and all(cid == "5901932947" for cid, q in falso.consultas)
+    assert len(falso.consultas) == 8 and all(cid == "5901932947" for cid, q in falso.consultas)
     assert sum("FROM customer" in q and "conversion_action_name" not in q and "THIS_MONTH" not in q and "segments.month" not in q for _, q in falso.consultas) == 2
     assert sum("FROM campaign" in q and "campaign.status != 'REMOVED'" in q for _, q in falso.consultas) == 2
     fila = next(f for f in mundo["filas"] if f["ambito"] == "canal" and f["ref"] == "google_ads")
@@ -1177,3 +1177,43 @@ def test_google_ads_helpers():
     assert mg.es_error_de_conexion(t) and mg.es_error_de_conexion(mg.TEXTO_SIN_LIBRERIA) and not mg.es_error_de_conexion("Google agotó la cuota")
     assert "cuota" in mg._texto_error(RuntimeError("RESOURCE_EXHAUSTED"), VARS_ADS)
     assert "Google Ads no respondió bien" in mg._texto_error(RuntimeError("algo raro"), VARS_ADS)
+
+
+# ---------------- (22/12, Franco) guardia de CTR: una campaña a prueba que rinde bajo el piso se detiene sola ----------------
+class _AdsGuardia(_AdsFalso):
+    def __init__(self, imp, clics, estado=2):
+        super().__init__()
+        self.imp, self.clics, self.estado = imp, clics, estado
+
+    def search(self, customer_id, query):
+        if "campaign.name = 'Trafico a la web AR'" in query:
+            self.consultas.append((customer_id, query))
+            return [_fila_ads(self.imp, self.clics, campana=(77, "Trafico a la web AR", self.estado)),
+                    _fila_ads(9000, 10, campana=(78, "Otra campaña", 2))]          # una que no es la de la regla: no se toca
+        return super().search(customer_id, query)
+
+
+@pytest.mark.parametrize("imp,clics,estado,detiene", [
+    (1000, 12, 2, True),        # 1,2 % con muestra suficiente: se detiene
+    (1000, 45, 2, False),       # 4,5 %: sigue
+    (200, 1, 2, False),         # pocas impresiones todavía: sigue
+    (1000, 12, types.SimpleNamespace(name="PAUSED"), False),   # ya estaba detenida: nada que hacer
+])
+def test_guardia_ctr(monkeypatch, imp, clics, estado, detiene):
+    falso = _ads_conectado(monkeypatch, _AdsGuardia(imp, clics, estado))
+    pausadas = []
+    monkeypatch.setattr(metricas_google_ads, "_pausar_campana", lambda cli, cid, campana_id: pausadas.append((cid, campana_id)))
+    regla = ({"campana": "Trafico a la web AR", "desde": "2026-01-01", "ctr_min": 0.03, "impresiones_min": 300},)
+    d = metricas_google_ads.guardia_ctr(os.environ, AHORA, regla)
+    assert (pausadas == [("5901932947", 77)]) is detiene
+    assert ([x["campana"] for x in d] == ["Trafico a la web AR"]) is detiene
+    if detiene:
+        assert d[0]["impresiones"] == 1000 and d[0]["clics"] == 12 and d[0]["ctr"] == 0.012
+
+
+def test_guardia_ctr_no_rompe_ni_actua_antes_de_fecha(monkeypatch):
+    _ads_conectado(monkeypatch, _AdsGuardia(1000, 1))
+    monkeypatch.setattr(metricas_google_ads, "_pausar_campana", lambda *a: (_ for _ in ()).throw(RuntimeError("Google caído")))
+    assert metricas_google_ads.guardia_ctr(os.environ, AHORA, ({"campana": "Trafico a la web AR", "desde": "2026-01-01", "ctr_min": 0.03, "impresiones_min": 300},)) == []
+    assert metricas_google_ads.guardia_ctr(os.environ, AHORA, ({"campana": "Trafico a la web AR", "desde": "2999-01-01", "ctr_min": 0.03, "impresiones_min": 300},)) == []
+    assert metricas_google_ads.guardia_ctr({}, AHORA) == []          # sin credenciales
