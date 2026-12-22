@@ -249,6 +249,16 @@ def test_busqueda_de_siempre_no_cambia(busquedas):
     assert busquedas == ["mar calma", "mar", "calma"]
 
 
+def test_busqueda_con_formato_nunca_busca_el_formato_suelto(busquedas):
+    """(22/12, Julián) «juncos» en vertical devolvía fotos con «vertical» en el título que no eran de juncos: el formato va pegado a
+    cada búsqueda, igual que la marca del banco, y nunca como palabra sola."""
+    publicar.buscar_imagenes_banco(Cfg(), "mar calma", formato="vertical")
+    assert busquedas == ["mar calma vertical", "mar vertical", "calma vertical"]
+    busquedas.clear()
+    publicar.buscar_imagenes_banco(Cfg(), "", formato="vertical")       # sin consulta: las del formato
+    assert busquedas == ["vertical"]
+
+
 # ---------------- la ruta de fotos ----------------
 @pytest.fixture
 def ruta_fotos(monkeypatch):
@@ -270,6 +280,13 @@ def test_ruta_de_fotos_sin_banco_solo_es_como_siempre(logueado, ruta_fotos):
     r = logueado.get("/banco?consulta=amanecer&formato=cuadrado").json()
     assert [f["id"] for f in r] == [5] and r[0]["fuente"] == "biblioteca"
     assert all(solo is False for _, solo, _ in ruta_fotos["llamadas"])
+    assert ruta_fotos["llamadas"] == [("amanecer", False, "cuadrado")]      # (22/12) el formato viaja aparte, no dentro de la consulta
+
+
+def test_ruta_de_fotos_sin_nada_del_formato_cae_a_la_consulta_sola(logueado, ruta_fotos):
+    r = logueado.get("/banco?consulta=juncos&formato=vertical&n=12").json()      # la biblioteca simulada no tiene «vertical» en el título
+    assert [f["id"] for f in r] == [5]
+    assert ruta_fotos["llamadas"] == [("juncos", False, "vertical"), ("juncos", False, None)]
 
 
 def test_ruta_de_fotos_respeta_banco_solo(logueado, ruta_fotos):

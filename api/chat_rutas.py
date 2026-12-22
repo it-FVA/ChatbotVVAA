@@ -371,7 +371,7 @@ def banco(consulta: str = "", formato: str = "", n: int = 6, usuario=Depends(aut
             return [dict(r, fuente="banco") for r in res]
         res = []
         if formato and formato not in consulta.lower():
-            res = publicar.buscar_imagenes_banco(cfg, f"{consulta} {formato}".strip(), n=n)
+            res = publicar.buscar_imagenes_banco(cfg, consulta, n=n, formato=formato)     # (22/12) el formato va pegado a cada búsqueda, nunca suelto
             res = [r for r in res if formato in (r.get("titulo") or "").lower()]
         if not res and consulta:
             res = publicar.buscar_imagenes_banco(cfg, consulta, n=n)

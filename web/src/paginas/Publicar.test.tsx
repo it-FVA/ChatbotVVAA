@@ -118,6 +118,7 @@ describe("Diseñar", () => {
     expect(await screen.findByLabelText(/Texto sobre la imagen/)).toBeInTheDocument();
     await u.click(await screen.findByRole("radio", { name: /amanecer-sierras/ }));
     expect(api.de("GET", "/banco")).toHaveLength(1);
+    expect(api.de("GET", "/banco")[0].consulta.get("n")).toBeNull(); // una foto sola: los 6 de siempre
     await u.click(screen.getByRole("button", { name: /Siguiente: cuándo y enviar/ }));
 
     // paso 3: «Ver simulado» manda la pieza tal cual con modo simulado
@@ -466,8 +467,11 @@ describe("Diseñar", () => {
 
     it("sumar fotos del banco las agrega a la lista; la primera es la portada; con menos de 2 avisa", async () => {
       const u = userEvent.setup();
-      await aVarias(u);
+      const api = await aVarias(u);
       expect(screen.getByText("Fotos del carrusel (0 de 10)")).toBeInTheDocument();
+      // (22/12, Franco) armando un carrusel el banco trae 12 fotos, no 6
+      await screen.findByRole("button", { name: "Sumar uno" });
+      expect(api.de("GET", "/banco").slice(-1)[0].consulta.get("n")).toBe("12");
       expect(screen.getByRole("tab", { name: "Banco de la Fundación" })).toBeInTheDocument();
       expect(screen.getByRole("tab", { name: "Subir de mi compu" })).toBeInTheDocument();
       expect(screen.getByRole("tab", { name: "Pegar un link" })).toBeInTheDocument();

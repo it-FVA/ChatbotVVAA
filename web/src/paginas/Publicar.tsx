@@ -93,6 +93,7 @@ const TITULO_PASO_2 = "Qué va en la pieza";
 type Camino = "elegir" | "foto" | "varias" | "video";
 const MAX_FOTOS = 10; // (5/11, Franco) un carrusel lleva de 2 a 10 fotos
 const MIN_FOTOS = 2;
+const FOTOS_BANCO_CARRUSEL = 12; // (22/12) resultados del banco al armar un carrusel (el tope de GET /banco)
 
 const TEXTO_NO_REAL: Record<string, string> = {
   simulado: "Este canal está en modo de prueba: la pieza se arma pero no sale de verdad.",
@@ -441,7 +442,8 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
     async (q: string, elegirPrimera = false) => {
       setBuscando(true);
       try {
-        const res = await apiChat.banco(q, canal ? op.formato_por_canal[canal] : null);
+        // (22/12, Franco) armando un carrusel se piden 12 fotos en vez de 6: tres carruseles de tres fotos con la misma palabra no entraban
+        const res = await apiChat.banco(q, canal ? op.formato_por_canal[canal] : null, enVarias ? FOTOS_BANCO_CARRUSEL : undefined);
         setFotos(res);
         if (elegirPrimera && res.length) set("imagen_url", res[0].url);
       } catch {
@@ -450,7 +452,7 @@ function Formulario({ inicial, op, origen, copiaDe = null, duenaDe = null, recha
         setBuscando(false);
       }
     },
-    [canal, op.formato_por_canal, set],
+    [canal, op.formato_por_canal, set, enVarias],
   );
   useEffect(() => {
     if (caminoEf !== "foto" && caminoEf !== "varias") return;

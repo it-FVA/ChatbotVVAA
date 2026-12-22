@@ -312,13 +312,15 @@ def buscar_imagenes_banco(cfg, consulta, n=6, solo_banco=False, formato=None):
     Devuelve [{id, url, miniatura, titulo}]. Sin credenciales o sin resultados: lista vacía.
     Prueba primero la consulta entera; si no hay nada, palabra por palabra (unión).
     (5/11) solo_banco=True: a cada búsqueda se le agrega la marca `banco-fva` (el `search` de WordPress exige todas las palabras) y, si
-    se pide `formato` (cuadrado / vertical / horizontal), también esa palabra; sin consulta devuelve las últimas del banco."""
+    se pide `formato` (cuadrado / vertical / horizontal), también esa palabra; sin consulta devuelve las últimas del banco.
+    (22/12) `formato` también vale sin solo_banco y va pegado a CADA búsqueda, nunca suelto: antes la ruta mandaba «juncos vertical»
+    como consulta, el palabra por palabra buscaba «vertical» sola y devolvía fotos con «vertical» en el título que no eran de juncos."""
     if not cfg.wp_site:
         return []
     consulta = (consulta or "").strip()
     palabras = [p for p in consulta.replace(",", " ").split() if len(p) > 2]
-    if solo_banco:
-        extra = " ".join([MARCA_BANCO] + ([formato] if formato else []))
+    extra = " ".join(([MARCA_BANCO] if solo_banco else []) + ([formato] if formato else []))
+    if extra:
         intentos = [f"{consulta} {extra}".strip()] + [f"{p} {extra}" for p in palabras] if consulta else [extra]
     else:
         intentos = [consulta] + palabras if consulta else []

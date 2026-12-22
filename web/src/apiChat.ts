@@ -47,9 +47,10 @@ export const apiChat = {
   recortesDe: (id: string) => pedir<Clip[]>(`/conversaciones/${id}/recortes`),
   pedirRecorte: (datos: { video_id: string; inicio_ms: number; fin_ms: number; formato: "horizontal" | "vertical"; titulo: string | null }) =>
     pedir<RespuestaPedido>("/recortes", { method: "POST", body: JSON.stringify(datos) }),
-  banco: (consulta: string, formato?: string | null) => {
+  banco: (consulta: string, formato?: string | null, n?: number) => {
     const q = new URLSearchParams({ consulta });
     if (formato) q.set("formato", formato);
+    if (n) q.set("n", String(n)); // (22/12) la API trae 6 si no se pide; acepta hasta 12
     return pedir<FotoBanco[]>("/banco?" + q.toString());
   },
   modos: () => pedir<Modos>("/publicaciones/modos"),
