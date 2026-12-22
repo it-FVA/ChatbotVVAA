@@ -143,7 +143,7 @@ services:
       # (16/12) 590-193-2947 (con o sin guiones). La cuenta no cuelga de un MCC. Se carga a mano para que el canal se prenda solo cuando estén las cinco.
       - key: GOOGLE_ADS_CUSTOMER_ID
         sync: false
-      # (2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación).
+      # (2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación). (22/12) También la cola: sin ella no salían los avisos de pieza publicada o fallida ni los diarios.
       - key: SLACK_WEBHOOK_URL
         sync: false
       - key: SMTP_HOST

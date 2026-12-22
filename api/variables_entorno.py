@@ -51,7 +51,7 @@ VARIABLES = [
     _v("COOKIE_SEGURA", "1"),
     _v("COOKIE_SAMESITE", "none"),
     _v("CORS_ORIGENES", "https://chatbot-vvaa.vercel.app"),
-    _v("WEB_URL", "https://chatbot-vvaa.vercel.app"),
+    _v("WEB_URL", "https://chatbot-vvaa.vercel.app", cola=VALOR),
     _v("SESION_SECRETO", generar=True),
     _v("API_URL_PUBLICA", "https://fva-api.onrender.com", requerida=False, nota="(8/11, Franco) Dirección pública de esta API. La usa el «Conectar con WordPress.com» de Métricas para armar la redirect URL (<esto>/admin/metricas/wordpress/callback), que tiene que ser idéntica a la registrada en developer.wordpress.com/apps. Sin ella se usa la del pedido."),
     _v("GOOGLE_CLIENT_ID", "975482475680-o1clpt1idim34dormtuecg58knnga3ol.apps.googleusercontent.com"),
@@ -93,7 +93,7 @@ VARIABLES = [
     _v("GOOGLE_ADS_REFRESH_TOKEN", secreto=True, requerida=False, cola=SECRET, nota="(16/12) Refresh token de franco@ para ese cliente (scope https://www.googleapis.com/auth/adwords)."),
     _v("GOOGLE_ADS_CUSTOMER_ID", requerida=False, cola=SECRET, nota="(16/12) 590-193-2947 (con o sin guiones). La cuenta no cuelga de un MCC. Se carga a mano para que el canal se prenda solo cuando estén las cinco."),
     # --- Avisos al equipo (avisos.py): opcionales, alcanza con Slack o con SMTP ---
-    _v("SLACK_WEBHOOK_URL", secreto=True, requerida=False, nota="(2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación)."),
+    _v("SLACK_WEBHOOK_URL", secreto=True, cola=SECRET, requerida=False, nota="(2/11) Avisos al equipo: Incoming Webhook del canal (desde el 1/12, #app-vvaa-alertas), y/o las SMTP_* (Google Workspace: smtp.gmail.com + contraseña de aplicación). (22/12) También la cola: sin ella no salían los avisos de pieza publicada o fallida ni los diarios."),
     _v("SMTP_HOST", requerida=False),
     _v("SMTP_PORT", requerida=False),
     _v("SMTP_USER", requerida=False),

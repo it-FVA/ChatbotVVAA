@@ -80,22 +80,31 @@ def _procedencia_de(f):
     return "directa" if re.fullmatch(r"(br\.?|brother|hermano|hno\.?)\s*david(\s+steindl[- ]rast)?", al) or al == "david steindl-rast" else "coautoria"
 
 
+PROCEDENCIA_EXCEPCIONES = None   # cuántas excepciones de procedencia.json se aplicaron al cargar el corpus (None = sin cargar)
+
+
 def _anotar_procedencia(frs):
+    """(22/12) Cuenta las excepciones aplicadas y /salud las muestra: hasta hoy la imagen de Render no copiaba
+    procedencia.json y, como el archivo faltante se ignoraba en silencio, las 74 excepciones no llegaban a producción."""
+    global PROCEDENCIA_EXCEPCIONES
     extra = {}
     try:
         with open(os.path.join(HERE, "procedencia.json"), encoding="utf-8") as fh:
             extra = json.load(fh)
     except FileNotFoundError:
-        pass
+        print("AVISO: falta procedencia.json; las excepciones de autoría no se aplican")
+    aplicadas = 0
     for f in frs:
         f["procedencia"] = _procedencia_de(f)
         e = extra.get(f.get("fragmento_id"))
         if e:
+            aplicadas += 1
             f["procedencia"] = e.get("procedencia") or f["procedencia"]
             if e.get("autor_real"):
                 f["autor_real"] = e["autor_real"]
             if e.get("nota"):
                 f["nota_procedencia"] = e["nota"]
+    PROCEDENCIA_EXCEPCIONES = aplicadas
 
 
 def _es_de_david(f):

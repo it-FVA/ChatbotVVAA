@@ -88,7 +88,8 @@ def _estados(informe):
 
 def test_salud_compatible(cliente):
     d = cliente.get("/salud").json()
-    for k in ("ok", "corpus_fragmentos", "corpus_cargado", "supabase", "modelo", "login_google", "google_client_id", "dominio_fva"):
+    for k in ("ok", "corpus_fragmentos", "corpus_cargado", "supabase", "modelo", "login_google", "google_client_id", "dominio_fva",
+              "procedencia_excepciones"):
         assert k in d
     assert d["version"] and d["arranque"] and d["vectores"] == "local"
 
@@ -328,6 +329,35 @@ def test_render_y_cola_salen_de_la_lista_unica():
     """render.yaml y cola.yml se generan de api/variables_entorno.py: si alguien editó uno a mano o cambió la lista sin regenerar, falla."""
     desactualizados = [r for r, (a, n) in generar_config.generar().items() if a != n]
     assert not desactualizados, "Correr python api/generar_config.py (desactualizados: %s)" % desactualizados
+
+
+def test_la_cola_recibe_slack_y_la_url_de_la_web():
+    """(22/12) La cola manda los avisos de pieza publicada o fallida y los diarios (avisos.py): sin SLACK_WEBHOOK_URL en su
+    paso no salía ninguno (visto en la corrida del 22/12: «→ publicada» sin la línea «aviso:»)."""
+    assert {"SLACK_WEBHOOK_URL", "WEB_URL"} <= {v["nombre"] for v in variables_entorno.de_cola()}
+
+
+def test_la_imagen_copia_los_datos_que_abre_el_nucleo():
+    """(22/12) procedencia.json no estaba en el COPY del Dockerfile y nucleo ignoraba en silencio que faltara: las
+    excepciones de autoría no llegaban a Render."""
+    raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    docker = open(os.path.join(raiz, "api", "Dockerfile"), encoding="utf-8").read()
+    for archivo in ("fragmentos.jsonl", "fragmentos_openai.npy", "datos_fijos.md", "procedencia.json"):
+        assert archivo in docker, archivo
+
+
+def test_procedencia_cuenta_las_excepciones_aplicadas(tmp_path, monkeypatch, capsys):
+    """(22/12) /salud muestra cuántas excepciones de procedencia.json se aplicaron: 0 con corpus cargado delata que falta."""
+    import nucleo
+    monkeypatch.setattr(nucleo, "PROCEDENCIA_EXCEPCIONES", None)
+    monkeypatch.setattr(nucleo, "HERE", str(tmp_path))
+    frs = [{"fragmento_id": "x:1", "autor": "Br. David"}, {"fragmento_id": "x:2", "autor": "Br. David"}]
+    nucleo._anotar_procedencia(frs)
+    assert nucleo.PROCEDENCIA_EXCEPCIONES == 0 and "procedencia.json" in capsys.readouterr().out
+    (tmp_path / "procedencia.json").write_text(json.dumps({"x:1": {"procedencia": "tercero", "autor_real": "Otra persona"}}), encoding="utf-8")
+    nucleo._anotar_procedencia(frs)
+    assert nucleo.PROCEDENCIA_EXCEPCIONES == 1
+    assert frs[0]["procedencia"] == "tercero" and frs[0]["autor_real"] == "Otra persona" and frs[1]["procedencia"] != "tercero"
 
 
 def test_motivo_arranque_distingue_deploy_de_reinicio():

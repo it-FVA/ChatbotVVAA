@@ -565,6 +565,7 @@ def salud():
     """Lo que ya devolvía (health check de Render y la web): compatible, más versión, arranque y modo de vectores."""
     n = len(nucleo._FRS) if nucleo._FRS is not None else 0
     return {"ok": True, "corpus_fragmentos": n, "corpus_cargado": n > 0, "supabase": db.disponible(),
+            "procedencia_excepciones": nucleo.PROCEDENCIA_EXCEPCIONES,   # (22/12) 0 con corpus cargado = falta procedencia.json en la imagen
             "modelo": nucleo._modelo(), "login_google": bool(os.environ.get("GOOGLE_CLIENT_ID")),
             "google_client_id": os.environ.get("GOOGLE_CLIENT_ID", "").strip() or None,   # lo usa el botón de la web; no es secreto
             "dominio_fva": config.dominio_fva(),
