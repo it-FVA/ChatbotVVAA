@@ -98,3 +98,20 @@ def test_el_archivo_de_respaldo_no_tiene_eventos_vencidos():
     import os
     md = open(os.path.join(os.path.dirname(nucleo.__file__), "datos_fijos.md"), encoding="utf-8").read()
     assert "espiral" not in md.lower() and "Círculo de Gratitud" in md
+
+
+def test_la_api_usa_la_planilla_aunque_el_panel_no_tenga_la_variable(monkeypatch):
+    """El Blueprint de Render no sincroniza variables: sin DATOS_FIJOS_URL en el entorno, vale la de variables_entorno."""
+    import os
+    from api import config, variables_entorno
+    url = next(v["valor"] for v in variables_entorno.VARIABLES if v["nombre"] == "DATOS_FIJOS_URL")
+    assert url.startswith("https://docs.google.com/spreadsheets/d/") and "format=csv" in url
+    assert config.DEFECTOS["DATOS_FIJOS_URL"] == url
+    monkeypatch.delenv("DATOS_FIJOS_URL", raising=False)
+    monkeypatch.setitem(config._CFG, "cargado", False)
+    config.cargar()
+    assert os.environ["DATOS_FIJOS_URL"] == url
+    monkeypatch.setenv("DATOS_FIJOS_URL", "")       # y lo que ya esté definido (acá, vacío en las pruebas) no se pisa
+    monkeypatch.setitem(config._CFG, "cargado", False)
+    config.cargar()
+    assert os.environ["DATOS_FIJOS_URL"] == ""

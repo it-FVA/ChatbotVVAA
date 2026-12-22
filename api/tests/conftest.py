@@ -13,6 +13,7 @@ os.environ["API_PAPELERA"] = "0"       # (5/11) la papelera periódica no arranc
 os.environ["SESION_SECRETO"] = "secreto-de-prueba"
 os.environ["BCRYPT_RONDAS"] = "4"
 os.environ["DOMINIO_FVA"] = "viviragradecidos.org"
+os.environ["DATOS_FIJOS_URL"] = ""        # (22/12) las pruebas no salen a leer la planilla de datos fijos
 for k in ("SUPABASE_URL", "SUPABASE_KEY", "GOOGLE_CLIENT_ID"):
     os.environ.pop(k, None)
 os.environ.setdefault("OPENAI_API_KEY", "")

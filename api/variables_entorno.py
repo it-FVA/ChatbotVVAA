@@ -45,8 +45,8 @@ VARIABLES = [
     _v("EXPANSION_CONSULTA", "0"),
     _v("CONCEPTOS_URL", "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxLDWgltMTAH6-Nu8rVB0e0QM6PgwvemkKEN78rOq7Bk0qyL-895nQ9zjzrPhvF9JNHy082O4DtN8X/pub?gid=528104219&single=true&output=csv"),
     _v("DISTINCIONES_URL", "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxLDWgltMTAH6-Nu8rVB0e0QM6PgwvemkKEN78rOq7Bk0qyL-895nQ9zjzrPhvF9JNHy082O4DtN8X/pub?gid=222457179&single=true&output=csv"),
-    _v("DATOS_FIJOS_URL", "https://docs.google.com/spreadsheets/d/1wEqeXh0bl46GrXxTmDOWZF2UR-HAThkVpJSsL59aJ6Y/export?format=csv&gid=1440840633",
-       nota="(22/12) Planilla «Datos fijos de la Fundación (chatbot)», pestaña Datos, leída como CSV (compartida para leer con el link). El chat la suma a la consigna y la relee cada 10 minutos; si falla, usa datos_fijos.md del repo."),
+    _v("DATOS_FIJOS_URL", "https://docs.google.com/spreadsheets/d/1wEqeXh0bl46GrXxTmDOWZF2UR-HAThkVpJSsL59aJ6Y/export?format=csv&gid=1440840633", requerida=False,
+       nota="(22/12) Planilla «Datos fijos de la Fundación (chatbot)», pestaña Datos, leída como CSV (compartida para leer con el link). El chat la suma a la consigna y la relee cada 10 minutos; si falla, usa datos_fijos.md del repo. No hace falta cargarla en el panel: api/config.py usa este valor si falta."),
     # --- Sesión, web y accesos ---
     _v("COOKIE_SEGURA", "1"),
     _v("COOKIE_SAMESITE", "none"),

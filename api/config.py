@@ -13,13 +13,17 @@ La tabla [idiomas] de secrets no cabe en una variable simple: en el servidor se 
 import os, json
 
 import secretos   # noqa: E402  (api/__init__ pone la raíz del repo en sys.path): el único cargador de secretos locales
+from . import variables_entorno
 
 # Valores por defecto (interruptores del buscador; ver ARQUITECTURA-BUSCADOR.md)
 DEFECTOS = {
     "ASISTENTE_MODELO": "gpt-4o-mini",
     "BUSQUEDA_HIBRIDA": "0", "LIMPIEZA_EXTRA": "0",
     "RERANK_CANDIDATOS": "15", "RERANK_CHARS": "150", "CONTEXTO_CHARS": "1200",
-    "DATOS_FIJOS_URL": "", "DISTINCIONES_URL": "", "CONCEPTOS_URL": "", "EXPANSION_CONSULTA": "1",
+    "DISTINCIONES_URL": "", "CONCEPTOS_URL": "", "EXPANSION_CONSULTA": "1",
+    # (22/12) La planilla de datos fijos del chat: su dirección no es secreta y está en variables_entorno. Si el panel de
+    # Render no la tiene cargada vale esa (el Blueprint no sincroniza las variables); lo que se cargue en el panel gana.
+    "DATOS_FIJOS_URL": next((v["valor"] for v in variables_entorno.VARIABLES if v["nombre"] == "DATOS_FIJOS_URL"), "") or "",
 }
 
 # (7/10) Idioma por usuario: comunidades inglesa y alemana de Br. David (_IDIOMAS_DEFAULT)
