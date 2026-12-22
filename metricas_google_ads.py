@@ -334,10 +334,14 @@ def insights_cuenta_google_ads(fuente_env, dias=28, ahora=None):
 
 
 # ---------------- guardia de CTR (22/12, Franco) ----------------
-# Campañas que se vuelven a prender a prueba y que nadie va a mirar por un tiempo (Franco está afuera del 24/12 al 18/1). Ad Grants exige 5 % de
-# clics por mes en la cuenta: una campaña grande y floja lo hunde. Regla: si desde «desde» ya juntó «impresiones_min» y su CTR está por debajo
-# de «ctr_min», la cola la DETIENE sola y avisa por Slack. Solo detiene (es reversible y va para el lado seguro); nunca prende ni cambia otra cosa.
-GUARDIA = ({"campana": "Trafico a la web AR", "desde": "2026-12-22", "ctr_min": 0.03, "impresiones_min": 300},)
+# Campañas que se prenden a prueba y que nadie va a mirar por un tiempo (Franco está afuera del 24/12 al 18/1). Ad Grants exige 5 % de clics
+# por mes EN LA CUENTA: lo que importa no es cuánto rinde la campaña sola sino si arrastra a la cuenta. Regla, una vez que la campaña juntó
+# «impresiones_min» desde «desde»:
+#   · si su CTR está por debajo de «piso», se detiene (no hay nada que rescatar);
+#   · si el CTR de la CUENTA desde esa fecha cayó por debajo de «cuenta_min» y la campaña rinde menos que la cuenta, se detiene (es la que arrastra);
+#   · si no, sigue: Argentina corre todo lo que la cuenta aguanta.
+# Solo detiene (es reversible y va para el lado seguro); nunca prende ni cambia otra cosa. Avisa por Slack (ver metricas._captura_google_ads).
+GUARDIA = ({"campana": "Trafico a la web AR", "desde": "2026-12-22", "impresiones_min": 300, "piso": 0.015, "cuenta_min": 0.052},)
 
 
 def _pausar_campana(cli, cid, campana_id):
@@ -350,7 +354,7 @@ def _pausar_campana(cli, cid, campana_id):
 
 
 def guardia_ctr(fuente_env, ahora=None, reglas=GUARDIA):
-    """Aplica GUARDIA. Devuelve las campañas que detuvo: [{"campana", "impresiones", "clics", "ctr", "ctr_min", "desde"}]. Nunca lanza."""
+    """Aplica GUARDIA. Devuelve las campañas que detuvo: [{"campana", "impresiones", "clics", "ctr", "cuenta_ctr", "motivo", "desde"}]. Nunca lanza."""
     detenidas = []
     try:
         if not reglas or not hay_credenciales(fuente_env):
@@ -361,17 +365,29 @@ def guardia_ctr(fuente_env, ahora=None, reglas=GUARDIA):
             return detenidas
         cli, cid = cliente(fuente_env), customer_id(fuente_env)
         for r in vigentes:
-            nombre = r["campana"].replace("'", "")
+            nombre, entre = r["campana"].replace("'", ""), f"segments.date BETWEEN '{r['desde']}' AND '{hoy.isoformat()}'"
             filas = _consultar(cli, cid, "SELECT campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks FROM campaign "
-                                         f"WHERE campaign.name = '{nombre}' AND segments.date BETWEEN '{r['desde']}' AND '{hoy.isoformat()}'")
+                                         f"WHERE campaign.name = '{nombre}' AND {entre}")
             for f in filas:
                 if getattr(f.campaign, "name", None) != r["campana"] or _nombre_estado(f.campaign.status) != ESTADO_CAMPANA["ENABLED"]:
                     continue
                 imp, clics = _entero(f.metrics.impressions) or 0, _entero(f.metrics.clicks) or 0
-                if imp < r["impresiones_min"] or clics / imp >= r["ctr_min"]:
+                if imp < r["impresiones_min"]:
+                    continue
+                ctr, cuenta_ctr, motivo = clics / imp, None, None
+                if ctr < r["piso"]:
+                    motivo = "piso"
+                else:
+                    cu = _consultar(cli, cid, f"SELECT metrics.impressions, metrics.clicks FROM customer WHERE {entre}")
+                    ci, cc = sum(_entero(x.metrics.impressions) or 0 for x in cu), sum(_entero(x.metrics.clicks) or 0 for x in cu)
+                    cuenta_ctr = cc / ci if ci else None
+                    if cuenta_ctr is not None and cuenta_ctr < r["cuenta_min"] and ctr < cuenta_ctr:
+                        motivo = "cuenta"
+                if not motivo:
                     continue
                 _pausar_campana(cli, cid, f.campaign.id)
-                detenidas.append({"campana": r["campana"], "impresiones": imp, "clics": clics, "ctr": round(clics / imp, 4), "ctr_min": r["ctr_min"], "desde": r["desde"]})
+                detenidas.append({"campana": r["campana"], "impresiones": imp, "clics": clics, "ctr": round(ctr, 4),
+                                  "cuenta_ctr": round(cuenta_ctr, 4) if cuenta_ctr is not None else None, "motivo": motivo, "desde": r["desde"]})
     except Exception:      # la guardia nunca rompe la captura: si Google no responde, se vuelve a intentar en la próxima hora
         pass
     return detenidas

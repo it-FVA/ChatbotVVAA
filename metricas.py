@@ -1113,10 +1113,12 @@ def _captura_google_ads(por, ahora, fuente_env=None):
         for d in mg.guardia_ctr(env, ahora):       # (22/12, Franco) campañas a prueba: si rinden por debajo del piso, se detienen solas y se avisa
             try:
                 import avisos
+                porque = ("rendía demasiado poco para seguir" if d["motivo"] == "piso" else
+                          f"la cuenta entera bajó a {d['cuenta_ctr'] * 100:.1f} % y esta campaña era la que la arrastraba")
                 avisos._mandar("Google Ads: una campaña se detuvo sola",
                                f"«{d['campana']}» juntó {d['impresiones']} impresiones y {d['clics']} clics desde el {d['desde'][8:]}/{d['desde'][5:7]} "
-                               f"({d['ctr'] * 100:.1f} % de clics, el piso era {d['ctr_min'] * 100:.0f} %). La plataforma la detuvo para cuidar el "
-                               "porcentaje de la cuenta. No hace falta hacer nada: queda en pausa hasta que se revise.", [])
+                               f"({d['ctr'] * 100:.1f} % de clics): {porque}. La plataforma la detuvo para cuidar el 5 % que pide Google. "
+                               "No hace falta hacer nada: queda en pausa hasta que se revise.", [])
             except Exception:
                 pass
         if errores and not _numeros({"datos": cuenta}):

@@ -1179,10 +1179,10 @@ def test_google_ads_helpers():
     assert "Google Ads no respondió bien" in mg._texto_error(RuntimeError("algo raro"), VARS_ADS)
 
 
-# ---------------- (22/12, Franco) guardia de CTR: una campaña a prueba que rinde bajo el piso se detiene sola ----------------
+# ---------------- (22/12, Franco) guardia de CTR: una campaña a prueba que arrastra a la cuenta se detiene sola ----------------
 class _AdsGuardia(_AdsFalso):
-    def __init__(self, imp, clics, estado=2):
-        super().__init__()
+    def __init__(self, imp, clics, estado=2, cuenta_ctr=0.071):
+        super().__init__(ctr_7=cuenta_ctr)                  # la consulta de la cuenta cae en el caso general del falso: 3.000 impresiones con ese CTR
         self.imp, self.clics, self.estado = imp, clics, estado
 
     def search(self, customer_id, query):
@@ -1193,27 +1193,31 @@ class _AdsGuardia(_AdsFalso):
         return super().search(customer_id, query)
 
 
-@pytest.mark.parametrize("imp,clics,estado,detiene", [
-    (1000, 12, 2, True),        # 1,2 % con muestra suficiente: se detiene
-    (1000, 45, 2, False),       # 4,5 %: sigue
-    (200, 1, 2, False),         # pocas impresiones todavía: sigue
-    (1000, 12, types.SimpleNamespace(name="PAUSED"), False),   # ya estaba detenida: nada que hacer
+REGLA_AR = ({"campana": "Trafico a la web AR", "desde": "2026-01-01", "impresiones_min": 300, "piso": 0.015, "cuenta_min": 0.052},)
+
+
+@pytest.mark.parametrize("imp,clics,estado,cuenta_ctr,motivo", [
+    (1000, 12, 2, 0.071, "piso"),       # 1,2 %: bajo el piso, se detiene aunque la cuenta esté bien
+    (1000, 30, 2, 0.071, None),         # 3 % con la cuenta en 7,1 %: Argentina sigue, la cuenta aguanta
+    (1000, 30, 2, 0.045, "cuenta"),     # 3 % y la cuenta cayó a 4,5 %: es la que arrastra, se detiene
+    (1000, 60, 2, 0.045, None),         # 6 %: rinde más que la cuenta, no es la culpable
+    (200, 1, 2, 0.045, None),           # pocas impresiones todavía
+    (1000, 12, types.SimpleNamespace(name="PAUSED"), 0.045, None),   # ya estaba detenida
 ])
-def test_guardia_ctr(monkeypatch, imp, clics, estado, detiene):
-    falso = _ads_conectado(monkeypatch, _AdsGuardia(imp, clics, estado))
+def test_guardia_ctr(monkeypatch, imp, clics, estado, cuenta_ctr, motivo):
+    _ads_conectado(monkeypatch, _AdsGuardia(imp, clics, estado, cuenta_ctr))
     pausadas = []
     monkeypatch.setattr(metricas_google_ads, "_pausar_campana", lambda cli, cid, campana_id: pausadas.append((cid, campana_id)))
-    regla = ({"campana": "Trafico a la web AR", "desde": "2026-01-01", "ctr_min": 0.03, "impresiones_min": 300},)
-    d = metricas_google_ads.guardia_ctr(os.environ, AHORA, regla)
-    assert (pausadas == [("5901932947", 77)]) is detiene
-    assert ([x["campana"] for x in d] == ["Trafico a la web AR"]) is detiene
-    if detiene:
-        assert d[0]["impresiones"] == 1000 and d[0]["clics"] == 12 and d[0]["ctr"] == 0.012
+    d = metricas_google_ads.guardia_ctr(os.environ, AHORA, REGLA_AR)
+    assert pausadas == ([("5901932947", 77)] if motivo else [])
+    assert [(x["campana"], x["motivo"]) for x in d] == ([("Trafico a la web AR", motivo)] if motivo else [])
+    if motivo == "cuenta":
+        assert d[0]["ctr"] == 0.03 and d[0]["cuenta_ctr"] == 0.045
 
 
 def test_guardia_ctr_no_rompe_ni_actua_antes_de_fecha(monkeypatch):
     _ads_conectado(monkeypatch, _AdsGuardia(1000, 1))
     monkeypatch.setattr(metricas_google_ads, "_pausar_campana", lambda *a: (_ for _ in ()).throw(RuntimeError("Google caído")))
-    assert metricas_google_ads.guardia_ctr(os.environ, AHORA, ({"campana": "Trafico a la web AR", "desde": "2026-01-01", "ctr_min": 0.03, "impresiones_min": 300},)) == []
-    assert metricas_google_ads.guardia_ctr(os.environ, AHORA, ({"campana": "Trafico a la web AR", "desde": "2999-01-01", "ctr_min": 0.03, "impresiones_min": 300},)) == []
+    assert metricas_google_ads.guardia_ctr(os.environ, AHORA, REGLA_AR) == []
+    assert metricas_google_ads.guardia_ctr(os.environ, AHORA, ({**REGLA_AR[0], "desde": "2999-01-01"},)) == []
     assert metricas_google_ads.guardia_ctr({}, AHORA) == []          # sin credenciales
