@@ -48,6 +48,9 @@ services:
         value: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxLDWgltMTAH6-Nu8rVB0e0QM6PgwvemkKEN78rOq7Bk0qyL-895nQ9zjzrPhvF9JNHy082O4DtN8X/pub?gid=528104219&single=true&output=csv"
       - key: DISTINCIONES_URL
         value: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxLDWgltMTAH6-Nu8rVB0e0QM6PgwvemkKEN78rOq7Bk0qyL-895nQ9zjzrPhvF9JNHy082O4DtN8X/pub?gid=222457179&single=true&output=csv"
+      # (22/12) Planilla «Datos fijos de la Fundación (chatbot)», pestaña Datos, leída como CSV (compartida para leer con el link). El chat la suma a la consigna y la relee cada 10 minutos; si falla, usa datos_fijos.md del repo.
+      - key: DATOS_FIJOS_URL
+        value: "https://docs.google.com/spreadsheets/d/1wEqeXh0bl46GrXxTmDOWZF2UR-HAThkVpJSsL59aJ6Y/export?format=csv&gid=1440840633"
       - key: COOKIE_SEGURA
         value: "1"
       - key: COOKIE_SAMESITE

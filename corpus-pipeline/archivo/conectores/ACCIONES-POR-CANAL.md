@@ -37,7 +37,7 @@ El banco es la **biblioteca de medios de WordPress**: URL pública (Instagram la
 
 ## Datos fijos
 
-Eventos próximos, lugares, facilitadores, cómo se escriben los nombres: viven en `datos_fijos.md` y el bot los tiene en toda conversación. Los edita quien tenga los datos; no hace falta Franco.
+Eventos próximos, lugares, facilitadores, cómo se escriben los nombres: viven en `datos_fijos.md` y el bot los tiene en toda conversación. Los edita quien tenga los datos; no hace falta Franco. (22/12) Desde ahora viven en la planilla «Datos fijos de la Fundación (chatbot)» de la carpeta del proyecto en Drive; `datos_fijos.md` queda de respaldo.
 
 ## Lo que decide el equipo de Contenidos (no la herramienta)
 

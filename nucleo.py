@@ -498,11 +498,79 @@ def expandir_consulta(consulta, max_terminos=8):
 # DATOS FIJOS (24/9). Julián le pegó al bot los datos de un evento y le pidió
 # "esta información no te la olvides"; el bot no tiene memoria entre chats.
 # Solución: un bloque corto que se suma al system message en cada respuesta.
-# Fuente, en este orden: DATOS_FIJOS_URL (secrets; un Sheet publicado como CSV/TXT
-# o cualquier URL de texto) si está y responde; si no, datos_fijos.md del repo.
+# Fuente, en este orden: DATOS_FIJOS_URL si está y responde; si no, datos_fijos.md del repo.
 # Se relee cada 10 minutos, así un cambio de Julián entra sin redesplegar.
+# (22/12) DATOS_FIJOS_URL apunta a la planilla «Datos fijos de la Fundación (chatbot)», pestaña Datos,
+# leída como CSV. Columnas por nombre: Tema, Dato, Vence el (opcional) y Fuente o nota (no se lee).
+# Las filas vencidas se saltean solas: el archivo anterior se quedó con un evento pasado durante un mes.
+# Si la URL devuelve otra cosa que esa planilla (texto libre), se usa tal cual, como antes.
 # ---------------------------------------------------------------------------
 _DATOS_FIJOS_CACHE = {"t": 0.0, "txt": ""}
+
+
+def _fecha_ar(texto):
+    """'15/03/2027', '15-3-27' o '2027-03-15' → date. None si está vacío o no se entiende."""
+    import datetime
+    t = (texto or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", t)
+    if m:
+        a, mes, d = (int(x) for x in m.groups())
+    else:
+        m = re.fullmatch(r"(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{2}|\d{4})", t)
+        if not m:
+            return None
+        d, mes, a = (int(x) for x in m.groups())
+        if a < 100:
+            a += 2000
+        if mes > 12 >= d:      # la planilla quedó en formato de EE.UU. (mes/día)
+            d, mes = mes, d
+    try:
+        return datetime.date(a, mes, d)
+    except ValueError:
+        return None
+
+
+def _leer_datos_fijos_csv(texto_csv, hoy=None):
+    """CSV de la pestaña Datos → bloque '## Tema' + '- dato', en el orden de la planilla.
+    Devuelve None si no es esa planilla (no hay columna Dato): quien llama usa el texto tal cual.
+    Se saltean las filas sin dato y las que tienen 'Vence el' anterior a hoy (hora de Argentina).
+    Una fecha que no se entiende NO vence la fila: mejor un dato de más que perderlo por un error de tipeo.
+    Tema vacío = el de la fila de arriba."""
+    import csv, io, datetime
+    try:
+        filas = list(csv.reader(io.StringIO(texto_csv)))
+    except Exception:
+        return None
+    if not filas:
+        return None
+    enc = [c.strip().lower() for c in filas[0]]
+    def col(nombre):
+        for i, c in enumerate(enc):
+            if c.startswith(nombre):
+                return i
+        return None
+    it, idato, iv = col("tema"), col("dato"), col("vence")
+    if idato is None:
+        return None
+    if hoy is None:
+        hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).date()
+    def celda(f, i):
+        return " ".join(f[i].split()) if i is not None and i < len(f) else ""
+    grupos, orden, tema = {}, [], ""
+    for f in filas[1:]:
+        tema = celda(f, it) or tema
+        dato = celda(f, idato)
+        if not dato:
+            continue
+        vence = _fecha_ar(celda(f, iv))
+        if vence and vence < hoy:
+            continue
+        clave = tema or "Otros datos"
+        if clave not in grupos:
+            grupos[clave] = []
+            orden.append(clave)
+        grupos[clave].append(dato)
+    return "\n\n".join("## " + t + "\n" + "\n".join("- " + d for d in grupos[t]) for t in orden)
 
 
 def datos_fijos():
@@ -519,6 +587,12 @@ def datos_fijos():
                 txt = r.read().decode("utf-8", "replace")
         except Exception:
             txt = ""
+        if txt.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
+            txt = ""        # Google contesta una página de login o de error si la planilla deja de ser pública
+        elif txt:
+            leido = _leer_datos_fijos_csv(txt)
+            if leido is not None:
+                txt = leido
     if not txt:
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos_fijos.md"), encoding="utf-8") as f:
